@@ -1,0 +1,3 @@
+# 이 프로젝트를 "신뢰"로 열어야 적용돼요.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

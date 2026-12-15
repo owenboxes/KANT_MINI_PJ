@@ -1,0 +1,14 @@
+# 비밀 값
+.env
+.env.*
+# 설치 파일, 빌드 결과
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
+# 개인 설정
+.claude/settings.local.json
+# OS
+.DS_Store
+Thumbs.db
