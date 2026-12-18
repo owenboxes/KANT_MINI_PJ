@@ -1,8 +1,8 @@
 # KANT_MINI_PJ
 
-[주제 한 줄 소개]
+DWAI(가안): 비전공자가 자신의 조건과 관심 분야에 맞는 IT 자격증을 같은 형식으로 비교하고, 준비를 시작하도록 돕는 가이드 사이트예요. (팀 FLEX)
 
-- 문제 정의: [누가] 는 [어떤 상황]에서 [불편]을 겪어요.
+- 문제 정의: 비전공자는 자격증 정보가 여러 곳에 흩어져 있고 난이도·준비 기간 기준도 불명확해서, 자신이 응시할 수 있는 자격증과 준비 순서를 판단하기 어려워요. (자세한 내용은 [PRD.md](PRD.md))
 - 화면 4개: 메인, 홈, 목록, 상세 (자세한 내용은 [PRD.md](PRD.md))
 
 ## 팀
@@ -22,14 +22,17 @@ git clone https://github.com/owenboxes/KANT_MINI_PJ.git
 cd KANT_MINI_PJ
 ```
 
-실행 방법 (Node.js 필요):
+실행 방법 (Node.js와 npm이 필요해요. Node.js는 20.19 이상 또는 22.12 이상, `node -v`로 확인):
 
 ```
-npm install      # 처음 한 번
+npm install      # 처음 한 번, 또는 package.json이 바뀐 뒤
 npm run dev      # 개발 서버 실행 후 터미널에 나온 주소를 브라우저로 열기
+npm run build    # 배포용 파일 만들기 (오류가 없는지 확인할 때도 사용)
+npm run preview  # build 결과를 미리 보기
 ```
 
-사용 도구: React(Vite), React Router. 주소는 `/`(index), `/certs`, `/detail?id=값`, `/home`.
+사용 도구: React(Vite), React Router. 주소는 `/`(index), `/home`, `/certs`, `/detail?id=값`.
+`node_modules`와 `dist` 폴더는 GitHub에 올리지 않아요.
 
 ## 브랜치
 
