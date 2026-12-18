@@ -5,7 +5,7 @@ import CertsPage from "./pages/CertsPage.jsx";
 import DetailPage from "./pages/DetailPage.jsx";
 
 // 화면 주소: / (index) · /home · /certs · /detail?id=값
-// /home 은 PRD에 없는 4번째 화면이라 팀 확인 전입니다. (1차에서는 항상 index에서 시작)
+// 화면은 4개로 확정(2026-12-18 팀 회의). /home 의 세부 구성은 팀 확인 후 정합니다.
 export default function App() {
   return (
     <Routes>
