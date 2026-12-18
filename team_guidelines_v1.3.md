@@ -14,7 +14,7 @@
 ## 2. 프로젝트 소개
 
 - 주제: DWAI(가안) — 비전공자를 위한 IT 자격증 가이드 플랫폼 (팀 이름 FLEX)
-- 화면 3개: 메인(`index.html`), 목록(`certs.html`), 상세(`detail.html?id=값`)
+- 화면 3개: 메인(`/`, index), 목록(`/certs`), 상세(`/detail?id=값`) — React(Vite)로 만든 한 사이트 안의 주소예요
 - 제공 자격증 6종: 프로그래밍기능사, 웹디자인개발기능사, SQLD, ADsP, 리눅스마스터 2급, 네트워크관리사 2급. 조건을 고르지 않은(건너뛴) 상태에서는 카드 대신 "필터 없음" 안내가 나오고, 조건을 1개 이상 고르면 카드가 보여요.
 - 관심 분야 4개: 개발 / 웹·디자인 / 데이터 / 서버·네트워크 (6종별 분야 매핑은 PRD의 제안 기준)
 - 1차: 외부 API, 서버, DB, 로그인 기능 없이 정적 사이트로 만들어요. 로그인 버튼은 "준비 중" 안내만 보여 줘요.
@@ -49,9 +49,9 @@
 
 ### 사용 도구
 
-- PRD.md의 "개발 환경·협업 규칙" 표에 있는 도구만 써요. (HTML·CSS·JavaScript, VS Code, Live Server, Git·GitHub, Notion)
+- PRD.md의 "개발 환경·협업 규칙" 표에 있는 도구만 써요. (React(Vite)·JavaScript·CSS, VS Code, Node.js·npm, Git·GitHub, Notion. React Router도 포함)
 - 그 표가 비어 있으면 임의로 정하지 말고 먼저 물어봐요.
-- 새 라이브러리는 설치하지 않아요. 설치가 필요하면 이유를 먼저 설명하고, 팀 합의와 튜터 승인을 받은 뒤에 추가해요.
+- 표에 없는 새 라이브러리는 설치하지 않아요. 설치가 필요하면 이유를 먼저 설명하고, 팀 합의와 튜터 승인을 받은 뒤에 추가해요.
 
 ### 데이터 규칙
 
@@ -171,4 +171,6 @@ PR을 만들면 아래 칸을 채워요. (한 일 / 확인 방법 / 체크)
 | .codex/config.toml | Codex 설정 |
 | PRD.md | 무엇을 만드는지 |
 | README.md | 프로젝트 소개와 시작 방법 |
+| package.json, vite.config.js | React·Vite 설정 |
+| src/ | 화면 코드 (pages 화면, components 부품, data 자격증 데이터, lib 필터 계산, styles 스타일) |
 | .github/pull_request_template.md | PR 양식 |

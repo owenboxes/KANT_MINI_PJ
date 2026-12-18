@@ -22,7 +22,14 @@ git clone https://github.com/owenboxes/KANT_MINI_PJ.git
 cd KANT_MINI_PJ
 ```
 
-실행 방법: [도구 확정 후 기입]
+실행 방법 (Node.js 필요):
+
+```
+npm install      # 처음 한 번
+npm run dev      # 개발 서버 실행 후 터미널에 나온 주소를 브라우저로 열기
+```
+
+사용 도구: React(Vite), React Router. 주소는 `/`(index), `/certs`, `/detail?id=값`, `/home`(팀 확인 전).
 
 ## 브랜치
 
@@ -46,3 +53,5 @@ git switch -c fe/이름-작업     # BE는 be/이름-작업
 | `CLAUDE.md`, `.claude/settings.json` | Claude 설정 |
 | `.codex/config.toml` | Codex 설정 |
 | `PRD.md` | 무엇을 만드는지 |
+| `package.json`, `vite.config.js` | React·Vite 설정 |
+| `src/` | 화면 코드 (`pages` 화면, `components` 부품, `data` 자격증 데이터, `lib` 필터 계산, `styles` 스타일) |
