@@ -1,0 +1,12 @@
+/* 홈: 풍경 + 인사말 + 준비 중 카드 + 둘러보기 */
+.home-main { max-width: var(--max); margin: 0 auto; padding: 0 16px 48px; }
+.home-hero { text-align: center; padding: 32px 0; background: #dfe7ee; border-radius: var(--radius); }
+.home-hero h1 { margin: 12px 0 0; }
+.home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.soon { padding: 16px; background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); }
+.soon h2 { margin: 0; font-size: 18px; }
+.soon p { margin: 4px 0 0; }
+.journey { padding: 16px; margin-bottom: 16px; background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); }
+.journey h2, .browse h2 { margin: 0 0 8px; font-size: 20px; }
+.journey-bar { height: 12px; margin-top: 12px; border-radius: 999px; background: var(--soft); position: relative; }
+.pot { position: absolute; left: 10%; top: -26px; font-size: 14px; }

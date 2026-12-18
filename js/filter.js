@@ -1,0 +1,77 @@
+// 조건(필터) 읽기·걸러내기·정렬. 화면과 무관한 계산만 모아 둡니다.
+// 주소 형태: certs.html?identity=비전공자&field=개발,데이터&edu=4년제 재학
+
+const IDENTITIES = ["비전공자", "전공자", "비전공자 (실무 4년 이상)"];
+const FIELDS = ["개발", "웹·디자인", "데이터", "서버·네트워크"];
+const EDUCATIONS = [
+  "고등학교 졸업 이하",
+  "전문대 졸업(예정)·재학",
+  "4년제 재학",
+  "4년제 졸업(예정)",
+  "학점은행제 등 106학점 이상"
+];
+
+// 응시 제한이 있는 자격증만 여기에 적습니다. (지금 6종은 모두 제한 없음이라 비어 있음)
+// 예: { sample: { edu: ["4년제 졸업(예정)"], identity: ["비전공자 (실무 4년 이상)"] } }
+// 학력이나 신분 중 하나라도 맞으면 응시 가능, 둘 다 골랐는데 모두 안 맞으면 제외합니다.
+const ELIGIBILITY_RULES = {};
+
+// 주소(검색 문자열)에서 조건을 읽습니다.
+function readFilters(search) {
+  const p = new URLSearchParams(search);
+  const field = (p.get("field") || "").split(",").filter((f) => FIELDS.includes(f));
+  const identity = IDENTITIES.includes(p.get("identity")) ? p.get("identity") : "";
+  const edu = EDUCATIONS.includes(p.get("edu")) ? p.get("edu") : "";
+  return { identity, field, edu };
+}
+
+// 조건을 주소 문자열로 바꿉니다. (값이 없는 조건은 넣지 않음)
+function buildQuery(filters, extra) {
+  const p = new URLSearchParams();
+  if (extra) Object.keys(extra).forEach((k) => p.set(k, extra[k]));
+  if (filters.identity) p.set("identity", filters.identity);
+  if (filters.field.length) p.set("field", filters.field.join(","));
+  if (filters.edu) p.set("edu", filters.edu);
+  const s = p.toString();
+  return s ? "?" + s : "";
+}
+
+function countFilters(filters) {
+  return (filters.identity ? 1 : 0) + (filters.field.length ? 1 : 0) + (filters.edu ? 1 : 0);
+}
+
+// 응시 상태: "응시 가능" / "확인 중" / "제외"
+function eligibilityStatus(cert, filters) {
+  const rule = ELIGIBILITY_RULES[cert.id];
+  if (rule) {
+    const eduOk = !rule.edu || !filters.edu || rule.edu.includes(filters.edu);
+    const idOk = !rule.identity || !filters.identity || rule.identity.includes(filters.identity);
+    if (filters.edu && filters.identity && !eduOk && !idOk) return "제외";
+    if (filters.edu && !filters.identity && !eduOk) return "제외";
+    if (filters.identity && !filters.edu && !idOk) return "제외";
+  }
+  if (cert.eligibility === "확인 중") return "확인 중";
+  return "응시 가능";
+}
+
+// 조건에 맞는 자격증 목록 (정렬까지). 조건이 1개도 없으면 빈 목록이 아니라 호출하는 쪽에서 안내 화면을 보여 줍니다.
+function filterCerts(certs, filters) {
+  const list = certs
+    .map((cert) => ({
+      cert,
+      status: eligibilityStatus(cert, filters),
+      score: cert.category.filter((c) => filters.field.includes(c)).length
+    }))
+    .filter((item) => item.status !== "제외")
+    .filter((item) => filters.field.length === 0 || item.score > 0);
+
+  // 겹치는 분야가 많은 순 → 분야 순서 → 이름 가나다순 (난이도 확정 후 난이도 순 추가)
+  list.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    const ca = FIELDS.indexOf(a.cert.category[0]);
+    const cb = FIELDS.indexOf(b.cert.category[0]);
+    if (ca !== cb) return ca - cb;
+    return a.cert.name.localeCompare(b.cert.name, "ko");
+  });
+  return list;
+}

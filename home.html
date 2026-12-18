@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>홈 · DWAI</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <!-- 홈은 PRD에 없는 4번째 화면입니다. 팀 확인 전이라 구조만 두었고, 1차에서는 항상 index에서 시작합니다. -->
+  <header class="site-header" id="site-header"></header>
+
+  <main class="home-main">
+    <section class="home-hero" aria-label="인사">
+      <div class="character" aria-hidden="true">캐릭터</div>
+      <h1>인사말 자리</h1>
+      <p>부제 문구 자리</p>
+      <a class="btn" href="certs.html">시작하기</a>
+    </section>
+
+    <!-- 학습 기록과 로그인이 필요한 부분은 2차 후보입니다. 지금은 자리만 두고 "준비 중"으로 표시합니다. -->
+    <section class="home-cards" aria-label="2차 후보">
+      <article class="soon"><h2>학습 진도</h2><p>준비 중</p></article>
+      <article class="soon"><h2>오늘 할 일</h2><p>준비 중</p></article>
+      <article class="soon"><h2>다가오는 일정</h2><p>준비 중</p></article>
+    </section>
+
+    <section class="journey" aria-label="내 자격증 여정">
+      <h2>내 자격증 여정</h2>
+      <p class="soon-text">취득 기록은 로그인이 필요해 준비 중이에요.</p>
+      <div class="journey-bar" aria-hidden="true"><span class="pot">화분</span></div>
+    </section>
+
+    <section class="browse" aria-labelledby="browse-title">
+      <h2 id="browse-title">자격증 둘러보기</h2>
+      <ul class="browse-list" id="browse-list"></ul>
+    </section>
+  </main>
+
+  <script src="data/certs.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

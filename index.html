@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DWAI · 비전공자를 위한 IT 자격증 가이드</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="index-main">
+    <!-- 무대: 하늘·땅·씨앗·캐릭터. 단계가 바뀌어도 유지됩니다. data-fx로 연출(모션)을 바꿉니다. -->
+    <section class="stage" id="stage" data-step="1" data-fx="idle" aria-label="안내 무대">
+      <div class="sky"></div>
+      <div class="ground"></div>
+      <div class="seed" id="seed" aria-hidden="true"></div>
+      <div class="sprout" id="sprout" aria-hidden="true"></div>
+      <div class="character" id="character" aria-hidden="true">캐릭터</div>
+      <div class="exclaim" id="exclaim" aria-hidden="true">!</div>
+    </section>
+
+    <section class="step-panel" aria-live="polite">
+      <p class="step-pill" id="step-pill">1 / 5 · 신분</p>
+      <h1 class="greeting" id="greeting">너는 누구야?</h1>
+      <p class="sub" id="sub"></p>
+
+      <div class="options" id="options"></div>
+      <button type="button" class="btn next-btn" id="next-btn" hidden>다음</button>
+
+      <div class="step-foot">
+        <ol class="dots" id="dots" aria-label="진행 단계"></ol>
+        <button type="button" class="skip-btn" id="skip-btn">건너뛰기</button>
+      </div>
+    </section>
+
+    <!-- 건너뛰는 사람이 바로 둘러볼 수 있는 목록 -->
+    <section class="browse" aria-labelledby="browse-title">
+      <div class="browse-head">
+        <h2 id="browse-title">자격증 둘러보기</h2>
+        <a href="certs.html">전체 보기 ›</a>
+      </div>
+      <ul class="browse-list" id="browse-list"></ul>
+    </section>
+  </main>
+
+  <script src="data/certs.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

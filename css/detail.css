@@ -1,0 +1,17 @@
+/* 상세: 전체 화면과 팝업이 함께 쓰는 모양 */
+.detail-main { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+.detail-image { display: grid; place-items: center; height: 160px; margin: 8px 0 16px; border: 1px dashed var(--line); border-radius: var(--radius); font-size: 14px; }
+.detail-image img { max-width: 100%; max-height: 100%; }
+.detail-head h1 { margin: 8px 0 0; font-size: 26px; }
+.meta { margin: 4px 0; font-size: 14px; }
+.desc { margin: 8px 0 16px; }
+
+.block { padding: 14px 0; border-top: 1px solid var(--line); }
+.block h2 { margin: 0 0 4px; font-size: 18px; }
+.block p, .block ol, .block ul { margin: 4px 0; }
+.block ol, .block ul { padding-left: 22px; }
+.note { font-size: 14px; }
+
+.source { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 14px 0 0; border-top: 1px solid var(--line); font-size: 14px; }
