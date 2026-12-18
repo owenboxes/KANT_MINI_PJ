@@ -1,0 +1,101 @@
+/* 공통 스타일 (뼈대용 회색 상자 수준. 색·글꼴·간격은 민규가 다듬습니다) */
+:root {
+  --ink: #2b2b2b;
+  --paper: #ffffff;
+  --bg: #f4f4f2;
+  --line: #cfcfcb;
+  --soft: #e8e8e4;
+  --ok: #2b2b2b;
+  --radius: 12px;
+  --max: 960px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  font-size: 16px;          /* 본문 16px 이상 */
+  line-height: 1.6;         /* 줄 간격 150% 이상 */
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: inherit; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #1a5fd0; outline-offset: 2px; }
+
+/* 헤더: 로고 / 알약 메뉴 / 로그인 버튼 */
+.site-header {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: var(--max); margin: 0 auto; padding: 12px 16px;
+}
+.logo { font-weight: 900; font-size: 20px; text-decoration: none; }
+.pill-nav {
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft);
+}
+.pill-nav a {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px;
+  border-radius: 999px; text-decoration: none;
+}
+.pill-nav a.on { background: var(--ink); color: #fff; }
+.login-btn {
+  min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); cursor: pointer;
+}
+.toast {
+  position: absolute; right: 16px; top: 60px; margin: 0; padding: 8px 14px;
+  background: var(--ink); color: #fff; border-radius: 8px; z-index: 20;
+}
+
+/* 버튼·태그·상태 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px;
+  background: var(--ink); color: #fff; text-decoration: none; cursor: pointer;
+}
+.link-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+.tag { display: inline-block; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+.status { display: inline-block; padding: 0 10px; border-radius: 999px; font-size: 14px; border: 1px solid var(--ink); }
+.status.ok { background: var(--ink); color: #fff; }        /* 응시 가능: 채움 */
+.status.check { background: var(--paper); color: var(--ink); }  /* 확인 중: 비움 */
+
+/* 카드 */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none;
+}
+.card:hover { border-color: var(--ink); }
+.card-name { font-size: 18px; }
+.card-level, .card-review { font-size: 14px; }
+
+/* 안내 화면(필터 없음·결과 없음·없는 id) */
+.empty { max-width: 520px; margin: 40px auto; text-align: center; }
+.empty-title { font-size: 20px; font-weight: 700; }
+.character {
+  display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto;
+  border: 2px dashed var(--line); border-radius: 50%; font-size: 14px;  /* 캐릭터 자리 */
+}
+.bubble { margin: 16px auto; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+
+/* 둘러보기 목록 */
+.browse-list { list-style: none; margin: 0; padding: 0; }
+.browse-list a {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
+  min-height: 48px; padding: 6px 14px; text-decoration: none;
+  background: var(--paper); border: 1px solid var(--line); border-top-width: 0;
+}
+.browse-list li:first-child a { border-top-width: 1px; border-radius: var(--radius) var(--radius) 0 0; }
+.browse-list li:last-child a { border-radius: 0 0 var(--radius) var(--radius); }
+
+@media (max-width: 480px) {
+  .site-header { gap: 6px; padding: 8px 12px; }
+  .pill-nav a { padding: 0 12px; white-space: nowrap; }
+  .login-btn { padding: 0 10px; font-size: 14px; white-space: nowrap; }
+}
+
+/* 움직임 줄이기 설정이면 모션을 끕니다 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
