@@ -46,7 +46,6 @@
   border-radius: var(--radius); background: var(--paper); cursor: pointer;
 }
 .option.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-.next-btn[hidden] { display: none; }
 
 /* 하단: 진행 점은 가운데, 건너뛰기는 오른쪽 */
 .step-foot { position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; margin-top: 16px; }

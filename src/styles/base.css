@@ -46,7 +46,6 @@ button, select { font: inherit; color: inherit; }
   position: absolute; right: 16px; top: 60px; margin: 0; padding: 8px 14px;
   background: var(--ink); color: #fff; border-radius: 8px; z-index: 20;
 }
-.toast[hidden] { display: none; }
 
 /* 버튼·태그·상태 */
 .btn {
@@ -73,7 +72,6 @@ button, select { font: inherit; color: inherit; }
 
 /* 안내 화면(필터 없음·결과 없음·없는 id) */
 .empty { max-width: 520px; margin: 40px auto; text-align: center; }
-.empty[hidden] { display: none; }
 .empty-title { font-size: 20px; font-weight: 700; }
 .character {
   display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto;

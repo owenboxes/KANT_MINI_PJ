@@ -3,7 +3,7 @@
 // 모르는 값은 "확인 중", 아직 계산하지 않은 값은 null 입니다. (태호가 6종 값을 채웁니다)
 // 분야(category) 매핑은 PRD의 "제안"이며 확정 전입니다.
 
-const CERTS = [
+export const CERTS = [
   {
     id: "programming",
     name: "프로그래밍기능사",
@@ -137,3 +137,7 @@ const CERTS = [
     review: [{ reviewer: "작성자", text: "후기" }]
   }
 ];
+
+export function findCert(id) {
+  return CERTS.find((c) => c.id === id) || null;
+}
