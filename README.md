@@ -3,7 +3,7 @@
 [주제 한 줄 소개]
 
 - 문제 정의: [누가] 는 [어떤 상황]에서 [불편]을 겪어요.
-- 화면: 메인, 목록, 상세 (자세한 내용은 [PRD.md](PRD.md))
+- 화면 4개: 메인, 홈, 목록, 상세 (자세한 내용은 [PRD.md](PRD.md))
 
 ## 팀
 
@@ -29,7 +29,7 @@ npm install      # 처음 한 번
 npm run dev      # 개발 서버 실행 후 터미널에 나온 주소를 브라우저로 열기
 ```
 
-사용 도구: React(Vite), React Router. 주소는 `/`(index), `/certs`, `/detail?id=값`, `/home`(팀 확인 전).
+사용 도구: React(Vite), React Router. 주소는 `/`(index), `/certs`, `/detail?id=값`, `/home`.
 
 ## 브랜치
 
