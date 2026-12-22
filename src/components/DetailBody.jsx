@@ -1,4 +1,5 @@
 import { show, isExternalUrl, supportText } from "../lib/text.js";
+import CertBadges from "./CertBadges.jsx";
 
 function List({ items }) {
   const arr = Array.isArray(items) ? items : [items];
@@ -17,7 +18,6 @@ function ExtLink({ url }) {
 export default function DetailBody({ cert, status, inModal = false }) {
   const Title = inModal ? "h2" : "h1";
   const Sub = inModal ? "h3" : "h2";
-  const ok = status === "응시 가능";
   const level = cert.difficulty ? cert.difficulty : "산정 중";
 
   const pass = cert.passRate || {};
@@ -40,8 +40,7 @@ export default function DetailBody({ cert, status, inModal = false }) {
         <div className="detail-hero-text">
           <div className="detail-title-row">
             <Title id="detail-title" tabIndex={inModal ? undefined : -1}>{cert.name}</Title>
-            <span className="tag">{cert.category.join(" · ")}</span>
-            <span className={`status ${ok ? "ok" : "check"}`}><span aria-hidden="true">{ok ? "✓ " : "? "}</span>{status}</span>
+            <CertBadges category={cert.category} status={status} />
           </div>
           <p className="meta">{show(cert.issuer)} · 난이도 {level}</p>
           <p className="desc">{show(cert.description)}</p>

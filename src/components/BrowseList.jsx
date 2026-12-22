@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { CERTS } from "../data/certs.js";
+import { buildQuery } from "../lib/filter.js";
 
-// 둘러보기 목록 (와이어프레임 v2 p.4: 6종을 한 줄씩, 누르면 상세 팝업 / 새 탭은 상세 화면)
-export default function BrowseList({ onOpen }) {
+const NO_FILTERS = { identity: "", field: [], edu: "" };
+
+// 둘러보기 줄 목록: home은 6개 모두, "결과 없음" 화면은 items로 받은 것만 보여 줍니다.
+export default function BrowseList({ items = CERTS, filters = NO_FILTERS, onOpen }) {
   function handleClick(e, id) {
     if (!onOpen || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
@@ -11,9 +14,9 @@ export default function BrowseList({ onOpen }) {
 
   return (
     <ul className="browse-list">
-      {CERTS.map((c) => (
+      {items.map((c) => (
         <li key={c.id}>
-          <Link to={`/detail?id=${encodeURIComponent(c.id)}`} onClick={(e) => handleClick(e, c.id)}>
+          <Link to={`/detail${buildQuery(filters, { id: c.id })}`} onClick={(e) => handleClick(e, c.id)}>
             <span className="browse-thumb" aria-hidden="true" />
             <span className="browse-name">{c.name}</span>
             <small>{c.category.join(" · ")}</small>

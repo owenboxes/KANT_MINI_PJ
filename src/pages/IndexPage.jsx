@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
+import OptionGroup from "../components/OptionGroup.jsx";
+import StepFooter from "../components/StepFooter.jsx";
 import { IDENTITIES, FIELDS, EDUCATIONS, buildQuery } from "../lib/filter.js";
 import "../styles/index.css";
 
@@ -73,12 +75,6 @@ export default function IndexPage() {
   const isSelected = (label) => (s.type === "multi" ? values.field.includes(label) : values[s.key] === label);
   const dotIndex = s.dot;
 
-  function dotLabel(i) {
-    const title = QUESTION_STEPS[i];
-    if (i < dotIndex) return `${i + 1}단계 ${title} 완료`;
-    if (i === dotIndex) return `${i + 1}단계 ${title} 현재`;
-    return `${i + 1}단계 ${title}`;
-  }
 
   return (
     <div className="index-shell">
@@ -102,23 +98,7 @@ export default function IndexPage() {
             </div>
 
             {s.type !== "fx" && (
-              <div className="options">
-                {s.options.map((label) => {
-                  const selected = isSelected(label);
-                  return (
-                    <button
-                      key={label}
-                      type="button"
-                      className={`option ${selected ? "on" : ""}${s.type === "multi" ? " is-multi" : ""}`}
-                      aria-pressed={selected}
-                      onClick={() => choose(label)}
-                    >
-                      {s.type === "multi" && <span className="opt-box" aria-hidden="true">{selected ? "✓" : ""}</span>}
-                      <span>{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              <OptionGroup options={s.options} multi={s.type === "multi"} isSelected={isSelected} onChoose={choose} />
             )}
             {s.type === "multi" && <button type="button" className="btn next-btn" onClick={next}>다음</button>}
           </div>
@@ -134,25 +114,7 @@ export default function IndexPage() {
           </div>
         </section>
 
-        <footer className="step-foot">
-          {dotIndex > 0 && (
-            <button type="button" className="back-step-btn link-btn" onClick={prev}>
-              <span aria-hidden="true">← </span>뒤로가기
-            </button>
-          )}
-          <ol className="dots" aria-label="진행 단계 (총 3단계)">
-            {QUESTION_STEPS.map((_, i) => (
-              <li
-                key={i}
-                className={i === dotIndex ? "on" : ""}
-                aria-label={dotLabel(i)}
-                title={dotLabel(i)}
-                aria-current={i === dotIndex ? "step" : undefined}
-              />
-            ))}
-          </ol>
-          <Link className="skip-btn link-btn" to="/certs">건너뛰기</Link>
-        </footer>
+        <StepFooter steps={QUESTION_STEPS} current={dotIndex} onPrev={prev} />
       </main>
     </div>
   );

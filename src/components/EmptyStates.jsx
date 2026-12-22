@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { findCert } from "../data/certs.js";
-import { buildQuery } from "../lib/filter.js";
+import BrowseList from "./BrowseList.jsx";
 
 // 필터가 1개도 없을 때 (와이어프레임 v2 p.2: 말풍선 → 캐릭터 → 조건 고르기 버튼)
 export function FilterNone() {
@@ -22,11 +22,6 @@ const OTHER_IDS = ["sqld", "adsp"];
 export function NoResult({ onShowAll, onOpen, filters }) {
   const others = OTHER_IDS.map(findCert).filter(Boolean);
 
-  function handleClick(e, id) {
-    if (!onOpen || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    onOpen(id, e.currentTarget);
-  }
 
   return (
     <section className="empty no-result" aria-label="결과 없음 안내">
@@ -37,18 +32,7 @@ export function NoResult({ onShowAll, onOpen, filters }) {
       </div>
 
       <h3 className="other-title">다른 자격증 둘러보기</h3>
-      <ul className="browse-list">
-        {others.map((c) => (
-          <li key={c.id}>
-            <Link to={`/detail${buildQuery(filters, { id: c.id })}`} onClick={(e) => handleClick(e, c.id)}>
-              <span className="browse-thumb" aria-hidden="true" />
-              <span className="browse-name">{c.name}</span>
-              <small>{c.category.join(" · ")}</small>
-              <span className="browse-arrow" aria-hidden="true">›</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <BrowseList items={others} filters={filters} onOpen={onOpen} />
     </section>
   );
 }
