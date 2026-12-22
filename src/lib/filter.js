@@ -86,3 +86,7 @@ export function saveLastFilters(filters) {
 export function readLastFilters() {
   try { return readFilters(sessionStorage.getItem(LAST_KEY) || ""); } catch { return readFilters(""); }
 }
+
+export function clearLastFilters() {
+  saveLastFilters({ identity: "", field: [], edu: "" });
+}

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { clearLastFilters } from "../lib/filter.js";
 
 // index 하단 줄: 뒤로가기 + 진행 점 + 건너뛰기
 export default function StepFooter({ steps, current, onPrev }) {
@@ -27,7 +28,7 @@ export default function StepFooter({ steps, current, onPrev }) {
           />
         ))}
       </ol>
-      <Link className="skip-btn link-btn" to="/certs">건너뛰기</Link>
+      <Link className="skip-btn link-btn" to="/certs" onClick={clearLastFilters}>건너뛰기</Link>
     </footer>
   );
 }
