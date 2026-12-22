@@ -1,0 +1,53 @@
+/* v2 · certs (와이어프레임 p.2 기준: 제목+결과 수, 알약형 조건 칩 바 1줄, 카드 3열, 팝업) */
+.certs-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) 3rem; }
+
+.certs-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-3);
+}
+.certs-top h1 { font-size: 1.75rem; font-weight: 900; margin: 0; }
+.result-count { margin: 0; font-size: 0.9375rem; font-weight: 700; color: var(--ink-sub); }
+
+/* 알약형 조건 칩 바 */
+.condition-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+  padding: 0.75rem 1.125rem; margin-bottom: var(--space-6);
+  background: var(--paper); border: 2px solid var(--line-strong); border-radius: var(--radius);
+}
+.condition-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.condition-label { font-size: 0.875rem; font-weight: 700; color: var(--ink-sub); margin-right: var(--space-1); }
+.condition-chip {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.875rem;
+  border: 1.5px solid var(--line-control); border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary-strong); font-size: 0.875rem; font-weight: 700;
+}
+.condition-empty { font-size: 0.875rem; color: var(--ink-sub); }
+.condition-reset {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  font-size: 0.875rem; font-weight: 700; color: var(--ink); text-decoration: underline;
+}
+
+/* 필터 없음 / 결과 없음 상태 화면 */
+.filter-none { padding: var(--space-6) var(--space-4); }
+.filter-none .character { margin-bottom: var(--space-4); }
+.no-result {
+  max-width: 36rem; padding: var(--space-6);
+  background: var(--paper); border: 2px dashed var(--line-strong); border-radius: var(--radius-lg);
+  text-align: left;
+}
+.no-result .empty-actions { justify-content: flex-start; }
+.other-title { margin: 0 0 var(--space-2); font-size: 0.9375rem; color: var(--ink-sub); }
+
+/* 상세 팝업 */
+.detail-dialog {
+  width: min(60rem, calc(100% - 1.5rem)); max-height: calc(100% - 2rem); padding: 1.5rem 1.75rem;
+  border: 2px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg); color: var(--ink);
+}
+.detail-dialog::backdrop { background: rgba(43, 34, 51, .55); }
+.dialog-close {
+  position: sticky; top: 0; float: right; z-index: 5; width: 2.75rem; height: 2.75rem;
+  border: 2px solid var(--line-control); border-radius: 0.75rem; background: var(--paper); cursor: pointer;
+}
+@media (max-width: 37.5rem) {
+  .detail-dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; margin: 0; padding: 1rem; border: 0; }
+}
