@@ -6,6 +6,8 @@ import StepFooter from "../components/StepFooter.jsx";
 import { IDENTITIES, FIELDS, EDUCATIONS, buildQuery } from "../lib/filter.js";
 import "../styles/scene.css";
 import "../styles/index.css";
+import Zarabom from "../components/Zarabom.jsx";
+import { INDEX_MOTION } from "../lib/zarabomMotion.js";
 
 // v2 · index (와이어프레임 p.1 기준):
 // - 헤더: 로고 + "로그인 · 준비 중"만 배치 (알약 메뉴 없음)
@@ -105,7 +107,7 @@ export default function IndexPage() {
           </div>
 
           <div className="stage-ground">
-            <div className="character" aria-hidden="true">캐릭터</div>
+            <Zarabom play={(INDEX_MOTION[s.no] || {}).play || []} />
             <div className="exclaim" aria-hidden="true">!</div>
             <div className="seed-area" aria-hidden="true">
               <div className="sprout" />

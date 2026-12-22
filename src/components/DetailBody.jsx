@@ -1,5 +1,6 @@
 import { show, isExternalUrl, supportText } from "../lib/text.js";
 import CertBadges from "./CertBadges.jsx";
+import { certImage } from "../lib/certImages.js";
 
 function List({ items }) {
   const arr = Array.isArray(items) ? items : [items];
@@ -35,7 +36,7 @@ export default function DetailBody({ cert, status, inModal = false }) {
     <div className="detail-body">
       <header className="detail-hero-card">
         <div className="detail-image" aria-hidden="true">
-          {cert.imageUrl ? <img src={cert.imageUrl} alt="" /> : "이미지 자리"}
+          {certImage(cert) ? <img src={certImage(cert)} alt="" /> : "이미지 자리"}
         </div>
         <div className="detail-hero-text">
           <div className="detail-title-row">
