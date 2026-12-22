@@ -128,7 +128,7 @@ export default function HomePage() {
               </>
             )}
           </div>
-          <BrowseList filters={filters} pickIds={picks.map((c) => c.id)} onOpen={openCard} />
+          <BrowseList items={[...picks, ...CERTS.filter((c) => !picks.includes(c))]} filters={filters} pickIds={picks.map((c) => c.id)} onOpen={openCard} />
         </section>
 
         <footer className="home-foot">
