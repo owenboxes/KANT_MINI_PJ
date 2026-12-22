@@ -262,3 +262,21 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .zarabom:not(.is-playing) { animation: zbBreathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes zbBreathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.015, .985); } }
 @media (prefers-reduced-motion: reduce) { .zarabom:not(.is-playing) { animation: none; } }
+
+/* ───────── 홈: 위쪽 풍경 띠만 화면 끝까지, 나머지는 파스텔 배경 (12/22 17:45) ─────────
+   - 콘텐츠는 전에 맞춘 틀(최대 80rem) 안에 그대로
+   - 인사말·캐릭터·씨앗이 있는 맨 위 띠만 dawn 그림을 화면 가로 끝까지 깔고, 언덕선이 캐릭터 발밑에 오게
+   - 그 아래 빈 곳은 다른 화면과 같은 파스텔 배경 (띠 아래 끝은 언덕 초록으로 반듯하게 끝나요) */
+.scene:has(.home-main)::before { display: none; }
+.scene:has(.home-main) { overflow-x: clip; }
+.scene:has(.home-main) .site-header { position: relative; z-index: 2; }
+.home-main .home-top {
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  margin-top: -5rem; padding: 5rem max(1.5rem, calc(50vw - 40rem)) 0;
+  background: #f6dccb url("../assets/dawn.webp") center 80% / cover no-repeat;
+}
+.home-main .home-top .home-hero-ground { height: 6.5rem; }
+.home-main .home-top .home-hero-sky { padding-top: 1.5rem; }
+@media (max-width: 34rem) {
+  .home-main .home-top { margin-top: -6.5rem; padding-top: 6.5rem; padding-left: 1rem; padding-right: 1rem; }
+}
