@@ -204,3 +204,28 @@
   .stage-ground { height: 8.5rem; }
   .stage-ground .character { left: 0.75rem; width: 4.75rem; height: 5.75rem; }
 }
+
+/* 배경은 scene.css가 화면 전체에 깔고, 무대·하단 줄의 틀은 없앰 (박스 요소만 남김) */
+.index-shell .stage { border: 0; border-radius: 0; background: none; overflow: visible; min-height: 32rem; }
+.index-shell .stage-sky { padding-top: 1rem; }
+.index-shell .step-foot { border: 0; background: none; }
+.index-shell .dots,
+.index-shell .back-step-btn,
+.index-shell .skip-btn {
+  min-height: 2.75rem; padding: 0 1rem;
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 999px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.index-shell .back-step-btn, .index-shell .skip-btn { color: var(--ink); font-weight: 700; text-decoration: none; }
+.index-shell .back-step-btn { left: 0; }
+.index-shell .skip-btn { right: 0; }
+.index-shell .back-step-btn:hover, .index-shell .skip-btn:hover { background: var(--brand-soft); }
+@media (max-width: 36rem) {
+  .index-shell .back-step-btn, .index-shell .skip-btn { padding: 0 0.75rem; font-size: 0.875rem; }
+}
+/* 세로가 짧은 화면(노트북): 스크롤 없이 한 화면에 들어오게 간격만 줄임 */
+@media (max-height: 53rem) {
+  .index-shell .stage { min-height: 0; }
+  .index-shell .stage-sky { gap: 1.25rem; padding-bottom: 1rem; }
+  .index-shell .option { min-height: 4.25rem; }
+}

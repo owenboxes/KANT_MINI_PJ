@@ -118,3 +118,53 @@
   .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-main .browse-list { grid-template-columns: 1fr; }
 }
+
+/* ── 추천 자격증이 없을 때: 시작 화면 (배경 전체 + 인사말 + 시작하기) ── */
+.home-start {
+  flex: 1; display: flex; flex-direction: column;
+  width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.5rem;
+}
+.home-start .home-hero-sky { flex: 1; justify-content: center; }
+.home-start .home-hero-sky h1 { font-size: clamp(1.75rem, 6vw, 3rem); font-weight: 900; line-height: 1.25; margin: 0; }
+.home-start .home-hero-sky p { margin: 0 0 var(--space-4); }
+.home-start .home-hero-ground { height: 9.5rem; }
+.home-start .home-seed-wrap { bottom: 2.5rem; }
+
+/* ── 추천 자격증이 있을 때: 한 화면 ──
+   넓은 화면: 왼쪽(카드 3장 + 여정) / 오른쪽(추천·둘러보기), 좁은 화면: 한 줄로 쌓기 */
+.scene .home-one { width: 100%; padding-bottom: 1rem; display: grid; gap: 1rem; align-content: start; }
+.scene .home-one > section + section { margin-top: 0; }
+.home-one .home-hero-sky { padding: 0; gap: 0.25rem; }
+.home-one .home-hero-sky h1 { margin: 0; font-size: 1.75rem; font-weight: 900; line-height: 1.4; }
+.home-one .home-hero-sky p { margin: 0; }
+.home-one .home-cards { margin: 0; gap: 1rem; }
+.home-one .soon-head { flex-wrap: wrap; }
+.home-one .journey, .home-one .browse {
+  margin: 0; padding: 1rem;
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.home-one .journey-card { padding: 0; border: 0; box-shadow: none; }
+.home-one .browse-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.home-one .browse-head h2 { margin-right: auto; }
+.home-one .browse-head a { font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.home-one .browse-head .condition-reset { min-height: 0; }
+.home-one .browse h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+.home-one .browse-list { grid-template-columns: 1fr; }
+.home-one .browse-list + h2 { margin-top: 0.875rem; }
+.home-one .home-foot {
+  justify-self: center; margin: 0; padding: 0.25rem 0.875rem;
+  border: 0; border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--ink);
+}
+@media (min-width: 60rem) {
+  .scene .home-one {
+    flex: 1; align-content: center;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-areas: "hi hi" "cards list" "journey list" "foot foot";
+  }
+  .home-one .home-hero-sky { grid-area: hi; }
+  .home-one .home-cards { grid-area: cards; }
+  .home-one .journey { grid-area: journey; }
+  .home-one .browse { grid-area: list; }
+  .home-one .home-foot { grid-area: foot; }
+}

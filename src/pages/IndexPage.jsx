@@ -4,6 +4,7 @@ import Header from "../components/Header.jsx";
 import OptionGroup from "../components/OptionGroup.jsx";
 import StepFooter from "../components/StepFooter.jsx";
 import { IDENTITIES, FIELDS, EDUCATIONS, buildQuery } from "../lib/filter.js";
+import "../styles/scene.css";
 import "../styles/index.css";
 
 // v2 · index (와이어프레임 p.1 기준):
@@ -77,7 +78,7 @@ export default function IndexPage() {
 
 
   return (
-    <div className="index-shell">
+    <div className="index-shell scene">
       <Header minimal />
       <main className="index-main">
         <section
