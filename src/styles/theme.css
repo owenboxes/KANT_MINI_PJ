@@ -333,3 +333,36 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
   .zarabom-home:not(.is-playing) { animation: none; }
   .zarabom-home .zzz i { animation: none; opacity: .9; }
 }
+
+/* ───────── 12/22 18:45 캐릭터 겹침·위치·배경 크기 점검 ─────────
+   1) 겹침: 자라봄 영상 안에 흙·씨앗·새싹이 같이 그려져 있어서, 진홍 님 화면의 씨앗·새싹·"!"는 캐릭터가 있을 때 숨겨요 (요소는 그대로 둠).
+   2) 크기·위치: 영성 님 시안 수치 그대로. 몸 높이 = --ch, 몸 중심 = 상자 가운데, 발바닥 = 상자 아래 (canvas 안 39.1%·85.7% 기준).
+   3) 홈 풍경 띠 높이: 영성 님 home 시안 .hero 높이(430~520px), 그림 위치 center 78% / cover. */
+.stage-ground:has(.zarabom) .seed-area,
+.stage-ground:has(.zarabom) .exclaim { display: none; }
+.stage .stage-ground .zarabom {
+  --ch: clamp(170px, min(46vw, 29.4svh), 290px);   /* 영성 index character.css --char-h */
+  height: var(--ch); width: calc(var(--ch) * .6);
+  /* 몸 중심을 땅 왼쪽 8% 근처에 두되, 영상 왼쪽 끝(몸 중심에서 0.676×몸 높이)이 잘리지 않게 */
+  left: calc(max(8%, calc(var(--ch) * .676 + .5rem)) - var(--ch) * .3);
+  bottom: 1rem;
+}
+.home-main .home-top {
+  min-height: clamp(430px, 40vw, 520px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  background-position: center 78%;
+}
+.home-main .home-top .home-hero-ground { height: auto; flex: 1; min-height: 7.5rem; }
+.home-main .home-top .zarabom-home {
+  --ch: clamp(170px, 21vw, 268px);                  /* 영성 home.css --char */
+  height: var(--ch); width: calc(var(--ch) * .6);
+  left: calc(max(22%, calc(var(--ch) * 1.01 + .5rem)) - var(--ch) * .3);   /* 몸 중심 22% (영성 .char) */
+  bottom: 68px;                                     /* 발바닥이 띠 아래에서 68px (영성 .char) */
+}
+/* 저녁: 노을빛 (영성 home 시안) */
+.home-main .home-top[data-part="evening"] .zarabom-home canvas { filter: brightness(.97) sepia(.08); }
+@media (max-width: 760px) {
+  .stage .stage-ground .zarabom { --ch: clamp(130px, 34vw, 170px); }
+  .home-main .home-top { min-height: 530px; }
+  .home-main .home-top .zarabom-home { --ch: 150px; left: calc(max(42%, calc(150px * 1.01 + .5rem)) - 45px); bottom: 58px; }
+}
