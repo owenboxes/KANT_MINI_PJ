@@ -56,16 +56,12 @@ h1, .greeting, .card-name, .empty-title { letter-spacing: -0.03em; }
 .dialog-close { border: 2.5px solid var(--outline); box-shadow: var(--sticker-sm); }
 .journey-bar { border: 2px solid var(--outline); background: var(--paper); }
 .journey-bar::before { background: var(--brand); border-right: 2px solid var(--outline); }
-.home-hero { border: 2.5px solid var(--outline); }
 
 /* ───────── 영성 님 수정 요청 (12/22 10:55) ───────── */
 /* ① 화면 폭 최대 1280px */
 :root { --max: 80rem; }
 
-/* ② 배경: dawn 그림. 베이지 땅은 빼고 캐릭터·씨앗이 언덕 위에 놓이게 */
-.stage, .home-hero {
-  background: #f6dccb url("../assets/dawn.webp") center 82% / cover no-repeat;
-}
+/* ② 배경: dawn 그림은 진홍 님 scene.css가 화면 전체에 깔아요(12/22 15:42~). 여기서는 땅만 투명하게 */
 .stage-ground, .home-hero-ground { background: transparent; border-top: 0; }
 .seed, .home-seed { box-shadow: 0 8px 0 10px rgba(92, 120, 40, .18); }
 .seed-label {
@@ -117,3 +113,26 @@ h1, .greeting, .card-name, .empty-title { letter-spacing: -0.03em; }
 .detail-card { border-width: 2px; box-shadow: 0 3px 0 var(--outline); }
 .study-steps li, .schedule-list li { border-width: 1.5px; }
 .date-chip, .dday-chip, .step-num { border-width: 1.5px; }
+
+/* ───────── 진홍 님 15:42·16:02 새 부분에 디자인 B 맞추기 (12/22 16:10) ───────── */
+/* 추천 표시: 다른 칩처럼 검정 외곽선 */
+.pick-badge { border: 2px solid var(--outline); color: var(--ink); line-height: 1.4; }
+
+/* 조건 고르기 팝업 안의 작은 선택 버튼: 큰 선택지(6px) 대신 작은 크기(3px) 그림자로 맞춤 */
+.filter-dialog .option,
+.filter-dialog .option.on,
+.filter-dialog .option.on:hover,
+.filter-dialog .option:not(.on):hover { box-shadow: 0 3px 0 var(--outline); transform: none; }
+.filter-dialog .option:not(.on):active,
+.filter-dialog .option.on:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--outline); }
+.filter-dialog .opt-box { border-color: var(--outline); }
+.filter-foot .btn:disabled { transform: none; box-shadow: var(--sticker-sm); }
+
+/* 홈 둘러보기 머리: 배경 그림 위 제목이 잘 읽히게 흰 받침 */
+.home-one .journey-head h2, .home-one .browse-head h2, .home-one .journey-note {
+  padding: 0 0.5rem; border-radius: 0.5rem; background: rgba(255, 255, 255, .8);
+}
+.home-one .browse-head .condition-reset {
+  padding: 0.125rem 0.75rem; border: 2px solid var(--outline); border-radius: 999px;
+  background: var(--paper); box-shadow: 0 2px 0 var(--outline); text-decoration: none;
+}
