@@ -14,13 +14,15 @@ const urlOf = (name, i) => {
 function load(name) {
   if (store[name]) return store[name];
   const n = HOME_CLIPS[name] || 0;
-  store[name] = Promise.all(Array.from({ length: n }, (_, i) => new Promise((ok) => {
+  const pack = typeof window !== "undefined" && window.ZARABOM_PACK;
+  const srcs = pack ? pack("home", name) : Promise.resolve(null);
+  store[name] = srcs.then((packed) => Promise.all(Array.from({ length: n }, (_, i) => new Promise((ok) => {
     const im = new Image();
     im.onload = () => ok(im);
     im.onerror = () => ok(null);
-    const src = urlOf(name, i);
+    const src = packed ? packed[i] : urlOf(name, i);
     if (!src) ok(null); else im.src = src;
-  }))).then((list) => list.filter(Boolean));
+  })))).then((list) => list.filter(Boolean));
   return store[name];
 }
 const calm = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -20,13 +20,17 @@ function load(name) {
   if (cache[name]) return cache[name];
   const nums = frameNumbers(name);
   if (!nums) return (cache[name] = Promise.resolve(null));
-  cache[name] = Promise.all(nums.map((i) => new Promise((res) => {
+  // 미리보기처럼 장면을 한 파일에 묶어 둔 경우: window.ZARABOM_PACK("index", 이름) → 주소 목록
+  const pack = typeof window !== "undefined" && window.ZARABOM_PACK;
+  const srcs = pack ? pack("index", name) : Promise.resolve(null);
+  cache[name] = srcs.then((list) => Promise.all(nums.map((i) => new Promise((res) => {
     const im = new Image();
     im.onload = () => res(im);
     im.onerror = () => res(null);
     const custom = typeof window !== "undefined" && window.ZARABOM_URL;
-    im.src = custom ? custom(name, i) : `${base()}/media/${name}/${String(i).padStart(3, "0")}.webp`;
-  }))).then((list) => (list.every(Boolean) ? list : null));
+    const src = list ? list[i] : custom ? custom(name, i) : `${base()}/media/${name}/${String(i).padStart(3, "0")}.webp`;
+    if (!src) res(null); else im.src = src;
+  })))).then((list) => (list.every(Boolean) ? list : null));
   return cache[name];
 }
 
@@ -48,39 +52,45 @@ export default function Zarabom({ play = [], loop = null, className = "" }) {
   const canvasRef = useRef(null);
   const [showing, setShowing] = useState(false); // canvas에 장면이 그려져 있는지
   const key = play.join(",") + "|" + (loop || "");
+  // 단계가 빨리 넘어가도 하던 동작은 끝까지 하고, 새 동작은 그 뒤에 이어서 (영성 님 시안과 같은 방식)
+  const chainRef = useRef(Promise.resolve());
+  const genRef = useRef(0);       // 반복 동작을 멈출 때 쓰는 번호
+  const aliveRef = useRef(true);
+  const rafRef = useRef(0);
+
+  useEffect(() => () => { aliveRef.current = false; cancelAnimationFrame(rafRef.current); }, []);
 
   useEffect(() => {
-    let alive = true;
-    let raf = 0;
     const cv = canvasRef.current;
     const ctx = cv && cv.getContext("2d");
     const draw = (im) => { if (ctx && im) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); } };
+    const gen = ++genRef.current;     // 앞의 반복 동작은 이번 차례에서 멈춤
+    const live = () => aliveRef.current;
 
-    const run = (name) => new Promise((done) => {
+    const run = (name, stopOnNewer) => new Promise((done) => {
       load(name).then((list) => {
-        if (!alive || !list) return done(false);
+        if (!live() || !list || (stopOnNewer && gen !== genRef.current)) return done(false);
         setShowing(true);
         if (reduced()) { draw(list[list.length - 1]); return done(true); }
         const at = timeline(name, list.length);
         const t0 = performance.now();
         let i = 0;
         const step = (now) => {
-          if (!alive) return done(false);
+          if (!live() || (stopOnNewer && gen !== genRef.current)) return done(false);
           while (i < list.length - 1 && now - t0 >= at[i + 1]) i++;
           draw(list[i]);
-          if (i < list.length - 1) raf = requestAnimationFrame(step); else done(true);
+          if (i < list.length - 1) rafRef.current = requestAnimationFrame(step); else done(true);
         };
-        raf = requestAnimationFrame(step);
+        rafRef.current = requestAnimationFrame(step);
       });
     });
 
-    (async () => {
-      for (const name of play) { if (!alive) return; await run(name); }
+    play.forEach((n) => load(n)); // 미리 불러오기
+    chainRef.current = chainRef.current.then(async () => {
+      for (const name of play) { if (!live()) return; await run(name, false); }
       if (!loop || reduced()) return;
-      // 반복 동작: 영상이 없으면 한 번 확인하고 멈춰요 (정지 그림이 대신 숨 쉬어요)
-      while (alive) { const ok = await run(loop); if (!ok) return; }
-    })();
-    return () => { alive = false; cancelAnimationFrame(raf); };
+      while (live() && gen === genRef.current) { const ok = await run(loop, true); if (!ok) return; }
+    });
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
