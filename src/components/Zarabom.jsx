@@ -61,12 +61,18 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
   const onDoneRef = useRef(onDone); // 이번 동작들이 끝났을 때 알려 줄 함수 (질문 화면 연출 단계용)
   onDoneRef.current = onDone;
 
-  useEffect(() => () => { aliveRef.current = false; cancelAnimationFrame(rafRef.current); }, []);
+  const queuedKeyRef = useRef(null); // 같은 차례를 두 번 넣지 않게 (개발 모드 StrictMode는 효과를 두 번 실행해요)
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => { aliveRef.current = false; cancelAnimationFrame(rafRef.current); };
+  }, []);
 
   useEffect(() => {
     const cv = canvasRef.current;
     const ctx = cv && cv.getContext("2d");
     const draw = (im) => { if (ctx && im) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); } };
+    if (queuedKeyRef.current === key) return undefined;
+    queuedKeyRef.current = key;
     const gen = ++genRef.current;     // 앞의 반복 동작은 이번 차례에서 멈춤
     const live = () => aliveRef.current;
 

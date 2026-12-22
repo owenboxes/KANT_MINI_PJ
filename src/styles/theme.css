@@ -366,3 +366,8 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
   .home-main .home-top { min-height: 530px; }
   .home-main .home-top .zarabom-home { --ch: 150px; left: calc(max(42%, calc(150px * 1.01 + .5rem)) - 45px); bottom: 58px; }
 }
+
+/* 12/22 19:00 홈 자라봄 겹침 수정: 위 규칙(.home-main .home-top .zarabom-home)이 더 강해서
+   영상이 나올 때도 정지 3D 그림이 뒤에 남아 두 마리로 보였어요. 재생 중에는 정지 그림을 확실히 지움 */
+.home-main .home-top .zarabom-home.is-playing { background-image: none; animation: none; transform: none; }
+.stage .stage-ground .zarabom.is-playing { background-image: none; }
