@@ -6,6 +6,8 @@ import StepFooter from "../components/StepFooter.jsx";
 import { IDENTITIES, FIELDS, EDUCATIONS, buildQuery } from "../lib/filter.js";
 import "../styles/scene.css";
 import "../styles/index.css";
+import Zarabom from "../components/Zarabom.jsx";
+import { INDEX_MOTION } from "../lib/zarabomMotion.js";
 
 // v2 · index (와이어프레임 p.1 기준):
 // - 헤더: 로고 + "로그인 · 준비 중"만 배치 (알약 메뉴 없음)
@@ -20,6 +22,7 @@ const STEPS = [
   { no: 5, dot: 2, title: "연출", greeting: "추천 자격증을 찾고 있어요", sub: "고른 조건으로 목록으로 이동해요.", type: "fx", fx: "water", ms: 2200 }
 ];
 const QUESTION_STEPS = ["신분", "관심 분야", "학력"];
+const MAX_FX_MS = 20000; // 연출 단계 최대 대기 (캐릭터 동작이 끝나면 그 전에 넘어감)
 
 function prefersReducedMotion() {
   return typeof window !== "undefined"
@@ -57,9 +60,18 @@ export default function IndexPage() {
     if (headingRef.current) headingRef.current.focus({ preventScroll: true });
   }, [step]);
 
+  // 연출 단계(2·5)는 자라봄 동작이 끝나면 넘어가요 (onMotionEnd).
+  // 이미지가 안 불러와질 때를 대비해 MAX_FX_MS 뒤에는 그냥 넘어가요.
+  const fxDoneRef = useRef(false);
+  function onMotionEnd() {
+    if (s.type !== "fx" || fxDoneRef.current) return;
+    fxDoneRef.current = true;
+    next();
+  }
   useEffect(() => {
     if (s.type !== "fx") return undefined;
-    const timer = setTimeout(next, reduceMotion ? 400 : s.ms);
+    fxDoneRef.current = false;
+    const timer = setTimeout(onMotionEnd, reduceMotion ? 400 : MAX_FX_MS);
     return () => clearTimeout(timer);
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -105,7 +117,7 @@ export default function IndexPage() {
           </div>
 
           <div className="stage-ground">
-            <div className="character" aria-hidden="true">캐릭터</div>
+            <Zarabom play={(INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} />
             <div className="exclaim" aria-hidden="true">!</div>
             <div className="seed-area" aria-hidden="true">
               <div className="sprout" />

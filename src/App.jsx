@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import "./styles/base.css"; // 공통 스타일을 맨 먼저 (페이지 CSS·theme.css가 그 위를 덮도록)
 import IndexPage from "./pages/IndexPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import CertsPage from "./pages/CertsPage.jsx";

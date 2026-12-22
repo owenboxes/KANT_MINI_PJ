@@ -10,6 +10,7 @@ import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
 import "../styles/detail.css";
+import ZarabomHome from "../components/ZarabomHome.jsx";
 
 const JOURNEY_STEPS = [
   { name: "SQLD", state: "취득 (예시)", fill: 100 },
@@ -69,7 +70,7 @@ export default function HomePage() {
             {!hasPicks && <Link ref={startRef} className="btn" to="/">시작하기</Link>}
           </div>
           <div className="home-hero-ground" aria-hidden="true">
-            <div className="character">캐릭터</div>
+            <ZarabomHome />
             <div className="home-seed-wrap">
               <div className="home-seed" />
               <div className="home-dots"><span className="on" /><span /><span /></div>
