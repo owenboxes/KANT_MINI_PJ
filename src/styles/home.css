@@ -118,3 +118,70 @@
   .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-main .browse-list { grid-template-columns: 1fr; }
 }
+
+/* ── 홈 맨 위: 인사말 + 시작하기 + 캐릭터·씨앗·점 (배경은 scene.css) ── */
+.home-top { position: relative; }
+.scene .home-hero-sky h1 { margin: 0; font-weight: 900; line-height: 1.35; }
+.scene .home-hero-sky p { margin: 0; }
+.scene .home-hero-sky .btn { margin-top: var(--space-2); }
+
+/* 와이어프레임 p.4 순서대로 위에서 아래로 */
+.scene .home-one { width: 100%; padding-bottom: 1rem; }
+.scene .home-one > section + section { margin-top: 1rem; }
+.home-one .home-hero-sky { padding: 0.25rem 0 0; }
+.home-one .home-hero-sky h1 { font-size: 2rem; }
+.home-one .home-hero-ground { height: 5.5rem; }
+.home-one .home-hero-ground .character { bottom: 0.25rem; width: 6.5rem; height: 7.5rem; }
+.home-one .home-seed-wrap { bottom: 0.25rem; gap: 1.125rem; }
+.scene .home-dots span:not(.on) { background: rgba(43, 34, 51, .28); }
+.home-one .home-cards { margin: 0; gap: 1rem; }
+.home-one .journey, .home-one .browse { margin: 0; }
+.home-one .journey h2, .home-one .browse h2 { margin-bottom: 0.375rem; }
+.home-one .journey-note { color: var(--ink); }
+
+/* 여정: 단계마다 막대 1칸씩 (4칸) */
+.home-one .journey-card { padding: 1rem 1.25rem; }
+.home-one .journey-steps { padding-top: 2.75rem; }
+.home-one .journey-bar { margin: 0 0 0.375rem; }
+.home-one .journey-bar::before { width: var(--fill); }
+.home-one .journey-bar.is-empty::before { display: none; }
+.home-one .journey-actor { left: var(--fill); }
+
+.home-one .browse-head { display: flex; align-items: baseline; gap: var(--space-4); }
+.home-one .browse-head h2 { margin-right: auto; }
+.home-one .browse-head a { font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.home-one .browse-head .condition-reset { min-height: 0; }
+.pick-badge {
+  display: inline-block; margin-left: 0.375rem; padding: 0 0.5rem; border-radius: 999px;
+  background: var(--brand); font-size: 0.75rem; font-weight: 700;
+}
+.home-one .home-foot {
+  width: fit-content; margin: 1rem auto 0; padding: 0.25rem 0.875rem;
+  border: 0; border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--ink);
+}
+
+/* 세로가 짧은 화면(노트북): 되도록 한 화면에 들어오게 간격만 줄임 */
+@media (min-width: 48rem) and (max-height: 62rem) {
+  .scene .home-one { padding-bottom: 0.5rem; }
+  .scene .home-one > section + section { margin-top: 0.625rem; }
+  .home-one .home-hero-sky { gap: 0.25rem; padding: 0; }
+  .home-one .home-hero-sky h1 { font-size: 1.625rem; }
+  .home-one .home-hero-sky .btn { min-height: 2.75rem; margin-top: 0.125rem; }
+  .home-one .home-hero-ground { height: 4.5rem; }
+  .home-one .soon { padding: 0.625rem 0.875rem; }
+  .home-one .soon-head { margin-bottom: 0.375rem; }
+  .home-one .soon-box { min-height: 3.25rem; }
+  .home-one .journey-card { padding: 0.5rem 1.25rem; }
+  .home-one .journey-actor .character { width: 2.5rem; height: 2.875rem; }
+  .home-one .journey-steps { padding-top: 2.25rem; }
+  .home-one .browse-list { gap: 0.375rem 0.75rem; }
+  .home-one .browse-list a { min-height: 2.75rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .home-one .home-foot { margin-top: 0.625rem; }
+}
+@media (min-width: 48rem) and (max-height: 50rem) {
+  .scene .home-one > section + section { margin-top: 0.5rem; }
+  .home-one .soon-box { min-height: 2.5rem; }
+  .home-one .home-seed { width: 22px; height: 27px; }
+  .home-one .browse-list a { min-height: 2.5rem; }
+  .home-one .home-foot { margin-top: 0.5rem; }
+}

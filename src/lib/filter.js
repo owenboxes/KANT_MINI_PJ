@@ -75,3 +75,18 @@ export function filterCerts(certs, filters) {
   });
   return list;
 }
+
+// 마지막으로 추천받은 조건을 이 탭에서만 기억합니다. (탭을 닫으면 사라짐, 홈이 추천 여부를 알 때 씀)
+const LAST_KEY = "dwai-last-filters";
+
+export function saveLastFilters(filters) {
+  try { sessionStorage.setItem(LAST_KEY, buildQuery(filters)); } catch { /* 저장이 막힌 브라우저: 기억만 안 함 */ }
+}
+
+export function readLastFilters() {
+  try { return readFilters(sessionStorage.getItem(LAST_KEY) || ""); } catch { return readFilters(""); }
+}
+
+export function clearLastFilters() {
+  saveLastFilters({ identity: "", field: [], edu: "" });
+}

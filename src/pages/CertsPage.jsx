@@ -1,17 +1,18 @@
-import { useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import CertCard from "../components/CertCard.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
+import FilterDialog from "../components/FilterDialog.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
-import { FIELDS, readFilters, buildQuery, countFilters, filterCerts, eligibilityStatus } from "../lib/filter.js";
+import { FIELDS, readFilters, buildQuery, countFilters, filterCerts, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
 
 // v2 · certs (와이어프레임 p.2 기준):
 // - 상단 제목 줄: 좌측 "추천 자격증", 우측 "결과 N개"
-// - 알약형 조건 칩 바: 좌측 "내 조건" + 선택 칩, 우측 "조건 다시 고르기" (index 복귀)
+// - 알약형 조건 칩 바: 좌측 "내 조건" + 선택 칩, 우측 "조건 다시 고르기" (필터 팝업, 이동 없음)
 // - 카드 3열 그리드, 클릭 시 상세 팝업 (닫히면 누른 카드로 포커스 복귀)
 // - 조건 0개면 6개 카드 대신 FilterNone 안내
 export default function CertsPage() {
@@ -23,6 +24,9 @@ export default function CertsPage() {
 
   const [openId, setOpenId] = useState(null);
   const triggerRef = useRef(null);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const filterTriggerRef = useRef(null);
+  const resetRef = useRef(null);
 
   function showAll() {
     navigate("/certs" + buildQuery({ identity: "", field: [...FIELDS], edu: "" }), { replace: true });
@@ -37,6 +41,23 @@ export default function CertsPage() {
     if (el && el.isConnected) el.focus({ preventScroll: true });
   }
 
+  // 필터 팝업: 고를 때마다 주소의 조건만 바꿔 목록을 바로 갱신합니다. (뒤로가기 기록은 늘리지 않음)
+  function openFilters(e) {
+    filterTriggerRef.current = e.currentTarget;
+    setFilterOpen(true);
+  }
+  function changeFilters(next) {
+    navigate("/certs" + buildQuery(next), { replace: true });
+    saveLastFilters(next); // 모두 풀면 홈도 "추천 없음"이 되도록
+  }
+  function closeFilters() {
+    setFilterOpen(false);
+    // 누른 버튼이 사라졌으면(안내 화면 → 목록) "조건 다시 고르기"로 포커스를 보냅니다.
+    const el = filterTriggerRef.current;
+    const target = el && el.isConnected ? el : resetRef.current;
+    if (target) target.focus({ preventScroll: true });
+  }
+
   const chips = [];
   if (filters.identity) chips.push(filters.identity);
   filters.field.forEach((f) => chips.push(f));
@@ -44,6 +65,11 @@ export default function CertsPage() {
 
   const list = n > 0 ? filterCerts(CERTS, filters) : [];
   const openCert = openId ? findCert(openId) : null;
+
+  // 추천 결과가 있으면 조건을 기억해 둡니다. (홈 화면이 추천이 있는지 알 수 있게)
+  useEffect(() => {
+    if (list.length > 0) saveLastFilters(filters);
+  }, [search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -61,11 +87,11 @@ export default function CertsPage() {
               ? <span className="condition-empty">선택된 조건 없음</span>
               : chips.map((label) => <span key={label} className="condition-chip">{label}</span>)}
           </div>
-          <Link className="condition-reset" to="/">조건 다시 고르기</Link>
+          <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={openFilters}>조건 다시 고르기</button>
         </section>
 
-        {n === 0 && <FilterNone />}
-        {n > 0 && list.length === 0 && <NoResult onShowAll={showAll} onOpen={openCard} filters={filters} />}
+        {n === 0 && <FilterNone onPickFilters={openFilters} />}
+        {n > 0 && list.length === 0 && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
         {list.length > 0 && (
           <div className="card-grid">
             {list.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={openCard} />)}
@@ -73,6 +99,7 @@ export default function CertsPage() {
         )}
       </main>
 
+      <FilterDialog open={filterOpen} filters={filters} count={list.length} onChange={changeFilters} onClose={closeFilters} />
       <DetailDialog
         cert={openCert}
         status={openCert ? eligibilityStatus(openCert, filters) : ""}
