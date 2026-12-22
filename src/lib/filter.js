@@ -2,6 +2,8 @@
 // 주소 형태: certs.html?identity=비전공자&field=개발,데이터&edu=4년제 재학
 
 export const IDENTITIES = ["비전공자", "전공자", "비전공자 (실무 4년 이상)"];
+// 난이도 순서. 여기에 없는 값(null = 산정 중)은 맨 뒤로 갑니다.
+export const LEVELS = ["쉬움", "보통", "어려움"];
 export const FIELDS = ["개발", "웹·디자인", "데이터", "서버·네트워크"];
 export const EDUCATIONS = [
   "고등학교 졸업 이하",
@@ -54,6 +56,11 @@ export function eligibilityStatus(cert, filters) {
   return "응시 가능";
 }
 
+function levelOrder(cert) {
+  const i = LEVELS.indexOf(cert.difficulty);
+  return i === -1 ? LEVELS.length : i;
+}
+
 // 조건에 맞는 자격증 목록 (정렬까지). 조건이 1개도 없으면 빈 목록이 아니라 호출하는 쪽에서 안내 화면을 보여 줍니다.
 export function filterCerts(certs, filters) {
   const list = certs
@@ -65,12 +72,12 @@ export function filterCerts(certs, filters) {
     .filter((item) => item.status !== "제외")
     .filter((item) => filters.field.length === 0 || item.score > 0);
 
-  // 겹치는 분야가 많은 순 → 분야 순서 → 이름 가나다순 (난이도 확정 후 난이도 순 추가)
+  // 겹치는 분야가 많은 순 → 난이도 쉬운 순(산정 중은 맨 뒤) → 이름 가나다순
   list.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
-    const ca = FIELDS.indexOf(a.cert.category[0]);
-    const cb = FIELDS.indexOf(b.cert.category[0]);
-    if (ca !== cb) return ca - cb;
+    const la = levelOrder(a.cert);
+    const lb = levelOrder(b.cert);
+    if (la !== lb) return la - lb;
     return a.cert.name.localeCompare(b.cert.name, "ko");
   });
   return list;

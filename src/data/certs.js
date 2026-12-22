@@ -2,6 +2,8 @@
 // 속성 이름·형태는 PRD.md "5️⃣ 데이터 설계"를 따릅니다.
 // 모르는 값은 "확인 중", 아직 계산하지 않은 값은 null 입니다.
 // 값은 팀 조사 문서(2026-12-16~17)에서 옮겼고, 원본 대조 전이라 source.status는 모두 "확인 중"입니다.
+// 난이도는 마지막 단계 시험의 2025년 합격률 기준: 50% 이상 쉬움 / 35% 이상 보통 / 35% 미만 어려움 (PRD 값 산정 기준).
+// 리눅스마스터 2급·네트워크관리사 2급은 단계별 합격률이 없어 null(산정 중)입니다.
 // 후기(review)는 임의로 만든 예시이며 실제 후기가 아닙니다.
 // 분야(category) 매핑은 PRD의 "제안"이며 확정 전입니다.
 
@@ -13,10 +15,10 @@ export const CERTS = [
     issuer: "한국산업인력공단 (큐넷)",
     eligibility: "제한 없음",
     examFormat: "필기 + 실기(작업형) (필기: 프로그래밍 언어, 응용SW기초기술, SQL 활용, 정보시스템 기초기술 / 실기: 기초프로그래밍 실무. 2027년 실기 방식 확인 중)",
-    fee: "확인 중",
+    fee: "필기 14,500원 / 실기 17,200원 (2026년 기준, 확인 중)",
     schedule: "연 4회 (2026년 기준)",
-    passRate: { written: null, practical: null, year: null },
-    difficulty: null,
+    passRate: { written: 71.1, practical: 41.2, year: 2025 },
+    difficulty: "보통",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["확인 중"],
     links: { apply: "https://www.q-net.or.kr/", practice: "확인 중" },
@@ -35,10 +37,10 @@ export const CERTS = [
     issuer: "한국산업인력공단 (큐넷)",
     eligibility: "제한 없음",
     examFormat: "필기 + 실기(작업형) (필기: 웹페이지구현, 웹페이지제작 / 실기: 웹디자인 실무작업)",
-    fee: "확인 중",
+    fee: "필기 14,500원 / 실기 20,100원 (2026년 기준, 확인 중)",
     schedule: "연 4회 (2026년 기준)",
-    passRate: { written: null, practical: null, year: null },
-    difficulty: null,
+    passRate: { written: 56.5, practical: 51.7, year: 2025 },
+    difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["확인 중"],
     links: { apply: "https://www.q-net.or.kr/", practice: "확인 중" },
@@ -60,7 +62,7 @@ export const CERTS = [
     fee: "50,000원 (확인 중)",
     schedule: "연 4회 (기준 연도 확인 중)",
     passRate: { written: 41.68, practical: null, year: 2025 },
-    difficulty: null,
+    difficulty: "보통",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["확인 중"],
     links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "확인 중" },
@@ -82,7 +84,7 @@ export const CERTS = [
     fee: "50,000원 (확인 중)",
     schedule: "연 4회 (기준 연도 확인 중)",
     passRate: { written: 67.26, practical: null, year: 2025 },
-    difficulty: null,
+    difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["확인 중"],
     links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "확인 중" },
