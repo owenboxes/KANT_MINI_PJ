@@ -73,7 +73,7 @@
 
 ### 브랜치 규칙
 
-- **직접 작업하거나 push하면 안 되는 브랜치**: `main`, `develop`, `feature(FE)`, `feature(BE)`
+- **직접 작업하거나 push하면 안 되는 브랜치**: `main`, `develop`
 - 작업은 **내 개인 브랜치**에서만 해요.
   - FE 담당: `fe/이름-작업`
   - BE 담당: `be/이름-작업`
@@ -90,7 +90,7 @@ git switch -c fe/이름-작업     # BE 담당은 be/이름-작업
 
 1. 코드를 고치고, 직접 실행해서 화면을 확인해요.
 2. 커밋해요. (아래 커밋 규칙을 따라요.)
-3. 내 개인 브랜치를 GitHub에 올려요(push). **push는 영성(팀 리더)만 Claude에게 맡길 수 있어요. 다른 팀원은 직접 push해요.** Claude가 push할 때도 개인 브랜치에만, 올리기 전에 브랜치와 파일을 보여 주고 확인받아요.
+3. 내 개인 브랜치를 GitHub에 올려요(push). **feature(FE), feature(BE)까지의 push와 PR은 팀원 누구나 LLM(Claude, Codex 등)에게 맡길 수 있어요.** 내 개인 브랜치와 내 파트의 feature 브랜치에만 하고, 올리기 전에 브랜치와 파일을 보여 주고 확인받아요. `develop`과 `main`은 영성이 직접 판단해서 승인해요.
 4. GitHub에서 PR을 만들어요. **base 브랜치는 내 파트의 `feature(FE)` 또는 `feature(BE)`** 예요.
 5. PR 체크 목록을 모두 확인하고 올려요.
 
@@ -123,7 +123,7 @@ PR을 만들면 아래 칸을 채워요. (한 일 / 확인 방법 / 체크)
 
 - 코드를 고치기 전에 **계획을 먼저 보여 줘요.**
 - `.env`와 비밀 값(키, 비밀번호)은 읽거나 출력하지 않아요.
-- Claude Code 설정상 `git commit`은 매번 확인을 거치고, `git push`도 매번 확인을 거쳐요. `main`·`develop`·`feature(FE)`·`feature(BE)`로의 push와 `.env` 읽기는 막혀 있어요.
+- Claude Code 설정상 `git commit`은 매번 확인을 거치고, `git push`도 매번 확인을 거쳐요. `main`·`develop`으로의 push와 `.env` 읽기는 막혀 있어요.
 
 ## 8. 작업이 끝났을 때 (완료 기준)
 
