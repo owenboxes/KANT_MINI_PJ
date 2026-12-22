@@ -9,10 +9,8 @@
     "deny": [
       "Bash(git push * main*)",
       "Bash(git push * develop*)",
-      "Bash(git push * feature*)",
       "PowerShell(git push * main*)",
       "PowerShell(git push * develop*)",
-      "PowerShell(git push * feature*)",
       "Read(./.env)",
       "Read(./.env.*)"
     ]
