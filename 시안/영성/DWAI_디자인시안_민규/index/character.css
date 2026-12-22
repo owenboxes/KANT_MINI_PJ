@@ -1,0 +1,14 @@
+/* 캐릭터 영상: index 시안 기준 크기·위치
+   영상 상자 비율 1120:940, 캐릭터 몸 중심은 상자 왼쪽에서 39.1%, 발바닥은 위에서 85.7% */
+main{--char-h:clamp(170px,min(46vw,29.4svh),290px);--bh:calc(var(--char-h) / .6894);--bw:calc(var(--bh) * 1.1915)}
+.character{position:absolute;z-index:1;width:var(--bw);height:var(--bh);
+  left:calc(40% - var(--bw) * .391);bottom:calc(13.5% - var(--bh) * .1426);pointer-events:none}
+.character canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(.15px)}
+@media(max-width:700px){.character{left:calc(27% - var(--bw) * .391);bottom:calc(13% - var(--bh) * .1426)}}
+.opt{flex-direction:column;gap:0}
+/* 캐릭터와 배경이 섞이도록 화면 전체 입자(노이즈) */
+main::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:url(grain.png);background-size:256px;opacity:.10;mix-blend-mode:overlay}
+header,footer,section{z-index:3}
+section.busy .options,section.busy .next{opacity:.45;pointer-events:none}
+.restart{margin-top:14px}
