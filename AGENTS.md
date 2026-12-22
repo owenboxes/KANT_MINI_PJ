@@ -40,7 +40,7 @@
 - main, develop에서 직접 작업하거나 push하지 않기.
 - **feature(FE), feature(BE)로 올리는 PR은 Claude가 자체 판단으로 만들어도 됨.** 내 파트의 feature 브랜치를 base로 하고, 만든 뒤 PR 링크와 내용을 알려 주기.
 - **develop, main에 반영하는 것은 영성(팀 리더)이 직접 판단해서 승인.** Claude는 영성의 승인 없이 develop, main 대상 PR을 만들거나 병합하지 않기.
-- **push는 영성(팀 리더)만 Claude에게 맡길 수 있음.** 이때도 내 개인 브랜치(fe/·be/·docs/ 등)와 feature(FE), feature(BE)에만 하고, push 전에 브랜치 이름과 올릴 파일을 보여 주고 확인받기. 다른 팀원이 요청하면 멈추고 본인이 직접 push하도록 안내.
+- **feature(FE), feature(BE)까지의 push와 PR은 팀원 누구나 LLM(Claude, Codex 등)에게 맡길 수 있음.** 내 개인 브랜치(fe/·be/·docs/ 등)와 내 파트의 feature 브랜치에만 하고, push 전에 브랜치 이름과 올릴 파일을 보여 주고 확인받기.
 - 작업은 fe/이름-작업, be/이름-작업 브랜치에서.
 - .env와 비밀 값은 읽거나 출력하지 않기.
 - 커밋 메시지: "종류: 한 일" (feat, fix, style, docs, chore).
