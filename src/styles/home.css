@@ -1,12 +1,33 @@
-/* 홈: 풍경 + 인사말 + 준비 중 카드 + 둘러보기 */
-.home-main { max-width: var(--max); margin: 0 auto; padding: 0 16px 48px; }
-.home-hero { text-align: center; padding: 32px 0; background: #dfe7ee; border-radius: var(--radius); }
-.home-hero h1 { margin: 12px 0 0; }
-.home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
-.soon { padding: 16px; background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); }
-.soon h2 { margin: 0; font-size: 18px; }
-.soon p { margin: 4px 0 0; }
-.journey { padding: 16px; margin-bottom: 16px; background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); }
-.journey h2, .browse h2 { margin: 0 0 8px; font-size: 20px; }
-.journey-bar { height: 12px; margin-top: 12px; border-radius: 999px; background: var(--soft); position: relative; }
-.pot { position: absolute; left: 10%; top: -26px; font-size: 14px; }
+/* 홈: 풍경 + 인사말 + 준비 중 카드 + 둘러보기 (민규: 자라봄 색 입힘) */
+.home-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) 48px; }
+.home-hero {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  text-align: center; padding: var(--space-8) var(--space-4); background: #fff6da; border-radius: 28px;
+}
+.home-hero h1 { margin: var(--space-2) 0 0; font-size: 28px; font-weight: 900; }
+.home-hero p { margin: 0 0 var(--space-2); color: var(--ink-sub); }
+.home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin: 20px 0; }
+.soon {
+  padding: 20px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: 0 2px 0 var(--line);
+}
+.soon h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.soon p { margin: var(--space-1) 0 0; color: var(--ink-sub); }
+.journey {
+  padding: 20px; margin-bottom: 20px; background: var(--paper);
+  border: 2px solid var(--line); border-radius: var(--radius-lg);
+}
+.journey h2, .browse h2 { margin: 0 0 var(--space-2); font-size: 20px; }
+.soon-text { color: var(--ink-sub); }
+/* 진도 바: 노랑으로 채우고, 화분 자리에 보라 새싹 화분을 그립니다 */
+.journey-bar { height: 14px; margin-top: 56px; border-radius: 999px; background: var(--line); position: relative; }
+.journey-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10%; border-radius: 999px; background: var(--brand); }
+.pot {
+  position: absolute; left: 10%; bottom: 10px; width: 40px; height: 48px; transform: translateX(-50%);
+  font-size: 0; color: transparent;
+  background:
+    radial-gradient(ellipse 9px 5px at 12px 8px, var(--brand-2) 98%, transparent) no-repeat,
+    radial-gradient(ellipse 10px 6px at 28px 6px, #c994e4 98%, transparent) no-repeat,
+    linear-gradient(var(--brand-2), var(--brand-2)) 19px 8px / 3px 16px no-repeat,
+    linear-gradient(#e07a4f, #c9653e) 6px 24px / 28px 24px no-repeat;
+}
