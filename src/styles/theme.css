@@ -280,3 +280,55 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 @media (max-width: 34rem) {
   .home-main .home-top { margin-top: -6.5rem; padding-top: 6.5rem; padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* ───────── 홈 맨 위 자라봄: 영성 님 home 시안 캐릭터 (12/22 17:55) ─────────
+   canvas 912×640에 이미지(763×640)를 오른쪽에 맞춰 그려요. 몸 중심은 canvas 왼쪽에서 약 49%, 발바닥은 위에서 85.7%.
+   .character 상자 = 캐릭터 몸 크기, canvas는 그 비율로 키워서 맞춤 */
+.home-main .home-top .home-hero-ground { height: 7.5rem; }
+.home-main .home-top .zarabom-home {
+  left: clamp(1rem, 14%, 12rem); bottom: 0.5rem; width: 8rem; height: 10rem;
+  background-image: url("../assets/zarabom3d.webp"); overflow: visible;
+}
+.zarabom-home canvas {
+  position: absolute; height: 145.05%; width: auto; aspect-ratio: 912 / 640;
+  left: 50%; bottom: -20.68%; transform: translateX(-49%);
+  opacity: 0; transition: opacity .2s ease, filter 1.2s; pointer-events: none;
+}
+.zarabom-home.is-playing { background-image: none; animation: none !important; transform: none !important; }
+.zarabom-home.is-playing canvas { opacity: 1; }
+.zarabom-home:not(.is-playing) { animation: zbBreathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+/* 새 캐릭터 그림에 새싹 흙더미가 같이 있어서, 따로 그리던 씨앗은 숨김 (진행 점은 그대로) */
+.home-main .home-top .home-seed { display: none; }
+/* 잘 때 Zzz */
+.zarabom-home .zzz { position: absolute; left: 78%; top: -18%; color: #fff; font: bold 20px Georgia, serif; opacity: 0; transition: opacity .6s; }
+.zarabom-home.is-asleep .zzz { opacity: 1; }
+.zarabom-home .zzz i { position: absolute; opacity: 0; animation: zbZzz 4s infinite; font-style: normal; }
+.zarabom-home .zzz i:nth-child(2) { animation-delay: .7s; font-size: 1.35em; }
+.zarabom-home .zzz i:nth-child(3) { animation-delay: 1.4s; font-size: 1.8em; }
+@keyframes zbZzz { 0% { opacity: 0; transform: translate(0, 14px) rotate(-8deg); } 25% { opacity: .95; } 80%, 100% { opacity: 0; transform: translate(46px, -52px) rotate(10deg); } }
+
+/* 밤(22~8시): 풍경을 어둡게 하고 달·별 하늘을 겹침 (영성 님 home 시안 그대로) */
+.home-main .home-top { position: relative; isolation: isolate; transition: color 1.2s; }
+.home-main .home-top::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1.2s; pointer-events: none;
+  background:
+    radial-gradient(circle at 80% 26%, #fff6d8 0 30px, #fff3c433 31px, transparent 120px),
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(2px 2px at 24% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 34% 30%, #ffffffb0, transparent), radial-gradient(2px 2px at 44% 9%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 58% 40%, #ffffffb0, transparent), radial-gradient(1.5px 1.5px at 66% 16%, #fff, transparent),
+    radial-gradient(2px 2px at 72% 44%, #ffffffc0, transparent), radial-gradient(1.5px 1.5px at 90% 48%, #fff, transparent),
+    radial-gradient(2px 2px at 95% 14%, #fff, transparent), radial-gradient(1.5px 1.5px at 6% 46%, #fff, transparent),
+    linear-gradient(#1b2057 0, #3b3576e8 45%, #7b5688a8 72%, #2f365c70 86%, #2f365c55);
+}
+.home-main .home-top[data-part="night"]::before { opacity: 1; }
+.home-main .home-top[data-part="night"] .home-hero-sky h1 { color: #fff; text-shadow: none; }
+.home-main .home-top[data-part="night"] .home-hero-sky p { color: #e6e0f6; text-shadow: none; }
+.home-main .home-top[data-part="night"] .zarabom-home canvas { filter: brightness(.86) saturate(.92); }
+.scene:has(.home-top[data-part="night"]) .logo { color: #fff; }
+@media (max-width: 34rem) {
+  .home-main .home-top .zarabom-home { left: 0.5rem; width: 6rem; height: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zarabom-home:not(.is-playing) { animation: none; }
+  .zarabom-home .zzz i { animation: none; opacity: .9; }
+}

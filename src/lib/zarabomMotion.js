@@ -60,3 +60,15 @@ export function progressMotion(percent) {
   if (percent > 0) return { stage: "씨앗에 물", play: ["water"] };
   return { stage: "씨앗", play: [] };
 }
+
+// ───── 홈 맨 위 캐릭터 (영성 님 home 시안 home.js 값 그대로, 12/22) ─────
+// 동작 이름: 이미지 수 (이미지는 912×640 canvas 오른쪽에 맞춰 그림)
+export const HOME_CLIPS = { hello: 111, pour: 62, desk: 80, studyin: 24, study: 78, tidy: 96, wear: 96, sleep: 98 };
+// 재생 속도 (wake는 wear를 거꾸로 재생할 때)
+export const HOME_SPEED = { hello: 1.3, pour: 1, desk: 1.1, studyin: 1, study: 0.85, tidy: 1.3, wear: 0.85, wake: 1.1, sleep: 0.8 };
+// 장면: 낮 = 인사 → 물 주기 반복, 저녁 = 책상 → 공부 반복(바뀔 때 책상 정리), 밤 = 잠옷 → 자기 반복(바뀔 때 잠옷 거꾸로)
+export const HOME_SCENES = {
+  day: { intro: ["hello"], loop: "pour", rest: 1600 },
+  evening: { intro: ["desk", "studyin"], loop: "study", outro: ["tidy"] },
+  night: { intro: ["wear"], loop: "sleep", outro: ["wear", true] }
+};
