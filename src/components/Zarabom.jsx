@@ -48,7 +48,7 @@ function reduced() {
   return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function Zarabom({ play = [], loop = null, className = "" }) {
+export default function Zarabom({ play = [], loop = null, className = "", onDone }) {
   const canvasRef = useRef(null);
   const [showing, setShowing] = useState(false); // canvas에 장면이 그려져 있는지
   const key = play.join(",") + "|" + (loop || "");
@@ -57,6 +57,9 @@ export default function Zarabom({ play = [], loop = null, className = "" }) {
   const genRef = useRef(0);       // 반복 동작을 멈출 때 쓰는 번호
   const aliveRef = useRef(true);
   const rafRef = useRef(0);
+
+  const onDoneRef = useRef(onDone); // 이번 동작들이 끝났을 때 알려 줄 함수 (질문 화면 연출 단계용)
+  onDoneRef.current = onDone;
 
   useEffect(() => () => { aliveRef.current = false; cancelAnimationFrame(rafRef.current); }, []);
 
@@ -88,6 +91,8 @@ export default function Zarabom({ play = [], loop = null, className = "" }) {
     play.forEach((n) => load(n)); // 미리 불러오기
     chainRef.current = chainRef.current.then(async () => {
       for (const name of play) { if (!live()) return; await run(name, false); }
+      // 이 차례의 동작이 다 끝났고 그사이 새 차례가 없으면 알려 줌
+      if (live() && gen === genRef.current && onDoneRef.current) onDoneRef.current();
       if (!loop || reduced()) return;
       while (live() && gen === genRef.current) { const ok = await run(loop, true); if (!ok) return; }
     });
