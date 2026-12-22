@@ -40,12 +40,13 @@
    질문·홈(.scene)은 기존 dawn 새벽 풍경 그대로 (scene.css).
    그림이 없는 추천 목록·상세 화면은 밝은 파스텔 그라데이션으로. */
 body {
+  /* 12/22 18:15 더 잘 보이게 진하게: 왼쪽 위 복숭아, 오른쪽 위 연보라, 오른쪽 아래 하늘, 왼쪽 아래 노랑 */
   background:
-    radial-gradient(60rem 38rem at 12% 8%, #ffe9d2 0%, transparent 60%),
-    radial-gradient(52rem 36rem at 88% 4%, #e6e3ff 0%, transparent 62%),
-    radial-gradient(48rem 40rem at 78% 92%, #dff1ff 0%, transparent 60%),
-    radial-gradient(44rem 34rem at 6% 96%, #fff4c8 0%, transparent 58%),
-    #faf7f4;
+    radial-gradient(70rem 48rem at 8% 0%, #ffd8c2 0%, rgba(255, 216, 194, 0) 62%),
+    radial-gradient(64rem 46rem at 96% 2%, #d9d1ff 0%, rgba(217, 209, 255, 0) 64%),
+    radial-gradient(60rem 50rem at 88% 100%, #cfe5ff 0%, rgba(207, 229, 255, 0) 62%),
+    radial-gradient(56rem 44rem at 4% 100%, #ffeaa6 0%, rgba(255, 234, 166, 0) 60%),
+    linear-gradient(160deg, #fdf1ec 0%, #f4efff 50%, #eef5ff 100%);
   background-attachment: fixed;
 }
 body { letter-spacing: -0.01em; }
