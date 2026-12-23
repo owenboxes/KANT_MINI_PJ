@@ -593,3 +593,28 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
 }
+
+/* ───────── 12/23 영성 feature(FE) 홈 예시 카드(공부 기록·오늘 할 일)를 C2 모양으로 ─────────
+   - 카드는 아래 여정 판과 같은 유리 상자·그림자 (homeSamples.css의 흰 종이 배경을 덮음)
+   - 안내 문구는 눌리지 않으니 알약 없이 글자만 (진홍 PDF ⑰과 같은 원칙)
+   - 다가오는 일정 칸은 나래 컴포넌트 자리, 문구는 민규 결정("로그인 후")대로 */
+.home-one .soon.sample {
+  background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.home-one .sample-note {
+  width: auto; margin: 0 0 .75rem; padding: 0; border-radius: 0; background: none;
+  color: var(--ink-sub); font-size: .8125rem; text-align: left;
+}
+.home-one .home-samples { margin-top: 2rem; }
+.home-one .sample-list li { border-bottom-color: rgba(31, 29, 43, .07); }
+.home-one .record .lv-0 { background: rgba(124, 98, 232, .06); }
+.home-one .record-day.is-future { box-shadow: inset 0 0 0 1px rgba(31, 29, 43, .07); }
+
+/* 12/23 홈 "자격증 둘러보기" 판을 빼서(민규), 추천 목록으로 가는 길은 여정 판 제목 줄 오른쪽 "추천 N개 보기" */
+.home-one .journey-head .journey-more {
+  min-height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px;
+  background: #f1ecff; border: 1px solid rgba(124, 98, 232, .55); color: var(--primary-strong);
+  font-size: .8125rem; font-weight: 650; text-decoration: none; white-space: nowrap;
+}
+.home-one .journey-head .journey-more:hover { background: #e8e0ff; }

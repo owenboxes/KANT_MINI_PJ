@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
-import BrowseList from "../components/BrowseList.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import FilterDialog from "../components/FilterDialog.jsx";
+import HomeSamples from "../components/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
 import { CERTS, findCert } from "../data/certs.js";
 import { buildQuery, countFilters, eligibilityStatus, filterCerts, readLastFilters, saveLastFilters } from "../lib/filter.js";
 import "../styles/scene.css";
@@ -78,26 +78,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="home-cards" aria-label="로그인 후 볼 수 있는 기능">
-          <article className="soon">
-            <div className="soon-head"><h2>학습 진도</h2><span className="soon-badge">로그인 후</span></div>
-            <div className="soon-box">로그인하면 학습 진도를 볼 수 있어요</div>
-          </article>
-          <article className="soon">
-            <div className="soon-head"><h2>오늘 할 일</h2><span className="soon-badge">로그인 후</span></div>
-            <div className="soon-box">로그인하면 오늘 할 일을 볼 수 있어요</div>
-          </article>
-          <article className="soon">
-            <div className="soon-head"><h2>다가오는 일정</h2><span className="soon-badge">로그인 후</span></div>
-            <div className="soon-box">로그인하면 다가오는 시험 일정을 볼 수 있어요</div>
-          </article>
-        </section>
+        <HomeSamples />
 
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">
             <h2>내 자격증 여정</h2>
             <span className="journey-note">추천받은 자격증 순서대로 이어져요 (예시)</span>
             <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={() => setFilterOpen(true)}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
+            {hasPicks && <Link className="journey-more" to={"/certs" + buildQuery(filters)}>추천 {picks.length}개 보기</Link>}
           </div>
           <div className="journey-card">
             <ol className="journey-steps">
@@ -119,17 +107,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="browse" aria-labelledby="browse-title">
-          <div className="browse-head">
-            <h2 id="browse-title">자격증 둘러보기</h2>
-            {hasPicks && (
-              <>
-                <Link to={"/certs" + buildQuery(filters)}>추천 {picks.length}개 보기</Link>
-              </>
-            )}
-          </div>
-          <BrowseList items={[...picks, ...CERTS.filter((c) => !picks.includes(c))]} filters={filters} pickIds={picks.map((c) => c.id)} onOpen={openCard} />
-        </section>
 
         <footer className="home-foot">
           시작 전에 시험 주관처에서 응시 자격을 확인하세요.
