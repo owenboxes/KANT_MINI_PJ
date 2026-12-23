@@ -1,17 +1,15 @@
 import { Link } from "react-router-dom";
-import { show } from "../lib/text.js";
+import { show, certReview } from "../lib/text.js";
 import CertBadges from "./CertBadges.jsx";
 import RemoveButton from "./RemoveButton.jsx";
 import { certImage } from "../lib/certImages.js";
 
 // onRemove를 주면 오른쪽 위에 "빼기" 버튼이 생기고, item.mine이면 "직접 추가" 표시가 붙어요.
 // 자격증 카드 한 장 (와이어프레임 v2 p.2 기준: 상단 좌측 분야 칩 / 우측 응시 상태 배지, 이름, 난이도, 후기 작성자와 두 줄 후기)
+// 휴대폰에서는 CSS(certs.css)로 한 줄 목록처럼 줄이고 후기를 숨겨요. 후기 전체는 상세에서 볼 수 있어요.
 export default function CertCard({ item, onOpen, onRemove }) {
   const c = item.cert;
-  const { reviewer, text = "" } = (c.review && c.review[0]) || {};
-  // 지어낸 후기는 글 앞에 "(예시 후기)"가 붙어 있어요 → 글에서는 떼고, 작성자 앞에 "예시 후기" 표시로 보여 줌 (PRD 기준)
-  const isSample = text.startsWith("(예시 후기)");
-  const review = isSample ? text.replace("(예시 후기)", "").trim() : text;
+  const { reviewer, text: review, isSample } = certReview(c);
 
   function handleClick(e) {
     if (!onOpen || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -21,7 +19,7 @@ export default function CertCard({ item, onOpen, onRemove }) {
 
   const card = (
     <Link className="card" data-cert-id={c.id} to={`/detail?id=${c.id}`} onClick={handleClick}>
-      {certImage(c) && <img className="card-icon" src={certImage(c)} alt="" aria-hidden="true" />}
+      {certImage(c) && <img className="card-icon" src={certImage(c)} width="256" height="256" alt="" aria-hidden="true" />}
       <div className="card-head">
         <CertBadges category={c.category} status={item.status} mine={item.mine} />
       </div>

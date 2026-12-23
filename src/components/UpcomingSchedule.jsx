@@ -4,14 +4,15 @@
 //   달라지는 부분만 UpcomingSchedule.css 에서 덮어쓴다.
 //
 // 사용법
-//   <UpcomingSchedule />                    → '준비 중' (지금 홈에 넣을 모양)
-//   <UpcomingSchedule events={[...]} />     → 타임라인 (일정 데이터가 생긴 뒤)
-//   <UpcomingSchedule events={[]} />        → 일정 0개 안내
+//   <UpcomingSchedule />                                → 추천 자격증이 아직 없을 때 안내
+//   <UpcomingSchedule events={[...]} name="ADsP" />     → 타임라인 (가장 먼저 준비할 자격증의 일정, lib/upcoming.js)
+//   <UpcomingSchedule events={[]} name="ADsP" guide={…} /> → 날짜를 얻지 못했을 때 안내와 시행처 링크
 //
 // events 한 개의 모양
 //   { id: "adsp-apply-end", date: "2027-01-05", title: "ADsP 원서 접수 마감", sub: "데이터자격검정 · 온라인 접수" }
-//   date 는 "YYYY-MM-DD" 문자열. 날짜는 큐넷·데이터자격검정 공식 공고에서 확인한 것만 넣는다.
+//   date 는 "YYYY-MM-DD" 문자열. 날짜와 출처는 data/examSchedule.js에 있다.
 
+import { isExternalUrl } from "../lib/text.js";
 import "./UpcomingSchedule.css";
 
 const MAX_ITEMS = 3; // 한 일정이 세 줄이라 3개를 넘으면 카드가 너무 길어진다
@@ -60,16 +61,32 @@ function PreparingBox() {
         <span className="schedule-hint-line" />
         <span className="schedule-hint-dot is-later" />
       </span>
-      시험까지 순서대로 보여 드릴게요
+      조건을 고르면 시험 일정을 보여 드릴게요
     </div>
   );
 }
 
-function EmptyBox() {
+// guide: 날짜를 얻지 못한 자격증의 안내와 시행처 링크 (lib/upcoming.js의 checkGuide)
+function EmptyBox({ guide }) {
+  if (!guide) {
+    return (
+      <div className="soon-box schedule-empty">
+        <span className="schedule-empty-ring" aria-hidden="true" />
+        다가오는 시험 일정이 아직 없어요
+      </div>
+    );
+  }
   return (
     <div className="soon-box schedule-empty">
-      <span className="schedule-empty-ring" aria-hidden="true" />
-      다가오는 시험 일정이 아직 없어요
+      <div className="schedule-guide">
+        <p>{guide.text}</p>
+        {guide.last && <small>{guide.last}</small>}
+        {isExternalUrl(guide.url) && (
+          <a className="go-link" href={guide.url} target="_blank" rel="noopener noreferrer">
+            {guide.site}에서 확인하기 <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
     </div>
   );
 }
@@ -96,8 +113,8 @@ function Timeline({ items }) {
   );
 }
 
-export default function UpcomingSchedule({ events, today = new Date() }) {
-  // events 를 안 넘기면 '준비 중'
+export default function UpcomingSchedule({ events, name, guide, today = new Date() }) {
+  // events 를 안 넘기면 추천 자격증이 아직 없는 상태
   const preparing = events === undefined || events === null;
   const items = preparing ? [] : pickUpcoming(events, today);
 
@@ -105,9 +122,9 @@ export default function UpcomingSchedule({ events, today = new Date() }) {
     <article className="soon schedule-card">
       <div className="soon-head">
         <h2>다가오는 일정</h2>
-        {preparing && <span className="soon-badge">준비 중</span>}
+        {name && <span className="soon-badge">{name}</span>}
       </div>
-      {preparing ? <PreparingBox /> : items.length === 0 ? <EmptyBox /> : <Timeline items={items} />}
+      {preparing ? <PreparingBox /> : items.length === 0 ? <EmptyBox guide={guide} /> : <Timeline items={items} />}
     </article>
   );
 }

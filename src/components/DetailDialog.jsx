@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
 import DetailBody from "./DetailBody.jsx";
 import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
+import useSwipeClose from "../lib/useSwipeClose.js";
 
-// 상세 팝업. cert가 있으면 열리고, 닫기 버튼·Esc·바깥 클릭으로 닫힙니다.
+// 상세 팝업. cert가 있으면 열리고, 닫기 버튼·Esc·바깥 클릭으로 닫힙니다. 휴대폰에서는 맨 위에서 아래로 내려도 닫혀요.
 // 닫히면 onClose가 불리고, 부르는 쪽이 직전에 누른 항목으로 포커스를 돌려줍니다.
 export default function DetailDialog({ cert, status, onClose }) {
   const ref = useRef(null);
   const scrollRef = useRef(null); // 닫기 줄은 그대로 있고 이 상자만 스크롤됩니다.
+  useSwipeClose(ref);
 
   useEffect(() => {
     const dialog = ref.current;

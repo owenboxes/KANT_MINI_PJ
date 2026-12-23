@@ -80,9 +80,20 @@ export const HOME_SPEED = { hello: 1.17, pour: 0.9, desk: 1, studyin: 0.9, study
 // "내 자격증 여정" 화분 든 자라봄 (영성 home 시안 POT 값)
 // walk·stop: 이미지 수, speed: 걷기 재생 속도, pace: 1초에 가는 거리(px), show: 도착 뒤 동작 속도, join: 멈춤 동작과 자세가 같은 걷기 이미지 번호
 export const POT = { walk: 53, stop: 96, speed: 1.26, pace: 65, show: 0.9, join: 46, width: 208, height: 276 };
-// 장면: 낮 = 인사 → 물 주기 반복, 저녁 = 책상 → 공부 반복(바뀔 때 책상 정리), 밤 = 잠옷 → 자기 반복(바뀔 때 잠옷 거꾸로)
+// 장면 (12/23 영성 결정): 깨어 있을 때(오전 8시 ~ 밤 10시) = 인사 → 물 주기와 책상 공부를 번갈아 반복, 밤 = 잠옷 → 자기 반복(깰 때 잠옷 거꾸로)
+// 동작 이름 대신 { clip, from, back }을 쓰면 그 동작의 from번째 장면부터만 재생하고, back이면 거꾸로 재생
+const CAN_OUT = { clip: "hello", from: 75 };             // 물뿌리개 꺼내기 (인사 동작의 뒷부분)
+const CAN_AWAY = { clip: "hello", from: 75, back: true }; // 물뿌리개 넣기
+// acts: 차례로 돌아가며 하는 일. enter → loop를 times번 → leave. rest는 loop 사이에 쉬는 시간(ms), times가 없으면 계속 반복
 export const HOME_SCENES = {
-  day: { intro: ["hello"], loop: "pour", rest: 1600 },
-  evening: { intro: ["desk", "studyin"], loop: "study", outro: ["tidy"] },
-  night: { intro: ["wear"], loop: "sleep", outro: ["wear", true] }
+  awake: {
+    intro: ["hello"],
+    acts: [
+      { enter: [CAN_OUT], loop: "pour", times: 5, rest: 1600, leave: [CAN_AWAY] }, // 처음에는 인사가 물뿌리개를 든 채 끝나서 enter를 건너뜀
+      { enter: ["desk", "studyin"], loop: "study", times: 5, leave: ["tidy"] }
+    ]
+  },
+  night: { intro: ["wear"], acts: [{ loop: "sleep" }], outro: ["wear", true] }
 };
+// 시간대 → 장면. 낮과 저녁은 하늘 색만 다르고 하는 일은 같음
+export const homeScene = (part) => (part === "night" ? "night" : "awake");

@@ -26,7 +26,7 @@ export default function CheckList({ certs, onOpen, onAdd }) {
           const { items } = eligibilityConditions(c.eligibility);
           return (
             <li key={c.id}>
-              {certImage(c) && <img src={certImage(c)} alt="" />}
+              {certImage(c) && <img src={certImage(c)} width="256" height="256" alt="" />}
               <div className="check-info">
                 <strong>{c.name}</strong>
                 <span>{items.length > 0 ? items.map((v) => v.replace("+", " + ")).join(" / ") : show(c.eligibility)}</span>

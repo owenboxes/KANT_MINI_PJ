@@ -103,7 +103,6 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
   min-height: 2.25rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px;
   background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: var(--shadow-1);
 }
-.condition-bar .condition-reset:hover { background: var(--ink); color: #fff; }
 .link-btn { color: var(--ink-sub); }
 
 /* ── 칩·배지: 테두리 없는 연한 알약 ── */
@@ -366,6 +365,9 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
   .home-main .home-top { min-height: 544px; }
   .home-main .home-top .zarabom-home { --ch: 150px; left: calc(max(42%, calc(150px * 1.01 + .5rem)) - 45px); bottom: 58px; }
 }
+
+/* 작은 휴대폰: 부제목이 두 줄이 되어 "조건 고르기" 버튼이 내려오므로, 새싹과 겹치지 않게 풍경을 조금 더 길게 */
+@media (max-width: 25.5rem) { .home-main .home-top { min-height: 584px; } }
 
 /* 12/22 19:00 홈 자라봄 겹침 수정: 위 규칙(.home-main .home-top .zarabom-home)이 더 강해서
    영상이 나올 때도 정지 3D 그림이 뒤에 남아 두 마리로 보였어요. 재생 중에는 정지 그림을 확실히 지움 */
@@ -672,21 +674,24 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
    기준 색: --primary-soft(#efeaff, 선택된 선택지·추천 칩 바탕과 같은 연보라)
    진한 검정 버튼(.btn, 시작하기·결과 보기 같은 주 버튼)과 이미 고른 것(.on)은 그대로 */
 :root { --hover-soft: var(--primary-soft); }
-.pill-nav a:not(.on):hover,
-.login-btn:hover,
-.btn-sub:hover:not(:disabled),
-.dialog-close:hover,
-.index-shell .back-step-btn:hover, .index-shell .skip-btn:hover,
-.condition-bar .condition-reset:hover,
-.home-one .journey-head .condition-reset:hover,
-.home-one .journey-head .journey-more:hover,
-.option:not(.on):hover,
-.filter-dialog .option:not(.on):hover,
-.add-card:hover,
-.add-close:hover, .add-back:hover,
-.pick:not(.is-go):not(.is-on):hover,
-.pick.is-on:hover,
-a.go-link:hover {
-  background: var(--hover-soft); color: var(--primary-strong);
+/* 마우스가 있는 기기에서만: 터치 화면은 누른 뒤에도 호버가 남아서, 접거나 해제한 버튼이 계속 고른 것처럼 보임 */
+@media (hover: hover) {
+  .pill-nav a:not(.on):hover,
+  .login-btn:hover,
+  .btn-sub:hover:not(:disabled),
+  .dialog-close:hover,
+  .index-shell .back-step-btn:hover, .index-shell .skip-btn:hover,
+  .condition-bar .condition-reset:hover,
+  .home-one .journey-head .condition-reset:hover,
+  .home-one .journey-head .journey-more:hover,
+  .option:not(.on):hover,
+  .filter-dialog .option:not(.on):hover,
+  .add-card:hover,
+  .add-close:hover, .add-back:hover,
+  .pick:not(.is-go):not(.is-on):hover,
+  .pick.is-on:hover,
+  a.go-link:hover {
+    background: var(--hover-soft); color: var(--primary-strong);
+  }
+  .card:hover, .browse-list a:hover { background: var(--hover-soft); border-color: rgba(124, 98, 232, .35); }   /* 카드는 글자색은 그대로 */
 }
-.card:hover, .browse-list a:hover { background: var(--hover-soft); border-color: rgba(124, 98, 232, .35); }   /* 카드는 글자색은 그대로 */

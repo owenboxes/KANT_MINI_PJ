@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import DetailBody from "./DetailBody.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
+import useSwipeClose from "../lib/useSwipeClose.js";
 import { certImage } from "../lib/certImages.js";
 import { eligibilityStatus } from "../lib/filter.js";
 
@@ -15,10 +16,11 @@ function PickButton({ cert, picked, onToggle }) {
 }
 
 // 전체 자격증 팝업. 목록 ↔ 상세보기를 같은 팝업 안에서 바꿔 보여 줍니다.
-// 닫기 버튼·완료·Esc·바깥 클릭으로 닫힙니다.
+// 닫기 버튼·완료·Esc·바깥 클릭으로 닫힙니다. 휴대폰에서는 맨 위에서 아래로 내려도 닫혀요.
 export default function AddCertDialog({ open, pickedIds, filters, onToggle, onClose }) {
   const ref = useRef(null);
   const bodyRef = useRef(null);
+  useSwipeClose(ref);
   const lastSeen = useRef(null);
   const [detailId, setDetailId] = useState(null);
   const cert = detailId ? findCert(detailId) : null;
@@ -72,7 +74,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
           <ul className="add-list soft-scroll" onScroll={showBarOnScroll}>
             {CERTS.map((c) => (
               <li key={c.id}>
-                {certImage(c) && <img src={certImage(c)} alt="" />}
+                {certImage(c) && <img src={certImage(c)} width="256" height="256" alt="" />}
                 <div className="add-info">
                   <strong>{c.name}</strong>
                   <span>{c.category.join(", ")} · <i className="pick-long">난이도 </i>{c.difficulty || "산정 중"}</span>

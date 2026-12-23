@@ -48,3 +48,11 @@ export function eligibilityConditions(value) {
   const items = main.replace(/\s*(등\s*)?(조건\s*)?중 하나$/, "").split(/,\s*/).filter(Boolean);
   return { items, note };
 }
+
+// 첫 번째 후기 → { reviewer, text, isSample }. 지어낸 후기는 글 앞에 "(예시 후기)"가 붙어 있어요
+// → 글에서는 떼고 isSample로 알려 줘서, 화면에 "예시 후기" 표시를 꼭 보여 줍니다. (PRD 기준)
+export function certReview(cert) {
+  const { reviewer = "", text = "" } = (cert.review && cert.review[0]) || {};
+  const isSample = text.startsWith("(예시 후기)");
+  return { reviewer, text: isSample ? text.replace("(예시 후기)", "").trim() : text, isSample };
+}
