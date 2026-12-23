@@ -78,25 +78,25 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="home-cards" aria-label="2차 후보">
+        <section className="home-cards" aria-label="로그인 후 볼 수 있는 기능">
           <article className="soon">
-            <div className="soon-head"><h2>학습 진도</h2><span className="soon-badge">2차 후보</span></div>
-            <div className="soon-box">진도 그래프 자리</div>
+            <div className="soon-head"><h2>학습 진도</h2><span className="soon-badge">로그인 후</span></div>
+            <div className="soon-box">로그인하면 학습 진도를 볼 수 있어요</div>
           </article>
           <article className="soon">
-            <div className="soon-head"><h2>오늘 할 일</h2><span className="soon-badge">2차 후보</span></div>
-            <div className="soon-box">할 일 목록 자리</div>
+            <div className="soon-head"><h2>오늘 할 일</h2><span className="soon-badge">로그인 후</span></div>
+            <div className="soon-box">로그인하면 오늘 할 일을 볼 수 있어요</div>
           </article>
           <article className="soon">
-            <div className="soon-head"><h2>다가오는 일정</h2><span className="soon-badge">2차 후보</span></div>
-            <div className="soon-box">일정 행 자리</div>
+            <div className="soon-head"><h2>다가오는 일정</h2><span className="soon-badge">로그인 후</span></div>
+            <div className="soon-box">로그인하면 다가오는 시험 일정을 볼 수 있어요</div>
           </article>
         </section>
 
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">
             <h2>내 자격증 여정</h2>
-            <span className="journey-note">추천 자격증과 연동 (예시)</span>
+            <span className="journey-note">추천받은 자격증 순서대로 이어져요 (예시)</span>
           </div>
           <div className="journey-card">
             <ol className="journey-steps">
