@@ -723,3 +723,9 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
 
 /* 12/23 영성: 좁은 화면에서는 밤하늘의 달이 제목 글자와 겹쳐서, 글자 아래 오른쪽 하늘로 옮김 */
 @media (max-width: 760px) { .home-main .home-top { --moon: 84% 58%; } }
+
+/* 12/23 영성: 휴대폰 상세 팝업은 화면 아래에 붙어 있어서, 아래 모서리를 각지게 (둥글면 뒤 배경이 비쳐 보임) */
+@media (max-width: 37.5rem) {
+  .detail-dialog, .detail-dialog.is-pulling { border-radius: 2rem 2rem 0 0; border-bottom: 0; }
+  .detail-dialog .detail-scroll { border-radius: 0; }
+}
