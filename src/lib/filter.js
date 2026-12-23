@@ -22,9 +22,10 @@ export const EDUCATIONS = [
 const WORK4 = ["비전공자 (실무 4년 이상)"];
 const BACHELOR = ["4년제 졸업(예정)", "학점은행제 등 106학점 이상"];
 // 산업기사(전공 무관): 전문대는 졸업(예정)자, 4년제 재학생은 절반 이상 수료해야 해서 maybeEdu
-const INDUSTRIAL = { edu: BACHELOR, maybeEdu: ["전문대 졸업(예정)·재학", "4년제 재학"], identity: WORK4 };
-// 기사(전공 무관)
-const ENGINEER = { edu: BACHELOR, identity: WORK4 };
+// 실무 2년, 기능사+실무 1년으로도 볼 수 있는데 지금 필터로는 알 수 없어서 other: true (목록에서 빼지 않음)
+const INDUSTRIAL = { edu: BACHELOR, maybeEdu: ["전문대 졸업(예정)·재학", "4년제 재학"], identity: WORK4, other: true };
+// 기사(전공 무관): 산업기사+실무 1년, 기능사+실무 3년으로도 볼 수 있어서 other: true
+const ENGINEER = { edu: BACHELOR, identity: WORK4, other: true };
 
 export const ELIGIBILITY_RULES = {
   "info-processing-industrial": INDUSTRIAL,        // 정보처리산업기사
@@ -33,10 +34,10 @@ export const ELIGIBILITY_RULES = {
   "info-processing-engineer": ENGINEER,            // 정보처리기사
   "computer-system-engineer": ENGINEER,            // 컴퓨터시스템기사
   "security-engineer": ENGINEER,                   // 정보보안기사
-  "bigdata-engineer": { edu: ["4년제 졸업(예정)"], other: true }, // 빅데이터분석기사: 세부 조건 확인 중
+  "bigdata-engineer": { edu: ["4년제 졸업(예정)"], identity: WORK4, other: true }, // 빅데이터분석기사: 대학 졸업(예정) 또는 경력 4년, 전문대+경력 등은 확인 필요
   "telecom-industrial": { identity: WORK4, other: true },  // 정보통신산업기사: 학력은 관련학과만
   "telecom-engineer": { identity: WORK4, other: true },    // 정보통신기사: 학력은 관련학과만
-  "sqlp": { other: true },                         // SQLD 취득 또는 학력·경력
+  "sqlp": { identity: WORK4, other: true },        // 고졸+실무 4년. 학사 이상은 졸업 "예정"과 구분할 수 없어 확인 필요
   "adp": { other: true },                          // ADsP 취득 또는 학력+경력
   "network1": { other: true }                      // 네트워크관리사 2급 취득 등
 };
