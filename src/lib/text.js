@@ -23,7 +23,7 @@ export function supportText(value) {
 // "연 4회 (2026년 기준)" → { main: "연 4회", note: "2026년 기준" }. 끝에 괄호 설명이 없으면 note는 빈 글자
 export function splitNote(value) {
   const text = show(value);
-  const m = /^(.+?)\s*\((.+)\)$/.exec(text);
+  const m = /^(.+?)\s*\(([^()]*)\)$/.exec(text);
   return m ? { main: m[1], note: m[2] } : { main: text, note: "" };
 }
 
@@ -35,4 +35,12 @@ export function passRateText(passRate) {
     .map(([label, v]) => `${label} ${v}${typeof v === "number" ? "%" : ""}`);
   if (parts.length === 0) return "확인 중";
   return `${parts.join(" · ")} (${isPending(year) ? "기준 연도 확인 중" : `${year}년 기준`})`;
+}
+
+// 응시 자격: "A, B, C 등 중 하나 (메모)" → { items: ["A", "B", "C"], note: "메모" }. 여러 조건이 아니면 items는 빈 배열
+export function eligibilityConditions(value) {
+  const { main, note } = splitNote(value);
+  if (!/중 하나$/.test(main)) return { items: [], note: "" };
+  const items = main.replace(/\s*(등\s*)?(조건\s*)?중 하나$/, "").split(/,\s*|\s등\s/).filter(Boolean);
+  return { items, note };
 }
