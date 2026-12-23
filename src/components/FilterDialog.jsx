@@ -11,6 +11,7 @@ export default function FilterDialog({ open, filters, count, onChange, onClose }
     const dialog = ref.current;
     if (open && !dialog.open) {
       dialog.showModal();
+      dialog.focus({ preventScroll: true }); // 닫기 버튼이 눌린 것처럼 보이지 않게 팝업 자체에 포커스
       dialog.scrollTop = 0;
     }
     if (!open && dialog.open) dialog.close();
@@ -32,7 +33,7 @@ export default function FilterDialog({ open, filters, count, onChange, onClose }
   const empty = countFilters(filters) === 0;
 
   return (
-    <dialog ref={ref} className="filter-dialog" aria-labelledby="filter-title" onClose={onClose} onClick={onBackdropClick}>
+    <dialog ref={ref} className="filter-dialog" aria-labelledby="filter-title" tabIndex={-1} onClose={onClose} onClick={onBackdropClick}>
       <div className="filter-head">
         <h2 id="filter-title">조건 고르기</h2>
         <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>

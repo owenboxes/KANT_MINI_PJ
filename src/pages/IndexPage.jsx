@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import OptionGroup from "../components/OptionGroup.jsx";
 import StepFooter from "../components/StepFooter.jsx";
@@ -8,6 +8,8 @@ import "../styles/scene.css";
 import "../styles/index.css";
 import Zarabom from "../components/Zarabom.jsx";
 import { INDEX_MOTION } from "../lib/zarabomMotion.js";
+import LogoIntro from "../components/LogoIntro.jsx";
+import ConditionChips from "../components/ConditionChips.jsx";
 
 // v2 · index (와이어프레임 p.1 기준):
 // - 헤더: 로고 + "로그인 · 준비 중"만 배치 (알약 메뉴 없음)
@@ -22,6 +24,8 @@ const STEPS = [
   { no: 5, dot: 2, title: "연출", greeting: "추천 자격증을 찾고 있어요", sub: "고른 조건으로 목록으로 이동해요.", type: "fx", fx: "water", ms: 2200 }
 ];
 const QUESTION_STEPS = ["신분", "관심 분야", "학력"];
+const INTRO_MS = { logo: 1900, hello: 2400 }; // 로고 → 인사 → 질문 (영성 님 12/23 요청)
+const HELLO = { greeting: "안녕! 나는 자라봄이야", sub: "너한테 맞는 IT 자격증, 같이 찾아 줄게" };
 const MAX_FX_MS = 20000; // 연출 단계 최대 대기 (캐릭터 동작이 끝나면 그 전에 넘어감)
 
 function prefersReducedMotion() {
@@ -34,14 +38,26 @@ export default function IndexPage() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [values, setValues] = useState({ identity: "", field: [], edu: "" });
+  const { state } = useLocation();
+  const [intro, setIntro] = useState(state?.skipIntro ? "done" : "logo");
+  const introShownRef = useRef(intro !== "done");
   const headingRef = useRef(null);
   const didMountRef = useRef(false);
   const s = STEPS[step];
 
   const reduceMotion = useMemo(prefersReducedMotion, []);
 
+  useEffect(() => {
+    if (intro === "done") {
+      if (introShownRef.current && headingRef.current) headingRef.current.focus({ preventScroll: true });
+      return undefined;
+    }
+    const timer = setTimeout(() => setIntro(intro === "logo" ? "hello" : "done"), INTRO_MS[intro]);
+    return () => clearTimeout(timer);
+  }, [intro]);
+
   function next() {
-    if (step >= STEPS.length - 1) navigate("/certs" + buildQuery(values));
+    if (step >= STEPS.length - 1) navigate("/certs" + buildQuery(values), { state: { fromSetup: true } });
     else setStep(step + 1);
   }
 
@@ -90,7 +106,8 @@ export default function IndexPage() {
 
 
   return (
-    <div className="index-shell scene">
+    <div className="index-shell scene" data-intro={intro}>
+      {intro !== "done" && <LogoIntro stage={intro} onSkip={() => setIntro("done")} />}
       <Header minimal />
       <main className="index-main">
         <section
@@ -104,20 +121,21 @@ export default function IndexPage() {
         >
           <div className="stage-sky">
             <div className="stage-bubble-wrap">
-              <div key={s.no} className="stage-bubble">
-                <h1 ref={headingRef} tabIndex={-1} className="greeting">{s.greeting}</h1>
-                <p className="sub" aria-live="polite">{s.sub}</p>
+              <div key={`${s.no}-${intro}`} className="stage-bubble">
+                <h1 ref={headingRef} tabIndex={-1} className="greeting">{intro === "done" ? s.greeting : HELLO.greeting}</h1>
+                <p className="sub" aria-live="polite">{intro === "done" ? s.sub : HELLO.sub}</p>
               </div>
             </div>
+            {s.no === 5 && <div className="picked-chips"><ConditionChips filters={values} /></div>}
 
-            {s.type !== "fx" && (
+            {intro === "done" && s.type !== "fx" && (
               <OptionGroup options={s.options} multi={s.type === "multi"} isSelected={isSelected} onChoose={choose} />
             )}
             {s.type === "multi" && <button type="button" className="btn next-btn" onClick={next}>다음</button>}
           </div>
 
           <div className="stage-ground">
-            <Zarabom play={(INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} />
+            <Zarabom play={intro === "logo" ? [] : (INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} />
             <div className="exclaim" aria-hidden="true">!</div>
             <div className="seed-area" aria-hidden="true">
               <div className="sprout" />

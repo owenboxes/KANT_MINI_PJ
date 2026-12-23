@@ -371,3 +371,219 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
    영상이 나올 때도 정지 3D 그림이 뒤에 남아 두 마리로 보였어요. 재생 중에는 정지 그림을 확실히 지움 */
 .home-main .home-top .zarabom-home.is-playing { background-image: none; animation: none; transform: none; }
 .stage .stage-ground .zarabom.is-playing { background-image: none; }
+
+/* ───────── 12/22 20:00 팀 피드백 반영 ───────── */
+/* 1) 팝업을 열면 팝업 자체에 포커스(닫기 버튼 아님). 팝업 상자에는 테두리를 그리지 않음.
+      닫기 버튼은 스크롤해도 위에 붙어 있으니, 아래 카드와 섞이지 않게 흰 바탕으로 */
+.detail-dialog:focus, .filter-dialog:focus { outline: none; }
+.detail-dialog .dialog-close { background: #fff; }
+
+/* 2) 체크 표시를 상자 정가운데에: 글자 ✓ 대신 선으로 그림 (글꼴마다 ✓ 위치가 달라서 위로 쏠려 보였음) */
+.option.is-multi .opt-box { font-size: 0; line-height: 0; }
+.option.is-multi.on .opt-box::after {
+  content: ""; width: 0.3rem; height: 0.55rem;
+  border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: translateY(-12%) rotate(45deg);
+}
+
+/* 3) 홈 위 상자 3개: 점선 대신 다른 카드와 같은 얇은 흰 테두리, 안쪽 상자는 겹테두리 없이 글자만 흐리게 */
+.home-one .soon {
+  border: 1px solid var(--glass-edge); box-shadow: var(--shadow-1);
+  background: rgba(255, 255, 255, .5);
+}
+.home-one .soon-box { background: transparent; border: 1px dashed rgba(31, 29, 43, .12); color: rgba(31, 29, 43, .45); }
+
+/* 4) 홈 아래 배치: B "섹션 한 판"으로 확정 (12/23 민규). 여정·둘러보기를 각각 큰 유리판 하나로 묶고,
+      제목은 받침 없이 글자만, 안쪽 상자는 투명하게 */
+.home-one .journey-head h2,
+.home-one .browse-head h2,
+.home-one .journey-note {
+  padding: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.home-one .journey-head h2,
+.home-one .browse-head h2 { font-size: 1.25rem; text-shadow: 0 0 12px rgba(255, 255, 255, .9); }
+.home-one .journey-note { font-size: .8125rem; color: var(--ink-sub); }
+.home-one .journey-head { justify-content: flex-start; gap: .75rem; }
+.home-one .journey,
+.home-one .browse {
+  padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-edge);
+  background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.home-one .journey-card { background: transparent; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home-one .browse-list a { background: rgba(255, 255, 255, .55); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home-one .browse-head { padding-bottom: .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
+
+/* ───────── 12/23 영성 님 요청 ① certs 화면 전환: 조건 칩이 "내 조건" 자리로 ─────────
+   (요청서는 base.css·index.css·certs.css에 나눠 넣으라고 했지만, C2는 모든 화면이 theme.css를 불러오고
+    디자인 값이 여기 모여 있어서 한곳에 넣었어요. 칩 모양을 certs.css에서 옮긴 것도 같은 이유) */
+.condition-chip {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.875rem;
+  font-size: 0.875rem; white-space: nowrap;
+}
+.picked-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 40rem; }
+.picked-chips .condition-chip { background: var(--glass-strong); box-shadow: var(--shadow-1); color: var(--ink); }
+::view-transition-group(.chip-move) {
+  animation-duration: .7s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.card-grid.is-intro > * { animation: cardIn .45s ease-out backwards; }
+.card-grid.is-intro > :nth-child(1) { animation-delay: .35s; }
+.card-grid.is-intro > :nth-child(2) { animation-delay: .42s; }
+.card-grid.is-intro > :nth-child(3) { animation-delay: .49s; }
+.card-grid.is-intro > :nth-child(4) { animation-delay: .56s; }
+.card-grid.is-intro > :nth-child(5) { animation-delay: .63s; }
+.card-grid.is-intro > :nth-child(6) { animation-delay: .70s; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px); } }
+
+/* ───────── 12/23 영성 님 요청 ② 첫 화면 로고 오프닝 ───────── */
+.logo-intro {
+  position: fixed; inset: 0; z-index: 20; width: 100%; padding: 0; border: 0;
+  background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.logo-intro-text {
+  position: absolute; left: 1rem; right: 1rem; top: 32%;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  animation: logoIn 1.9s ease-out both;
+  text-shadow: 0 0 24px rgba(255, 255, 255, .9), 0 0 6px rgba(255, 255, 255, .8);   /* dawn 배경 위에서 읽히게 (C2) */
+}
+.logo-intro-text strong { font-size: clamp(3.5rem, 14vw, 6.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+.logo-intro-text > span { font-size: clamp(1.0625rem, 4.4vw, 1.5rem); font-weight: 600; }
+.logo-intro-hint {
+  position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  padding: 0.5rem 1rem; border-radius: 999px; background: var(--glass-strong); box-shadow: var(--shadow-1);
+  font-size: 0.875rem; white-space: nowrap;
+}
+.index-shell .site-header, .index-shell .stage, .index-shell .step-foot { transition: opacity .4s ease; }
+.index-shell[data-intro="logo"] .site-header,
+.index-shell[data-intro="logo"] .stage,
+.index-shell:not([data-intro="done"]) .step-foot { opacity: 0; visibility: hidden; }
+@keyframes logoIn {
+  0% { opacity: 0; transform: translateY(1rem) scale(.94); }
+  25%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-1rem); }
+}
+.index-shell .greeting:focus { outline: none; }
+
+/* 움직임 줄이기: 화면 전환·카드 떠오르기·로고 움직임 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .card-grid.is-intro > * { animation: none; }
+  .logo-intro-text { animation: none; }
+}
+
+/* ───────── 12/23 민규 수정 요청 6개 ───────── */
+/* 1) 질문 화면 아래 진행 점(노란 막대·회색 점) 없앰. 뒤로가기·건너뛰기는 그대로 */
+.index-shell .step-foot .dots { display: none; }
+
+/* 2) 홈 위 상자 3개: 로그인 안내 문구, 그림자·테두리는 아래 "내 자격증 여정" 카드와 같게 */
+.home-one .soon {
+  background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.home-one .soon-box {
+  border: 0; background: rgba(124, 98, 232, .06); color: var(--ink-sub);
+  font-size: .875rem; text-align: center; padding: 0 .75rem;
+}
+.home-one .soon-badge { background: var(--primary-soft); color: #4b3aa6; }
+
+/* 3) 내 자격증 여정: 안내 글을 제목 바로 옆, 받침 없이 → 아래 단계 카드 설명으로 읽히게 */
+.home-one .journey-head { justify-content: flex-start; align-items: center; gap: .625rem; }
+.home-one .journey-head .journey-note {
+  padding: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: var(--ink-sub); font-size: .8125rem; font-weight: 500;
+}
+.home-one .journey-head .journey-note::before { content: "· "; }
+
+/* 4) 질문 제목·부제: 더 크고 자간을 덜 좁게, 글자 영역도 양옆으로 넓게 */
+.index-shell .stage-bubble { max-width: 56rem; padding-left: 2rem; padding-right: 2rem; }
+.index-shell .greeting { font-size: clamp(1.875rem, 5vw, 3rem); letter-spacing: -0.02em; font-weight: 650; }
+.index-shell .sub { font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: 0; }
+
+/* 5) 선택지 체크 상자 없애고, 고르면 검정 대신 메인 보라로 은은하게 (질문 화면·조건 팝업 모두) */
+.option .opt-box, .option.is-multi .opt-box { display: none; }
+.option.on, .option.on:hover,
+.filter-dialog .option.on, .filter-dialog .option.on:hover {
+  background: #f1ecff; border-color: rgba(124, 98, 232, .55); color: var(--primary-strong);
+  box-shadow: 0 0 0 3px rgba(124, 98, 232, .12); transform: none;
+}
+.option.on:active, .filter-dialog .option.on:active { background: #e8e0ff; }
+.option.is-multi { justify-content: center; text-align: center; }
+
+/* 6) 상세: 카드 줄을 맞추고 그림자 없앰 (중단 2열은 같은 줄 카드끼리 높이를 맞춤) */
+.detail-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column; align-items: stretch;
+}
+.detail-grid-2 > .detail-col { display: contents; }
+.detail-grid-3 { align-items: stretch; }
+.detail-hero-card, .detail-card, .detail-dialog .detail-card, .detail-dialog .detail-hero-card {
+  box-shadow: none; border: 1px solid rgba(31, 29, 43, .08);
+}
+.study-steps li, .schedule-list li { box-shadow: none; }
+@media (max-width: 48rem) {
+  .detail-grid-2 { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+}
+
+/* 12/23 추가 2개: 선택 표시는 앱 전체에서 같은 은은한 보라 하나로, ✓·체크 상자처럼 "골랐음"을 뜻하는 표시는 모두 없앰 */
+.pill-nav a span[aria-hidden="true"] { display: none; }   /* 헤더 메뉴의 ✓ (지금 페이지는 aria-current로 읽어 줌) */
+.pill-nav a.on, .pill-nav a.on:hover {
+  background: #f1ecff; color: var(--primary-strong); font-weight: 650;
+  box-shadow: inset 0 0 0 1px rgba(124, 98, 232, .55);
+}
+/* 12/23 1번 사진은 홈 풍경 아래의 진행 점(노란 막대·회색 점 2개)이었어요 → 홈에서도 없앰 */
+.home-one .home-dots { display: none; }
+
+/* 12/23 "조건 다시 고르기"는 "내 자격증 여정" 판 제목 줄 오른쪽 끝 (민규 결정). 조건이 없으면 "조건 고르기"로 보임 */
+.home-one .journey-head .condition-reset {
+  margin-left: auto; min-height: 2.25rem; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
+  font-weight: 650; box-shadow: var(--shadow-1); cursor: pointer; white-space: nowrap;
+}
+.home-one .journey-head .condition-reset:hover { background: #fff; }
+.home-one .journey-head { flex-wrap: wrap; row-gap: .5rem; }
+
+/* ───────── 12/23 추천 목록 아래 "요즘 많이 찾는 IT 자격증" 패널 (B안 확정, 민규 코멘트로 다듬음) ───────── */
+.trend-panel {
+  margin-top: 2.5rem; padding: 2rem; border-radius: var(--radius-lg);
+  background: var(--glass); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.trend-head { margin-bottom: 1.5rem; }
+.trend-eyebrow {
+  display: inline-block; margin-bottom: .5rem; padding: .125rem .625rem; border-radius: 999px;
+  background: #f1ecff; color: var(--primary-strong); font-size: .75rem; font-weight: 650;
+}
+.trend-head h2 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.trend-sub { margin: .25rem 0 0; font-size: .9375rem; color: var(--ink-sub); }
+
+.trend-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.trend-stats li { display: flex; flex-direction: column; gap: .25rem; padding: 0 1.5rem; }
+.trend-stats li:first-child { padding-left: 0; }
+.trend-stats li + li { border-left: 1px solid var(--line); }
+.trend-name { font-size: .875rem; font-weight: 650; color: var(--ink-sub); }
+.trend-stat { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.trend-stat strong { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-right: .125rem; }
+.trend-stat sup { margin-left: .125rem; font-size: .625rem; color: var(--ink-sub); font-weight: 500; }
+.trend-when { font-size: .8125rem; color: var(--ink-sub); }
+.trend-growth {
+  align-self: flex-start; margin-top: .375rem; padding: .125rem .5rem; border-radius: 999px;
+  background: #e8f6ee; color: #0b6b49; font-size: .75rem; font-weight: 650;
+}
+
+.trend-why { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.trend-why h3 { margin: 0 0 1rem; font-size: 1rem; font-weight: 650; }
+.trend-why ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.trend-why li { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; color: var(--ink-sub); line-height: 1.55; }
+.trend-why li b { color: var(--ink); font-size: .9375rem; font-weight: 650; }
+.trend-why li b::before { content: ""; display: inline-block; width: .375rem; height: .375rem; margin: 0 .5rem .1875rem 0; border-radius: 50%; background: var(--primary); }
+
+.trend-sources { margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: src; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .6875rem; color: var(--ink-sub); }
+.trend-sources li { counter-increment: src; }
+.trend-sources li::before { content: counter(src) ". "; }
+
+@media (max-width: 48rem) {
+  .trend-panel { padding: 1.5rem 1.25rem; }
+  .trend-stats, .trend-why ul { grid-template-columns: 1fr; gap: 1rem; }
+  .trend-stats li, .trend-stats li:first-child { padding: 0; }
+  .trend-stats li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+}

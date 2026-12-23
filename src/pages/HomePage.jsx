@@ -68,7 +68,7 @@ export default function HomePage() {
           <div className="home-hero-sky">
             <h1>인사말 자리</h1>
             <p>부제 문구 자리</p>
-            {!hasPicks && <Link ref={startRef} className="btn" to="/">시작하기</Link>}
+            {!hasPicks && <Link ref={startRef} className="btn" to="/" state={{ skipIntro: true }}>시작하기</Link>}
           </div>
           <div className="home-hero-ground" aria-hidden="true">
             <ZarabomHome />
@@ -84,7 +84,8 @@ export default function HomePage() {
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">
             <h2>내 자격증 여정</h2>
-            <span className="journey-note">추천 자격증과 연동 (예시)</span>
+            <span className="journey-note">추천받은 자격증 순서대로 이어져요 (예시)</span>
+            <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={() => setFilterOpen(true)}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
           </div>
           <div className="journey-card">
             <ol className="journey-steps">
@@ -111,12 +112,11 @@ export default function HomePage() {
             <h2 id="browse-title">자격증 둘러보기</h2>
             {hasPicks && (
               <>
-                <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={() => setFilterOpen(true)}>조건 다시 고르기</button>
                 <Link to={"/certs" + buildQuery(filters)}>추천 {picks.length}개 보기</Link>
               </>
             )}
           </div>
-          <BrowseList filters={filters} pickIds={picks.map((c) => c.id)} onOpen={openCard} />
+          <BrowseList items={[...picks, ...CERTS.filter((c) => !picks.includes(c))]} filters={filters} pickIds={picks.map((c) => c.id)} onOpen={openCard} />
         </section>
 
         <footer className="home-foot">
