@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import ddajagoWord from "../assets/ddajago-font.svg"; // 태호 12/23 글자 로고
 import { buildQuery, countFilters, readFilters, readLastFilters } from "../lib/filter.js";
 
 // 지금 있는 메뉴에는 색 없이도 알 수 있게 ✓ 기호를 붙입니다. (aria-current="page"는 NavLink가 넣어 줌)
@@ -46,7 +47,7 @@ export default function Header({ minimal = false }) {
 
   return (
     <header className={`site-header${minimal ? " is-minimal" : ""}`}>
-      <Link className="logo" to="/" aria-label="DWAI 처음으로">DWAI</Link>
+      <Link className="logo" to="/" aria-label="ddajago 처음으로"><img className="logo-word" src={ddajagoWord} alt="" /></Link>
       {!minimal && (
         <nav className="pill-nav" aria-label="주요 메뉴">
           <NavLink to="/home" className={({ isActive }) => (isActive ? "on" : "")}>{navLabel("홈")}</NavLink>

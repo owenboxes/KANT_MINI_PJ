@@ -1,8 +1,7 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
-import FilterDialog from "../components/FilterDialog.jsx";
 import HomeSamples from "../components/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
 import { CERTS, findCert } from "../data/certs.js";
 import { buildQuery, countFilters, eligibilityStatus, filterCerts, readLastFilters, saveLastFilters } from "../lib/filter.js";
@@ -22,17 +21,15 @@ const JOURNEY_STEPS = [
 
 // v2 · 홈 (와이어프레임 p.4 기준):
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나
-// - 인사말 → 2차 후보 카드 3장 → 내 자격증 여정 → 자격증 둘러보기 2열 → 확인 안내
+// - 인사말 → 로그인 후 예시 카드 3장 → 내 자격증 여정 → 확인 안내 (12/23 자격증 둘러보기 판은 뺌)
 // - 추천 자격증이 없으면: 인사말 아래에 시작하기(가제, → /)가 보임
-// - 추천 자격증이 있으면: 시작하기 대신 둘러보기 줄에 "조건 다시 고르기"(팝업)와 "추천 N개 보기"가 보임
+// - 여정 판 제목 줄 오른쪽: "조건 다시 고르기"(→ 추천 목록에서 조건 팝업 열림)와, 추천이 있으면 "추천 N개 보기"
 export default function HomePage() {
   const [openId, setOpenId] = useState(null);
   const triggerRef = useRef(null);
-  // 이 탭에서 마지막으로 추천받은 조건. 홈 팝업에서 바꾸면 같이 저장합니다.
-  const [filters, setFilters] = useState(readLastFilters);
-  const [filterOpen, setFilterOpen] = useState(false);
-  const resetRef = useRef(null);
-  const startRef = useRef(null);
+  // 이 탭에서 마지막으로 추천받은 조건
+  const [filters] = useState(readLastFilters);
+  const navigate = useNavigate();
 
   function openCard(id, el) {
     triggerRef.current = el || null;
@@ -49,15 +46,11 @@ export default function HomePage() {
   const picks = countFilters(filters) > 0 ? filterCerts(CERTS, filters).map((item) => item.cert) : [];
   const hasPicks = picks.length > 0;
 
-  function changeFilters(next) {
-    setFilters(next);
-    saveLastFilters(next);
-  }
-  function closeFilters() {
-    setFilterOpen(false);
-    // 조건을 모두 풀어 "조건 다시 고르기"가 사라졌으면 "시작하기"로 포커스를 보냅니다.
-    const target = resetRef.current || startRef.current;
-    if (target) target.focus({ preventScroll: true });
+  // 12/23 민규: "조건 다시 고르기"를 누르면 추천 목록으로 가서 그 화면의 조건 팝업을 바로 열어요.
+  // 조건을 아직 안 골랐으면 첫 화면(로고 오프닝)부터 다시 시작해요.
+  function goPickFilters() {
+    if (countFilters(filters) === 0) navigate("/");
+    else navigate("/certs" + buildQuery(filters), { state: { openFilter: true } });
   }
 
   return (
@@ -68,7 +61,7 @@ export default function HomePage() {
           <div className="home-hero-sky">
             <h1>인사말 자리</h1>
             <p>부제 문구 자리</p>
-            {!hasPicks && <Link ref={startRef} className="btn" to="/" state={{ skipIntro: true }}>시작하기</Link>}
+            {!hasPicks && <Link className="btn" to="/" state={{ skipIntro: true }}>시작하기</Link>}
           </div>
           <div className="home-hero-ground" aria-hidden="true">
             <ZarabomHome />
@@ -85,7 +78,7 @@ export default function HomePage() {
           <div className="journey-head">
             <h2>내 자격증 여정</h2>
             <span className="journey-note">추천받은 자격증 순서대로 이어져요 (예시)</span>
-            <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={() => setFilterOpen(true)}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
+            <button type="button" className="condition-reset" onClick={goPickFilters}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
             {hasPicks && <Link className="journey-more" to={"/certs" + buildQuery(filters)}>추천 {picks.length}개 보기</Link>}
           </div>
           <div className="journey-card">
@@ -109,7 +102,6 @@ export default function HomePage() {
         </footer>
       </main>
 
-      <FilterDialog open={filterOpen} filters={filters} count={picks.length} onChange={changeFilters} onClose={closeFilters} />
 
       <DetailDialog
         cert={openCert}
