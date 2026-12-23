@@ -14,12 +14,19 @@ export default function DetailDialog({ cert, status, onClose }) {
     const dialog = ref.current;
     if (cert && !dialog.open) {
       keepPageWidth();
+      delete dialog.dataset.full;
       dialog.showModal();
       scrollRef.current.focus({ preventScroll: true }); // 열자마자 방향키로 스크롤되게 내용 상자에 포커스 (Shift+Tab 한 번이면 닫기 버튼)
       scrollRef.current.scrollTop = 0;
     }
     if (!cert && dialog.open) dialog.close();
   }, [cert]);
+
+  // 휴대폰: 내용을 내리면 팝업이 화면을 꽉 채우고, 맨 위로 올리면 둥근 위쪽 끝이 다시 보여요. (모양은 theme.css의 data-full)
+  function onScroll(e) {
+    showBarOnScroll(e);
+    ref.current.toggleAttribute("data-full", e.currentTarget.scrollTop > 8);
+  }
 
   // 바깥(배경)을 눌렀을 때만 닫습니다. 팝업 안쪽 여백을 누른 경우는 좌표가 팝업 상자 안이라 닫지 않습니다.
   function onBackdropClick(e) {
@@ -42,7 +49,7 @@ export default function DetailDialog({ cert, status, onClose }) {
       <div className="detail-top">
         <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>
       </div>
-      <div ref={scrollRef} className="detail-scroll soft-scroll" onScroll={showBarOnScroll} tabIndex={0} role="region" aria-labelledby="detail-title">
+      <div ref={scrollRef} className="detail-scroll soft-scroll" onScroll={onScroll} tabIndex={0} role="region" aria-labelledby="detail-title">
         {cert && <DetailBody cert={cert} status={status} inModal />}
       </div>
     </dialog>
