@@ -10,7 +10,7 @@ export const STUDY_MONTH = {
   done: [2, 0, 1, 3, 0, 0, 1, 2, 2, 0, 3, 0, 1, 2, 0, 3, 1, 0, 0, 2, 1, 3, 1, 2, 0, 1, 3, 2, 2]
 };
 
-// 끝낸 개수(2개)는 위 done의 오늘 값과 같아야 합니다.
+// 처음에 체크된 개수(2개)는 위 done의 오늘 값과 같아야 합니다.
 export const TODAY_TASKS = [
   { text: "ADsP 1과목 요약 읽기", done: true },
   { text: "연습 문제 20개 풀기", done: true },

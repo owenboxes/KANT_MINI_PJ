@@ -3,10 +3,11 @@ const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 // 색 단계: 0개 = 0, 1개 = 1, 2개 = 2, 3개 이상 = 3
 const levelOf = (count) => Math.min(count, 3);
 
-// 오늘부터 거꾸로 세어 며칠 연속으로 공부했는지
+// 며칠 연속으로 공부했는지 거꾸로 셉니다. 오늘 아직 안 했으면 어제까지의 연속 일수를 보여 줍니다.
 function streakOf(done) {
   let n = 0;
-  for (let i = done.length - 1; i >= 0 && done[i] > 0; i -= 1) n += 1;
+  const last = done[done.length - 1] > 0 ? done.length - 1 : done.length - 2;
+  for (let i = last; i >= 0 && done[i] > 0; i -= 1) n += 1;
   return n;
 }
 
@@ -30,7 +31,7 @@ export default function StudyRecord({ record }) {
         })}
       </div>
       <div className="record-foot">
-        <strong>이번 달 {studied}일 · {streak}일 연속</strong>
+        <strong aria-live="polite">이번 달 {studied}일 · {streak}일 연속</strong>
         <span className="record-legend" aria-hidden="true">
           적음 <i className="lv-1" /><i className="lv-2" /><i className="lv-3" /> 많음
         </span>

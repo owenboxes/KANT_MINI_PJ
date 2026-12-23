@@ -8,7 +8,7 @@
 
 .record-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; text-align: center; font-size: 0.75rem; }
 .record-week { color: var(--ink-sub); }
-.record-day { height: 1.375rem; line-height: 1.375rem; border-radius: 0.3125rem; color: var(--ink); }
+.record-day { height: 1.375rem; line-height: 1.375rem; border-radius: 0.3125rem; color: var(--ink); transition: background-color .25s ease; }
 .record .lv-0 { background: var(--bg); color: var(--ink-sub); }
 .record .lv-1 { background: color-mix(in srgb, var(--primary) 20%, var(--paper)); }
 .record .lv-2 { background: color-mix(in srgb, var(--primary) 48%, var(--paper)); }
@@ -23,7 +23,10 @@
 .sample-list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
 .sample-list li:last-child { border-bottom: 0; }
 .sample-list small { margin-left: auto; flex: none; font-size: 0.75rem; color: var(--ink-sub); }
-.sample-list .is-done > span:nth-child(2) { color: var(--ink-sub); text-decoration: line-through; }
+.sample-list .is-done .sample-text { color: var(--ink-sub); text-decoration: line-through; }
+.sample-task { position: relative; flex: 1; display: flex; align-items: center; gap: 0.5rem; min-height: 1.75rem; cursor: pointer; }
+.sample-task input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sample-task input:focus-visible + .sample-check { outline: 2px solid var(--primary-strong); outline-offset: 2px; }
 .sample-check {
   flex: none; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border-radius: 50%;
   border: 1.5px solid var(--ink-sub); font-size: 0.6875rem;
