@@ -23,7 +23,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
   const ref = useRef(null);
   const bodyRef = useRef(null);
   useSwipeClose(ref);
-  const startSheet = useSheetPage(ref); // 휴대폰: 페이지처럼 스크롤
+  const openSheet = useSheetPage(ref); // 휴대폰: 페이지 내용으로 열기
   const lastSeen = useRef(null);
   const [detailId, setDetailId] = useState(null);
   const cert = detailId ? findCert(detailId) : null;
@@ -34,8 +34,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
       setDetailId(null);
       lastSeen.current = null;
       keepPageWidth();
-      dialog.showModal();
-      startSheet();
+      if (!openSheet()) dialog.showModal();
       dialog.focus({ preventScroll: true });
     }
     if (!open && dialog.open) dialog.close();
