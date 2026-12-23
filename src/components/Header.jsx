@@ -47,7 +47,7 @@ export default function Header({ minimal = false }) {
 
   return (
     <header className={`site-header${minimal ? " is-minimal" : ""}`}>
-      <Link className="logo" to="/home" aria-label="ddajago 홈으로"><img className="logo-word" src={ddajagoWord} alt="" /></Link>
+      <Link className="logo" to="/" aria-label="ddajago 처음으로"><img className="logo-word" src={ddajagoWord} alt="" /></Link>
       {!minimal && (
         <nav className="pill-nav" aria-label="주요 메뉴">
           <NavLink to="/home" className={({ isActive }) => (isActive ? "on" : "")}>{navLabel("홈")}</NavLink>
