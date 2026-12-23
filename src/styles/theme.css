@@ -533,10 +533,11 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 /* 12/23 1번 사진은 홈 풍경 아래의 진행 점(노란 막대·회색 점 2개)이었어요 → 홈에서도 없앰 */
 .home-one .home-dots { display: none; }
 
-/* 12/23 "조건 다시 고르기"를 홈 맨 위 인사말 아래로 (조건이 없을 땐 같은 자리에 "시작하기") */
-.home-one .home-hero-sky .condition-reset {
-  margin-top: var(--space-2); min-height: 2.75rem; padding: 0 1.25rem; font-size: .9375rem; text-decoration: none;
+/* 12/23 "조건 다시 고르기"는 "내 자격증 여정" 판 제목 줄 오른쪽 끝 (민규 결정). 조건이 없으면 "조건 고르기"로 보임 */
+.home-one .journey-head .condition-reset {
+  margin-left: auto; min-height: 2.25rem; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
   border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
-  font-weight: 650; box-shadow: var(--shadow-1); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); cursor: pointer;
+  font-weight: 650; box-shadow: var(--shadow-1); cursor: pointer; white-space: nowrap;
 }
-.home-one .home-hero-sky .condition-reset:hover { background: #fff; }
+.home-one .journey-head .condition-reset:hover { background: #fff; }
+.home-one .journey-head { flex-wrap: wrap; row-gap: .5rem; }
