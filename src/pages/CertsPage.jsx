@@ -34,6 +34,7 @@ export default function CertsPage() {
 
   const [openId, setOpenId] = useState(null);
   const triggerRef = useRef(null);
+  const byKeyboardRef = useRef(false);
   // 홈에서 "조건 다시 고르기"로 들어오면(state.openFilter) 조건 팝업을 열린 채로 시작해요.
   const [filterOpen, setFilterOpen] = useState(Boolean(state?.openFilter));
   const filterTriggerRef = useRef(null);
@@ -51,12 +52,15 @@ export default function CertsPage() {
   }
   function openCard(id, el) {
     triggerRef.current = el || null;
+    byKeyboardRef.current = Boolean(el && el.matches(":focus-visible")); // Tab 키로 골라서 열었는지
     setOpenId(id);
   }
   function closeCard() {
     setOpenId(null);
     const el = triggerRef.current;
-    if (el && el.isConnected) el.focus({ preventScroll: true });
+    if (!el || !el.isConnected) return;
+    el.focus({ preventScroll: true });
+    if (!byKeyboardRef.current) el.blur(); // 마우스로 열었으면 선택 표시(빼기 버튼·테두리)를 남기지 않음
   }
 
   // 필터 팝업: 고를 때마다 주소의 조건만 바꿔 목록을 바로 갱신합니다. (뒤로가기 기록은 늘리지 않음)

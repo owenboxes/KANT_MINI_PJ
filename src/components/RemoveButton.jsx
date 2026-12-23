@@ -1,7 +1,7 @@
 // 카드 오른쪽 위 물방울 모양 "빼기" 버튼. 마우스를 올리면 나오고, 터치 화면에서는 늘 보입니다.
 export default function RemoveButton({ name, onRemove }) {
   return (
-    <button type="button" className="minus" aria-label={`${name} 빼기`} title="빼기" onClick={onRemove}>
+    <button type="button" className="minus" aria-label={`${name} 빼기`} onClick={onRemove}>
       <span className="goo" aria-hidden="true">
         <span className="bead" /><span className="spray" /><span className="drop" />
       </span>
