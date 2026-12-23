@@ -114,7 +114,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .pick-badge { border: 0; background: var(--brand); color: var(--ink); font-weight: 650; line-height: 1.5; }
 .status { border: 0; font-weight: 650; }
 .status.ok { background: #e5f6ee; color: #0b6b49; }
-.status.check { background: #fff3d1; color: #6b4e00; }
+.status.check { background: #ffdcdf; color: #a8182e; }   /* 12/23 영성: 상세 자격 확인 필요! → 연한 빨강 */
 
 /* ── 카드·상자: 반투명 흰 유리 ── */
 .card, .journey-card, .detail-card, .detail-hero-card, .condition-bar, .no-result {
