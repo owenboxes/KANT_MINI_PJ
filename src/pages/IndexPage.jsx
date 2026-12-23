@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import OptionGroup from "../components/OptionGroup.jsx";
 import StepFooter from "../components/StepFooter.jsx";
-import { IDENTITIES, FIELDS, EDUCATIONS, buildQuery } from "../lib/filter.js";
+import { IDENTITIES, FIELDS, EDUCATIONS, saveLastFilters } from "../lib/filter.js";
 import "../styles/scene.css";
 import "../styles/index.css";
 import Zarabom from "../components/Zarabom.jsx";
@@ -57,8 +57,10 @@ export default function IndexPage() {
   }, [intro]);
 
   function next() {
-    if (step >= STEPS.length - 1) navigate("/certs" + buildQuery(values), { state: { fromSetup: true } });
-    else setStep(step + 1);
+    if (step >= STEPS.length - 1) {
+      saveLastFilters(values); // 조건은 주소에 붙이지 않고 저장해서 넘김
+      navigate("/certs", { state: { fromSetup: true } });
+    } else setStep(step + 1);
   }
 
   function prev() {

@@ -12,7 +12,7 @@ import CheckList from "../components/CheckList.jsx";
 import CertTrends from "../components/CertTrends.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
-import { FIELDS, readFilters, buildQuery, countFilters, eligibilityStatus, readLastFilters, saveLastFilters } from "../lib/filter.js";
+import { FIELDS, readFilters, buildQuery, countFilters, currentFilters, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
 import { readMyCerts, saveMyCerts, pickedIds, toggleCert, recommend } from "../lib/myCerts.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
@@ -28,8 +28,7 @@ import "../styles/certAdd.css";
 export default function CertsPage() {
   const { search, state } = useLocation();
   const navigate = useNavigate();
-  const raw = search ? readFilters(search) : readLastFilters();
-  const filters = { ...raw, field: [...new Set(raw.field)] };
+  const filters = currentFilters(search);
   const n = countFilters(filters);
 
   const [openId, setOpenId] = useState(null);
@@ -52,7 +51,7 @@ export default function CertsPage() {
     navigate("/");
   }
   function showAll() {
-    navigate("/certs" + buildQuery({ identity: "", field: [...FIELDS], edu: "" }), { replace: true });
+    changeFilters({ identity: "", field: [...FIELDS], edu: "" });
   }
   function openCard(id, el) {
     triggerRef.current = el || null;
@@ -67,14 +66,14 @@ export default function CertsPage() {
     if (!byKeyboardRef.current) el.blur(); // 마우스로 열었으면 선택 표시(빼기 버튼·테두리)를 남기지 않음
   }
 
-  // 필터 팝업: 고를 때마다 주소의 조건만 바꿔 목록을 바로 갱신합니다. (뒤로가기 기록은 늘리지 않음)
+  // 필터 팝업: 고를 때마다 조건을 저장하고 목록을 바로 갱신합니다. (주소에는 조건을 붙이지 않고, 뒤로가기 기록도 늘리지 않음)
   function openFilters(e) {
     filterTriggerRef.current = e.currentTarget;
     setFilterOpen(true);
   }
   function changeFilters(next) {
-    navigate("/certs" + buildQuery(next), { replace: true });
     saveLastFilters(next); // 모두 풀면 홈도 "추천 없음"이 되도록
+    navigate("/certs", { replace: true });
   }
   function closeFilters() {
     setFilterOpen(false);
@@ -119,10 +118,10 @@ export default function CertsPage() {
 
   const openCert = openId ? findCert(openId) : null;
 
-  // 주소로 받은 조건을 이 탭에 기억해 두고, 주소는 /certs로 짧게 정리합니다. (홈도 이 조건을 같이 씀)
+  // 예전 링크처럼 주소로 받은 조건은 이 탭에 기억해 두고, 주소는 /certs로 짧게 정리합니다. (홈도 이 조건을 같이 씀)
   useEffect(() => {
     if (!search) return;
-    saveLastFilters(filters);
+    if (countFilters(readFilters(search)) > 0) saveLastFilters(filters);
     navigate("/certs", { replace: true, state });
   }, [search]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -147,10 +146,10 @@ export default function CertsPage() {
         </section>
 
         {n === 0 && <FilterNone onPickFilters={restartSetup} />}
-        {n > 0 && !hasResult && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
+        {n > 0 && !hasResult && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} />}
         {hasResult && (
           <div className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}>
-            {shown.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={openCard} onRemove={removeCard} />)}
+            {shown.map((item) => <CertCard key={item.cert.id} item={item} onOpen={openCard} onRemove={removeCard} />)}
             {left > 0 && <AddCertCard left={left} buttonRef={addRef} onOpen={() => setAddOpen(true)} />}
           </div>
         )}

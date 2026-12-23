@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import { useLocation, useSearchParams, Link } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams, Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import DetailBody from "../components/DetailBody.jsx";
 import { NotFound } from "../components/EmptyStates.jsx";
 import { findCert } from "../data/certs.js";
-import { readFilters, buildQuery, eligibilityStatus } from "../lib/filter.js";
+import { countFilters, currentFilters, eligibilityStatus, readFilters, saveLastFilters } from "../lib/filter.js";
 import "../styles/detail.css";
 
 // 상세 화면 (와이어프레임 v2 p.3 기준):
@@ -14,10 +14,17 @@ export default function DetailPage() {
   const { search } = useLocation();
   const [params] = useSearchParams();
   const id = params.get("id");
-  const raw = readFilters(search);
-  const filters = { ...raw, field: [...new Set(raw.field)] };
-  const backTo = "/certs" + buildQuery(filters);
+  const filters = currentFilters(search);
+  const backTo = "/certs";
   const cert = findCert(id);
+  const navigate = useNavigate();
+
+  // 예전 링크처럼 주소에 조건이 붙어 있으면 저장하고, 주소에는 자격증 id만 남깁니다.
+  useEffect(() => {
+    if (countFilters(readFilters(search)) === 0) return;
+    saveLastFilters(filters);
+    navigate(`/detail?id=${encodeURIComponent(id || "")}`, { replace: true });
+  }, [search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     window.scrollTo(0, 0);
