@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import OptionGroup from "./OptionGroup.jsx";
+import { showBarOnScroll } from "../lib/softScroll.js";
 import { IDENTITIES, FIELDS, EDUCATIONS, countFilters } from "../lib/filter.js";
 
 // 목록 화면에서 조건을 고르는 팝업. 고르는 즉시 onChange로 알려 목록이 바로 바뀝니다.
@@ -33,7 +34,7 @@ export default function FilterDialog({ open, filters, count, onChange, onClose }
   const empty = countFilters(filters) === 0;
 
   return (
-    <dialog ref={ref} className="filter-dialog" aria-labelledby="filter-title" tabIndex={-1} onClose={onClose} onClick={onBackdropClick}>
+    <dialog ref={ref} className="filter-dialog soft-scroll" onScroll={showBarOnScroll} aria-labelledby="filter-title" tabIndex={-1} onClose={onClose} onClick={onBackdropClick}>
       <div className="filter-head">
         <h2 id="filter-title">조건 고르기</h2>
         <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>

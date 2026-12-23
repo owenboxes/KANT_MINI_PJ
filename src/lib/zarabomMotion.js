@@ -17,17 +17,18 @@ export const CLIPS = {
 };
 
 // 재생 속도: [몇 번째 장면부터, 몇 배속]
+// 12/23 민규 요청: 모든 동작을 평균 배속 하나로 통일 (그전 동작별 실제 배속 1.3~4의 평균 ≈ 2.7)
+// 12/23 영성 요청: 전체적으로 아주 살짝 느리게 (2.7 → 2.2). 아래 홈·화분 속도는 약 10% 낮춤
+const AVG = 2.2;
 export const SPEED = {
-  wave: [[0, 1.3]],
-  // 12/23 민규 요청: 2단계(신분 확인 연출)도 2배 빠르게, 4단계 씨앗 심기도 같이 빠르게
-  hop: [[0, 4]],        // 12/23 초반 더 빠르게 (2.8 → 4)
-  takeout: [[0, 3.5]],  // 12/23 (2.5 → 3.5)
-  dig: [[0, 2]],
-  seed: [[0, 2], [42, 2.5]],
-  // 12/23 영성 님 제안: 마지막 동작(약 8초)을 4초 안팎으로 → 2배 빠르게
-  tuck: [[0, 3.6]],
-  water: [[0, 3.4], [38, 2]],
-  sprout: [[0, 2.6]]
+  wave: [[0, AVG]],
+  hop: [[0, AVG]],
+  takeout: [[0, AVG]],
+  dig: [[0, AVG]],
+  seed: [[0, AVG]],
+  tuck: [[0, AVG]],
+  water: [[0, AVG]],
+  sprout: [[0, AVG]]
 };
 
 // 일부 장면만 쓰는 동작: [시작, 끝) 장면 번호. 이미지 파일은 그대로 두고 재생할 때만 건너뛰어요.
@@ -75,7 +76,10 @@ export function progressMotion(percent) {
 // 동작 이름: 이미지 수 (이미지는 912×640 canvas 오른쪽에 맞춰 그림)
 export const HOME_CLIPS = { hello: 111, pour: 62, desk: 80, studyin: 24, study: 78, tidy: 96, wear: 96, sleep: 98 };
 // 재생 속도 (wake는 wear를 거꾸로 재생할 때)
-export const HOME_SPEED = { hello: 1.3, pour: 1, desk: 1.1, studyin: 1, study: 0.85, tidy: 1.3, wear: 0.85, wake: 1.1, sleep: 0.8 };
+export const HOME_SPEED = { hello: 1.17, pour: 0.9, desk: 1, studyin: 0.9, study: 0.77, tidy: 1.17, wear: 0.77, wake: 1, sleep: 0.72 };
+// "내 자격증 여정" 화분 든 자라봄 (영성 home 시안 POT 값)
+// walk·stop: 이미지 수, speed: 걷기 재생 속도, pace: 1초에 가는 거리(px), show: 도착 뒤 동작 속도, join: 멈춤 동작과 자세가 같은 걷기 이미지 번호
+export const POT = { walk: 53, stop: 96, speed: 1.26, pace: 65, show: 0.9, join: 46, width: 208, height: 276 };
 // 장면: 낮 = 인사 → 물 주기 반복, 저녁 = 책상 → 공부 반복(바뀔 때 책상 정리), 밤 = 잠옷 → 자기 반복(바뀔 때 잠옷 거꾸로)
 export const HOME_SCENES = {
   day: { intro: ["hello"], loop: "pour", rest: 1600 },

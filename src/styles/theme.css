@@ -107,16 +107,14 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .link-btn { color: var(--ink-sub); }
 
 /* ── 칩·배지: 테두리 없는 연한 알약 ── */
-.tag, .condition-chip, .soon-badge, .date-chip {
+.tag, .condition-chip, .soon-badge {
   border: 0; border-radius: 999px; background: var(--primary-soft); color: #4b3aa6; font-weight: 600;
 }
 .tag { background: rgba(31, 29, 43, .05); color: var(--ink-sub); }
 .pick-badge { border: 0; background: var(--brand); color: var(--ink); font-weight: 650; line-height: 1.5; }
 .status { border: 0; font-weight: 650; }
 .status.ok { background: #e5f6ee; color: #0b6b49; }
-.status.check { background: #fff3d1; color: #6b4e00; }
-.dday-chip { border: 0; background: var(--ink); color: #fff; font-weight: 700; }
-.step-num { border: 0; background: var(--primary-soft); color: #4b3aa6; }
+.status.check { background: #ffdcdf; color: #a8182e; }   /* 12/23 영성: 상세 자격 확인 필요! → 연한 빨강 */
 
 /* ── 카드·상자: 반투명 흰 유리 ── */
 .card, .journey-card, .detail-card, .detail-hero-card, .condition-bar, .no-result {
@@ -128,7 +126,6 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .card:hover { transform: translateY(-3px); background: var(--glass-strong); box-shadow: 0 4px 10px rgba(45, 35, 80, .06), 0 22px 48px rgba(45, 35, 80, .12); border-color: #fff; }
 .card-review { border-top: 1px solid var(--line); }
 .detail-image { border: 1px solid var(--glass-edge); border-radius: var(--radius); }
-.study-steps li, .schedule-list li { border: 1px solid var(--line); background: rgba(255, 255, 255, .7); border-radius: var(--radius-sm); }
 
 /* ── 목록 줄 (둘러보기) ── */
 .browse-list a {
@@ -218,8 +215,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .certs-top { margin: 0.5rem 0 1rem; }
 .condition-bar { margin-bottom: 2rem; }
 .card-grid { gap: 1.5rem; }
-.detail-body { gap: 1.5rem; }
-.detail-grid-2, .detail-grid-3, .detail-col { gap: 1.5rem; }
+.detail-body { gap: 0.875rem; }
 .back-link { margin-bottom: 1rem; }
 @media (max-width: 34rem) {
   .site-header { padding: 0.5rem 0.75rem; }
@@ -245,8 +241,8 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .certs-top h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
 .browse-thumb { width: 2rem; height: 2rem; display: inline-grid; place-items: center; overflow: hidden; }
 .browse-thumb img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
-.detail-image { background: linear-gradient(135deg, #f3efff, #fff6dc); overflow: hidden; }
-.detail-image img { width: 100%; height: 100%; min-height: 0; filter: drop-shadow(0 10px 18px rgba(45, 35, 80, .16)); }
+.detail-image { background: linear-gradient(135deg, #f3efff, #fff6dc); }
+.detail-image img { filter: drop-shadow(0 10px 18px rgba(45, 35, 80, .16)); }
 
 /* ───────── 자라봄 움직이는 캐릭터 (canvas) ─────────
    영상 상자 763×640 안에서 캐릭터 몸 중심은 왼쪽에서 39.1%, 발바닥은 위에서 85.7% (영성 님 character.css 기준).
@@ -279,7 +275,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .home-main .home-top .home-hero-ground { height: 6.5rem; }
 .home-main .home-top .home-hero-sky { padding-top: 1.5rem; }
 @media (max-width: 34rem) {
-  .home-main .home-top { margin-top: -7.5rem; padding-top: 7.5rem; padding-left: 1rem; padding-right: 1rem; }
+  .home-main .home-top { margin-top: -6.5rem; padding-top: 6.5rem; padding-left: 1rem; padding-right: 1rem; }
 }
 
 /* ───────── 홈 맨 위 자라봄: 영성 님 home 시안 캐릭터 (12/22 17:55) ─────────
@@ -503,25 +499,18 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .option .opt-box, .option.is-multi .opt-box { display: none; }
 .option.on, .option.on:hover,
 .filter-dialog .option.on, .filter-dialog .option.on:hover {
-  background: #f1ecff; border-color: rgba(124, 98, 232, .55); color: var(--primary-strong);
-  box-shadow: 0 0 0 3px rgba(124, 98, 232, .12); transform: none;
+  /* 12/23 영성: 반투명 보라 테두리가 살구색 배경과 섞여 탁해 보여서, 불투명한 연보라 바탕 + 얇은 보라 선 + 보라기 없는 그림자로 */
+  background: var(--primary-soft); border-color: var(--primary); color: var(--primary-strong);
+  box-shadow: 0 6px 16px rgba(31, 29, 43, .08); transform: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-.option.on:active, .filter-dialog .option.on:active { background: #e8e0ff; }
+.filter-dialog .option.on, .filter-dialog .option.on:hover { box-shadow: none; }
+.option.on:active, .filter-dialog .option.on:active { background: var(--primary-soft); }
 .option.is-multi { justify-content: center; text-align: center; }
 
-/* 6) 상세: 카드 줄을 맞추고 그림자 없앰 (중단 2열은 같은 줄 카드끼리 높이를 맞춤) */
-.detail-grid-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto);
-  grid-auto-flow: column; align-items: stretch;
-}
-.detail-grid-2 > .detail-col { display: contents; }
-.detail-grid-3 { align-items: stretch; }
+/* 6) 상세: 카드 그림자 없앰 (배치는 12/23 새 상세 시안대로 detail.css에 있음) */
 .detail-hero-card, .detail-card, .detail-dialog .detail-card, .detail-dialog .detail-hero-card {
   box-shadow: none; border: 1px solid rgba(31, 29, 43, .08);
-}
-.study-steps li, .schedule-list li { box-shadow: none; }
-@media (max-width: 48rem) {
-  .detail-grid-2 { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
 }
 
 /* 12/23 추가 2개: 선택 표시는 앱 전체에서 같은 은은한 보라 하나로, ✓·체크 상자처럼 "골랐음"을 뜻하는 표시는 모두 없앰 */
@@ -533,13 +522,13 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 /* 12/23 1번 사진은 홈 풍경 아래의 진행 점(노란 막대·회색 점 2개)이었어요 → 홈에서도 없앰 */
 .home-one .home-dots { display: none; }
 
-/* 12/23 "조건 다시 고르기"는 "자격증 둘러보기" 제목 바로 옆 (UX 검증안 ⑰). 조건이 없으면 "조건 고르기"로 보임 */
-.home-one .browse-head .condition-reset {
-  min-height: 2.25rem; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
+/* 12/23 "조건 다시 고르기"는 "내 자격증 여정" 판 제목 줄 오른쪽 끝 (민규 결정). 조건이 없으면 "조건 고르기"로 보임 */
+.home-one .journey-head .condition-reset {
+  margin-left: auto; min-height: 2.25rem; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
   border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
   font-weight: 650; box-shadow: var(--shadow-1); cursor: pointer; white-space: nowrap;
 }
-.home-one .browse-head .condition-reset:hover { background: #fff; }
+.home-one .journey-head .condition-reset:hover { background: #fff; }
 .home-one .journey-head { flex-wrap: wrap; row-gap: .5rem; }
 
 /* ───────── 12/23 추천 목록 아래 "요즘 많이 찾는 IT 자격증" 패널 (B안 확정, 민규 코멘트로 다듬음) ───────── */
@@ -586,4 +575,68 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
   .trend-stats, .trend-why ul { grid-template-columns: 1fr; gap: 1rem; }
   .trend-stats li, .trend-stats li:first-child { padding: 0; }
   .trend-stats li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+}
+
+/* 12/23 민규 요청: 홈 풍경 아래 끝이 딱 끊기지 않게, 마지막 80px를 아래 파스텔 배경으로 서서히 녹아들게 */
+.home-main .home-top {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
+}
+
+/* ───────── 12/23 영성 feature(FE) 홈 예시 카드(공부 기록·오늘 할 일)를 C2 모양으로 ─────────
+   - 카드는 아래 여정 판과 같은 유리 상자·그림자 (homeSamples.css의 흰 종이 배경을 덮음)
+   - 안내 문구는 눌리지 않으니 알약 없이 글자만 (진홍 PDF ⑰과 같은 원칙)
+   - 다가오는 일정 칸은 나래 컴포넌트 자리, 문구는 민규 결정("로그인 후")대로 */
+.home-one .soon.sample {
+  background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.home-one .sample-note {
+  width: auto; margin: 0 0 .75rem; padding: 0; border-radius: 0; background: none;
+  color: var(--ink-sub); font-size: .8125rem; text-align: left;
+}
+.home-one .home-samples { margin-top: 2rem; }
+.home-one .sample-list li { border-bottom-color: rgba(31, 29, 43, .07); }
+.home-one .record .lv-0 { background: rgba(124, 98, 232, .06); }
+.home-one .record-day.is-future { box-shadow: inset 0 0 0 1px rgba(31, 29, 43, .07); }
+
+/* 12/23 홈 "자격증 둘러보기" 판을 빼서(민규), 추천 목록으로 가는 길은 여정 판 제목 줄 오른쪽 "추천 N개 보기" */
+.home-one .journey-head .journey-more {
+  min-height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px;
+  background: #f1ecff; border: 1px solid rgba(124, 98, 232, .55); color: var(--primary-strong);
+  font-size: .8125rem; font-weight: 650; text-decoration: none; white-space: nowrap;
+}
+.home-one .journey-head .journey-more:hover { background: #e8e0ff; }
+
+/* ───────── 12/23 대표 이름 ddajago (태호 로고) ─────────
+   - 헤더 왼쪽 위: 대표 캐릭터 + ddajago 글자 로고 (글자 로고는 2544×1077 비율이라 높이만 정하면 폭은 따라와요)
+   - 첫 화면 로고 오프닝: 글자 로고와 한 줄 소개만 (캐릭터는 영성 요청으로 뺌) */
+.logo::before { background-image: url("../assets/ddajago-char-transparent-v2.webp"); width: 1.75rem; height: 2rem; }
+.logo-word { display: block; height: 1.75rem; width: auto; }
+@media (max-width: 34rem) {
+  .logo::before { width: 1.5rem; height: 1.75rem; }
+  .logo-word { height: 1.5rem; }
+}
+.logo-intro-text { gap: 0.75rem; }
+.logo-intro-word { width: clamp(11rem, 48vw, 20rem); height: auto; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .9)); }
+
+/* ───────── 12/23 영성: 팝업 스크롤 바 ─────────
+   둥근 모서리 밖으로 튀어나오지 않게 위아래를 띄운 얇은 막대로, 스크롤하는 동안만 보임 (lib/softScroll.js) */
+@property --bar { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.soft-scroll { --bar: transparent; transition: --bar .25s ease; }
+.soft-scroll[data-scrolling] { --bar: rgba(92, 68, 201, .45); }
+.soft-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+.soft-scroll::-webkit-scrollbar-button { display: none; }
+.soft-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 2rem; }
+.soft-scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: var(--bar) content-box; }
+.add-list.soft-scroll::-webkit-scrollbar-track, .add-detail-scroll.soft-scroll::-webkit-scrollbar-track { margin-block: 0.5rem 1.25rem; }
+@supports not selector(::-webkit-scrollbar) {   /* 파이어폭스 */
+  .soft-scroll { scrollbar-width: thin; scrollbar-color: var(--bar) transparent; }
+}
+
+/* 12/23 민규: 홈 "다가오는 일정" 준비 중 안내(점 3개 + 문구)를 카드 빈 공간 가운데로 */
+.home-one .soon.schedule-card { display: flex; flex-direction: column; }
+.home-one .soon.schedule-card .soon-box.schedule-preparing,
+.home-one .soon.schedule-card .soon-box.schedule-empty {
+  flex: 1; min-height: 6rem; justify-content: center; text-align: center; flex-wrap: wrap;
 }

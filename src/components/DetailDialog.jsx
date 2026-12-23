@@ -1,18 +1,18 @@
 import { useEffect, useRef } from "react";
 import DetailBody from "./DetailBody.jsx";
+import { showBarOnScroll } from "../lib/softScroll.js";
 
 // 상세 팝업. cert가 있으면 열리고, 닫기 버튼·Esc·바깥 클릭으로 닫힙니다.
 // 닫히면 onClose가 불리고, 부르는 쪽이 직전에 누른 항목으로 포커스를 돌려줍니다.
 export default function DetailDialog({ cert, status, onClose }) {
   const ref = useRef(null);
-  const scrollRef = useRef(null); // 닫기 줄은 그대로 있고 이 상자만 스크롤됩니다.
 
   useEffect(() => {
     const dialog = ref.current;
     if (cert && !dialog.open) {
       dialog.showModal();
       dialog.focus({ preventScroll: true }); // 닫기 버튼이 눌린 것처럼 보이지 않게 팝업 자체에 포커스 (Tab 한 번이면 닫기 버튼)
-      scrollRef.current.scrollTop = 0;
+      dialog.scrollTop = 0;
     }
     if (!cert && dialog.open) dialog.close();
   }, [cert]);
@@ -29,18 +29,15 @@ export default function DetailDialog({ cert, status, onClose }) {
   return (
     <dialog
       ref={ref}
-      className="detail-dialog"
+      className="detail-dialog soft-scroll"
+      onScroll={showBarOnScroll}
       aria-labelledby="detail-title"
       tabIndex={-1}
       onClose={onClose}
       onClick={onBackdropClick}
     >
-      <div className="detail-top">
-        <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>
-      </div>
-      <div ref={scrollRef} className="detail-scroll" tabIndex={0} role="region" aria-labelledby="detail-title">
-        {cert && <DetailBody cert={cert} status={status} inModal />}
-      </div>
+      <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>
+      {cert && <DetailBody cert={cert} status={status} inModal />}
     </dialog>
   );
 }

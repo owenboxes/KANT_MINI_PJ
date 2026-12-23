@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigationType } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import ddajagoWord from "../assets/ddajago-font.svg"; // 태호 12/23 글자 로고
 import { buildQuery, countFilters, readFilters, readLastFilters } from "../lib/filter.js";
 
 // 지금 있는 메뉴에는 색 없이도 알 수 있게 ✓ 기호를 붙입니다. (aria-current="page"는 NavLink가 넣어 줌)
@@ -20,15 +21,9 @@ export default function Header({ minimal = false }) {
   const timer = useRef(null);
 
   // "추천 자격증" 메뉴는 지금 조건(주소) 또는 마지막 조건을 가지고 갑니다. (홈과 목록의 조건이 어긋나지 않게)
-  const { pathname, search } = useLocation();
+  const { search } = useLocation();
   const current = readFilters(search);
   const certsTo = "/certs" + buildQuery(countFilters(current) > 0 ? current : readLastFilters());
-
-  // 링크로 다른 화면에 오면 맨 위부터 보여 줍니다. 뒤로·앞으로 가기(POP)는 보던 위치를 지킵니다.
-  const navType = useNavigationType();
-  useLayoutEffect(() => {
-    if (navType !== "POP") window.scrollTo(0, 0);
-  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -52,7 +47,7 @@ export default function Header({ minimal = false }) {
 
   return (
     <header className={`site-header${minimal ? " is-minimal" : ""}`}>
-      <Link className="logo" to="/" aria-label="DWAI 처음으로">DWAI</Link>
+      <Link className="logo" to="/" aria-label="ddajago 처음으로"><img className="logo-word" src={ddajagoWord} alt="" /></Link>
       {!minimal && (
         <nav className="pill-nav" aria-label="주요 메뉴">
           <NavLink to="/home" className={({ isActive }) => (isActive ? "on" : "")}>{navLabel("홈")}</NavLink>

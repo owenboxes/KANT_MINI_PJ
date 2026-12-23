@@ -38,10 +38,9 @@ export default function IndexPage() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [values, setValues] = useState({ identity: "", field: [], edu: "" });
-  const { state, key: locationKey } = useLocation();
+  const { state } = useLocation();
   const [intro, setIntro] = useState(state?.skipIntro ? "done" : "logo");
   const introShownRef = useRef(intro !== "done");
-  const [resetCount, setResetCount] = useState(0); // 로고로 처음부터 다시 할 때 캐릭터 동작도 새로 시작
   const headingRef = useRef(null);
   const didMountRef = useRef(false);
   const s = STEPS[step];
@@ -56,17 +55,6 @@ export default function IndexPage() {
     const timer = setTimeout(() => setIntro(intro === "logo" ? "hello" : "done"), INTRO_MS[intro]);
     return () => clearTimeout(timer);
   }, [intro]);
-
-  // 이 화면에서 로고(/)를 누르면 주소는 같고 key만 바뀝니다. 고른 값은 두고 첫 질문으로 돌아갑니다. (로고 오프닝은 다시 안 함)
-  const locationKeyRef = useRef(locationKey);
-  useEffect(() => {
-    if (locationKeyRef.current === locationKey) return;
-    locationKeyRef.current = locationKey;
-    setIntro("done");
-    if (step === 0) return;
-    setStep(0);
-    setResetCount((n) => n + 1);
-  }, [locationKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function next() {
     if (step >= STEPS.length - 1) navigate("/certs" + buildQuery(values), { state: { fromSetup: true } });
@@ -95,6 +83,12 @@ export default function IndexPage() {
     if (s.type !== "fx" || fxDoneRef.current) return;
     fxDoneRef.current = true;
     next();
+  }
+  // 애니메이션 스킵: 자라봄 동작을 마지막 장면으로 넘기고 바로 다음 단계로 (고른 조건은 그대로)
+  const [motionSkip, setMotionSkip] = useState(0);
+  function skipMotion() {
+    setMotionSkip((n) => n + 1);
+    onMotionEnd();
   }
   useEffect(() => {
     if (s.type !== "fx") return undefined;
@@ -147,7 +141,7 @@ export default function IndexPage() {
           </div>
 
           <div className="stage-ground">
-            <Zarabom key={resetCount} play={intro === "logo" ? [] : (INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} />
+            <Zarabom play={intro === "logo" ? [] : (INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} skip={motionSkip} />
             <div className="exclaim" aria-hidden="true">!</div>
             <div className="seed-area" aria-hidden="true">
               <div className="sprout" />
@@ -157,7 +151,7 @@ export default function IndexPage() {
           </div>
         </section>
 
-        <StepFooter steps={QUESTION_STEPS} current={dotIndex} onPrev={prev} />
+        <StepFooter steps={QUESTION_STEPS} current={dotIndex} onPrev={prev} onSkipMotion={s.type === "fx" && !reduceMotion ? skipMotion : null} />
       </main>
     </div>
   );

@@ -16,11 +16,3 @@ export const TODAY_TASKS = [
   { text: "연습 문제 20개 풀기", done: true },
   { text: "오답 노트 정리", done: false }
 ];
-
-// 다가오는 일정에 보여 줄 예시입니다. 실제 시험 일정이 아닙니다. (가까운 날짜부터 적습니다)
-// 남은 날(D-7 등)은 여기 적지 않고, 위 STUDY_MONTH의 "오늘"에서 계산합니다.
-export const UPCOMING = [
-  { date: "2027-01-05", title: "ADsP 원서 접수 마감", note: "데이터자격검정 · 온라인 접수" },
-  { date: "2027-01-26", title: "ADsP 시험일", note: "필기 · 시험장 확인 필요" },
-  { date: "2027-02-02", title: "정보처리기사 필기 접수 시작", note: "큐넷 · 원서 접수" }
-];

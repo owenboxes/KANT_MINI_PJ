@@ -4,6 +4,7 @@ import { CLIPS, SPEED, TRIM } from "../lib/zarabomMotion.js";
 // 자라봄 캐릭터: 투명 이미지 장면을 canvas에 1초 24장씩 그려 움직여요 (영성 님 player.js 방식)
 // - play: 한 번씩 차례로 재생할 동작들, loop: 그 뒤 계속 반복할 동작
 // - 영상이 아직 없거나 못 불러온 동작은 건너뛰고, 정지 3D 그림이 살짝 숨 쉬듯 움직여요
+// - skip 숫자가 커지면: 하던 동작과 기다리던 동작을 멈추고 마지막 장면으로 바로 넘어가요 (애니메이션 스킵)
 // - 움직임 줄이기 설정이면 영상 대신 정지 그림
 const FPS = 24;
 const cache = {};
@@ -48,7 +49,7 @@ function reduced() {
   return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function Zarabom({ play = [], loop = null, className = "", onDone }) {
+export default function Zarabom({ play = [], loop = null, className = "", onDone, skip = 0 }) {
   const canvasRef = useRef(null);
   const [showing, setShowing] = useState(false); // canvas에 장면이 그려져 있는지
   const key = play.join(",") + "|" + (loop || "");
@@ -60,6 +61,9 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
 
   const onDoneRef = useRef(onDone); // 이번 동작들이 끝났을 때 알려 줄 함수 (질문 화면 연출 단계용)
   onDoneRef.current = onDone;
+
+  const skipRef = useRef(skip);
+  skipRef.current = skip;
 
   const queuedKeyRef = useRef(null); // 같은 차례를 두 번 넣지 않게 (개발 모드 StrictMode는 효과를 두 번 실행해요)
   useEffect(() => {
@@ -75,18 +79,21 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
     queuedKeyRef.current = key;
     const gen = ++genRef.current;     // 앞의 반복 동작은 이번 차례에서 멈춤
     const live = () => aliveRef.current;
+    const skipAt = skipRef.current;   // 이 차례를 시작한 뒤 스킵을 눌렀는지 비교할 값
+    const skipped = () => skipRef.current !== skipAt;
 
     const run = (name, stopOnNewer) => new Promise((done) => {
       load(name).then((all) => {
         const list = all && TRIM[name] ? all.slice(TRIM[name][0], TRIM[name][1]) : all; // 일부 장면만 쓰는 동작
         if (!live() || !list || (stopOnNewer && gen !== genRef.current)) return done(false);
         setShowing(true);
-        if (reduced()) { draw(list[list.length - 1]); return done(true); }
+        if (reduced() || skipped()) { draw(list[list.length - 1]); return done(true); }
         const at = timeline(name, list.length);
         const t0 = performance.now();
         let i = 0;
         const step = (now) => {
           if (!live() || (stopOnNewer && gen !== genRef.current)) return done(false);
+          if (skipped()) { draw(list[list.length - 1]); return done(true); }
           while (i < list.length - 1 && now - t0 >= at[i + 1]) i++;
           draw(list[i]);
           if (i < list.length - 1) rafRef.current = requestAnimationFrame(step); else done(true);
@@ -97,7 +104,11 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
 
     play.forEach((n) => load(n)); // 미리 불러오기
     chainRef.current = chainRef.current.then(async () => {
-      for (const name of play) { if (!live()) return; await run(name, false); }
+      for (const [i, name] of play.entries()) {
+        if (!live()) return;
+        if (skipped() && i < play.length - 1) continue; // 스킵하면 마지막 동작의 마지막 장면만 보여 줌
+        await run(name, false);
+      }
       // 이 차례의 동작이 다 끝났고 그사이 새 차례가 없으면 알려 줌
       if (live() && gen === genRef.current && onDoneRef.current) onDoneRef.current();
       if (!loop || reduced()) return;
