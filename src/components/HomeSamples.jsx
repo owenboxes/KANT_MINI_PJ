@@ -1,5 +1,6 @@
 import { useState } from "react";
 import StudyRecord from "./StudyRecord.jsx";
+import UpcomingSchedule from "./UpcomingSchedule.jsx";
 import { STUDY_MONTH, TODAY_TASKS } from "../data/homeSample.js";
 import "../styles/homeSamples.css";
 
@@ -46,11 +47,7 @@ export default function HomeSamples() {
           </ul>
           <p className="sample-sum">{tasks.length}개 중 {doneCount}개 완료</p>
         </Card>
-        {/* 다가오는 일정: 나래가 컴포넌트를 만드는 중. 완성되면 아래 article을 그 컴포넌트로 바꿉니다. */}
-        <article className="soon">
-          <div className="soon-head"><h2>다가오는 일정</h2><span className="soon-badge">로그인 후</span></div>
-          <div className="soon-box">로그인하면 다가오는 시험 일정을 볼 수 있어요</div>
-        </article>
+        <UpcomingSchedule />
       </div>
     </section>
   );
