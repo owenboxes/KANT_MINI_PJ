@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { CERTS } from "../data/certs.js";
 import { buildQuery } from "../lib/filter.js";
+import { certImage } from "../lib/certImages.js";
 
 const NO_FILTERS = { identity: "", field: [], edu: "" };
 
@@ -18,7 +19,7 @@ export default function BrowseList({ items = CERTS, filters = NO_FILTERS, pickId
       {items.map((c) => (
         <li key={c.id}>
           <Link to={`/detail${buildQuery(filters, { id: c.id })}`} onClick={(e) => handleClick(e, c.id)}>
-            <span className="browse-thumb" aria-hidden="true" />
+            <span className="browse-thumb" aria-hidden="true">{certImage(c) && <img src={certImage(c)} alt="" />}</span>
             <span className="browse-name">
               {c.name}
               {pickIds.includes(c.id) && <span className="pick-badge">추천</span>}

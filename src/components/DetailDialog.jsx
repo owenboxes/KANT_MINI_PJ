@@ -10,6 +10,7 @@ export default function DetailDialog({ cert, status, onClose }) {
     const dialog = ref.current;
     if (cert && !dialog.open) {
       dialog.showModal();
+      dialog.focus({ preventScroll: true }); // 닫기 버튼이 눌린 것처럼 보이지 않게 팝업 자체에 포커스 (Tab 한 번이면 닫기 버튼)
       dialog.scrollTop = 0;
     }
     if (!cert && dialog.open) dialog.close();
@@ -29,6 +30,7 @@ export default function DetailDialog({ cert, status, onClose }) {
       ref={ref}
       className="detail-dialog"
       aria-labelledby="detail-title"
+      tabIndex={-1}
       onClose={onClose}
       onClick={onBackdropClick}
     >
