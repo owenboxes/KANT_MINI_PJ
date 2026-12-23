@@ -40,6 +40,10 @@ export default function CertsPage() {
   const [addOpen, setAddOpen] = useState(false);
   const addRef = useRef(null);
 
+  // 12/23 민규: 조건이 하나도 없으면 팝업 대신 첫 질문부터 다시 시작해요. (로고 오프닝은 건너뜀)
+  function restartSetup() {
+    navigate("/", { state: { skipIntro: true } });
+  }
   function showAll() {
     navigate("/certs" + buildQuery({ identity: "", field: [...FIELDS], edu: "" }), { replace: true });
   }
@@ -124,10 +128,10 @@ export default function CertsPage() {
               ? <span className="condition-empty">선택된 조건 없음</span>
               : <ConditionChips filters={filters} />}
           </div>
-          <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={openFilters}>조건 다시 고르기</button>
+          <button ref={resetRef} type="button" className="condition-reset" aria-haspopup={n > 0 ? "dialog" : undefined} onClick={n > 0 ? openFilters : restartSetup}>조건 다시 고르기</button>
         </section>
 
-        {n === 0 && <FilterNone onPickFilters={openFilters} />}
+        {n === 0 && <FilterNone onPickFilters={restartSetup} />}
         {n > 0 && list.length === 0 && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
         {list.length > 0 && (
           <div className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}>
