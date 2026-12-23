@@ -499,13 +499,13 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .option .opt-box, .option.is-multi .opt-box { display: none; }
 .option.on, .option.on:hover,
 .filter-dialog .option.on, .filter-dialog .option.on:hover {
-  /* 12/23 영성: 반투명 보라 테두리가 살구색 배경과 섞여 탁해 보여서, 흰 바탕 + 또렷한 보라 선 + 보라기 없는 그림자로 */
-  background: #fff; border-color: var(--primary); color: var(--primary-strong); font-weight: 700;
-  box-shadow: inset 0 0 0 1px var(--primary), 0 6px 16px rgba(31, 29, 43, .08); transform: none;
+  /* 12/23 영성: 반투명 보라 테두리가 살구색 배경과 섞여 탁해 보여서, 불투명한 연보라 바탕 + 얇은 보라 선 + 보라기 없는 그림자로 */
+  background: var(--primary-soft); border-color: var(--primary); color: var(--primary-strong);
+  box-shadow: 0 6px 16px rgba(31, 29, 43, .08); transform: none;
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-.filter-dialog .option.on, .filter-dialog .option.on:hover { box-shadow: inset 0 0 0 1px var(--primary); }
-.option.on:active, .filter-dialog .option.on:active { background: #faf8ff; }
+.filter-dialog .option.on, .filter-dialog .option.on:hover { box-shadow: none; }
+.option.on:active, .filter-dialog .option.on:active { background: var(--primary-soft); }
 .option.is-multi { justify-content: center; text-align: center; }
 
 /* 6) 상세: 카드 그림자 없앰 (배치는 12/23 새 상세 시안대로 detail.css에 있음) */
