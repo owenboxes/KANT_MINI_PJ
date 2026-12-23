@@ -393,42 +393,25 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 }
 .home-one .soon-box { background: transparent; border: 1px dashed rgba(31, 29, 43, .12); color: rgba(31, 29, 43, .45); }
 
-/* 4) 홈 아래쪽 배치 비교 (미리보기에서 html[data-homelayout]으로 바꿔 봄, 민규가 고르면 하나만 남김)
-   A 제목만: 제목·안내에 받침 알약을 빼고 글자만, 조건 다시 고르기는 둘러보기 오른쪽 글자 버튼
-   B 섹션 한 판: 여정·둘러보기를 각각 큰 유리판 하나로 묶고 안쪽 상자는 투명하게
-   C 좌우 2열: 넓은 화면에서 여정(왼쪽)과 둘러보기(오른쪽)를 나란히 */
-html[data-homelayout] .home-one .journey-head h2,
-html[data-homelayout] .home-one .browse-head h2,
-html[data-homelayout] .home-one .journey-note {
+/* 4) 홈 아래 배치: B "섹션 한 판"으로 확정 (12/23 민규). 여정·둘러보기를 각각 큰 유리판 하나로 묶고,
+      제목은 받침 없이 글자만, 안쪽 상자는 투명하게 */
+.home-one .journey-head h2,
+.home-one .browse-head h2,
+.home-one .journey-note {
   padding: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-html[data-homelayout] .home-one .journey-head h2,
-html[data-homelayout] .home-one .browse-head h2 { font-size: 1.25rem; text-shadow: 0 0 12px rgba(255, 255, 255, .9); }
-html[data-homelayout] .home-one .journey-note { font-size: .8125rem; color: var(--ink-sub); }
-html[data-homelayout] .home-one .journey-head { justify-content: flex-start; gap: .75rem; }
-html[data-homelayout="a"] .home-one .browse-head .condition-reset {
-  background: transparent; border: 0; box-shadow: none; padding: 0; color: var(--primary); font-weight: 700;
-  text-decoration: underline; text-underline-offset: 3px;
-}
-html[data-homelayout="b"] .home-one .journey,
-html[data-homelayout="b"] .home-one .browse {
+.home-one .journey-head h2,
+.home-one .browse-head h2 { font-size: 1.25rem; text-shadow: 0 0 12px rgba(255, 255, 255, .9); }
+.home-one .journey-note { font-size: .8125rem; color: var(--ink-sub); }
+.home-one .journey-head { justify-content: flex-start; gap: .75rem; }
+.home-one .journey,
+.home-one .browse {
   padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-edge);
   background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
-html[data-homelayout="b"] .home-one .journey-card { background: transparent; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
-html[data-homelayout="b"] .home-one .browse-list a { background: rgba(255, 255, 255, .55); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-html[data-homelayout="b"] .home-one .browse-head { padding-bottom: .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
-@media (min-width: 64rem) {
-  html[data-homelayout="c"] .home-main.home-one {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 1.5rem; align-items: start;
-  }
-  html[data-homelayout="c"] .home-main.home-one > .home-top,
-  html[data-homelayout="c"] .home-main.home-one > .home-cards,
-  html[data-homelayout="c"] .home-main.home-one > .home-foot { grid-column: 1 / -1; }
-  html[data-homelayout="c"] .home-main.home-one > section + section { margin-top: 2rem; }
-  html[data-homelayout="c"] .home-one .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .5rem; }
-  html[data-homelayout="c"] .home-main .browse-list { grid-template-columns: 1fr; }
-}
+.home-one .journey-card { background: transparent; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home-one .browse-list a { background: rgba(255, 255, 255, .55); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home-one .browse-head { padding-bottom: .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
 
 /* ───────── 12/23 영성 님 요청 ① certs 화면 전환: 조건 칩이 "내 조건" 자리로 ─────────
    (요청서는 base.css·index.css·certs.css에 나눠 넣으라고 했지만, C2는 모든 화면이 theme.css를 불러오고
@@ -549,3 +532,11 @@ html[data-homelayout="b"] .home-one .browse-head { padding-bottom: .75rem; margi
 }
 /* 12/23 1번 사진은 홈 풍경 아래의 진행 점(노란 막대·회색 점 2개)이었어요 → 홈에서도 없앰 */
 .home-one .home-dots { display: none; }
+
+/* 12/23 "조건 다시 고르기"를 홈 맨 위 인사말 아래로 (조건이 없을 땐 같은 자리에 "시작하기") */
+.home-one .home-hero-sky .condition-reset {
+  margin-top: var(--space-2); min-height: 2.75rem; padding: 0 1.25rem; font-size: .9375rem; text-decoration: none;
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
+  font-weight: 650; box-shadow: var(--shadow-1); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); cursor: pointer;
+}
+.home-one .home-hero-sky .condition-reset:hover { background: #fff; }
