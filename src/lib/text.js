@@ -7,3 +7,10 @@ export function show(value) {
 export function isPending(value) {
   return value === null || value === undefined || value === "" || value === "확인 중";
 }
+
+// 지원 제도 값: true → "지원 대상", false → "해당 없음", 빈 값·"확인 중" → "확인 중"
+export function supportText(value) {
+  if (value === true) return "지원 대상";
+  if (value === false) return "해당 없음";
+  return show(value);
+}
