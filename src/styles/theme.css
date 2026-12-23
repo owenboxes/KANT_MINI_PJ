@@ -707,8 +707,15 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
     background: linear-gradient(#f3dfe6, rgba(243, 223, 230, 0));
   }
   body:has(.scene)::before { display: none; }
+  /* 아래쪽도 같은 방법: 끝까지 내리면 주소창 뒤에 body 배경색만 보여서, 페이지 맨 아래를 그 색으로 서서히 이어 줌 (질문 화면은 index.css에서 따로) */
+  body:not(:has(.index-shell)) { position: relative; min-height: 100vh; min-height: 100svh; }
+  body:not(:has(.index-shell))::after {
+    content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 14rem; pointer-events: none;
+    background: linear-gradient(to top, #f3dfe6 1rem, rgba(243, 223, 230, 0));
+  }
+  body:has(.home-main)::after { background: linear-gradient(to top, #bcd2fb 1rem, rgba(188, 210, 251, 0)); }
   body:has(.home-main) { background-color: #bcd2fb; }
-  body:has(.home-top[data-part="night"]) { background-color: #1b2057; }
+  body:has(.home-top[data-part="night"]):not([data-scrolled]) { background-color: #1b2057; }   /* 밤 풍경을 지나 내려가면 아래쪽 색(#bcd2fb)으로 */
   .home-main .home-top:not([data-part="night"]) {
     background-image: linear-gradient(#bcd2fb, rgba(188, 210, 251, 0) 11rem), url("../assets/dawn.webp");
   }
@@ -716,3 +723,9 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
 
 /* 12/23 영성: 좁은 화면에서는 밤하늘의 달이 제목 글자와 겹쳐서, 글자 아래 오른쪽 하늘로 옮김 */
 @media (max-width: 760px) { .home-main .home-top { --moon: 84% 58%; } }
+
+/* 12/23 영성: 휴대폰 상세 팝업은 화면 아래에 붙어 있어서, 아래 모서리를 각지게 (둥글면 뒤 배경이 비쳐 보임) */
+@media (max-width: 37.5rem) {
+  .detail-dialog, .detail-dialog.is-pulling { border-radius: 2rem 2rem 0 0; border-bottom: 0; }
+  .detail-dialog .detail-scroll { border-radius: 0; }
+}
