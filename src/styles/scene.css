@@ -1,0 +1,11 @@
+/* 배경 그림을 화면 전체에 까는 틀: index·home이 같이 씁니다.
+   그림은 화면에 고정하고, 그 위에는 박스 요소(말풍선·버튼·카드)만 올립니다. */
+.scene {
+  position: relative; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+}
+.scene::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: #f6dccb url("../assets/dawn.webp") center 82% / cover no-repeat;
+}
+.scene .site-header { width: 100%; }
