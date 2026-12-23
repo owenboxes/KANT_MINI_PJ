@@ -156,7 +156,7 @@ export default function CertsPage() {
     <>
       <Header />
       <DropGooFilter />
-      <main className="certs-main">
+      <main className={`certs-main${state?.fromSetup ? " is-arriving" : ""}`}>
         <div className="certs-top">
           <h1>추천 자격증</h1>
           {n > 0 && <p className="result-count" aria-live="polite">결과 {shown.length}개</p>}

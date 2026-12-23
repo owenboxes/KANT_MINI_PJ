@@ -3,7 +3,8 @@ import { CLIPS, SPEED, TRIM } from "../lib/zarabomMotion.js";
 
 // 자라봄 캐릭터: 투명 이미지 장면을 canvas에 1초 24장씩 그려 움직여요 (영성 님 player.js 방식)
 // - play: 한 번씩 차례로 재생할 동작들, loop: 그 뒤 계속 반복할 동작
-// - 영상이 아직 없거나 못 불러온 동작은 건너뛰고, 정지 3D 그림이 살짝 숨 쉬듯 움직여요
+// - poster: 이 동작의 첫 장면을 먼저 보여 줘요 (동작 이미지를 다 받을 때까지. 크기가 같아서 바뀌는 순간이 안 보임)
+// - 영상이 아직 없거나 못 불러온 동작은 건너뛰고, 첫 장면도 못 받으면 정지 3D 그림이 살짝 숨 쉬듯 움직여요
 // - skip 숫자가 커지면: 하던 동작과 기다리던 동작을 멈추고 마지막 장면으로 바로 넘어가요 (애니메이션 스킵)
 // - 움직임 줄이기 설정이면 영상 대신 정지 그림
 const FPS = 24;
@@ -49,9 +50,10 @@ function reduced() {
   return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function Zarabom({ play = [], loop = null, className = "", onDone, skip = 0 }) {
+export default function Zarabom({ play = [], loop = null, poster = null, className = "", onDone, skip = 0 }) {
   const canvasRef = useRef(null);
   const [showing, setShowing] = useState(false); // canvas에 장면이 그려져 있는지
+  const [failed, setFailed] = useState(!poster); // 첫 장면을 못 받았는지 (그때만 정지 그림)
   const key = play.join(",") + "|" + (loop || "");
   // 단계가 빨리 넘어가도 하던 동작은 끝까지 하고, 새 동작은 그 뒤에 이어서 (영성 님 시안과 같은 방식)
   const chainRef = useRef(Promise.resolve());
@@ -71,6 +73,22 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
     return () => { aliveRef.current = false; cancelAnimationFrame(rafRef.current); };
   }, []);
 
+  const drawnRef = useRef(false); // 동작이 이미 시작됐으면 첫 장면으로 덮어쓰지 않음
+  useEffect(() => {
+    if (!poster) return undefined;
+    let on = true;
+    const im = new Image();
+    im.onload = () => {
+      if (!on || drawnRef.current) return;
+      canvasRef.current.getContext("2d").drawImage(im, 0, 0, 763, 640);
+      setShowing(true);
+    };
+    im.onerror = () => { if (on) setFailed(true); };
+    im.src = `${base()}/media/${poster}/000.webp`;
+    load(poster); // 로고가 나오는 동안 나머지 장면도 미리 받아 둠
+    return () => { on = false; };
+  }, [poster]);
+
   useEffect(() => {
     const cv = canvasRef.current;
     const ctx = cv && cv.getContext("2d");
@@ -86,6 +104,7 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
       load(name).then((all) => {
         const list = all && TRIM[name] ? all.slice(TRIM[name][0], TRIM[name][1]) : all; // 일부 장면만 쓰는 동작
         if (!live() || !list || (stopOnNewer && gen !== genRef.current)) return done(false);
+        drawnRef.current = true;
         setShowing(true);
         if (reduced() || skipped()) { draw(list[list.length - 1]); return done(true); }
         const at = timeline(name, list.length);
@@ -117,7 +136,7 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`character zarabom${showing ? " is-playing" : ""} ${className}`} aria-hidden="true">
+    <div className={`character zarabom${showing ? " is-playing" : failed ? "" : " is-loading"} ${className}`} aria-hidden="true">
       <canvas ref={canvasRef} width="763" height="640" />
     </div>
   );

@@ -15,3 +15,11 @@ export function keepPageWidth() {
   const root = document.documentElement;
   root.style.setProperty("--page-bar", `${window.innerWidth - root.clientWidth}px`);
 }
+
+// 팝업을 열면서 내용 상자에 자동으로 포커스를 줄 때, "선택된 것"처럼 보이는 테두리는 그리지 않습니다.
+// 다른 곳에 갔다가 Tab 키로 다시 오면 평소처럼 테두리가 보여요.
+export function quietFocus(el) {
+  el.dataset.quiet = "";
+  el.addEventListener("blur", () => { delete el.dataset.quiet; }, { once: true });
+  el.focus({ preventScroll: true });
+}

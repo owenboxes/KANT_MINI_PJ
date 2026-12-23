@@ -33,6 +33,8 @@ export default function ZarabomHome({ part: forced }) {
   const cvRef = useRef(null);
   const [part, setPart] = useState(forced || partOfDay());
   const [showing, setShowing] = useState(false);
+  const [failed, setFailed] = useState(false); // 첫 장면을 못 받았을 때만 정지 그림을 보여 줌
+  const drawnRef = useRef(false);
   const [asleep, setAsleep] = useState(false);
 
   // 켜 둔 채 시간이 바뀌면 장면도 바뀜 (30초마다 확인)
@@ -62,7 +64,7 @@ export default function ZarabomHome({ part: forced }) {
     if (!ctx) return undefined;
     let alive = true;
     let raf = 0;
-    const draw = (im) => { ctx.clearRect(0, 0, cv.width, cv.height); if (im) ctx.drawImage(im, cv.width - im.naturalWidth, 0); };
+    const draw = (im) => { drawnRef.current = true; ctx.clearRect(0, 0, cv.width, cv.height); if (im) ctx.drawImage(im, cv.width - im.naturalWidth, 0); };
     const play = (list, speed, back = false) => new Promise((done) => {
       if (!list.length) return done(false);
       setShowing(true);
@@ -78,6 +80,13 @@ export default function ZarabomHome({ part: forced }) {
       raf = requestAnimationFrame(step);
     });
     const s = HOME_SCENES[scene];
+    // 동작 이미지를 다 받을 때까지 첫 장면을 먼저 보여 줌. 크기가 같아서 캐릭터가 갑자기 커지지 않음
+    if (!drawnRef.current) {
+      const first = new Image();
+      first.onload = () => { if (alive && !drawnRef.current) { draw(first); setShowing(true); } };
+      first.onerror = () => { if (alive) setFailed(true); };
+      first.src = urlOf(s.intro[0], 0);
+    }
     const prev = prevRef.current;
     const outro = prev.looping && prev.scene ? HOME_SCENES[prev.scene].outro : null;
     const leave = prev.looping ? prev.leave : null;
@@ -136,7 +145,7 @@ export default function ZarabomHome({ part: forced }) {
   }, [scene]);
 
   return (
-    <div ref={boxRef} className={`character zarabom-home${showing ? " is-playing" : ""}${asleep ? " is-asleep" : ""}`} aria-hidden="true">
+    <div ref={boxRef} className={`character zarabom-home${showing ? " is-playing" : failed ? "" : " is-loading"}${asleep ? " is-asleep" : ""}`} aria-hidden="true">
       <canvas ref={cvRef} width="912" height="640" />
       <span className="zzz"><i>z</i><i>z</i><i>Z</i></span>
     </div>

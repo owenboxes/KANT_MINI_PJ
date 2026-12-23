@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import DetailBody from "./DetailBody.jsx";
-import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
+import { keepPageWidth, quietFocus, showBarOnScroll } from "../lib/softScroll.js";
 import useSwipeClose from "../lib/useSwipeClose.js";
 import useSheetPage from "../lib/useSheetPage.js";
 
@@ -18,7 +18,7 @@ export default function DetailDialog({ cert, status, onClose }) {
     if (cert && !dialog.open) {
       keepPageWidth();
       if (!openSheet()) dialog.showModal();
-      scrollRef.current.focus({ preventScroll: true }); // 열자마자 방향키로 스크롤되게 내용 상자에 포커스 (Shift+Tab 한 번이면 닫기 버튼)
+      quietFocus(scrollRef.current); // 열자마자 방향키로 스크롤되게 내용 상자에 포커스 (Shift+Tab 한 번이면 닫기 버튼)
       scrollRef.current.scrollTop = 0;
     }
     if (!cert && dialog.open) dialog.close();
