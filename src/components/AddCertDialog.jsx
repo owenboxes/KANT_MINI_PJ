@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import DetailBody from "./DetailBody.jsx";
 import { CERTS, findCert } from "../data/certs.js";
-import { showBarOnScroll } from "../lib/softScroll.js";
+import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
 import { certImage } from "../lib/certImages.js";
 import { eligibilityStatus } from "../lib/filter.js";
 
@@ -28,6 +28,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
     if (open && !dialog.open) {
       setDetailId(null);
       lastSeen.current = null;
+      keepPageWidth();
       dialog.showModal();
       dialog.focus({ preventScroll: true });
     }

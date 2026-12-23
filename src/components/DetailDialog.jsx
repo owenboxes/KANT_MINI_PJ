@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import DetailBody from "./DetailBody.jsx";
-import { showBarOnScroll } from "../lib/softScroll.js";
+import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
 
 // 상세 팝업. cert가 있으면 열리고, 닫기 버튼·Esc·바깥 클릭으로 닫힙니다.
 // 닫히면 onClose가 불리고, 부르는 쪽이 직전에 누른 항목으로 포커스를 돌려줍니다.
@@ -10,6 +10,7 @@ export default function DetailDialog({ cert, status, onClose }) {
   useEffect(() => {
     const dialog = ref.current;
     if (cert && !dialog.open) {
+      keepPageWidth();
       dialog.showModal();
       dialog.focus({ preventScroll: true }); // 닫기 버튼이 눌린 것처럼 보이지 않게 팝업 자체에 포커스 (Tab 한 번이면 닫기 버튼)
       dialog.scrollTop = 0;
