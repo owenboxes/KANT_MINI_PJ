@@ -70,7 +70,7 @@
 .add-list li { display: flex; align-items: center; gap: 0.875rem; min-height: 4.25rem; border-bottom: 1px solid var(--line); }
 .add-list img { flex: none; width: 2.875rem; height: 2.875rem; object-fit: contain; }
 .add-info { flex: 1; min-width: 0; }
-.add-info strong { display: block; font-size: 1rem; line-height: 1.5; font-weight: 700; letter-spacing: -0.03em; word-break: keep-all; }
+.add-info strong { display: block; font-size: 1rem; line-height: 1.5; font-weight: 700; letter-spacing: -0.03em; word-break: keep-all; overflow-wrap: anywhere; }
 .add-info span { font-size: 0.8125rem; color: #5f5c6e; }
 .add-info i { font-style: normal; }
 .add-actions { flex: none; display: flex; align-items: center; gap: 0.5rem; }

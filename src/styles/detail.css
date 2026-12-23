@@ -103,3 +103,6 @@ a.go-link:hover { background: #f1eefb; color: var(--ink); }
   .study-band li:last-child { margin-bottom: 0; }
   .band-name { font-size: 0.9375rem; }
 }
+
+/* 긴 이름·글자가 좁은 화면에서 넘치지 않게 */
+.detail-body { overflow-wrap: anywhere; min-width: 0; }
