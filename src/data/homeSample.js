@@ -16,9 +16,3 @@ export const TODAY_TASKS = [
   { text: "연습 문제 20개 풀기", done: true },
   { text: "오답 노트 정리", done: false }
 ];
-
-// 개인 학습 계획만 넣습니다. 실제 시험 날짜로 오해할 수 있는 공식 일정은 넣지 않습니다.
-export const UPCOMING = [
-  { date: "1월 3일", text: "ADsP 모의고사 풀기", dday: "D-5" },
-  { date: "1월 9일", text: "ADsP 오답 총정리", dday: "D-11" }
-];
