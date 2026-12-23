@@ -744,3 +744,16 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
   body:has(dialog.detail-dialog[open]):has(.detail-dialog):has(.detail-scroll) { background-color: #fafafa; }
 }
 @media (prefers-reduced-motion: reduce) { .detail-dialog, .detail-dialog::before { transition: none; } }
+
+/* 12/23 영성: "자격증 직접 추가" 팝업도 상세 팝업과 똑같이 (아래쪽 채우기 + 상세보기를 내리면 화면 전체 채우기) */
+@media (max-width: 37.5rem) {
+  .add-dialog { transition: border-radius .2s ease, height .2s ease; }
+  .add-dialog::before { transition: opacity .2s ease; }
+  .add-dialog.is-detail { background: #fcfbff; }   /* 주소창 뒤 색과 똑같게 */
+  .add-dialog.is-detail[data-full] { height: 100%; max-height: 100%; border-radius: 0; }
+  .add-dialog.is-detail[data-full]::before { opacity: 0; }
+}
+@media (max-width: 37.5rem) and (hover: none) {
+  body:has(dialog.add-dialog[open]):has(.add-dialog):has(.add-dialog) { background-color: #fcfbff; }
+}
+@media (prefers-reduced-motion: reduce) { .add-dialog, .add-dialog::before { transition: none; } }
