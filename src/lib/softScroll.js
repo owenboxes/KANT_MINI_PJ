@@ -9,3 +9,9 @@ export function showBarOnScroll(e) {
   clearTimeout(timers.get(box));
   timers.set(box, setTimeout(() => { delete box.dataset.scrolling; }, HIDE_AFTER));
 }
+
+// 팝업을 열기 직전에 부르면 지금 화면의 스크롤 바 폭을 재 둡니다. (팝업이 열리면 뒤 화면이 잠기면서 스크롤 바가 사라져요)
+export function keepPageWidth() {
+  const root = document.documentElement;
+  root.style.setProperty("--page-bar", `${window.innerWidth - root.clientWidth}px`);
+}

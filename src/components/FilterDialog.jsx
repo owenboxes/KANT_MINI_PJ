@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import OptionGroup from "./OptionGroup.jsx";
-import { showBarOnScroll } from "../lib/softScroll.js";
+import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
 import { IDENTITIES, FIELDS, EDUCATIONS, countFilters } from "../lib/filter.js";
 
 // 목록 화면에서 조건을 고르는 팝업. 고르는 즉시 onChange로 알려 목록이 바로 바뀝니다.
@@ -11,6 +11,7 @@ export default function FilterDialog({ open, filters, count, onChange, onClose }
   useEffect(() => {
     const dialog = ref.current;
     if (open && !dialog.open) {
+      keepPageWidth();
       dialog.showModal();
       dialog.focus({ preventScroll: true }); // 닫기 버튼이 눌린 것처럼 보이지 않게 팝업 자체에 포커스
       dialog.scrollTop = 0;
