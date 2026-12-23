@@ -46,9 +46,9 @@ export default function HomePage() {
   const hasPicks = picks.length > 0;
 
   // 12/23 민규: "조건 다시 고르기"를 누르면 추천 목록으로 가서 그 화면의 조건 팝업을 바로 열어요.
-  // 조건을 아직 안 골랐으면 첫 질문부터 다시 시작해요.
+  // 조건을 아직 안 골랐으면 첫 화면(로고 오프닝)부터 다시 시작해요.
   function goPickFilters() {
-    if (countFilters(filters) === 0) navigate("/", { state: { skipIntro: true } });
+    if (countFilters(filters) === 0) navigate("/");
     else navigate("/certs" + buildQuery(filters), { state: { openFilter: true } });
   }
 

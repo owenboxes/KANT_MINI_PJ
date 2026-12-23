@@ -40,9 +40,9 @@ export default function CertsPage() {
   const [addOpen, setAddOpen] = useState(false);
   const addRef = useRef(null);
 
-  // 12/23 민규: 조건이 하나도 없으면 팝업 대신 첫 질문부터 다시 시작해요. (로고 오프닝은 건너뜀)
+  // 12/23 민규: 조건이 하나도 없으면 팝업 대신 첫 화면(로고 오프닝)부터 다시 시작해요.
   function restartSetup() {
-    navigate("/", { state: { skipIntro: true } });
+    navigate("/");
   }
   function showAll() {
     navigate("/certs" + buildQuery({ identity: "", field: [...FIELDS], edu: "" }), { replace: true });
