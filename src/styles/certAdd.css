@@ -1,0 +1,121 @@
+/* 추천 목록: "+ 자격증 직접 추가" 카드, 빼기 버튼, 전체 자격증 팝업 (12/23 시안) */
+
+/* + 카드 */
+.add-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem;
+  min-height: 11.625rem; padding: 1rem 1.25rem; border: 2px dashed #9c8aee; border-radius: var(--radius);
+  background: rgba(255, 255, 255, .38); color: var(--ink); font: inherit; cursor: pointer;
+  transition: background-color .18s, border-color .18s;
+}
+.add-card:hover, .add-card:focus-visible { background: var(--primary-soft); border-color: var(--primary-strong); }
+.add-card .plus { flex: none; margin-bottom: 0.25rem; overflow: visible; transition: transform .22s ease-out; }
+.add-card:hover .plus { transform: translateY(-5px) scale(1.05); }
+.add-card:active .plus { transform: translateY(2px) scale(.95); }
+.add-title { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.03em; }
+.add-left { font-size: 0.875rem; color: #5f5c6e; }
+
+/* 카드 + 빼기 버튼 */
+.certs-main { overflow-x: clip; }   /* 물방울 효과 때문에 화면이 옆으로 밀리지 않게 */
+.card-wrap { position: relative; display: grid; }
+.tag.tag-mine { background: var(--primary-soft); color: #4b3aa6; }
+.minus {
+  position: absolute; top: -32px; right: -32px; z-index: 2; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+}
+.minus::before { content: ""; position: absolute; inset: 0 0 -14px -14px; }   /* 카드에서 버튼까지 마우스가 끊기지 않게 */
+.minus .goo {
+  position: absolute; left: -20px; top: -20px; width: 84px; height: 84px; pointer-events: none;
+  filter: url(#dropGoo) drop-shadow(0 4px 6px rgba(178, 72, 82, .28));
+}
+.minus .goo span { position: absolute; border-radius: 50%; background: #f8afaf; transform: scale(0); transition: transform .2s ease-in; }
+.minus .bead { left: 14px; top: 50px; width: 20px; height: 20px; }
+.minus .spray { left: 57px; top: 19px; width: 9px; height: 9px; }
+.minus .goo .drop {
+  left: 25px; top: 25px; width: 34px; height: 34px; transform: translate(-18px, 18px) scale(0);
+  background: radial-gradient(circle at 50% 18%, rgba(255, 255, 255, .75) 0, rgba(255, 255, 255, 0) 22%), radial-gradient(circle at 50% 45%, #f8afaf 40%, #ef9296 100%);
+}
+.minus .bar { position: absolute; left: 13px; top: 13px; pointer-events: none; opacity: 0; transition: opacity .1s; }
+.card-wrap:hover .goo .drop, .card-wrap:focus-within .goo .drop { transform: none; transition: none; animation: dropOut .62s ease-out; }
+.card-wrap:hover .goo .bead, .card-wrap:focus-within .goo .bead { transition: none; animation: beadOut .5s ease-out; }
+.card-wrap:hover .goo .spray, .card-wrap:focus-within .goo .spray { transition: none; animation: sprayOut .6s ease-out; }
+.card-wrap:hover .bar, .card-wrap:focus-within .bar { opacity: 1; transition: opacity .16s .3s; }
+.minus:active .goo { transform: scale(.9); }
+@keyframes dropOut{0%{transform:translate(-18px,18px) scale(.15)}35%{transform:translate(-9px,9px) rotate(-45deg) scale(.85,.5)}58%{transform:translate(3px,-3px) rotate(-45deg) scale(1.16,.88)}76%{transform:rotate(-45deg) scale(.93,1.07)}90%{transform:rotate(-45deg) scale(1.03,.98)}100%{transform:rotate(-45deg) scale(1)}}
+@keyframes beadOut{0%{transform:scale(0)}28%{transform:scale(1)}55%{transform:scale(.65)}100%{transform:scale(0)}}
+@keyframes sprayOut{0%,45%{transform:translate(-14px,14px) scale(0)}65%{transform:scale(1)}100%{transform:translate(5px,-5px) scale(0)}}
+@media (hover: none) { .minus .goo .drop { transform: none; } .minus .bar { opacity: 1; } }
+@media (max-width: 82rem) { .minus { top: -20px; right: -12px; } }   /* 화면 끝에서 잘리지 않게 안쪽으로 */
+
+/* 전체 자격증 팝업 */
+.add-dialog {
+  width: min(41.25rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100% - 2rem); padding: 0; overflow: hidden;
+  border: 0; border-radius: 1.625rem; background: #fcfbff; color: var(--ink); box-shadow: var(--shadow-3);
+}
+.add-dialog[open] { display: flex; flex-direction: column; animation: addPop .24s ease-out; }
+.add-dialog:focus { outline: none; }
+.add-dialog::backdrop { background: rgba(31, 29, 43, .42); }
+.add-dialog.is-detail { width: min(60rem, calc(100% - 1.5rem)); height: 43.5rem; background: #f8f6fd; }
+@keyframes addPop { from { transform: translateY(16px) scale(.98); } to { transform: none; } }
+
+.add-list-view { min-height: 0; display: flex; flex-direction: column; padding: 1.625rem 1.75rem 1.5rem; }
+.add-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.625rem; }
+.add-head h2 { margin: 0; font-size: 1.375rem; line-height: 1.4; font-weight: 700; }
+.add-head p { margin: 0.125rem 0 0; font-size: 0.875rem; color: #5f5c6e; }
+.add-close {
+  flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(31, 29, 43, .05); color: var(--ink); font-size: 1rem; cursor: pointer;
+}
+.add-close:hover, .add-back:hover { background: rgba(31, 29, 43, .1); }
+.add-list { flex: 1; min-height: 0; margin: 0; padding: 0 0.25rem; overflow-y: auto; list-style: none; }
+.add-list li { display: flex; align-items: center; gap: 0.875rem; min-height: 4.25rem; border-bottom: 1px solid var(--line); }
+.add-list img { flex: none; width: 2.875rem; height: 2.875rem; object-fit: contain; }
+.add-info { flex: 1; min-width: 0; }
+.add-info strong { display: block; font-size: 1rem; line-height: 1.5; font-weight: 700; letter-spacing: -0.03em; word-break: keep-all; }
+.add-info span { font-size: 0.8125rem; color: #5f5c6e; }
+.add-info i { font-style: normal; }
+.add-actions { flex: none; display: flex; align-items: center; gap: 0.5rem; }
+.pick {
+  min-height: 2.75rem; padding: 0 1rem; border: 1px solid rgba(31, 29, 43, .14); border-radius: 999px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+  transition: background-color .15s;
+}
+.pick:hover { background: #f1eefb; }
+.pick.is-go, .pick.is-on { min-width: 6rem; }
+.pick.is-go { border-color: transparent; background: var(--primary-strong); color: #fff; }
+.pick.is-go:hover { background: #4b3aa6; }
+.pick.is-on { border-color: rgba(92, 68, 201, .35); background: var(--primary-soft); color: #4b3aa6; }
+.pick.is-on:hover { background: #e3dbff; }
+.pick-short { display: none; }
+.add-done { flex: none; width: 100%; min-height: 3.125rem; margin-top: 1.125rem; font-size: 1rem; }
+
+/* 팝업 안 상세보기 */
+.add-detail-bar { flex: none; display: flex; align-items: center; gap: 0.5rem; padding: 1.125rem 1.5rem; border-bottom: 1px solid var(--line); background: #fcfbff; }
+.add-back {
+  min-height: 2.75rem; margin-right: auto; padding: 0 1rem; border: 0; border-radius: 999px;
+  background: rgba(31, 29, 43, .05); color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer;
+}
+.add-detail-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 1.25rem 1.5rem 1.5rem; }
+.add-detail-scroll:focus-visible { outline-offset: -3px; }
+.add-dialog .detail-card, .add-dialog .detail-hero-card { background: #fff; }
+
+@media (max-width: 37.5rem) {
+  .add-dialog, .add-dialog.is-detail { width: 100%; margin: auto 0 0; border-radius: 1.625rem 1.625rem 0 0; }
+  .add-dialog.is-detail { height: calc(100% - 2.75rem); max-height: none; }
+  .add-list-view { padding: 1.25rem 1rem; }
+  .add-list li { gap: 0.625rem; }
+  .add-list img { width: 2.5rem; height: 2.5rem; }
+  .add-list .add-actions { gap: 0.375rem; }
+  .add-list .pick { min-width: 0; padding: 0 0.75rem; }
+  .add-list .pick-long { display: none; }
+  .add-list .pick-short { display: inline; }
+  .add-detail-bar { padding: 0.875rem 1rem; }
+  .add-detail-scroll { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .add-dialog[open] { animation: none; }
+  .add-card .plus, .minus .goo span, .minus .bar { transition: none !important; animation: none !important; }
+  .add-card:hover .plus, .add-card:active .plus { transform: none; }
+}
+
+/* 분야 칩 + "직접 추가" 칩 묶음 */
+.tag-group { display: inline-flex; flex-wrap: wrap; gap: 0.375rem; }
