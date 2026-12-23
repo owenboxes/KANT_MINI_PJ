@@ -30,20 +30,24 @@
 .minus .goo span { position: absolute; border-radius: 50%; background: #f8afaf; transform: scale(0); transition: transform .2s ease-in; }
 .minus .bead { left: 14px; top: 50px; width: 20px; height: 20px; }
 .minus .spray { left: 57px; top: 19px; width: 9px; height: 9px; }
+/* 빛 위치. 기본은 10시 방향이고, 마우스를 올리면 RemoveButton.jsx가 마우스 쪽으로 바꿔요.
+   물방울은 늘 45도 기울어 있어요 (기울기가 풀리면 빛이 12시로 튐) */
+@property --light-x { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+@property --light-y { syntax: "<percentage>"; inherits: false; initial-value: 18%; }
 .minus .goo .drop {
-  left: 25px; top: 25px; width: 34px; height: 34px; transform: translate(-18px, 18px) scale(0);
-  background: radial-gradient(circle at 50% 18%, rgba(255, 255, 255, .75) 0, rgba(255, 255, 255, 0) 22%), radial-gradient(circle at 50% 45%, #f8afaf 40%, #ef9296 100%);
+  left: 25px; top: 25px; width: 34px; height: 34px; transform: translate(-18px, 18px) rotate(-45deg) scale(0);
+  background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 18%), rgba(255, 255, 255, .75) 0, rgba(255, 255, 255, 0) 22%), radial-gradient(circle at 50% 45%, #f8afaf 40%, #ef9296 100%);
 }
 .minus .bar { position: absolute; left: 13px; top: 13px; pointer-events: none; opacity: 0; transition: opacity .1s; }
-.card-wrap:hover .goo .drop, .card-wrap:has(:focus-visible) .goo .drop { transform: none; transition: none; animation: dropOut .62s ease-out; }
+.card-wrap:hover .goo .drop, .card-wrap:has(:focus-visible) .goo .drop { transform: translate(0, 0) rotate(-45deg) scale(1); transition: --light-x .2s ease-out, --light-y .2s ease-out; animation: dropOut .62s ease-out; }
 .card-wrap:hover .goo .bead, .card-wrap:has(:focus-visible) .goo .bead { transition: none; animation: beadOut .5s ease-out; }
 .card-wrap:hover .goo .spray, .card-wrap:has(:focus-visible) .goo .spray { transition: none; animation: sprayOut .6s ease-out; }
 .card-wrap:hover .bar, .card-wrap:has(:focus-visible) .bar { opacity: 1; transition: opacity .16s .3s; }
 .minus:active .goo { transform: scale(.9); }
-@keyframes dropOut{0%{transform:translate(-18px,18px) scale(.15)}35%{transform:translate(-9px,9px) rotate(-45deg) scale(.85,.5)}58%{transform:translate(3px,-3px) rotate(-45deg) scale(1.16,.88)}76%{transform:rotate(-45deg) scale(.93,1.07)}90%{transform:rotate(-45deg) scale(1.03,.98)}100%{transform:rotate(-45deg) scale(1)}}
+@keyframes dropOut{0%{transform:translate(-18px,18px) rotate(-45deg) scale(.15)}35%{transform:translate(-9px,9px) rotate(-45deg) scale(.85,.5)}58%{transform:translate(3px,-3px) rotate(-45deg) scale(1.16,.88)}76%{transform:rotate(-45deg) scale(.93,1.07)}90%{transform:rotate(-45deg) scale(1.03,.98)}100%{transform:rotate(-45deg) scale(1)}}
 @keyframes beadOut{0%{transform:scale(0)}28%{transform:scale(1)}55%{transform:scale(.65)}100%{transform:scale(0)}}
 @keyframes sprayOut{0%,45%{transform:translate(-14px,14px) scale(0)}65%{transform:scale(1)}100%{transform:translate(5px,-5px) scale(0)}}
-@media (hover: none) { .minus .goo .drop { transform: none; } .minus .bar { opacity: 1; } }
+@media (hover: none) { .minus .goo .drop { transform: rotate(-45deg); } .minus .bar { opacity: 1; } }
 @media (max-width: 82rem) { .minus { top: -20px; right: -12px; } }   /* 화면 끝에서 잘리지 않게 안쪽으로 */
 
 /* 전체 자격증 팝업 */
