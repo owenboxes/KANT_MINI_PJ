@@ -197,6 +197,13 @@
   position: absolute; right: var(--space-4); color: var(--ink-sub); text-decoration: underline; font-weight: 500;
 }
 
+/* 캐릭터 동작 중에만 보이는 작은 "애니메이션 스킵" */
+.skip-motion {
+  min-height: 2.75rem; padding: 0 1rem; border: 0; background: none; color: var(--ink);
+  font: inherit; font-size: 0.875rem; font-weight: 500; text-decoration: underline; text-underline-offset: 0.25rem; cursor: pointer;
+}
+.skip-motion:hover { color: var(--primary-strong); }
+
 @media (max-width: 36rem) {
   .stage-sky { gap: 1.25rem; padding: 1.5rem var(--space-3) 1.25rem; }
   .stage-bubble { padding: 1rem 1.25rem; width: 100%; }
