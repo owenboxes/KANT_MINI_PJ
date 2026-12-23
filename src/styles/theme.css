@@ -269,13 +269,13 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .scene:has(.home-main) .site-header { position: relative; z-index: 2; }
 .home-main .home-top {
   margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
-  margin-top: -5rem; padding: 5rem max(1.5rem, calc(50vw - 40rem)) 0;
+  margin-top: -5.125rem; padding: 5.125rem max(1.5rem, calc(50vw - 40rem)) 0;
   background: #f6dccb url("../assets/dawn.webp") center 80% / cover no-repeat;
 }
 .home-main .home-top .home-hero-ground { height: 6.5rem; }
 .home-main .home-top .home-hero-sky { padding-top: 1.5rem; }
 @media (max-width: 34rem) {
-  .home-main .home-top { margin-top: -6.5rem; padding-top: 6.5rem; padding-left: 1rem; padding-right: 1rem; }
+  .home-main .home-top { margin-top: -7.375rem; padding-top: 7.375rem; padding-left: 1rem; padding-right: 1rem; }
 }
 
 /* ───────── 홈 맨 위 자라봄: 영성 님 home 시안 캐릭터 (12/22 17:55) ─────────
@@ -359,7 +359,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .home-main .home-top[data-part="evening"] .zarabom-home canvas { filter: brightness(.97) sepia(.08); }
 @media (max-width: 760px) {
   .stage .stage-ground .zarabom { --ch: clamp(130px, 34vw, 170px); }
-  .home-main .home-top { min-height: 530px; }
+  .home-main .home-top { min-height: 544px; }
   .home-main .home-top .zarabom-home { --ch: 150px; left: calc(max(42%, calc(150px * 1.01 + .5rem)) - 45px); bottom: 58px; }
 }
 
@@ -629,7 +629,30 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .soft-scroll::-webkit-scrollbar-button { display: none; }
 .soft-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 2rem; }
 .soft-scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: var(--bar) content-box; }
-.add-list.soft-scroll::-webkit-scrollbar-track, .add-detail-scroll.soft-scroll::-webkit-scrollbar-track { margin-block: 0.5rem 1.25rem; }
+.add-list.soft-scroll::-webkit-scrollbar-track { margin-block: 0.5rem 1.25rem; }
+
+/* 상세보기: 막대를 안쪽 박스와 팝업 끝의 한가운데에 놓음.
+   --gap(박스~팝업 끝 간격)만큼 스크롤 자리를 넓히고, 막대(6px) 양옆을 투명하게 비움.
+   위아래는 첫 박스 시작(--bar-top)과 마지막 여백(--bar-bottom)까지만 움직임 */
+@supports selector(::-webkit-scrollbar) {
+  .detail-dialog.soft-scroll, .add-detail-scroll.soft-scroll { --edge: calc((var(--gap) - 6px) / 2); overflow-y: scroll; padding-right: 0; }
+  .detail-dialog.soft-scroll { --gap: 2.5rem; --bar-top: 4.25rem; --bar-bottom: 1.5rem; }
+  .add-detail-scroll.soft-scroll { --gap: 2.25rem; --bar-top: 1.25rem; --bar-bottom: 1.5rem; }
+  .detail-dialog.soft-scroll::-webkit-scrollbar, .add-detail-scroll.soft-scroll::-webkit-scrollbar { width: var(--gap); }
+  .detail-dialog.soft-scroll::-webkit-scrollbar-thumb, .add-detail-scroll.soft-scroll::-webkit-scrollbar-thumb { border-width: var(--edge); }
+  .detail-dialog.soft-scroll::-webkit-scrollbar-track, .add-detail-scroll.soft-scroll::-webkit-scrollbar-track {
+    margin-block: calc(var(--bar-top) - var(--edge)) calc(var(--bar-bottom) - var(--edge));
+  }
+  @media (max-width: 37.5rem) {
+    .detail-dialog.soft-scroll { --gap: 1.25rem; --bar-top: 3.75rem; --bar-bottom: 1rem; }
+    .add-detail-scroll.soft-scroll { --gap: 1.25rem; --bar-top: 1rem; --bar-bottom: 1rem; }
+  }
+}
+
+/* 팝업이 열려 있는 동안 뒤 화면은 스크롤되지 않게 잠금.
+   사라진 스크롤 바 폭(--page-bar, lib/softScroll.js의 keepPageWidth)만큼 비워서 뒤 화면이 옆으로 밀리지 않게 */
+html:has(dialog[open]) { overflow: hidden; }
+html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
 @supports not selector(::-webkit-scrollbar) {   /* 파이어폭스 */
   .soft-scroll { scrollbar-width: thin; scrollbar-color: var(--bar) transparent; }
 }
