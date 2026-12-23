@@ -59,8 +59,8 @@ export default function HomePage() {
       <main className="home-main home-one">
         <section className="home-top" aria-label="인사">
           <div className="home-hero-sky">
-            <h1>인사말 자리</h1>
-            <p>부제 문구 자리</p>
+            <h1>오늘도 차근차근 시작해볼까요?</h1>
+            <p>내게 맞는 IT 자격증부터, 합격 추천 방향을 안내해드렸어요</p>
             {!hasPicks && <Link className="btn" to="/" state={{ skipIntro: true }}>시작하기</Link>}
           </div>
           <div className="home-hero-ground" aria-hidden="true">
