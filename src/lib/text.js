@@ -19,3 +19,20 @@ export function supportText(value) {
   if (value === false) return "해당 없음";
   return show(value);
 }
+
+// "연 4회 (2026년 기준)" → { main: "연 4회", note: "2026년 기준" }. 끝에 괄호 설명이 없으면 note는 빈 글자
+export function splitNote(value) {
+  const text = show(value);
+  const m = /^(.+?)\s*\((.+)\)$/.exec(text);
+  return m ? { main: m[1], note: m[2] } : { main: text, note: "" };
+}
+
+// 합격률: 숫자면 %를 붙이고, 시험이 없는 단계(null)는 빼고 보여 줍니다.
+export function passRateText(passRate) {
+  const { written, practical, year } = passRate || {};
+  const parts = [["필기", written], ["실기", practical]]
+    .filter(([, v]) => !isPending(v))
+    .map(([label, v]) => `${label} ${v}${typeof v === "number" ? "%" : ""}`);
+  if (parts.length === 0) return "확인 중";
+  return `${parts.join(" · ")} (${isPending(year) ? "기준 연도 확인 중" : `${year}년 기준`})`;
+}

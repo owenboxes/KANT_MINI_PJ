@@ -1,5 +1,6 @@
-import { show, isExternalUrl, supportText } from "../lib/text.js";
+import { show, isExternalUrl, supportText, splitNote, passRateText } from "../lib/text.js";
 import CertBadges from "./CertBadges.jsx";
+import StudyBand from "./StudyBand.jsx";
 import { certImage } from "../lib/certImages.js";
 
 function List({ items }) {
@@ -12,25 +13,34 @@ function ExtLink({ url }) {
   return isExternalUrl(url) ? <a href={url} target="_blank" rel="noopener noreferrer">바로가기</a> : "확인 중";
 }
 
-// v2 · detail (와이어프레임 p.3 기준):
-// - 상단 요약 카드(좌측 이미지 자리 / 우측 제목+분야+상태, 발급기관·난이도, 설명)
-// - 중단 2열 카드(좌: 응시 자격·공부 순서·시험 방식 / 우: 시험 일정 3행·접수·응시료·연습 링크)
-// - 하단 3열 카드(추천 직무·다음 단계·지원 제도) + 고지 문구 + 3분할 출처 푸터
+// 큰 알약 링크 버튼. 주소가 없으면 누를 수 없는 "확인 중" 표시로 둡니다.
+function GoLink({ url, children }) {
+  if (!isExternalUrl(url)) return <span className="go-link is-pending">{children} · 확인 중</span>;
+  return <a className="go-link" href={url} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span></a>;
+}
+
+// 가장 궁금한 정보 카드: 값은 크게, 괄호 안 설명은 작게
+function KeyCard({ Sub, title, value }) {
+  const { main, note } = splitNote(value);
+  return (
+    <section className="detail-key">
+      <Sub>{title}</Sub>
+      <p><strong>{main}</strong>{note && <span>{note}</span>}</p>
+    </section>
+  );
+}
+
+// 상세 (12/23 영성 확정 배치):
+// 요약 → 응시 자격·시험 일정·응시료 → 접수처·연습 문제 → 시험 방식 → 공부 순서(화살표 띠)
+// → 추천 직무·다음 단계·지원 제도 → 고지·출처
 export default function DetailBody({ cert, status, inModal = false }) {
   const Title = inModal ? "h2" : "h1";
   const Sub = inModal ? "h3" : "h2";
   const level = cert.difficulty ? cert.difficulty : "산정 중";
 
-  const pass = cert.passRate || {};
-  const yearNote = pass.year ? ` (${pass.year}년 기준)` : " (기준 연도 확인 중)";
-  const passText = pass.written === null && pass.practical === null
-    ? "확인 중"
-    : `필기 ${show(pass.written)} · 실기 ${show(pass.practical)}${yearNote}`;
   const support = cert.support || {};
   const links = cert.links || {};
   const source = cert.source || {};
-  const studyItems = Array.isArray(cert.studyOrder) ? cert.studyOrder : [cert.studyOrder];
-  const hasScheduleNote = cert.schedule && cert.schedule !== "확인 중";
 
   return (
     <div className="detail-body">
@@ -51,66 +61,27 @@ export default function DetailBody({ cert, status, inModal = false }) {
         </div>
       </header>
 
-      <div className="detail-grid-2">
-        <div className="detail-col">
-          <section className="detail-card">
-            <Sub>응시 자격</Sub>
-            <p>{show(cert.eligibility)}</p>
-          </section>
-
-          <section className="detail-card">
-            <Sub>공부 순서</Sub>
-            <ol className="study-steps">
-              {studyItems.map((item, i) => (
-                <li key={i}>
-                  <span className="step-num" aria-hidden="true">{i + 1}</span>
-                  <span>{show(item)}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className="detail-card">
-            <Sub>시험 방식</Sub>
-            <p>{show(cert.examFormat)}</p>
-            <p className="detail-sub-meta">합격률: {passText}</p>
-          </section>
-        </div>
-
-        <div className="detail-col">
-          <section className="detail-card">
-            <Sub>시험 일정</Sub>
-            {hasScheduleNote && <p className="schedule-note">{cert.schedule}</p>}
-            <ul className="schedule-list">
-              <li>
-                <span className="date-chip">확인 중</span>
-                <span className="schedule-name">접수</span>
-                <span className="dday-chip">D-확인 중</span>
-              </li>
-              <li>
-                <span className="date-chip">확인 중</span>
-                <span className="schedule-name">시험</span>
-                <span className="dday-chip">D-확인 중</span>
-              </li>
-              <li>
-                <span className="date-chip">확인 중</span>
-                <span className="schedule-name">결과 발표</span>
-                <span className="dday-chip">D-확인 중</span>
-              </li>
-            </ul>
-          </section>
-
-          <section className="detail-card">
-            <Sub>접수 · 응시료</Sub>
-            <p>접수처 <ExtLink url={links.apply} /> · 응시료 {show(cert.fee)}</p>
-          </section>
-
-          <section className="detail-card">
-            <Sub>연습 링크</Sub>
-            <p>기출·연습 문제 링크: <ExtLink url={links.practice} /></p>
-          </section>
-        </div>
+      <div className="detail-keys">
+        <KeyCard Sub={Sub} title="응시 자격" value={cert.eligibility} />
+        <KeyCard Sub={Sub} title="시험 일정" value={cert.schedule} />
+        <KeyCard Sub={Sub} title="응시료" value={cert.fee} />
       </div>
+
+      <div className="detail-links">
+        <GoLink url={links.apply}>원서 접수처</GoLink>
+        <GoLink url={links.practice}>기출·연습 문제</GoLink>
+      </div>
+
+      <section className="detail-card">
+        <Sub>시험 방식</Sub>
+        <p>{show(cert.examFormat)}</p>
+        <p className="detail-sub-meta">합격률: {passRateText(cert.passRate)}</p>
+      </section>
+
+      <section className="detail-card">
+        <Sub>공부 순서</Sub>
+        <StudyBand items={cert.studyOrder} />
+      </section>
 
       <div className="detail-grid-3">
         <section className="detail-card">
