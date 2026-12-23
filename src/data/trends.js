@@ -10,14 +10,14 @@ export const TREND_SOURCES = {
 
 // 패널: 요즘 흐름
 export const TREND_FACTS = [
-  { title: "ADsP", stat: "72,502명", note: "2024년 응시자, 1년 새 26.7% 늘었어요 (2014년엔 1,404명)", source: "kdata2024" },
-  { title: "SQLD", stat: "88,440명", note: "2025년 응시자, 2021년 29,144명에서 약 3배", source: "sedaily2025" },
-  { title: "정보처리기사", stat: "187,548명", note: "2024년 접수자, 1년 새 13.6% 늘었어요", source: "hrdk2024" }
+  { title: "ADsP", stat: "72,502", unit: "명", when: "2024년 응시자", growth: "1년 새 +26.7%", source: "kdata2024" },
+  { title: "SQLD", stat: "88,440", unit: "명", when: "2025년 응시자", growth: "4년 새 약 3배", source: "sedaily2025" },
+  { title: "정보처리기사", stat: "187,548", unit: "명", when: "2024년 접수자", growth: "1년 새 +13.6%", source: "hrdk2024" }
 ];
 
 // 왜 많이 딸까: 위 한국경제 보도에서 말한 이유를 짧게 옮김
 export const TREND_REASONS = [
-  "기획·마케팅·인사·재무처럼 개발이 아닌 직무에서도 데이터 분석을 써요",
-  "기업이 채용할 때 데이터를 다루는 역량을 중요하게 본다고 해요",
-  "입문용 자격이라 비전공자가 첫 자격증으로 많이 골라요"
+  { head: "쓰는 곳이 넓어요", text: "기획·마케팅·인사처럼 개발이 아닌 직무에서도 데이터 분석을 써요" },
+  { head: "채용에서 봐요", text: "기업이 데이터를 다루는 역량을 중요하게 본다고 해요" },
+  { head: "시작하기 쉬워요", text: "입문용 자격이라 비전공자가 첫 자격증으로 많이 골라요" }
 ];

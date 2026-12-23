@@ -542,25 +542,48 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .home-one .journey-head .condition-reset:hover { background: #fff; }
 .home-one .journey-head { flex-wrap: wrap; row-gap: .5rem; }
 
-/* ───────── 12/23 추천 목록 아래 "요즘 IT 자격증 흐름" 패널 (B안 확정) ───────── */
-.trend-src { color: var(--ink-sub); font-size: .6875rem; }
+/* ───────── 12/23 추천 목록 아래 "요즘 많이 찾는 IT 자격증" 패널 (B안 확정, 민규 코멘트로 다듬음) ───────── */
 .trend-panel {
-  margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-lg);
-  background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2);
+  margin-top: 2.5rem; padding: 2rem; border-radius: var(--radius-lg);
+  background: var(--glass); border: 1px solid var(--glass-edge);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
-.trend-head { display: flex; align-items: baseline; gap: .75rem; margin-bottom: 1rem; }
-.trend-head h2 { margin: 0; font-size: 1.25rem; }
-.trend-sub { font-size: .8125rem; color: var(--ink-sub); }
-.trend-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.trend-stats li { display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1.125rem; border-radius: var(--radius); background: rgba(255, 255, 255, .6); }
+.trend-head { margin-bottom: 1.5rem; }
+.trend-eyebrow {
+  display: inline-block; margin-bottom: .5rem; padding: .125rem .625rem; border-radius: 999px;
+  background: #f1ecff; color: var(--primary-strong); font-size: .75rem; font-weight: 650;
+}
+.trend-head h2 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.trend-sub { margin: .25rem 0 0; font-size: .9375rem; color: var(--ink-sub); }
+
+.trend-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.trend-stats li { display: flex; flex-direction: column; gap: .25rem; padding: 0 1.5rem; }
+.trend-stats li:first-child { padding-left: 0; }
+.trend-stats li + li { border-left: 1px solid var(--line); }
 .trend-name { font-size: .875rem; font-weight: 650; color: var(--ink-sub); }
-.trend-stat { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
-.trend-note { font-size: .875rem; }
-.trend-why { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.trend-why h3 { margin: 0 0 .5rem; font-size: 1rem; }
-.trend-why ul { margin: 0; padding-left: 1.125rem; display: grid; gap: .25rem; font-size: .9375rem; }
+.trend-stat { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.trend-stat strong { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-right: .125rem; }
+.trend-stat sup { margin-left: .125rem; font-size: .625rem; color: var(--ink-sub); font-weight: 500; }
+.trend-when { font-size: .8125rem; color: var(--ink-sub); }
+.trend-growth {
+  align-self: flex-start; margin-top: .375rem; padding: .125rem .5rem; border-radius: 999px;
+  background: #e8f6ee; color: #0b6b49; font-size: .75rem; font-weight: 650;
+}
+
+.trend-why { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.trend-why h3 { margin: 0 0 1rem; font-size: 1rem; font-weight: 650; }
+.trend-why ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.trend-why li { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; color: var(--ink-sub); line-height: 1.55; }
+.trend-why li b { color: var(--ink); font-size: .9375rem; font-weight: 650; }
+.trend-why li b::before { content: ""; display: inline-block; width: .375rem; height: .375rem; margin: 0 .5rem .1875rem 0; border-radius: 50%; background: var(--primary); }
+
+.trend-sources { margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: src; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .6875rem; color: var(--ink-sub); }
+.trend-sources li { counter-increment: src; }
+.trend-sources li::before { content: counter(src) ". "; }
 
 @media (max-width: 48rem) {
-  .trend-stats { grid-template-columns: 1fr; }
+  .trend-panel { padding: 1.5rem 1.25rem; }
+  .trend-stats, .trend-why ul { grid-template-columns: 1fr; gap: 1rem; }
+  .trend-stats li, .trend-stats li:first-child { padding: 0; }
+  .trend-stats li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
 }
