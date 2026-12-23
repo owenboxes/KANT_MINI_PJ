@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CLIPS, SPEED } from "../lib/zarabomMotion.js";
+import { CLIPS, SPEED, TRIM } from "../lib/zarabomMotion.js";
 
 // 자라봄 캐릭터: 투명 이미지 장면을 canvas에 1초 24장씩 그려 움직여요 (영성 님 player.js 방식)
 // - play: 한 번씩 차례로 재생할 동작들, loop: 그 뒤 계속 반복할 동작
@@ -77,7 +77,8 @@ export default function Zarabom({ play = [], loop = null, className = "", onDone
     const live = () => aliveRef.current;
 
     const run = (name, stopOnNewer) => new Promise((done) => {
-      load(name).then((list) => {
+      load(name).then((all) => {
+        const list = all && TRIM[name] ? all.slice(TRIM[name][0], TRIM[name][1]) : all; // 일부 장면만 쓰는 동작
         if (!live() || !list || (stopOnNewer && gen !== genRef.current)) return done(false);
         setShowing(true);
         if (reduced()) { draw(list[list.length - 1]); return done(true); }
