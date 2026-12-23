@@ -11,14 +11,13 @@ export default function DetailDialog({ cert, status, onClose }) {
   const ref = useRef(null);
   const scrollRef = useRef(null); // 닫기 줄은 그대로 있고 이 상자만 스크롤됩니다.
   useSwipeClose(ref);
-  const startSheet = useSheetPage(ref); // 휴대폰: 페이지처럼 스크롤
+  const openSheet = useSheetPage(ref); // 휴대폰: 페이지 내용으로 열기
 
   useEffect(() => {
     const dialog = ref.current;
     if (cert && !dialog.open) {
       keepPageWidth();
-      dialog.showModal();
-      startSheet();
+      if (!openSheet()) dialog.showModal();
       scrollRef.current.focus({ preventScroll: true }); // 열자마자 방향키로 스크롤되게 내용 상자에 포커스 (Shift+Tab 한 번이면 닫기 버튼)
       scrollRef.current.scrollTop = 0;
     }

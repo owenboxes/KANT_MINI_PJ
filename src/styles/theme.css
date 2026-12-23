@@ -729,12 +729,17 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
    맨 위로 올리면 둥근 위쪽 끝이 다시 보임 */
 @media (max-width: 37.5rem) {
   html.is-sheet:has(dialog[open]) { overflow: visible; overscroll-behavior-y: none; }
-  html.is-sheet #root { position: fixed; top: var(--sheet-y, 0); left: 0; right: 0; }   /* 뒤 화면은 보던 자리에 멈춤 */
-  html.is-sheet body::before, html.is-sheet body::after { display: none; }
+  /* 화면에 고정(fixed)하는 것을 하나도 쓰지 않음: 사파리가 고정된 것을 시계·주소창 앞에서 자르기 때문 */
+  html.is-sheet body { position: relative; padding-top: 2.75rem; cursor: pointer; }   /* 위쪽 어두운 곳을 누르면 닫힘 (아이폰은 cursor가 있어야 눌림) */
+  html.is-sheet #root { position: absolute; inset: 0 0 auto; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; }   /* 뒤 화면은 보던 자리에 멈춤 */
+  html.is-sheet body::after, html.is-sheet .undo-area { display: none; }
+  html.is-sheet body::before {   /* 뒤 화면을 어둡게 */
+    content: ""; display: block; position: absolute; inset: 0; z-index: 1; height: auto; background: rgba(40, 32, 70, .28); animation: sheetDim .24s ease-out;
+  }
 
   html.is-sheet dialog.detail-dialog[open], html.is-sheet dialog.add-dialog[open] {
     --sheet: #fafafa;
-    position: absolute; inset: 2.75rem 0 auto; display: block; width: 100%; max-width: 100%; margin: 0; overflow: visible;
+    position: relative; inset: auto; z-index: 2; display: block; width: 100%; cursor: auto; max-width: 100%; margin: 0; overflow: visible;
     height: auto; max-height: none; min-height: 100vh; min-height: 100lvh;   /* 짧은 내용도 끝까지 내리면 화면을 다 채우게 */
     border: 0; border-radius: 2rem 2rem 0 0; background: var(--sheet); -webkit-backdrop-filter: none; backdrop-filter: none;
   }
