@@ -84,6 +84,12 @@ export default function IndexPage() {
     fxDoneRef.current = true;
     next();
   }
+  // 애니메이션 스킵: 자라봄 동작을 마지막 장면으로 넘기고 바로 다음 단계로 (고른 조건은 그대로)
+  const [motionSkip, setMotionSkip] = useState(0);
+  function skipMotion() {
+    setMotionSkip((n) => n + 1);
+    onMotionEnd();
+  }
   useEffect(() => {
     if (s.type !== "fx") return undefined;
     fxDoneRef.current = false;
@@ -135,7 +141,7 @@ export default function IndexPage() {
           </div>
 
           <div className="stage-ground">
-            <Zarabom play={intro === "logo" ? [] : (INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} />
+            <Zarabom play={intro === "logo" ? [] : (INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} skip={motionSkip} />
             <div className="exclaim" aria-hidden="true">!</div>
             <div className="seed-area" aria-hidden="true">
               <div className="sprout" />
@@ -145,7 +151,7 @@ export default function IndexPage() {
           </div>
         </section>
 
-        <StepFooter steps={QUESTION_STEPS} current={dotIndex} onPrev={prev} />
+        <StepFooter steps={QUESTION_STEPS} current={dotIndex} onPrev={prev} onSkipMotion={s.type === "fx" && !reduceMotion ? skipMotion : null} />
       </main>
     </div>
   );
