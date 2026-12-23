@@ -24,3 +24,6 @@
   display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-2);
   padding: var(--space-4); border-radius: var(--radius); background: var(--bg); font-size: 14px; color: var(--ink-sub);
 }
+
+/* 긴 이름·글자가 좁은 화면에서 넘치지 않게 */
+.detail-body { overflow-wrap: anywhere; min-width: 0; }
