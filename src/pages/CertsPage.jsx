@@ -48,7 +48,7 @@ export default function CertsPage() {
 
   // 홈 아래쪽에서 눌러 들어와도 펼친 칸이 보이게, 처음 한 번만 맨 위로 올립니다.
   useLayoutEffect(() => {
-    if (state?.openFilter) window.scrollTo(0, 0);
+    if (state?.openFilter || state?.fromHome) window.scrollTo(0, 0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function showAll() {

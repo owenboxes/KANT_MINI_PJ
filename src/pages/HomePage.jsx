@@ -79,7 +79,7 @@ export default function HomePage() {
             <h2>내 자격증 여정</h2>
             <span className="journey-note">{hasPicks ? "추천 자격증에 담은 순서대로 이어져요 (진행 정도는 예시)" : "추천 자격증에 담으면 여기에 이어져요"}</span>
             <button type="button" className="condition-reset" onClick={goPickFilters}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
-            {hasPicks && <Link className="journey-more" to="/certs">추천 {picks.length}개 보기</Link>}
+            {hasPicks && <Link className="journey-more" to="/certs" state={{ fromHome: true }}>추천 {picks.length}개 보기</Link>}
           </div>
           <div className="journey-card">
             <ol className="journey-steps" style={{ "--cols": Math.min(4, steps.length), "--cols-sm": Math.min(2, steps.length) }}>

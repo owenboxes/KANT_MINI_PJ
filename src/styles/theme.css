@@ -125,6 +125,10 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .card { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
 .card:hover { transform: translateY(-3px); background: var(--glass-strong); box-shadow: 0 4px 10px rgba(45, 35, 80, .06), 0 22px 48px rgba(45, 35, 80, .12); border-color: #fff; }
 .card-review { border-top: 1px solid var(--line); }
+/* 후기: 윗줄은 "예시 후기" 표시와 작성자, 아랫줄은 후기 글 두 줄까지만 (넘치면 …) */
+.card-reviewer { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-bottom: .375rem; font-size: .8125rem; font-weight: 600; color: var(--ink); }
+.card-sample { padding: .0625rem .5rem; border-radius: 999px; background: rgba(31, 29, 43, .05); color: var(--ink-sub); font-size: .75rem; white-space: nowrap; }
+.card-review-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .detail-image { border: 1px solid var(--glass-edge); border-radius: var(--radius); }
 
 /* ── 목록 줄 (둘러보기) ── */
@@ -601,12 +605,12 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .home-one .record-day.is-future { box-shadow: inset 0 0 0 1px rgba(31, 29, 43, .07); }
 
 /* 12/23 홈 "자격증 둘러보기" 판을 빼서(민규), 추천 목록으로 가는 길은 여정 판 제목 줄 오른쪽 "추천 N개 보기" */
+/* "추천 N개 보기": 옆의 "조건 다시 고르기"와 같은 모양 (보라 테두리 없음, 호버 색은 맨 아래 공통 규칙) */
 .home-one .journey-head .journey-more {
-  min-height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px;
-  background: #f1ecff; border: 1px solid rgba(124, 98, 232, .55); color: var(--primary-strong);
-  font-size: .8125rem; font-weight: 650; text-decoration: none; white-space: nowrap;
+  min-height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
+  font-weight: 650; box-shadow: var(--shadow-1); white-space: nowrap;
 }
-.home-one .journey-head .journey-more:hover { background: #e8e0ff; }
 
 /* ───────── 12/23 대표 이름 ddajago (태호 로고) ─────────
    - 헤더 왼쪽 위: 대표 캐릭터 + ddajago 글자 로고 (글자 로고는 2544×1077 비율이라 높이만 정하면 폭은 따라와요)
