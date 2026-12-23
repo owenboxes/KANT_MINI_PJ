@@ -88,7 +88,7 @@ export default function PotWalker() {
 
     const seen = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); start(); }
-    }, { threshold: 1 });
+    }, { threshold: 0.5 }); // 1이면 소수점 크기 때문에 "다 보임"이 안 잡히는 브라우저가 있음
     seen.observe(mine);
     return () => { alive = false; cancelAnimationFrame(raf); seen.disconnect(); finish(); };
   }, []);
