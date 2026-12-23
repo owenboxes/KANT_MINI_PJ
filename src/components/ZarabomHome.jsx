@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { HOME_CLIPS, HOME_SPEED, HOME_SCENES, partOfDay } from "../lib/zarabomMotion.js";
+import { HOME_CLIPS, HOME_SPEED, HOME_SCENES, homeScene, partOfDay } from "../lib/zarabomMotion.js";
 
 // 홈 맨 위 자라봄 (영성 님 home 시안 방식): 투명 이미지를 canvas에 1초 24장씩, 오른쪽에 맞춰 그려요.
-// 장면: 시작 동작(intro) → 반복 동작(loop) → 시간대가 바뀌면 마무리 동작(outro) 뒤 다음 장면
+// 장면: 시작 동작(intro) → 할 일(acts)을 차례로 반복 → 낮밤이 바뀌면 하던 일을 정리(leave·outro)하고 다음 장면
 // 이미지 위치: public/zarabom/home/media/동작이름/000.webp … (이름·번호는 영성 님 media 그대로)
 // 받은 장면이 일부뿐이면 있는 장면만으로 움직이고, 반복 동작이 없으면 시작 동작의 있는 장면을 앞뒤로 반복해요.
 const store = {};
@@ -53,7 +53,8 @@ export default function ZarabomHome({ part: forced }) {
     if (band) band.dataset.part = part;
   }, [part]);
 
-  const prevRef = useRef({ scene: null, looping: false });
+  const prevRef = useRef({ scene: null, looping: false, leave: null }); // leave: 지금 하는 일을 끝낼 때의 동작 (예: 책상 정리)
+  const scene = homeScene(part); // 낮 → 저녁으로 바뀔 때는 하던 일을 끊지 않음
 
   useEffect(() => {
     const cv = cvRef.current;
@@ -76,41 +77,63 @@ export default function ZarabomHome({ part: forced }) {
       };
       raf = requestAnimationFrame(step);
     });
-    const s = HOME_SCENES[part];
+    const s = HOME_SCENES[scene];
     const prev = prevRef.current;
-    const outro = prev.looping && prev.scene && HOME_SCENES[prev.scene].outro;
-    prevRef.current = { scene: part, looping: false };
+    const outro = prev.looping && prev.scene ? HOME_SCENES[prev.scene].outro : null;
+    const leave = prev.looping ? prev.leave : null;
+    prevRef.current = { scene, looping: false, leave: null };
     setAsleep(false);
+
+    // 동작을 한 번씩 차례로 재생하고, 마지막으로 재생한 장면들을 돌려줌
+    const playAll = async (names) => {
+      let last = [];
+      for (const n of names || []) {
+        if (!alive) return last;
+        const { clip, from = 0, back = false } = typeof n === "string" ? { clip: n } : n;
+        const list = (await load(clip)).slice(from);
+        if (list.length) { await play(list, HOME_SPEED[clip], back); last = list; }
+      }
+      return last;
+    };
 
     (async () => {
       if (calm()) {
-        const list = (await load(s.loop)).length ? await load(s.loop) : await load(s.intro[0]);
+        const still = s.acts[0].loop;
+        const list = (await load(still)).length ? await load(still) : await load(s.intro[0]);
         if (alive && list.length) { setShowing(true); draw(list[list.length - 1]); }
-        setAsleep(part === "night");
+        setAsleep(scene === "night");
         return;
       }
-      if (outro) await play(await load(outro[0]), HOME_SPEED[outro[1] ? "wake" : outro[0]], !!outro[1]);
-      let lastList = [];
-      for (const n of s.intro) {
-        if (!alive) return;
-        const list = await load(n);
-        if (list.length) { await play(list, HOME_SPEED[n]); lastList = list; }
-      }
+      await playAll(leave);
+      if (alive && outro) await play(await load(outro[0]), HOME_SPEED[outro[1] ? "wake" : outro[0]], !!outro[1]);
+      const introList = await playAll(s.intro);
       if (!alive) return;
       prevRef.current.looping = true;
-      setAsleep(part === "night");
-      let loopList = await load(s.loop);
-      let pingPong = false;
-      if (!loopList.length) { loopList = lastList; pingPong = true; } // 반복 동작이 아직 없으면 있는 장면을 앞뒤로
-      if (!loopList.length) return;
-      while (alive) {
-        await play(loopList, HOME_SPEED[s.loop] || 1);
-        if (pingPong && alive) await play(loopList, HOME_SPEED[s.loop] || 1, true);
-        if (s.rest && alive) await wait(s.rest);
+      setAsleep(scene === "night");
+
+      let first = true;
+      for (let i = 0; alive; i = (i + 1) % s.acts.length) {
+        const act = s.acts[i];
+        const next = s.acts[(i + 1) % s.acts.length];
+        prevRef.current.leave = act.leave || null;
+        const enterList = first ? [] : await playAll(act.enter); // 첫 번째 일은 인사(intro)에서 바로 이어짐
+        first = false;
+        if (!alive) return;
+        [...(next.enter || []), next.loop].forEach((n) => load(n.clip || n)); // 다음 일로 넘어갈 때 끊기지 않게 미리 받아 둠
+        let loopList = await load(act.loop);
+        let pingPong = false;
+        if (!loopList.length) { loopList = enterList.length ? enterList : introList; pingPong = true; } // 반복 동작이 아직 없으면 있는 장면을 앞뒤로
+        if (!loopList.length) return;
+        for (let n = 0; alive && n < (act.times || Infinity); n += 1) {
+          await play(loopList, HOME_SPEED[act.loop] || 1);
+          if (pingPong && alive) await play(loopList, HOME_SPEED[act.loop] || 1, true);
+          if (act.rest && alive) await wait(act.rest);
+        }
+        await playAll(act.leave);
       }
     })();
     return () => { alive = false; cancelAnimationFrame(raf); };
-  }, [part]);
+  }, [scene]);
 
   return (
     <div ref={boxRef} className={`character zarabom-home${showing ? " is-playing" : ""}${asleep ? " is-asleep" : ""}`} aria-hidden="true">

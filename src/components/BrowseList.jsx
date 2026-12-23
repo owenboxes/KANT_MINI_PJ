@@ -16,7 +16,7 @@ export default function BrowseList({ items = CERTS, pickIds = [], onOpen }) {
       {items.map((c) => (
         <li key={c.id}>
           <Link to={`/detail?id=${c.id}`} onClick={(e) => handleClick(e, c.id)}>
-            <span className="browse-thumb" aria-hidden="true">{certImage(c) && <img src={certImage(c)} alt="" />}</span>
+            <span className="browse-thumb" aria-hidden="true">{certImage(c) && <img src={certImage(c)} width="256" height="256" alt="" />}</span>
             <span className="browse-name">
               {c.name}
               {pickIds.includes(c.id) && <span className="pick-badge">추천</span>}

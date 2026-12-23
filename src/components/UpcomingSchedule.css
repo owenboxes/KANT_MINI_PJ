@@ -134,3 +134,47 @@
 .schedule-item.is-next .schedule-when {
   color: #8a5a00;
 }
+
+/* 날짜를 얻지 못한 자격증: 안내 문구 + 시행처 링크 */
+.schedule-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  word-break: keep-all;
+}
+
+.schedule-guide p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.schedule-guide small {
+  font-size: 0.75rem;
+  color: var(--ink-sub);
+}
+
+/* 가장 가까운 일정의 노란 점: 1.5초마다 원형 파동이 퍼짐 (움직임 줄이기를 켜면 멈춤) */
+.schedule-item.is-next .schedule-dot {
+  position: relative;
+}
+
+.schedule-item.is-next .schedule-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--brand);
+  pointer-events: none;
+  animation: schedulePulse 1.5s ease-out infinite;
+}
+
+@keyframes schedulePulse {
+  from { transform: scale(1); opacity: 0.65; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-item.is-next .schedule-dot::after { animation: none; opacity: 0; }
+}

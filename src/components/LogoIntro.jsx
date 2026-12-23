@@ -7,7 +7,7 @@ export default function LogoIntro({ stage, onSkip }) {
     <button type="button" className={`logo-intro is-${stage}`} onClick={onSkip} aria-label="ddajago, 비전공자를 위한 IT 자격증 가이드. 누르면 바로 시작해요">
       {stage === "logo" && (
         <span className="logo-intro-text">
-          <img className="logo-intro-word" src={ddajagoWord} alt="" />
+          <img className="logo-intro-word" src={ddajagoWord} width="2544" height="1077" alt="" />
           <span>비전공자를 위한 IT 자격증 가이드</span>
         </span>
       )}

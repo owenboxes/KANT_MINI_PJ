@@ -1,4 +1,4 @@
-import { show, isExternalUrl, supportText, splitNote, passRateText, eligibilityConditions } from "../lib/text.js";
+import { show, isExternalUrl, supportText, splitNote, passRateText, eligibilityConditions, certReview } from "../lib/text.js";
 import CertBadges from "./CertBadges.jsx";
 import StudyBand from "./StudyBand.jsx";
 import { certImage } from "../lib/certImages.js";
@@ -50,7 +50,7 @@ function EligibilityBox({ Sub, items, note, status, applyUrl }) {
 
 // 상세 (12/23 영성 확정 배치):
 // 요약 → 응시 자격·시험 일정·응시료 → (조건이 여러 개면 응시 자격 자세히) → 접수처·연습 문제 → 시험 방식 → 공부 순서(화살표 띠)
-// → 추천 직무·다음 단계·지원 제도 → 고지·출처
+// → 응시자 후기 → 추천 직무·다음 단계·지원 제도 → 고지·출처
 export default function DetailBody({ cert, status, inModal = false }) {
   const Title = inModal ? "h2" : "h1";
   const Sub = inModal ? "h3" : "h2";
@@ -60,12 +60,13 @@ export default function DetailBody({ cert, status, inModal = false }) {
   const links = cert.links || {};
   const source = cert.source || {};
   const conditions = eligibilityConditions(cert.eligibility);
+  const review = certReview(cert);
 
   return (
     <div className="detail-body">
       <header className="detail-hero-card">
         <div className="detail-image" aria-hidden="true">
-          {certImage(cert) ? <img src={certImage(cert)} alt="" /> : "이미지 자리"}
+          {certImage(cert) ? <img src={certImage(cert)} width="256" height="256" alt="" /> : "이미지 자리"}
         </div>
         <div className="detail-hero-text">
           <div className="detail-title-row">
@@ -105,6 +106,17 @@ export default function DetailBody({ cert, status, inModal = false }) {
         <Sub>공부 순서</Sub>
         <StudyBand items={cert.studyOrder} />
       </section>
+
+      {review.text && (
+        <section className="detail-card">
+          <Sub>응시자 후기</Sub>
+          <div className="card-reviewer">
+            {review.isSample && <span className="card-sample">예시 후기</span>}
+            {review.reviewer}
+          </div>
+          <p>{review.text}</p>
+        </section>
+      )}
 
       <div className="detail-grid-3">
         <section className="detail-card">

@@ -17,8 +17,9 @@ import ZarabomHome from "../components/ZarabomHome.jsx";
 // v2 · 홈 (와이어프레임 p.4 기준):
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나
 // - 인사말 → 로그인 후 예시 카드 3장 → 내 자격증 여정 → 확인 안내 (12/23 자격증 둘러보기 판은 뺌)
-// - 추천 자격증이 없으면: 인사말 아래에 시작하기(가제, → /)가 보임
-// - 여정 판 제목 줄 오른쪽: "조건 다시 고르기"(→ 추천 목록에서 조건 팝업 열림)와, 추천이 있으면 "추천 N개 보기"
+// - 추천 자격증이 없으면: 인사말 아래에 "조건 고르기"가 보임 (→ 추천 목록에서 조건 칸이 펼쳐짐)
+// - 조건을 하나도 안 골랐으면(건너뛰기): 제목·부제목이 첫 시작용 문구로 바뀜
+// - 여정 판 제목 줄 오른쪽: "조건 다시 고르기"(→ 추천 목록에서 조건 칸이 펼쳐짐)와, 추천이 있으면 "추천 N개 보기"
 export default function HomePage() {
   const [openId, setOpenId] = useState(null);
   const triggerRef = useRef(null);
@@ -44,13 +45,12 @@ export default function HomePage() {
     ? pickedIds(recommend(filters).ready.map((item) => item.cert.id), my, buildQuery(filters))
     : [];
   const hasPicks = picks.length > 0;
+  const noFilters = countFilters(filters) === 0; // 질문을 건너뛰어 고른 조건이 없음
   const steps = journeySteps(picks, my.added, filters); // 추천 자격증 화면과 같은 자격증·같은 순서
 
-  // 12/23 민규: "조건 다시 고르기"를 누르면 추천 목록으로 가서 그 화면의 조건 팝업을 바로 열어요.
-  // 조건을 아직 안 골랐으면 첫 화면(로고 오프닝)부터 다시 시작해요.
+  // "조건 고르기"·"조건 다시 고르기": 조건을 골랐든 안 골랐든 추천 목록으로 가서 조건 칸을 펼친 채로 보여 줘요.
   function goPickFilters() {
-    if (countFilters(filters) === 0) navigate("/");
-    else navigate("/certs", { state: { openFilter: true } });
+    navigate("/certs", { state: { openFilter: true } });
   }
 
   return (
@@ -59,9 +59,9 @@ export default function HomePage() {
       <main className="home-main home-one">
         <section className="home-top" aria-label="인사">
           <div className="home-hero-sky">
-            <h1>오늘도 차근차근 시작해볼까요?</h1>
-            <p>내게 맞는 IT 자격증부터, 합격 추천 방향을 안내해드렸어요</p>
-            {!hasPicks && <Link className="btn" to="/" state={{ skipIntro: true }}>시작하기</Link>}
+            <h1>{noFilters ? "이제부터 저랑 같이 시작해볼까요?" : "오늘도 차근차근 시작해볼까요?"}</h1>
+            <p>내게 맞는 IT 자격증부터, 합격 추천 방향을 {noFilters ? "도와드릴게요" : "안내해드렸어요"}</p>
+            {!hasPicks && <button type="button" className="btn" onClick={goPickFilters}>조건 고르기</button>}
           </div>
           <div className="home-hero-ground" aria-hidden="true">
             <ZarabomHome />
@@ -72,7 +72,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <HomeSamples />
+        {/* 여정의 첫 칸("먼저 준비해요")과 같은 자격증의 시험 일정을 보여 줌 */}
+        <HomeSamples first={hasPicks ? steps[0] : null} />
 
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">

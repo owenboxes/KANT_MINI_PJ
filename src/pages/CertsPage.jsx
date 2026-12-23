@@ -5,6 +5,8 @@ import Header from "../components/Header.jsx";
 import CertCard from "../components/CertCard.jsx";
 import AddCertCard from "../components/AddCertCard.jsx";
 import AddCertDialog from "../components/AddCertDialog.jsx";
+import CardPager from "../components/CardPager.jsx";
+import UndoBar from "../components/UndoBar.jsx";
 import { DropGooFilter } from "../components/RemoveButton.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import ConditionChips from "../components/ConditionChips.jsx";
@@ -14,6 +16,7 @@ import CertTrends from "../components/CertTrends.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { FIELDS, readFilters, buildQuery, countFilters, currentFilters, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
+import { glideCards, shrinkAway } from "../lib/cardMotion.js";
 import usePopupHistory from "../lib/usePopupHistory.js";
 import { readMyCerts, saveMyCerts, pickedIds, toggleCert, recommend } from "../lib/myCerts.js";
 import "../styles/certs.css";
@@ -24,6 +27,8 @@ import "../styles/certAdd.css";
 // - 상단 제목 줄: 좌측 "추천 자격증", 우측 "결과 N개"
 // - 알약형 조건 칩 바: 좌측 "내 조건" + 선택 칩, 우측 "조건 다시 고르기" (누르면 상자 안에서 펼치고 접음, 이동 없음)
 // - 카드 3열 그리드, 클릭 시 상세 팝업 (닫히면 누른 카드로 포커스 복귀)
+// - 휴대폰: 한 줄 목록형 카드를 4개씩 옆으로 넘겨 봄, 아래에 남은 페이지 수 (CardPager)
+// - 카드를 빼면 줄어들며 사라지고, 잠깐 "되돌리기"가 나옴 (UndoBar)
 // - 추천 목록에는 "응시 가능"만. 자격을 더 확인해야 하는 자격증은 아래 CheckList에서 직접 추가
 // - 6종을 다 담지 않았으면 "+ 자격증 직접 추가" 카드 → 전체 자격증 팝업에서 추가·빼기·상세보기
 // - 조건 0개면 6개 카드 대신 FilterNone 안내
@@ -43,6 +48,9 @@ export default function CertsPage() {
   const panelRef = useRef(null);
   const resetRef = useRef(null);
   const [my, setMy] = useState(readMyCerts);
+  const myRef = useRef(my); // 카드를 연달아 빠르게 빼도 항상 최신 목록에서 계산하게
+  const gridRef = useRef(null);
+  const [undo, setUndo] = useState(null); // 방금 뺀 카드 { id, name, before }
   const addOpen = popup?.name === "add";
   const addRef = useRef(null);
 
@@ -77,6 +85,7 @@ export default function CertsPage() {
   // 고를 때마다 조건을 저장하고 목록을 바로 갱신합니다. (주소에는 조건을 붙이지 않고, 뒤로가기 기록도 늘리지 않음)
   function changeFilters(next) {
     saveLastFilters(next); // 모두 풀면 홈도 "추천 없음"이 되도록
+    setUndo(null);
     navigate("/certs", { replace: true });
   }
 
@@ -98,15 +107,36 @@ export default function CertsPage() {
   const left = CERTS.length - shown.length;
   const toCheck = check.map((item) => item.cert).filter((c) => !shownIds.includes(c.id));
 
-  function toggleMine(id) {
-    const next = toggleCert(id, recommended, my, query);
+  function changeMine(next) {
+    myRef.current = next;
     setMy(next);
     saveMyCerts(next);
   }
+  function toggleMine(id) {
+    setUndo(null);
+    changeMine(toggleCert(id, recommended, myRef.current, query));
+  }
+  const cardBox = (id) => gridRef.current?.querySelector(`[data-cert-id="${id}"]`)?.closest(".card-wrap");
+
   // 카드를 빼면 누른 버튼이 사라지므로 + 카드로 포커스를 보냅니다.
-  function removeCard(id) {
-    toggleMine(id);
-    setTimeout(() => addRef.current?.focus({ preventScroll: true }), 0);
+  async function removeCard(id) {
+    const box = cardBox(id);
+    if (!box || box.inert) return; // 사라지는 중에 또 누른 경우
+    box.inert = true;
+    await shrinkAway(box);
+    const before = myRef.current;
+    glideCards(gridRef.current, () => {
+      changeMine(toggleCert(id, recommended, before, query));
+      setUndo({ id, name: findCert(id).name.replace(/\s*\(.*\)$/, ""), before });
+    });
+    addRef.current?.focus({ preventScroll: true });
+  }
+  function undoRemove() {
+    glideCards(gridRef.current, () => {
+      changeMine(undo.before);
+      setUndo(null);
+    });
+    cardBox(undo.id)?.querySelector(".card").focus({ preventScroll: true });
   }
   function closeAdd() {
     closePopup();
@@ -155,15 +185,21 @@ export default function CertsPage() {
         {n === 0 && <FilterNone onPickFilters={showPanel} />}
         {n > 0 && !hasResult && <NoResult onPickFilters={showPanel} onShowAll={showAll} onOpen={openCard} />}
         {hasResult && (
-          <div className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}>
+          <div
+            ref={gridRef}
+            className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}
+            style={{ "--rows": Math.min(4, shown.length + (left > 0 ? 1 : 0)) }}
+          >
             {shown.map((item) => <CertCard key={item.cert.id} item={item} onOpen={openCard} onRemove={removeCard} />)}
             {left > 0 && <AddCertCard left={left} buttonRef={addRef} onOpen={() => openPopup({ name: "add" })} />}
           </div>
         )}
+        {hasResult && <CardPager gridRef={gridRef} total={shown.length + (left > 0 ? 1 : 0)} resetKey={query} />}
         {toCheck.length > 0 && <CheckList certs={toCheck} onOpen={openCard} onAdd={toggleMine} />}
         {hasResult && <CertTrends />}
       </main>
 
+      <UndoBar item={undo} onUndo={undoRemove} onClose={() => setUndo(null)} />
       <AddCertDialog open={addOpen} pickedIds={shownIds} filters={filters} onToggle={toggleMine} onClose={closeAdd} />
       <DetailDialog
         cert={openCert}
