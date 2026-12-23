@@ -1,4 +1,4 @@
-import { show, isPending } from "../lib/text.js";
+import { show, isPending, supportText } from "../lib/text.js";
 
 function List({ items, ordered }) {
   const arr = Array.isArray(items) ? items : [items];
@@ -13,9 +13,12 @@ function ExtLink({ url }) {
 // 상세 내용. 팝업과 상세 페이지가 같은 모양을 씁니다. (PRD의 상세 항목 순서)
 export default function DetailBody({ cert, status }) {
   const pass = cert.passRate || {};
-  const passText = pass.written === null && pass.practical === null
-    ? "확인 중"
-    : `필기 ${show(pass.written)} · 실기 ${show(pass.practical)} (${show(pass.year)}년 기준)`;
+  // 값이 없는 단계(필기만·실기만 있는 시험)는 빼고 보여 줍니다. 리눅스마스터는 1차·2차로 부릅니다.
+  const [first, second] = cert.id.startsWith("linux") ? ["1차", "2차"] : ["필기", "실기"];
+  const parts = [[first, pass.written], [second, pass.practical]]
+    .filter(([, v]) => !isPending(v))
+    .map(([label, v]) => `${label} ${typeof v === "number" ? `${v}%` : v}`);
+  const passText = parts.length === 0 ? "확인 중" : `${parts.join(" · ")} (${show(pass.year)}년 기준)`;
   const support = cert.support || {};
   const links = cert.links || {};
   const source = cert.source || {};
@@ -49,7 +52,7 @@ export default function DetailBody({ cert, status }) {
       <section className="block"><h2>다음 단계</h2><List items={cert.nextStep} /></section>
       <section className="block">
         <h2>지원 제도</h2>
-        <p>청년 응시료 50% 지원: {show(support.youthExamFee50)} · 국민내일배움카드 강의: {show(support.naeilCard)}</p>
+        <p>청년 응시료 50% 지원: {supportText(support.youthExamFee50)} · 국민내일배움카드 강의: {supportText(support.naeilCard)}</p>
         <p className="note">※ 지원 제도 등의 적용 가능 여부는 본인 상황에 따라 다를 수 있어 별도로 확인해야 합니다.</p>
       </section>
 
