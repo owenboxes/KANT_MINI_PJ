@@ -1,84 +1,231 @@
-/* index: 무대 + 단계 패널 + 둘러보기 (민규: 자라봄 색 입힘) */
-.index-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) 48px; }
-
-/* 무대: 하늘 / 땅 / 씨앗 / 캐릭터(자라봄) / 느낌표 / 새싹 */
-.stage {
-  position: relative; height: 280px; overflow: hidden;
-  border: 2px solid var(--line); border-radius: var(--radius-lg); background: #fff6da;
+/* v2 · index: 상단 대형 말풍선(3rem + 느린 임팩트 상하 모션) → 아래 굵은 선택 카드(3.5px·6px 그림자·scale 0.98) → 땅(캐릭터·씨앗) */
+.index-shell {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
 }
-.stage .sky { position: absolute; inset: 0 0 35% 0; background: linear-gradient(#fff6da, #fdeec8); }
-.stage .ground { position: absolute; inset: 65% 0 0 0; background: #e9d6b0; border-top: 3px solid #dcc394; }
-.stage .seed {
-  position: absolute; left: 50%; bottom: 20%; width: 28px; height: 36px; margin-left: -14px;
+.index-shell .site-header { width: 100%; }
+
+.index-main {
+  flex: 1; display: flex; flex-direction: column;
+  width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) var(--space-4);
+}
+
+.stage {
+  flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden; min-height: 36rem;
+  border: 2px solid var(--line-strong); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(#fff8e6 0%, #fdf2d4 72%, #e9d6b0 72%, #e9d6b0 100%);
+}
+
+/* 상단(하늘): 질문 말풍선(위) → 선택 카드(아래) */
+.stage-sky {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2rem; padding: 2.5rem var(--space-4) 2rem;
+  z-index: 2;
+}
+
+/* 질문 말풍선: 정중앙 대형(3rem) + 임팩트 등장 후 느린 위아래 부유 */
+.stage-bubble-wrap {
+  display: flex; justify-content: center; width: 100%;
+}
+.stage-bubble {
+  max-width: 44rem; width: fit-content; text-align: center;
+  padding: 1.5rem 2.75rem;
+  background: var(--paper); border: 3.5px solid var(--line-control); border-radius: 1.5rem;
+  box-shadow: 0 6px 0 var(--line-strong);
+  animation:
+    bubbleEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
+    bubbleFloat 4.6s ease-in-out 0.85s infinite;
+}
+.greeting {
+  margin: 0; font-size: clamp(1.75rem, 6vw, 3rem); font-weight: 900; line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.sub { margin: 0.5rem 0 0; font-size: 1.0625rem; color: var(--ink-sub); min-height: 1.5em; }
+
+@keyframes bubbleEnter {
+  0% { opacity: 0; transform: translateY(-1.25rem) scale(0.96); }
+  70% { opacity: 1; transform: translateY(0.25rem) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.75rem); }
+}
+
+/* 선택 카드: 굵은 3.5px 테두리 + 6px 하단 그림자 + 클릭 시 scale(0.98) 쫀득한 눌림 */
+.options {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+  width: 100%; max-width: 44rem;
+}
+.option {
+  position: relative; overflow: hidden; z-index: 0;
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  width: calc(50% - 0.5rem); min-height: 5rem; padding: 0.875rem 1.375rem;
+  border: 3.5px solid var(--line-control); border-radius: 1.125rem; background: var(--paper);
+  box-shadow: 0 6px 0 var(--line-strong); font-size: 1.125rem; font-weight: 800; text-align: left;
+  cursor: pointer;
+  transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .28s ease, border-color .28s ease, background-color .22s ease, color .22s ease;
+}
+.option::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #fde6a4;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .55s cubic-bezier(0.22, 1, 0.36, 1), background-color .2s ease;
+}
+.option:not(.is-multi) { justify-content: center; text-align: center; }
+.option:not(.on):hover {
+  transform: translateY(-3px); border-color: #d99b1e; color: var(--ink);
+  box-shadow: 0 9px 0 #f3c24f;
+}
+.option:not(.on):hover::before { transform: scaleX(1); }
+.option:not(.on):hover .opt-box { border-color: #b77b0a; background: var(--paper); }
+.option:not(.on):active {
+  transform: translateY(4px) scale(0.98);
+  border-color: #b77b0a;
+  box-shadow: 0 2px 0 #c48612;
+}
+.option:not(.on):active::before { transform: scaleX(1); background: #f3c24f; }
+.option.on {
+  background: #f3c24f; color: var(--ink); border-color: #b77b0a;
+  box-shadow: 0 6px 0 #c48612;
+}
+.option.on::before { display: none; }
+.option.on:hover {
+  background: #ebb336;
+  transform: translateY(-3px); border-color: #9e6706;
+  box-shadow: 0 9px 0 #c48612;
+}
+.option.on:active {
+  background: #e5a823;
+  transform: translateY(4px) scale(0.98);
+  box-shadow: 0 2px 0 #9e6706;
+}
+.opt-box {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 1.375rem; height: 1.375rem; border: 2.5px solid var(--line-control); border-radius: 0.3125rem;
+  background: var(--paper); color: #8a5a00; font-size: 0.9375rem; font-weight: 900;
+}
+.option.on .opt-box { border-color: #8a5a00; background: var(--paper); color: #8a5a00; }
+
+.next-btn { min-width: 12.5rem; }
+
+/* 하단(땅): 캐릭터(좌) + 씨앗=나(중) */
+.stage-ground {
+  position: relative; height: 9.5rem;
+  background: #e9d6b0; border-top: 3px solid #dcc394;
+}
+.stage-ground .character {
+  position: absolute; left: clamp(1rem, 8%, 5rem); bottom: 1rem;
+  width: 6rem; height: 7rem; margin: 0;
+}
+.stage-ground .exclaim {
+  position: absolute; left: clamp(4.5rem, 12%, 8.5rem); bottom: 8rem;
+  font-size: 2rem; font-weight: 900; color: var(--primary);
+  opacity: 0; transform: translateY(8px);
+}
+.seed-area {
+  position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.375rem;
+}
+.seed {
+  position: relative; width: 32px; height: 40px;
   background: #8a5a3b; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 10px 0 14px rgba(138, 90, 59, 0.16);
   transition: transform .4s, opacity .4s;
 }
-.stage .character { position: absolute; left: calc(50% + 48px); bottom: 14%; margin: 0; width: 84px; height: 100px; }
-.stage .exclaim {
-  position: absolute; left: calc(50% + 80px); bottom: calc(14% + 104px); font-size: 30px; font-weight: 900;
-  color: var(--primary); opacity: 0; transform: translateY(8px);
-}
-.stage .sprout {
-  position: absolute; left: 50%; bottom: 25%; width: 8px; height: 0; margin-left: -4px;
+.seed-label { font-size: 0.8125rem; color: var(--ink-sub); font-weight: 600; margin-top: 0.375rem; }
+.sprout {
+  position: absolute; bottom: 2rem; left: 50%; width: 8px; height: 0; margin-left: -4px;
   background: var(--brand-2); border-radius: 6px;
 }
-/* 새싹 잎 두 장 (자라봄 머리 위 새싹과 같은 보라) */
-.stage .sprout::before, .stage .sprout::after {
+.sprout::before, .sprout::after {
   content: ""; position: absolute; top: -10px; width: 22px; height: 12px; border-radius: 50%;
   background: var(--brand-2); opacity: 0; transition: opacity .3s;
 }
-.stage .sprout::before { right: 4px; transform: rotate(25deg); }
-.stage .sprout::after { left: 4px; transform: rotate(-30deg); background: #c994e4; }
-.stage[data-fx="water"] .sprout::before, .stage[data-fx="water"] .sprout::after { opacity: 1; transition-delay: 1.4s; }
+.sprout::before { right: 4px; transform: rotate(25deg); }
+.sprout::after { left: 4px; transform: rotate(-30deg); background: #c994e4; }
 
-/* 연출(모션) 훅: data-fx="idle | dig | water". 입력값은 data-identity / data-fields / data-edu 로 읽을 수 있습니다.
-   예) .stage[data-fields*="데이터"] .seed { ... } 처럼 분야에 따라 씨앗 모양을 바꿀 수 있습니다. (제안) */
 .stage[data-fx="idle"] .character { animation: breathe 2.4s ease-in-out infinite; }
 .stage[data-fx="dig"] .exclaim { animation: pop .5s ease-out forwards; }
 .stage[data-fx="dig"] .character { animation: dig .5s ease-in-out 4; }
 .stage[data-fx="water"] .seed { opacity: 0; }
 .stage[data-fx="water"] .sprout { animation: grow 1.4s ease-out .4s forwards; }
+.stage[data-fx="water"] .sprout::before, .stage[data-fx="water"] .sprout::after { opacity: 1; transition-delay: 1.4s; }
 .stage[data-fx="water"] .character { animation: dig .5s ease-in-out 3; }
+
 @keyframes breathe { 50% { transform: translateY(-4px); } }
 @keyframes pop { to { opacity: 1; transform: translateY(0); } }
 @keyframes dig { 50% { transform: translateY(6px) rotate(-6deg); } }
 @keyframes grow { to { height: 70px; } }
 
-/* 단계 패널 */
-.step-panel { text-align: center; padding: var(--space-6) 0 var(--space-2); }
-.step-pill {
-  display: inline-block; margin: 0; padding: 2px 14px; border-radius: 999px;
-  background: var(--primary-soft); color: var(--primary); font-size: 14px; font-weight: 700;
+/* 하단 바: 진행 점 가운데, 건너뛰기 오른쪽 */
+.step-foot {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  min-height: 3.75rem; padding: 0 var(--space-4);
+  background: var(--paper); border: 2px solid var(--line-strong); border-top: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
-.greeting { margin: var(--space-3) 0 var(--space-1); font-size: 30px; font-weight: 900; }
-.sub { margin: 0 0 var(--space-4); min-height: 1.6em; color: var(--ink-sub); }
-
-/* 선택지: 2×2 카드, 홀수는 아래줄 가운데 */
-.options { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); max-width: 540px; margin: 0 auto var(--space-3); }
-.option {
-  width: calc(50% - 6px); min-height: 60px; padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--line-strong); border-radius: var(--radius); background: var(--paper);
-  box-shadow: 0 3px 0 var(--line); font-size: 17px; font-weight: 500; cursor: pointer;
-  transition: transform .12s ease;
+.dots { display: flex; align-items: center; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.dots li {
+  width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--line-strong);
+  transition: width .35s cubic-bezier(0.22, 1, 0.36, 1), background-color .3s ease;
 }
-.option:hover { transform: translateY(-2px); border-color: var(--brand-2); }
-.option.on { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 0 var(--primary-strong); }
-.next-btn { min-width: 200px; }
-
-/* 하단: 진행 점은 가운데, 건너뛰기는 오른쪽 */
-.step-foot { position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; margin-top: var(--space-4); }
-.dots { display: flex; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-.dots li { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
-.dots li.on { width: 28px; border-radius: 999px; background: var(--brand); }
+.dots li.on {
+  width: 2rem; height: 0.75rem; border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #e5b800 0%,
+    #fff7b8 24%,
+    #ffffff 34%,
+    #ffe600 54%,
+    #ffd000 78%,
+    #c79200 94%,
+    #ffec66 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(154, 108, 0, 0.65),
+    0 1px 6px rgba(255, 215, 0, 0.6);
+}
+.back-step-btn {
+  position: absolute; left: var(--space-4); border: 0; background: none;
+  color: var(--ink-sub); text-decoration: underline; font-weight: 500; cursor: pointer;
+}
+.back-step-btn:hover, .skip-btn:hover { color: var(--ink); }
 .skip-btn {
-  position: absolute; right: 0; min-height: 44px; padding: 0 var(--space-3); border: 0; background: none;
-  color: var(--ink-sub); text-decoration: underline; cursor: pointer;
+  position: absolute; right: var(--space-4); color: var(--ink-sub); text-decoration: underline; font-weight: 500;
 }
 
-/* 둘러보기 */
-.browse { margin-top: var(--space-8); }
-.browse-head { display: flex; justify-content: space-between; align-items: baseline; }
-.browse-head a { font-weight: 700; text-decoration: none; }
-.browse h2 { font-size: 20px; margin: 0 0 var(--space-2); }
+@media (max-width: 36rem) {
+  .stage-sky { gap: 1.25rem; padding: 1.5rem var(--space-3) 1.25rem; }
+  .stage-bubble { padding: 1rem 1.25rem; width: 100%; }
+  .option { width: 100%; min-height: 4.25rem; font-size: 1rem; }
+  .stage-ground { height: 8.5rem; }
+  .stage-ground .character { left: 0.75rem; width: 4.75rem; height: 5.75rem; }
+}
 
-@media (max-width: 480px) { .greeting { font-size: 24px; } .stage { height: 240px; } }
+/* 배경은 scene.css가 화면 전체에 깔고, 무대·하단 줄의 틀은 없앰 (박스 요소만 남김) */
+.index-shell .stage { border: 0; border-radius: 0; background: none; overflow: visible; min-height: 32rem; }
+.index-shell .stage-sky { padding-top: 1rem; }
+.index-shell .step-foot { border: 0; background: none; }
+.index-shell .dots,
+.index-shell .back-step-btn,
+.index-shell .skip-btn {
+  min-height: 2.75rem; padding: 0 1rem;
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 999px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.index-shell .back-step-btn, .index-shell .skip-btn { color: var(--ink); font-weight: 700; text-decoration: none; }
+.index-shell .back-step-btn { left: 0; }
+.index-shell .skip-btn { right: 0; }
+.index-shell .back-step-btn:hover, .index-shell .skip-btn:hover { background: var(--brand-soft); }
+@media (max-width: 36rem) {
+  .index-shell .back-step-btn, .index-shell .skip-btn { padding: 0 0.75rem; font-size: 0.875rem; }
+}
+/* 세로가 짧은 화면(노트북): 스크롤 없이 한 화면에 들어오게 간격만 줄임 */
+@media (max-height: 53rem) {
+  .index-shell .stage { min-height: 0; }
+  .index-shell .stage-sky { gap: 1.25rem; padding-bottom: 1rem; }
+  .index-shell .option { min-height: 4.25rem; }
+}

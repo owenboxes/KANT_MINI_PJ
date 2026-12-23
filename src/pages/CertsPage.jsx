@@ -1,42 +1,75 @@
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
-import FilterBar from "../components/FilterBar.jsx";
 import CertCard from "../components/CertCard.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
+import FilterDialog from "../components/FilterDialog.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
-import { readFilters, buildQuery, countFilters, filterCerts, eligibilityStatus } from "../lib/filter.js";
+import { FIELDS, readFilters, buildQuery, countFilters, filterCerts, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
 
-// certs 화면: 주소의 조건을 읽어 목록을 걸러 보여 줍니다. (조건의 기준은 항상 주소)
-//  - 조건이 1개도 없으면 카드 대신 "필터 없음" 안내
-//  - 조건이 있는데 결과가 없으면 "결과 없음" 안내
-//  - 조건을 바꾸면 새로고침 없이 목록·결과 수·주소가 함께 바뀝니다. (상세에 갔다 와도 유지)
+// v2 · certs (와이어프레임 p.2 기준):
+// - 상단 제목 줄: 좌측 "추천 자격증", 우측 "결과 N개"
+// - 알약형 조건 칩 바: 좌측 "내 조건" + 선택 칩, 우측 "조건 다시 고르기" (필터 팝업, 이동 없음)
+// - 카드 3열 그리드, 클릭 시 상세 팝업 (닫히면 누른 카드로 포커스 복귀)
+// - 조건 0개면 6개 카드 대신 FilterNone 안내
 export default function CertsPage() {
   const { search } = useLocation();
   const navigate = useNavigate();
-  const filters = readFilters(search);
+  const raw = readFilters(search);
+  const filters = { ...raw, field: [...new Set(raw.field)] };
   const n = countFilters(filters);
 
-  const [barOpen, setBarOpen] = useState(n === 0);
   const [openId, setOpenId] = useState(null);
-  const selectRef = useRef(null);
+  const triggerRef = useRef(null);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const filterTriggerRef = useRef(null);
+  const resetRef = useRef(null);
 
-  // 조건이 0개가 되면 조건 바를 펼쳐 둡니다.
-  useEffect(() => { if (n === 0) setBarOpen(true); }, [n]);
+  function showAll() {
+    navigate("/certs" + buildQuery({ identity: "", field: [...FIELDS], edu: "" }), { replace: true });
+  }
+  function openCard(id, el) {
+    triggerRef.current = el || null;
+    setOpenId(id);
+  }
+  function closeCard() {
+    setOpenId(null);
+    const el = triggerRef.current;
+    if (el && el.isConnected) el.focus({ preventScroll: true });
+  }
 
+  // 필터 팝업: 고를 때마다 주소의 조건만 바꿔 목록을 바로 갱신합니다. (뒤로가기 기록은 늘리지 않음)
+  function openFilters(e) {
+    filterTriggerRef.current = e.currentTarget;
+    setFilterOpen(true);
+  }
   function changeFilters(next) {
     navigate("/certs" + buildQuery(next), { replace: true });
+    saveLastFilters(next); // 모두 풀면 홈도 "추천 없음"이 되도록
   }
-  function openBar() {
-    setBarOpen(true);
-    setTimeout(() => selectRef.current && selectRef.current.focus(), 0);
+  function closeFilters() {
+    setFilterOpen(false);
+    // 누른 버튼이 사라졌으면(안내 화면 → 목록) "조건 다시 고르기"로 포커스를 보냅니다.
+    const el = filterTriggerRef.current;
+    const target = el && el.isConnected ? el : resetRef.current;
+    if (target) target.focus({ preventScroll: true });
   }
+
+  const chips = [];
+  if (filters.identity) chips.push(filters.identity);
+  filters.field.forEach((f) => chips.push(f));
+  if (filters.edu) chips.push(filters.edu);
 
   const list = n > 0 ? filterCerts(CERTS, filters) : [];
   const openCert = openId ? findCert(openId) : null;
+
+  // 추천 결과가 있으면 조건을 기억해 둡니다. (홈 화면이 추천이 있는지 알 수 있게)
+  useEffect(() => {
+    if (list.length > 0) saveLastFilters(filters);
+  }, [search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -44,35 +77,33 @@ export default function CertsPage() {
       <main className="certs-main">
         <div className="certs-top">
           <h1>추천 자격증</h1>
-          <button type="button" className="my-filter-btn" aria-expanded={barOpen} onClick={() => setBarOpen(!barOpen)}>
-            내 조건 {n} ▾
-          </button>
+          {n > 0 && <p className="result-count" aria-live="polite">결과 {list.length}개</p>}
         </div>
 
-        {barOpen && (
-          <FilterBar
-            filters={filters}
-            onChange={changeFilters}
-            onApply={() => n > 0 && setBarOpen(false)}
-            selectRef={selectRef}
-          />
-        )}
+        <section className="condition-bar" aria-label="선택한 조건">
+          <div className="condition-chips">
+            <span className="condition-label">내 조건</span>
+            {chips.length === 0
+              ? <span className="condition-empty">선택된 조건 없음</span>
+              : chips.map((label) => <span key={label} className="condition-chip">{label}</span>)}
+          </div>
+          <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={openFilters}>조건 다시 고르기</button>
+        </section>
 
-        {n === 0 && <FilterNone onPick={openBar} />}
-        {n > 0 && <p className="result-count" aria-live="polite">결과 {list.length}개</p>}
-        {n > 0 && list.length === 0 && <NoResult onChange={openBar} />}
+        {n === 0 && <FilterNone onPickFilters={openFilters} />}
+        {n > 0 && list.length === 0 && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
         {list.length > 0 && (
           <div className="card-grid">
-            {list.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={setOpenId} />)}
+            {list.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={openCard} />)}
           </div>
         )}
       </main>
 
-      {/* 상세 팝업: 카드를 누르면 열립니다. 주소로 바로 들어오면 /detail 이 전체 화면으로 보여 줍니다. */}
+      <FilterDialog open={filterOpen} filters={filters} count={list.length} onChange={changeFilters} onClose={closeFilters} />
       <DetailDialog
         cert={openCert}
         status={openCert ? eligibilityStatus(openCert, filters) : ""}
-        onClose={() => setOpenId(null)}
+        onClose={closeCard}
       />
     </>
   );

@@ -1,33 +1,187 @@
-/* 홈: 풍경 + 인사말 + 준비 중 카드 + 둘러보기 (민규: 자라봄 색 입힘) */
-.home-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) 48px; }
+/* v2 · 홈 (와이어프레임 p.4 기준: 풍경 히어로 + 2차 후보 카드 3장 + 내 자격증 여정 + 둘러보기 2열) */
+.home-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) 3rem; }
+
+/* 히어로 풍경 */
 .home-hero {
+  position: relative; overflow: hidden;
+  border: 2px solid var(--line-strong); border-radius: var(--radius-lg);
+  background: linear-gradient(#fff8e6 0%, #fdf2d4 62%, #e9d6b0 62%, #e9d6b0 100%);
+}
+.home-hero-sky {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
-  text-align: center; padding: var(--space-8) var(--space-4); background: #fff6da; border-radius: 28px;
+  text-align: center; padding: 2.25rem var(--space-4) 1.5rem;
 }
-.home-hero h1 { margin: var(--space-2) 0 0; font-size: 28px; font-weight: 900; }
+.home-hero h1 { margin: 0; font-size: 1.75rem; font-weight: 900; }
 .home-hero p { margin: 0 0 var(--space-2); color: var(--ink-sub); }
-.home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin: 20px 0; }
+
+.home-hero-ground {
+  position: relative; height: 7.5rem;
+  background: #e9d6b0; border-top: 3px solid #dcc394;
+}
+.home-hero-ground .character {
+  position: absolute; left: clamp(1rem, 8%, 5rem); bottom: 0.875rem;
+  width: 5.5rem; height: 6.5rem; margin: 0;
+}
+.home-seed-wrap {
+  position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+}
+.home-seed {
+  width: 28px; height: 34px; background: #8a5a3b;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 8px 0 12px rgba(138, 90, 59, 0.16);
+}
+.home-dots { display: flex; align-items: center; gap: var(--space-2); }
+.home-dots span { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--line-strong); }
+.home-dots span.on {
+  width: 2rem; height: 0.75rem; border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #e5b800 0%,
+    #fff7b8 24%,
+    #ffffff 34%,
+    #ffe600 54%,
+    #ffd000 78%,
+    #c79200 94%,
+    #ffec66 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(154, 108, 0, 0.65),
+    0 1px 6px rgba(255, 215, 0, 0.6);
+}
+
+/* 2차 후보 카드 3장 */
+.home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 1.5rem 0; }
 .soon {
-  padding: 20px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius-lg);
-  box-shadow: 0 2px 0 var(--line);
+  padding: 1rem; background: var(--paper);
+  border: 2px dashed var(--line-strong); border-radius: var(--radius);
 }
-.soon h2 { margin: 0; font-size: 18px; font-weight: 700; }
-.soon p { margin: var(--space-1) 0 0; color: var(--ink-sub); }
-.journey {
-  padding: 20px; margin-bottom: 20px; background: var(--paper);
-  border: 2px solid var(--line); border-radius: var(--radius-lg);
+.soon-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.soon h2 { margin: 0; font-size: 1.0625rem; font-weight: 800; }
+.soon-badge {
+  padding: 0.125rem 0.5rem; border-radius: 999px;
+  border: 1px solid var(--line-control); font-size: 0.75rem; color: var(--ink-sub); white-space: nowrap;
 }
-.journey h2, .browse h2 { margin: 0 0 var(--space-2); font-size: 20px; }
-.soon-text { color: var(--ink-sub); }
-/* 진도 바: 노랑으로 채우고, 화분 자리에 보라 새싹 화분을 그립니다 */
-.journey-bar { height: 14px; margin-top: 56px; border-radius: 999px; background: var(--line); position: relative; }
-.journey-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10%; border-radius: 999px; background: var(--brand); }
+.soon-box {
+  display: grid; place-items: center; min-height: 6rem; border-radius: var(--radius-sm);
+  background: var(--soft); color: var(--ink-sub); font-size: 0.875rem;
+}
+
+/* 내 자격증 여정 */
+.journey { margin-bottom: 1.5rem; }
+.journey-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-2); }
+.journey h2, .browse h2 { margin: 0 0 var(--space-2); font-size: 1.125rem; font-weight: 800; }
+.journey-note { font-size: 0.8125rem; color: var(--ink-sub); }
+.journey-card {
+  padding: 1.25rem; background: var(--paper);
+  border: 2px solid var(--line-strong); border-radius: var(--radius);
+}
+.journey-bar {
+  position: relative; height: 0.875rem; margin: 3.75rem 0 var(--space-3);
+  border-radius: 999px; background: var(--line);
+}
+.journey-bar::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 32%;
+  border-radius: 999px; background: var(--brand);
+}
+.journey-actor {
+  position: absolute; left: 32%; bottom: 0.625rem; transform: translateX(-50%);
+  display: inline-flex; align-items: flex-end; gap: 0.125rem;
+}
+.journey-actor .character { width: 3.25rem; height: 3.75rem; margin: 0; }
 .pot {
-  position: absolute; left: 10%; bottom: 10px; width: 40px; height: 48px; transform: translateX(-50%);
-  font-size: 0; color: transparent;
+  display: inline-block; width: 28px; height: 34px; font-size: 0; color: transparent;
   background:
-    radial-gradient(ellipse 9px 5px at 12px 8px, var(--brand-2) 98%, transparent) no-repeat,
-    radial-gradient(ellipse 10px 6px at 28px 6px, #c994e4 98%, transparent) no-repeat,
-    linear-gradient(var(--brand-2), var(--brand-2)) 19px 8px / 3px 16px no-repeat,
-    linear-gradient(#e07a4f, #c9653e) 6px 24px / 28px 24px no-repeat;
+    radial-gradient(ellipse 6px 4px at 9px 6px, var(--brand-2) 98%, transparent) no-repeat,
+    radial-gradient(ellipse 7px 4px at 19px 5px, #c994e4 98%, transparent) no-repeat,
+    linear-gradient(var(--brand-2), var(--brand-2)) 13px 6px / 2px 11px no-repeat,
+    linear-gradient(#e07a4f, #c9653e) 4px 17px / 20px 17px no-repeat;
+}
+.journey-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2);
+}
+.journey-steps li { display: flex; flex-direction: column; font-size: 0.875rem; }
+.journey-steps span { font-size: 0.8125rem; color: var(--ink-sub); }
+
+/* 홈 자격증 둘러보기: 2열 (와이어프레임 v2 p.4) */
+.home-main .browse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.home-foot {
+  margin-top: var(--space-8); padding-top: var(--space-3);
+  border-top: 1.5px solid var(--line-strong); font-size: 0.8125rem; color: var(--ink-sub);
+}
+
+@media (max-width: 48rem) {
+  .home-cards { grid-template-columns: 1fr; }
+  .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-main .browse-list { grid-template-columns: 1fr; }
+}
+
+/* ── 홈 맨 위: 인사말 + 시작하기 + 캐릭터·씨앗·점 (배경은 scene.css) ── */
+.home-top { position: relative; }
+.scene .home-hero-sky h1 { margin: 0; font-weight: 900; line-height: 1.35; }
+.scene .home-hero-sky p { margin: 0; }
+.scene .home-hero-sky .btn { margin-top: var(--space-2); }
+
+/* 와이어프레임 p.4 순서대로 위에서 아래로 */
+.scene .home-one { width: 100%; padding-bottom: 1rem; }
+.scene .home-one > section + section { margin-top: 1rem; }
+.home-one .home-hero-sky { padding: 0.25rem 0 0; }
+.home-one .home-hero-sky h1 { font-size: 2rem; }
+.home-one .home-hero-ground { height: 5.5rem; }
+.home-one .home-hero-ground .character { bottom: 0.25rem; width: 6.5rem; height: 7.5rem; }
+.home-one .home-seed-wrap { bottom: 0.25rem; gap: 1.125rem; }
+.scene .home-dots span:not(.on) { background: rgba(43, 34, 51, .28); }
+.home-one .home-cards { margin: 0; gap: 1rem; }
+.home-one .journey, .home-one .browse { margin: 0; }
+.home-one .journey h2, .home-one .browse h2 { margin-bottom: 0.375rem; }
+.home-one .journey-note { color: var(--ink); }
+
+/* 여정: 단계마다 막대 1칸씩 (4칸) */
+.home-one .journey-card { padding: 1rem 1.25rem; }
+.home-one .journey-steps { padding-top: 2.75rem; }
+.home-one .journey-bar { margin: 0 0 0.375rem; }
+.home-one .journey-bar::before { width: var(--fill); }
+.home-one .journey-bar.is-empty::before { display: none; }
+.home-one .journey-actor { left: var(--fill); }
+
+.home-one .browse-head { display: flex; align-items: baseline; gap: var(--space-4); }
+.home-one .browse-head h2 { margin-right: auto; }
+.home-one .browse-head a { font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.home-one .browse-head .condition-reset { min-height: 0; }
+.pick-badge {
+  display: inline-block; margin-left: 0.375rem; padding: 0 0.5rem; border-radius: 999px;
+  background: var(--brand); font-size: 0.75rem; font-weight: 700;
+}
+.home-one .home-foot {
+  width: fit-content; margin: 1rem auto 0; padding: 0.25rem 0.875rem;
+  border: 0; border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--ink);
+}
+
+/* 세로가 짧은 화면(노트북): 되도록 한 화면에 들어오게 간격만 줄임 */
+@media (min-width: 48rem) and (max-height: 62rem) {
+  .scene .home-one { padding-bottom: 0.5rem; }
+  .scene .home-one > section + section { margin-top: 0.625rem; }
+  .home-one .home-hero-sky { gap: 0.25rem; padding: 0; }
+  .home-one .home-hero-sky h1 { font-size: 1.625rem; }
+  .home-one .home-hero-sky .btn { min-height: 2.75rem; margin-top: 0.125rem; }
+  .home-one .home-hero-ground { height: 4.5rem; }
+  .home-one .soon { padding: 0.625rem 0.875rem; }
+  .home-one .soon-head { margin-bottom: 0.375rem; }
+  .home-one .soon-box { min-height: 3.25rem; }
+  .home-one .journey-card { padding: 0.5rem 1.25rem; }
+  .home-one .journey-actor .character { width: 2.5rem; height: 2.875rem; }
+  .home-one .journey-steps { padding-top: 2.25rem; }
+  .home-one .browse-list { gap: 0.375rem 0.75rem; }
+  .home-one .browse-list a { min-height: 2.75rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .home-one .home-foot { margin-top: 0.625rem; }
+}
+@media (min-width: 48rem) and (max-height: 50rem) {
+  .scene .home-one > section + section { margin-top: 0.5rem; }
+  .home-one .soon-box { min-height: 2.5rem; }
+  .home-one .home-seed { width: 22px; height: 27px; }
+  .home-one .browse-list a { min-height: 2.5rem; }
+  .home-one .home-foot { margin-top: 0.5rem; }
 }
