@@ -1,0 +1,33 @@
+/* 홈 카드 3장의 예시 데이터 모양. 색은 base.css·theme.css의 변수를 그대로 씁니다. */
+.sample-note {
+  width: fit-content; margin: 0 auto var(--space-3); padding: 0.25rem 0.875rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .85); color: var(--ink); font-size: 0.875rem; text-align: center;
+}
+.home-one .home-samples .home-cards { margin: 0; }
+.soon.sample { background: var(--paper); border-style: solid; }
+
+.record-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; text-align: center; font-size: 0.75rem; }
+.record-week { color: var(--ink-sub); }
+.record-day { height: 1.375rem; line-height: 1.375rem; border-radius: 0.3125rem; color: var(--ink); }
+.record .lv-0 { background: var(--bg); color: var(--ink-sub); }
+.record .lv-1 { background: color-mix(in srgb, var(--primary) 20%, var(--paper)); }
+.record .lv-2 { background: color-mix(in srgb, var(--primary) 48%, var(--paper)); }
+.record .lv-3 { background: var(--primary-strong); color: #fff; }
+.record-day.is-future { color: var(--ink-sub); box-shadow: inset 0 0 0 1px var(--line); }
+.record-day.is-today { outline: 2px solid var(--primary-strong); outline-offset: 1px; font-weight: 700; }
+.record-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.5rem; margin-top: 0.625rem; font-size: 0.8125rem; }
+.record-legend { display: inline-flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; color: var(--ink-sub); }
+.record-legend i { width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem; }
+
+.sample-list { list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+.sample-list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.sample-list li:last-child { border-bottom: 0; }
+.sample-list small { margin-left: auto; flex: none; font-size: 0.75rem; color: var(--ink-sub); }
+.sample-list .is-done > span:nth-child(2) { color: var(--ink-sub); text-decoration: line-through; }
+.sample-check {
+  flex: none; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border-radius: 50%;
+  border: 1.5px solid var(--ink-sub); font-size: 0.6875rem;
+}
+.is-done .sample-check { background: var(--primary-strong); border-color: var(--primary-strong); color: #fff; }
+.sample-date { flex: none; padding: 0.125rem 0.5rem; border-radius: 0.375rem; background: var(--primary-soft); color: var(--primary-strong); font-size: 0.75rem; font-weight: 700; }
+.sample-sum { margin: 0.5rem 0 0; font-size: 0.8125rem; font-weight: 700; }
