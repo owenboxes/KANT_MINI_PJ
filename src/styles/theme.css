@@ -47,7 +47,7 @@ body {
     radial-gradient(60rem 50rem at 88% 100%, #cfe5ff 0%, rgba(207, 229, 255, 0) 62%),
     radial-gradient(56rem 44rem at 4% 100%, #ffeaa6 0%, rgba(255, 234, 166, 0) 60%),
     linear-gradient(160deg, #fdf1ec 0%, #f4efff 50%, #eef5ff 100%);
-  background-color: #fbeae6;   /* 휴대폰 상태 표시줄·주소창 뒤가 흰색으로 비지 않게 */
+  background-color: #f3dfe6;   /* 휴대폰 상태 표시줄·주소창 뒤가 흰색으로 비지 않게 */
   background-attachment: fixed;
 }
 body { letter-spacing: -0.01em; }
@@ -313,7 +313,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .home-main .home-top::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1.2s; pointer-events: none;
   background:
-    radial-gradient(circle at 80% 26%, #fff6d8 0 30px, #fff3c433 31px, transparent 120px),
+    radial-gradient(circle at var(--moon, 80% 26%), #fff6d8 0 30px, #fff3c433 31px, transparent 120px),
     radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(2px 2px at 24% 12%, #fff, transparent),
     radial-gradient(1.5px 1.5px at 34% 30%, #ffffffb0, transparent), radial-gradient(2px 2px at 44% 9%, #fff, transparent),
     radial-gradient(1.5px 1.5px at 58% 40%, #ffffffb0, transparent), radial-gradient(1.5px 1.5px at 66% 16%, #fff, transparent),
@@ -698,3 +698,21 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
   }
   .card:hover, .browse-list a:hover { background: var(--hover-soft); border-color: rgba(124, 98, 232, .35); }   /* 카드는 글자색은 그대로 */
 }
+
+/* ───────── 12/23 영성: 아이폰 상태 표시줄과 화면 위쪽 색 잇기 ─────────
+   상태 표시줄 뒤에는 body 배경색 하나만 보여서, 화면 맨 위를 그 색에서 시작해 서서히 풍경으로 바뀌게 함 */
+@media (max-width: 36rem) and (hover: none) {
+  body::before {
+    content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 9rem; pointer-events: none;
+    background: linear-gradient(#f3dfe6, rgba(243, 223, 230, 0));
+  }
+  body:has(.scene)::before { display: none; }
+  body:has(.home-main) { background-color: #bcd2fb; }
+  body:has(.home-top[data-part="night"]) { background-color: #1b2057; }
+  .home-main .home-top:not([data-part="night"]) {
+    background-image: linear-gradient(#bcd2fb, rgba(188, 210, 251, 0) 11rem), url("../assets/dawn.webp");
+  }
+}
+
+/* 12/23 영성: 좁은 화면에서는 밤하늘의 달이 제목 글자와 겹쳐서, 글자 아래 오른쪽 하늘로 옮김 */
+@media (max-width: 760px) { .home-main .home-top { --moon: 84% 58%; } }
