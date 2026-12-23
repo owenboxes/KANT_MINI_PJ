@@ -587,3 +587,9 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
   .trend-stats li, .trend-stats li:first-child { padding: 0; }
   .trend-stats li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
 }
+
+/* 12/23 민규 요청: 홈 풍경 아래 끝이 딱 끊기지 않게, 마지막 80px를 아래 파스텔 배경으로 서서히 녹아들게 */
+.home-main .home-top {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
+}
