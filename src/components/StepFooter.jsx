@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { clearLastFilters } from "../lib/filter.js";
+import { clearLastFilters } from "../lib/lastFilters.js";
 
 // index 하단 줄: 뒤로가기 + 진행 점 + 건너뛰기
 // onSkipMotion이 있으면(캐릭터 동작이 나오는 단계) 가운데에 "애니메이션 스킵"만 보여 줘요.
