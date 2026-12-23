@@ -429,3 +429,61 @@ html[data-homelayout="b"] .home-one .browse-head { padding-bottom: .75rem; margi
   html[data-homelayout="c"] .home-one .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .5rem; }
   html[data-homelayout="c"] .home-main .browse-list { grid-template-columns: 1fr; }
 }
+
+/* ───────── 12/23 영성 님 요청 ① certs 화면 전환: 조건 칩이 "내 조건" 자리로 ─────────
+   (요청서는 base.css·index.css·certs.css에 나눠 넣으라고 했지만, C2는 모든 화면이 theme.css를 불러오고
+    디자인 값이 여기 모여 있어서 한곳에 넣었어요. 칩 모양을 certs.css에서 옮긴 것도 같은 이유) */
+.condition-chip {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.875rem;
+  font-size: 0.875rem; white-space: nowrap;
+}
+.picked-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 40rem; }
+.picked-chips .condition-chip { background: var(--glass-strong); box-shadow: var(--shadow-1); color: var(--ink); }
+::view-transition-group(.chip-move) {
+  animation-duration: .7s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.card-grid.is-intro > * { animation: cardIn .45s ease-out backwards; }
+.card-grid.is-intro > :nth-child(1) { animation-delay: .35s; }
+.card-grid.is-intro > :nth-child(2) { animation-delay: .42s; }
+.card-grid.is-intro > :nth-child(3) { animation-delay: .49s; }
+.card-grid.is-intro > :nth-child(4) { animation-delay: .56s; }
+.card-grid.is-intro > :nth-child(5) { animation-delay: .63s; }
+.card-grid.is-intro > :nth-child(6) { animation-delay: .70s; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px); } }
+
+/* ───────── 12/23 영성 님 요청 ② 첫 화면 로고 오프닝 ───────── */
+.logo-intro {
+  position: fixed; inset: 0; z-index: 20; width: 100%; padding: 0; border: 0;
+  background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.logo-intro-text {
+  position: absolute; left: 1rem; right: 1rem; top: 32%;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  animation: logoIn 1.9s ease-out both;
+  text-shadow: 0 0 24px rgba(255, 255, 255, .9), 0 0 6px rgba(255, 255, 255, .8);   /* dawn 배경 위에서 읽히게 (C2) */
+}
+.logo-intro-text strong { font-size: clamp(3.5rem, 14vw, 6.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+.logo-intro-text > span { font-size: clamp(1.0625rem, 4.4vw, 1.5rem); font-weight: 600; }
+.logo-intro-hint {
+  position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  padding: 0.5rem 1rem; border-radius: 999px; background: var(--glass-strong); box-shadow: var(--shadow-1);
+  font-size: 0.875rem; white-space: nowrap;
+}
+.index-shell .site-header, .index-shell .stage, .index-shell .step-foot { transition: opacity .4s ease; }
+.index-shell[data-intro="logo"] .site-header,
+.index-shell[data-intro="logo"] .stage,
+.index-shell:not([data-intro="done"]) .step-foot { opacity: 0; visibility: hidden; }
+@keyframes logoIn {
+  0% { opacity: 0; transform: translateY(1rem) scale(.94); }
+  25%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-1rem); }
+}
+.index-shell .greeting:focus { outline: none; }
+
+/* 움직임 줄이기: 화면 전환·카드 떠오르기·로고 움직임 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .card-grid.is-intro > * { animation: none; }
+  .logo-intro-text { animation: none; }
+}

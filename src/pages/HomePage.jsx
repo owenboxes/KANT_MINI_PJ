@@ -67,7 +67,7 @@ export default function HomePage() {
           <div className="home-hero-sky">
             <h1>인사말 자리</h1>
             <p>부제 문구 자리</p>
-            {!hasPicks && <Link ref={startRef} className="btn" to="/">시작하기</Link>}
+            {!hasPicks && <Link ref={startRef} className="btn" to="/" state={{ skipIntro: true }}>시작하기</Link>}
           </div>
           <div className="home-hero-ground" aria-hidden="true">
             <ZarabomHome />

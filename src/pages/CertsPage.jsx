@@ -4,6 +4,7 @@ import Header from "../components/Header.jsx";
 import CertCard from "../components/CertCard.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import FilterDialog from "../components/FilterDialog.jsx";
+import ConditionChips from "../components/ConditionChips.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { FIELDS, readFilters, buildQuery, countFilters, filterCerts, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
@@ -16,7 +17,7 @@ import "../styles/detail.css";
 // - 카드 3열 그리드, 클릭 시 상세 팝업 (닫히면 누른 카드로 포커스 복귀)
 // - 조건 0개면 6개 카드 대신 FilterNone 안내
 export default function CertsPage() {
-  const { search } = useLocation();
+  const { search, state } = useLocation();
   const navigate = useNavigate();
   const raw = readFilters(search);
   const filters = { ...raw, field: [...new Set(raw.field)] };
@@ -85,7 +86,7 @@ export default function CertsPage() {
             <span className="condition-label">내 조건</span>
             {chips.length === 0
               ? <span className="condition-empty">선택된 조건 없음</span>
-              : chips.map((label) => <span key={label} className="condition-chip">{label}</span>)}
+              : <ConditionChips filters={filters} />}
           </div>
           <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={openFilters}>조건 다시 고르기</button>
         </section>
@@ -93,7 +94,7 @@ export default function CertsPage() {
         {n === 0 && <FilterNone onPickFilters={openFilters} />}
         {n > 0 && list.length === 0 && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
         {list.length > 0 && (
-          <div className="card-grid">
+          <div className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}>
             {list.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={openCard} />)}
           </div>
         )}
