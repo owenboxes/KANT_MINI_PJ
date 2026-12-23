@@ -5,6 +5,7 @@ import CertCard from "../components/CertCard.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import FilterDialog from "../components/FilterDialog.jsx";
 import ConditionChips from "../components/ConditionChips.jsx";
+import CertTrends from "../components/CertTrends.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { FIELDS, readFilters, buildQuery, countFilters, filterCerts, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
@@ -98,6 +99,7 @@ export default function CertsPage() {
             {list.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={openCard} />)}
           </div>
         )}
+        {list.length > 0 && <CertTrends />}
       </main>
 
       <FilterDialog open={filterOpen} filters={filters} count={list.length} onChange={changeFilters} onClose={closeFilters} />

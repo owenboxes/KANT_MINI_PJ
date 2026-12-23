@@ -3,6 +3,7 @@ import { buildQuery } from "../lib/filter.js";
 import { show } from "../lib/text.js";
 import CertBadges from "./CertBadges.jsx";
 import { certImage } from "../lib/certImages.js";
+import { TrendLine } from "./CertTrends.jsx";
 
 // 자격증 카드 한 장 (와이어프레임 v2 p.2 기준: 상단 좌측 분야 칩 / 우측 응시 상태 배지, 이름, 난이도, 한 줄 후기)
 export default function CertCard({ item, filters, onOpen }) {
@@ -24,6 +25,7 @@ export default function CertCard({ item, filters, onOpen }) {
       <strong className="card-name">{c.name}</strong>
       <span className="card-level">난이도 {c.difficulty ? c.difficulty : "산정 중"}</span>
       <span className="card-review">{show(review)}</span>
+      <TrendLine id={c.id} />
     </Link>
   );
 }
