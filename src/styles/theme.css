@@ -610,19 +610,12 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 
 /* ───────── 12/23 대표 이름 ddajago (태호 로고) ─────────
    - 헤더 왼쪽 위: 대표 캐릭터 + ddajago 글자 로고 (글자 로고는 2544×1077 비율이라 높이만 정하면 폭은 따라와요)
-   - 첫 화면 로고 오프닝: 캐릭터를 크게, 그 아래 글자 로고와 한 줄 소개 */
+   - 첫 화면 로고 오프닝: 글자 로고와 한 줄 소개만 (캐릭터는 영성 요청으로 뺌) */
 .logo::before { background-image: url("../assets/ddajago-char-transparent-v2.webp"); width: 1.75rem; height: 2rem; }
 .logo-word { display: block; height: 1.75rem; width: auto; }
 @media (max-width: 34rem) {
   .logo::before { width: 1.5rem; height: 1.75rem; }
   .logo-word { height: 1.5rem; }
 }
-.logo-intro-text { top: max(10%, calc(50% - 15rem)); gap: 0.75rem; }
-.logo-intro-char {
-  width: auto; height: clamp(8rem, 30vw, 13rem);
-  filter: drop-shadow(0 12px 24px rgba(60, 40, 120, .18));
-  animation: logoBob 2.4s ease-in-out infinite;
-}
+.logo-intro-text { gap: 0.75rem; }
 .logo-intro-word { width: clamp(11rem, 48vw, 20rem); height: auto; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .9)); }
-@keyframes logoBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { .logo-intro-char { animation: none; } }
