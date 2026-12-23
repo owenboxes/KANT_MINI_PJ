@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import DetailBody from "./DetailBody.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
 import useSwipeClose from "../lib/useSwipeClose.js";
+import useSheetPage from "../lib/useSheetPage.js";
 import { certImage } from "../lib/certImages.js";
 import { eligibilityStatus } from "../lib/filter.js";
 
@@ -21,6 +23,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
   const ref = useRef(null);
   const bodyRef = useRef(null);
   useSwipeClose(ref);
+  const startSheet = useSheetPage(ref); // 휴대폰: 페이지처럼 스크롤
   const lastSeen = useRef(null);
   const [detailId, setDetailId] = useState(null);
   const cert = detailId ? findCert(detailId) : null;
@@ -32,6 +35,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
       lastSeen.current = null;
       keepPageWidth();
       dialog.showModal();
+      startSheet();
       dialog.focus({ preventScroll: true });
     }
     if (!open && dialog.open) dialog.close();
@@ -39,25 +43,16 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
 
   // 상세로 들어가면 맨 위부터, 목록으로 돌아오면 눌렀던 "상세보기" 버튼으로 포커스
   useEffect(() => {
-    ref.current.removeAttribute("data-full"); // 목록 ↔ 상세를 오가거나 다시 열면 둥근 위쪽 끝이 보이는 상태부터
     if (!open) return;
     if (detailId) {
       lastSeen.current = detailId;
       bodyRef.current.scrollTop = 0;
+      if (document.documentElement.classList.contains("is-sheet")) window.scrollTo(0, 0);
       bodyRef.current.focus({ preventScroll: true });
     } else if (lastSeen.current) {
       ref.current.querySelector(`[data-see="${lastSeen.current}"]`)?.focus();
     }
-  }, [open, detailId]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // 휴대폰: 상세 내용을 내리면 팝업이 화면을 꽉 채우고, 맨 위로 올리면 둥근 위쪽 끝이 다시 보여요. (모양은 theme.css의 data-full)
-  function onDetailScroll(e) {
-    showBarOnScroll(e);
-    const box = e.currentTarget;
-    const isLong = box.scrollHeight - box.clientHeight > 80; // 짧은 내용은 커지면 스크롤이 없어져서 그대로 둠
-    const isFull = ref.current.hasAttribute("data-full");
-    ref.current.toggleAttribute("data-full", box.scrollTop > 8 && (isFull || isLong));
-  }
+  }, [detailId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function onBackdropClick(e) {
     const dialog = ref.current;
@@ -70,7 +65,8 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
   const close = () => ref.current.close();
   const closeButton = <button type="button" className="add-close" aria-label="닫기" title="닫기" onClick={close}>✕</button>;
 
-  return (
+  // 뒤 화면(#root)과 따로 스크롤되게 body 바로 아래에 그려요.
+  return createPortal(
     <dialog ref={ref} className={`add-dialog${cert ? " is-detail" : ""}`} aria-labelledby={cert ? "detail-title" : "add-title"} tabIndex={-1} onClose={onClose} onClick={onBackdropClick}>
       {open && !cert && (
         <div className="add-list-view">
@@ -106,11 +102,12 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
             <PickButton cert={cert} picked={pickedIds.includes(cert.id)} onToggle={onToggle} />
             {closeButton}
           </div>
-          <div ref={bodyRef} className="add-detail-scroll soft-scroll" onScroll={onDetailScroll} tabIndex={0} role="region" aria-label="자격증 상세 내용">
+          <div ref={bodyRef} className="add-detail-scroll soft-scroll" onScroll={showBarOnScroll} tabIndex={0} role="region" aria-label="자격증 상세 내용">
             <DetailBody cert={cert} status={eligibilityStatus(cert, filters)} inModal />
           </div>
         </>
       )}
-    </dialog>
+    </dialog>,
+    document.body
   );
 }
