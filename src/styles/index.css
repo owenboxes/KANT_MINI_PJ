@@ -236,3 +236,38 @@
   .index-shell .stage-sky { gap: 1.25rem; padding-bottom: 1rem; }
   .index-shell .option { min-height: 4.25rem; }
 }
+
+/* ───────── 12/23 영성: 휴대폰 질문 화면 ─────────
+   1) 사파리 주소창·상태 표시줄 뒤까지 같은 풍경이 보이게 그림을 화면보다 위아래로 넓게 깖
+   2) 선택지가 늘어도 한 화면에 들어오게 줄여서, 캐릭터와 아래 버튼이 늘 같은 자리에 있게 함 */
+body:has(.index-shell) {
+  /* 그림이 닿지 않는 곳(화면을 끝까지 당겼을 때)도 위는 하늘색, 아래는 풀색 */
+  background: #bcd2fb linear-gradient(#bcd2fb 50%, #cfcf78 50%) top / 100% calc(100% + 20rem) no-repeat;
+}
+html:has(.index-shell) { overscroll-behavior-y: none; }
+
+@media (max-width: 36rem) {
+  .scene.index-shell { min-height: 100vh; min-height: 100svh; }   /* svh: 주소창이 보일 때의 높이라서, 주소창이 접혀도 배치가 안 움직임 */
+  .scene.index-shell::before { inset: -17rem 0 -5rem; }           /* 위를 더 넓게: 언덕선이 캐릭터 뒤에 그대로 오게 */
+
+  .scene.index-shell .index-main { padding-bottom: 0.75rem; }
+  .scene.index-shell .stage { min-height: 0; }
+  .scene.index-shell .stage-sky { gap: 0.75rem; padding: 0 var(--space-3) 0.5rem; }
+  .scene.index-shell .stage-bubble { padding: 0.25rem 0; }
+  .scene.index-shell .sub { margin-top: 0.25rem; }
+  .scene.index-shell .stage-ground { flex: none; height: calc(clamp(130px, 34vw, 170px) + 1rem); }   /* 캐릭터 키 + 발밑 여백 */
+
+  .scene.index-shell .options { gap: 0.75rem; }
+  .scene.index-shell .options:has(> :nth-child(4)) { gap: 0.5rem; }
+  .scene.index-shell .options:has(> :nth-child(4)) .option { min-height: 3rem; padding-block: 0.25rem; }
+}
+/* 세로가 짧은 휴대폰: 선택지가 4개 이상이면 두 칸씩 */
+@media (max-width: 36rem) and (max-height: 43rem) {
+  .scene.index-shell .options:has(> :nth-child(4)) .option { width: calc(50% - 0.25rem); padding-inline: 0.5rem; font-size: 0.9375rem; }
+  .scene.index-shell .options:not(:has(> :nth-child(4))) .option { min-height: 3rem; padding-block: 0.25rem; }
+  .scene.index-shell .options { gap: 0.5rem; }
+}
+/* 휴대폰: 앞 질문에서 누른 자리에 있는 선택지가 고른 것처럼 하얗게 남지 않게 */
+@media (hover: none) {
+  .scene.index-shell .option:not(.on):not(:active):hover { background: var(--glass); transform: none; box-shadow: var(--shadow-1); }
+}
