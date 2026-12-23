@@ -32,7 +32,8 @@ export default function CertsPage() {
 
   const [openId, setOpenId] = useState(null);
   const triggerRef = useRef(null);
-  const [filterOpen, setFilterOpen] = useState(false);
+  // 홈에서 "조건 다시 고르기"로 들어오면(state.openFilter) 조건 팝업을 열린 채로 시작해요.
+  const [filterOpen, setFilterOpen] = useState(Boolean(state?.openFilter));
   const filterTriggerRef = useRef(null);
   const resetRef = useRef(null);
   const [my, setMy] = useState(readMyCerts);
