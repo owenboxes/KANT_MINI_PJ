@@ -47,7 +47,12 @@
 @keyframes dropOut{0%{transform:translate(-18px,18px) rotate(-45deg) scale(.15)}35%{transform:translate(-9px,9px) rotate(-45deg) scale(.85,.5)}58%{transform:translate(3px,-3px) rotate(-45deg) scale(1.16,.88)}76%{transform:rotate(-45deg) scale(.93,1.07)}90%{transform:rotate(-45deg) scale(1.03,.98)}100%{transform:rotate(-45deg) scale(1)}}
 @keyframes beadOut{0%{transform:scale(0)}28%{transform:scale(1)}55%{transform:scale(.65)}100%{transform:scale(0)}}
 @keyframes sprayOut{0%,45%{transform:translate(-14px,14px) scale(0)}65%{transform:scale(1)}100%{transform:translate(5px,-5px) scale(0)}}
-@media (hover: none) { .minus .goo .drop { transform: rotate(-45deg); } .minus .bar { opacity: 1; } }
+/* 휴대폰: 물방울은 늘 제자리에 보임. 카드를 눌러도 나오는 움직임을 다시 하지 않음 */
+@media (hover: none) {
+  .minus .goo .drop { transform: rotate(-45deg); }
+  .minus .bar { opacity: 1; }
+  .minus .goo span, .minus .bar { animation: none !important; transition: none !important; }
+}
 @media (max-width: 82rem) { .minus { top: -20px; right: -12px; } }   /* 화면 끝에서 잘리지 않게 안쪽으로 */
 
 /* 전체 자격증 팝업 */
@@ -149,3 +154,11 @@
   .check-actions { width: 100%; }
   .check-actions .pick { flex: 1; }
 }
+
+/* 휴대폰: 상세·직접 추가·조건 팝업이 아래에서 올라오며 열림 */
+@media (max-width: 37.5rem) and (prefers-reduced-motion: no-preference) {
+  dialog.detail-dialog[open], dialog.add-dialog[open], dialog.filter-dialog[open] { animation: sheetUp .34s cubic-bezier(.22, 1, .36, 1); }
+  dialog.detail-dialog[open]::backdrop, dialog.add-dialog[open]::backdrop, dialog.filter-dialog[open]::backdrop { animation: sheetDim .24s ease-out; }
+}
+@keyframes sheetUp { from { transform: translateY(100vh); } }
+@keyframes sheetDim { from { opacity: 0; } }

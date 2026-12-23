@@ -238,11 +238,10 @@
 }
 
 /* ───────── 12/23 영성: 휴대폰 질문 화면 ─────────
-   1) 사파리 주소창·상태 표시줄 뒤까지 같은 풍경이 보이게 그림을 화면보다 위아래로 넓게 깖
+   1) 사파리 주소창·상태 표시줄 뒤까지 풍경이 이어지게 함 (아래 "아이폰 배경" 참고)
    2) 선택지가 늘어도 한 화면에 들어오게 줄여서, 캐릭터와 아래 버튼이 늘 같은 자리에 있게 함 */
 body:has(.index-shell) {
-  /* 그림이 닿지 않는 곳(화면을 끝까지 당겼을 때)도 위는 하늘색, 아래는 풀색 */
-  background: #bcd2fb linear-gradient(#bcd2fb 50%, #cfcf78 50%) top / 100% calc(100% + 20rem) no-repeat;
+  background: #bcd2fb;   /* 아이폰 상태 표시줄(시계) 뒤에 보이는 하늘색 */
 }
 html:has(.index-shell) { overscroll-behavior-y: none; }
 
@@ -260,6 +259,21 @@ html:has(.index-shell) { overscroll-behavior-y: none; }
   .scene.index-shell .options { gap: 0.75rem; }
   .scene.index-shell .options:has(> :nth-child(4)) { gap: 0.5rem; }
   .scene.index-shell .options:has(> :nth-child(4)) .option { min-height: 3rem; padding-block: 0.25rem; }
+}
+/* 아이폰 배경: 사파리는 화면에 고정한(fixed) 그림을 주소창 앞에서 잘라요. 그래서 휴대폰에서는 그림을 페이지에 붙이고 주소창 뒤까지 10rem 더 그려요.
+   위 끝은 상태 표시줄 색(#bcd2fb)에서, 아래 끝은 풀색으로 서서히 이어져서 끊긴 선이 안 보임 */
+@media (max-width: 36rem) and (hover: none) {
+  .scene.index-shell::before {
+    position: absolute; inset: 0 0 -10rem;
+    background:
+      linear-gradient(#bcd2fb, rgba(188, 210, 251, 0) 11rem),
+      linear-gradient(to top, #cccd74 5rem, rgba(204, 205, 116, 0) 11rem),
+      #cccd74 url("../assets/dawn.webp") center -17rem / auto calc(100svh + 22rem) no-repeat;
+  }
+}
+/* 질문이 한 화면에 다 들어오는 휴대폰: 더 그려 둔 풀밭이 밀려 올라오지 않게 스크롤만 막음 (두 손가락 확대는 그대로) */
+@media (max-width: 36rem) and (min-width: 22rem) and (min-height: 38rem) and (hover: none) {
+  .scene.index-shell { touch-action: pinch-zoom; }
 }
 /* 세로가 짧은 휴대폰: 선택지가 4개 이상이면 두 칸씩 */
 @media (max-width: 36rem) and (max-height: 43rem) {
