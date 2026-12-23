@@ -15,7 +15,7 @@
 .add-left { font-size: 0.875rem; color: #5f5c6e; }
 
 /* 카드 + 빼기 버튼 */
-.certs-main { overflow-x: clip; }   /* 물방울 효과 때문에 화면이 옆으로 밀리지 않게 */
+#root:has(.certs-main) { overflow-x: clip; }   /* 물방울 효과 때문에 화면이 옆으로 밀리지 않게, 박스가 아니라 화면 끝에서만 자름 */
 .card-wrap { position: relative; display: grid; }
 .tag.tag-mine { background: var(--primary-soft); color: #4b3aa6; }
 .minus {

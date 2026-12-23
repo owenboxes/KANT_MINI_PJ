@@ -1,4 +1,4 @@
-import { show, isExternalUrl, supportText, splitNote, passRateText } from "../lib/text.js";
+import { show, isExternalUrl, supportText, splitNote, passRateText, eligibilityConditions } from "../lib/text.js";
 import CertBadges from "./CertBadges.jsx";
 import StudyBand from "./StudyBand.jsx";
 import { certImage } from "../lib/certImages.js";
@@ -30,8 +30,26 @@ function KeyCard({ Sub, title, value }) {
   );
 }
 
+// 응시 조건이 여러 개인 자격증: 조건을 하나씩 풀어서 보여 줍니다.
+function EligibilityBox({ Sub, items, note, status, applyUrl }) {
+  return (
+    <section className="detail-eligibility">
+      <Sub>응시 자격 자세히</Sub>
+      <p>아래 조건 중 <b>하나</b>에 해당하면 볼 수 있어요.</p>
+      <ul>{items.map((v) => <li key={v}>{v.replace("+", " + ")}</li>)}</ul>
+      <p className="eligibility-guide">
+        {status === "응시 가능"
+          ? "고른 조건으로는 응시할 수 있어요. "
+          : "지금 고른 조건만으로는 알 수 없어요. 내가 해당하는지 확인해 주세요. "}
+        {note && `${note}이에요. `}
+        이 밖의 조건은 {isExternalUrl(applyUrl) ? <a href={applyUrl} target="_blank" rel="noopener noreferrer">접수처</a> : "접수처"}에서 확인해 주세요.
+      </p>
+    </section>
+  );
+}
+
 // 상세 (12/23 영성 확정 배치):
-// 요약 → 응시 자격·시험 일정·응시료 → 접수처·연습 문제 → 시험 방식 → 공부 순서(화살표 띠)
+// 요약 → 응시 자격·시험 일정·응시료 → (조건이 여러 개면 응시 자격 자세히) → 접수처·연습 문제 → 시험 방식 → 공부 순서(화살표 띠)
 // → 추천 직무·다음 단계·지원 제도 → 고지·출처
 export default function DetailBody({ cert, status, inModal = false }) {
   const Title = inModal ? "h2" : "h1";
@@ -41,6 +59,7 @@ export default function DetailBody({ cert, status, inModal = false }) {
   const support = cert.support || {};
   const links = cert.links || {};
   const source = cert.source || {};
+  const conditions = eligibilityConditions(cert.eligibility);
 
   return (
     <div className="detail-body">
@@ -62,10 +81,14 @@ export default function DetailBody({ cert, status, inModal = false }) {
       </header>
 
       <div className="detail-keys">
-        <KeyCard Sub={Sub} title="응시 자격" value={cert.eligibility} />
+        <KeyCard Sub={Sub} title="응시 자격" value={conditions.items.length > 0 ? "조건 있음 (아래에서 확인해 주세요)" : cert.eligibility} />
         <KeyCard Sub={Sub} title="시험 일정" value={cert.schedule} />
         <KeyCard Sub={Sub} title="응시료" value={cert.fee} />
       </div>
+
+      {conditions.items.length > 0 && (
+        <EligibilityBox Sub={Sub} items={conditions.items} note={conditions.note} status={status} applyUrl={links.apply} />
+      )}
 
       <div className="detail-links">
         <GoLink url={links.apply}>원서 접수처</GoLink>

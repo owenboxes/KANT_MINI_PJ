@@ -76,7 +76,7 @@ export default function PotWalker() {
           draw(walk[(((POT.join - total + f) % n) + n) % n]); // 도착할 때 멈춤 동작의 첫 자세와 이어지게
         } else {
           if (!arrived) { arrived = true; finish(); }
-          let k = Math.floor((t - total / fps) * 24);
+          let k = Math.floor((t - total / fps) * 24 * POT.show);
           const last = stop.length - 1;
           if (k > last) { k = (k - last) % 50; k = k < 25 ? last - k : last - 50 + k; } // 서 있는 구간을 앞뒤로 반복
           draw(stop[Math.max(0, k)]);
