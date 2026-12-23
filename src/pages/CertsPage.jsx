@@ -8,11 +8,12 @@ import { DropGooFilter } from "../components/RemoveButton.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import FilterDialog from "../components/FilterDialog.jsx";
 import ConditionChips from "../components/ConditionChips.jsx";
+import CheckList from "../components/CheckList.jsx";
 import CertTrends from "../components/CertTrends.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
-import { FIELDS, readFilters, buildQuery, countFilters, filterCerts, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
-import { readMyCerts, saveMyCerts, pickedIds, toggleCert } from "../lib/myCerts.js";
+import { FIELDS, readFilters, buildQuery, countFilters, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
+import { readMyCerts, saveMyCerts, pickedIds, toggleCert, recommend } from "../lib/myCerts.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
 import "../styles/certAdd.css";
@@ -21,6 +22,7 @@ import "../styles/certAdd.css";
 // - 상단 제목 줄: 좌측 "추천 자격증", 우측 "결과 N개"
 // - 알약형 조건 칩 바: 좌측 "내 조건" + 선택 칩, 우측 "조건 다시 고르기" (필터 팝업, 이동 없음)
 // - 카드 3열 그리드, 클릭 시 상세 팝업 (닫히면 누른 카드로 포커스 복귀)
+// - 추천 목록에는 "응시 가능"만. 자격을 더 확인해야 하는 자격증은 아래 CheckList에서 직접 추가
 // - 6종을 다 담지 않았으면 "+ 자격증 직접 추가" 카드 → 전체 자격증 팝업에서 추가·빼기·상세보기
 // - 조건 0개면 6개 카드 대신 FilterNone 안내
 export default function CertsPage() {
@@ -79,7 +81,9 @@ export default function CertsPage() {
   filters.field.forEach((f) => chips.push(f));
   if (filters.edu) chips.push(filters.edu);
 
-  const list = n > 0 ? filterCerts(CERTS, filters) : [];
+  // list: 바로 응시할 수 있는 추천, check: 자격을 더 확인해야 해서 추천 목록에 바로 넣지 않는 자격증
+  const { ready: list, check } = recommend(filters);
+  const hasResult = list.length + check.length > 0;
 
   // 화면에 보일 카드 = 추천 결과 - 뺀 것 + 직접 추가한 것
   const query = buildQuery(filters);
@@ -88,6 +92,7 @@ export default function CertsPage() {
   const shown = shownIds.map((id) => list.find((item) => item.cert.id === id)
     || { cert: findCert(id), status: eligibilityStatus(findCert(id), filters), mine: true });
   const left = CERTS.length - shown.length;
+  const toCheck = check.map((item) => item.cert).filter((c) => !shownIds.includes(c.id));
 
   function toggleMine(id) {
     const next = toggleCert(id, recommended, my, query);
@@ -108,7 +113,7 @@ export default function CertsPage() {
 
   // 추천 결과가 있으면 조건을 기억해 둡니다. (홈 화면이 추천이 있는지 알 수 있게)
   useEffect(() => {
-    if (list.length > 0) saveLastFilters(filters);
+    if (hasResult) saveLastFilters(filters);
   }, [search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -132,14 +137,15 @@ export default function CertsPage() {
         </section>
 
         {n === 0 && <FilterNone onPickFilters={restartSetup} />}
-        {n > 0 && list.length === 0 && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
-        {list.length > 0 && (
+        {n > 0 && !hasResult && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
+        {hasResult && (
           <div className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}>
             {shown.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={openCard} onRemove={removeCard} />)}
             {left > 0 && <AddCertCard left={left} buttonRef={addRef} onOpen={() => setAddOpen(true)} />}
           </div>
         )}
-        {list.length > 0 && <CertTrends />}
+        {toCheck.length > 0 && <CheckList certs={toCheck} onOpen={openCard} onAdd={toggleMine} />}
+        {hasResult && <CertTrends />}
       </main>
 
       <FilterDialog open={filterOpen} filters={filters} count={shown.length} onChange={changeFilters} onClose={closeFilters} />

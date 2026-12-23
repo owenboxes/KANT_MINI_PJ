@@ -3,21 +3,16 @@ import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import HomeSamples from "../components/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
-import { CERTS, findCert } from "../data/certs.js";
-import { buildQuery, countFilters, eligibilityStatus, filterCerts, readLastFilters, saveLastFilters } from "../lib/filter.js";
+import { findCert } from "../data/certs.js";
+import { buildQuery, countFilters, eligibilityStatus, readLastFilters } from "../lib/filter.js";
 import PotWalker from "../components/PotWalker.jsx";
+import { journeySteps } from "../lib/journey.js";
+import { pickedIds, readMyCerts, recommend } from "../lib/myCerts.js";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
 import "../styles/detail.css";
 import ZarabomHome from "../components/ZarabomHome.jsx";
-
-const JOURNEY_STEPS = [
-  { name: "SQLD", state: "취득 (예시)", fill: 100 },
-  { name: "ADsP", state: "다음에 준비", fill: 40, here: true },
-  { name: "정보처리기사", state: "확인 중", fill: 0 },
-  { name: "이후 후보", state: "확인 중", fill: 0 }
-];
 
 // v2 · 홈 (와이어프레임 p.4 기준):
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나
@@ -43,8 +38,13 @@ export default function HomePage() {
 
   const openCert = openId ? findCert(openId) : null;
 
-  const picks = countFilters(filters) > 0 ? filterCerts(CERTS, filters).map((item) => item.cert) : [];
+  // 추천 목록(/certs)에 보이는 것과 같은 개수: 응시 가능한 추천 - 뺀 것 + 직접 추가한 것
+  const my = readMyCerts();
+  const picks = countFilters(filters) > 0
+    ? pickedIds(recommend(filters).ready.map((item) => item.cert.id), my, buildQuery(filters))
+    : [];
   const hasPicks = picks.length > 0;
+  const steps = journeySteps(picks, my.added, filters); // 추천 자격증 화면과 같은 자격증·같은 순서
 
   // 12/23 민규: "조건 다시 고르기"를 누르면 추천 목록으로 가서 그 화면의 조건 팝업을 바로 열어요.
   // 조건을 아직 안 골랐으면 첫 화면(로고 오프닝)부터 다시 시작해요.
@@ -77,15 +77,15 @@ export default function HomePage() {
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">
             <h2>내 자격증 여정</h2>
-            <span className="journey-note">추천받은 자격증 순서대로 이어져요 (예시)</span>
+            <span className="journey-note">{hasPicks ? "추천 자격증에 담은 순서대로 이어져요 (진행 정도는 예시)" : "추천 자격증에 담으면 여기에 이어져요"}</span>
             <button type="button" className="condition-reset" onClick={goPickFilters}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
             {hasPicks && <Link className="journey-more" to={"/certs" + buildQuery(filters)}>추천 {picks.length}개 보기</Link>}
           </div>
           <div className="journey-card">
-            <ol className="journey-steps">
-              {JOURNEY_STEPS.map((st) => (
-                <li key={st.name}>
-                  <div className={`journey-bar${st.fill ? "" : " is-empty"}`} style={{ "--fill": `${st.fill}%` }} aria-hidden="true">
+            <ol className="journey-steps" style={{ "--cols": Math.min(4, steps.length), "--cols-sm": Math.min(2, steps.length) }}>
+              {steps.map((st) => (
+                <li key={st.id}>
+                  <div className={`journey-bar${st.empty ? " is-empty" : ""}`} style={{ "--fill": `${st.fill}%` }} aria-hidden="true">
                     {st.here && <PotWalker />}
                   </div>
                   <strong>{st.name}</strong>

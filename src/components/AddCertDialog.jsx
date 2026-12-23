@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import DetailBody from "./DetailBody.jsx";
 import { CERTS, findCert } from "../data/certs.js";
+import { showBarOnScroll } from "../lib/softScroll.js";
 import { certImage } from "../lib/certImages.js";
 import { eligibilityStatus } from "../lib/filter.js";
 
@@ -67,7 +68,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
             </div>
             {closeButton}
           </div>
-          <ul className="add-list">
+          <ul className="add-list soft-scroll" onScroll={showBarOnScroll}>
             {CERTS.map((c) => (
               <li key={c.id}>
                 {certImage(c) && <img src={certImage(c)} alt="" />}
@@ -92,7 +93,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
             <PickButton cert={cert} picked={pickedIds.includes(cert.id)} onToggle={onToggle} />
             {closeButton}
           </div>
-          <div ref={bodyRef} className="add-detail-scroll" tabIndex={0} role="region" aria-label="자격증 상세 내용">
+          <div ref={bodyRef} className="add-detail-scroll soft-scroll" onScroll={showBarOnScroll} tabIndex={0} role="region" aria-label="자격증 상세 내용">
             <DetailBody cert={cert} status={eligibilityStatus(cert, filters)} inModal />
           </div>
         </>

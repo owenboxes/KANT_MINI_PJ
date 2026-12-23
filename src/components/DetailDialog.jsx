@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import DetailBody from "./DetailBody.jsx";
+import { showBarOnScroll } from "../lib/softScroll.js";
 
 // 상세 팝업. cert가 있으면 열리고, 닫기 버튼·Esc·바깥 클릭으로 닫힙니다.
 // 닫히면 onClose가 불리고, 부르는 쪽이 직전에 누른 항목으로 포커스를 돌려줍니다.
@@ -28,7 +29,8 @@ export default function DetailDialog({ cert, status, onClose }) {
   return (
     <dialog
       ref={ref}
-      className="detail-dialog"
+      className="detail-dialog soft-scroll"
+      onScroll={showBarOnScroll}
       aria-labelledby="detail-title"
       tabIndex={-1}
       onClose={onClose}

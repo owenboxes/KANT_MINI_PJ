@@ -15,7 +15,7 @@
 .add-left { font-size: 0.875rem; color: #5f5c6e; }
 
 /* 카드 + 빼기 버튼 */
-.certs-main { overflow-x: clip; }   /* 물방울 효과 때문에 화면이 옆으로 밀리지 않게 */
+#root:has(.certs-main) { overflow-x: clip; }   /* 물방울 효과 때문에 화면이 옆으로 밀리지 않게, 박스가 아니라 화면 끝에서만 자름 */
 .card-wrap { position: relative; display: grid; }
 .tag.tag-mine { background: var(--primary-soft); color: #4b3aa6; }
 .minus {
@@ -119,3 +119,29 @@
 
 /* 분야 칩 + "직접 추가" 칩 묶음 */
 .tag-group { display: inline-flex; flex-wrap: wrap; gap: 0.375rem; }
+
+/* 자격을 확인하면 볼 수 있어요: 추천 목록 아래 따로 모은 자격증 */
+.check-panel {
+  margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--glass-edge); border-radius: var(--radius-lg);
+  background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.check-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.625rem; }
+.check-head h2 { margin: 0; font-size: 1.25rem; font-weight: 650; }
+.check-head h2:focus { outline: none; }
+.check-count { margin-left: auto; font-size: 0.9375rem; font-weight: 700; color: var(--ink-sub); }
+.check-sub { margin: 0.25rem 0 0.75rem; font-size: 0.875rem; color: #5f5c6e; }
+.check-list { margin: 0; padding: 0; list-style: none; }
+.check-list li { display: flex; align-items: center; gap: 0.875rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.check-list li:last-child { padding-bottom: 0; }
+.check-list img { flex: none; width: 2.875rem; height: 2.875rem; object-fit: contain; }
+.check-info { flex: 1; min-width: 0; }
+.check-info strong { display: block; font-size: 1rem; line-height: 1.5; font-weight: 700; letter-spacing: -0.03em; word-break: keep-all; }
+.check-info span { display: block; font-size: 0.8125rem; line-height: 1.5; color: #5f5c6e; word-break: keep-all; }
+.check-actions { flex: none; display: flex; gap: 0.5rem; }
+@media (max-width: 37.5rem) {
+  .check-panel { padding: 1.25rem 1rem; }
+  .check-list li { flex-wrap: wrap; }
+  .check-info { flex: 1 1 calc(100% - 4rem); }
+  .check-actions { width: 100%; }
+  .check-actions .pick { flex: 1; }
+}
