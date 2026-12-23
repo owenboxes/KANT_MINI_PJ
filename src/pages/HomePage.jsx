@@ -4,7 +4,8 @@ import Header from "../components/Header.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import HomeSamples from "../components/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
 import { CERTS, findCert } from "../data/certs.js";
-import { buildQuery, countFilters, eligibilityStatus, filterCerts, readLastFilters } from "../lib/filter.js";
+import { buildQuery, countFilters, eligibilityStatus, filterCerts, readLastFilters, saveLastFilters } from "../lib/filter.js";
+import PotWalker from "../components/PotWalker.jsx";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
@@ -85,12 +86,7 @@ export default function HomePage() {
               {JOURNEY_STEPS.map((st) => (
                 <li key={st.name}>
                   <div className={`journey-bar${st.fill ? "" : " is-empty"}`} style={{ "--fill": `${st.fill}%` }} aria-hidden="true">
-                    {st.here && (
-                      <div className="journey-actor">
-                        <div className="character" />
-                        <div className="pot">화분</div>
-                      </div>
-                    )}
+                    {st.here && <PotWalker />}
                   </div>
                   <strong>{st.name}</strong>
                   <span>{st.state}</span>

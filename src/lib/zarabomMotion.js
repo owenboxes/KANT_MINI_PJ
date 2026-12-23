@@ -76,6 +76,9 @@ export function progressMotion(percent) {
 export const HOME_CLIPS = { hello: 111, pour: 62, desk: 80, studyin: 24, study: 78, tidy: 96, wear: 96, sleep: 98 };
 // 재생 속도 (wake는 wear를 거꾸로 재생할 때)
 export const HOME_SPEED = { hello: 1.3, pour: 1, desk: 1.1, studyin: 1, study: 0.85, tidy: 1.3, wear: 0.85, wake: 1.1, sleep: 0.8 };
+// "내 자격증 여정" 화분 든 자라봄 (영성 home 시안 POT 값)
+// walk·stop: 이미지 수, speed: 걷기 재생 속도, pace: 1초에 가는 거리(px), join: 멈춤 동작과 자세가 같은 걷기 이미지 번호
+export const POT = { walk: 53, stop: 96, speed: 1.4, pace: 72, join: 46, width: 208, height: 276 };
 // 장면: 낮 = 인사 → 물 주기 반복, 저녁 = 책상 → 공부 반복(바뀔 때 책상 정리), 밤 = 잠옷 → 자기 반복(바뀔 때 잠옷 거꾸로)
 export const HOME_SCENES = {
   day: { intro: ["hello"], loop: "pour", rest: 1600 },
