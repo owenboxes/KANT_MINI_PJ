@@ -540,3 +540,10 @@ html[data-homelayout="b"] .home-one .browse-head { padding-bottom: .75rem; margi
 @media (max-width: 48rem) {
   .detail-grid-2 { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
 }
+
+/* 12/23 추가 2개: 선택 표시는 앱 전체에서 같은 은은한 보라 하나로, ✓·체크 상자처럼 "골랐음"을 뜻하는 표시는 모두 없앰 */
+.pill-nav a span[aria-hidden="true"] { display: none; }   /* 헤더 메뉴의 ✓ (지금 페이지는 aria-current로 읽어 줌) */
+.pill-nav a.on, .pill-nav a.on:hover {
+  background: #f1ecff; color: var(--primary-strong); font-weight: 650;
+  box-shadow: inset 0 0 0 1px rgba(124, 98, 232, .55);
+}
