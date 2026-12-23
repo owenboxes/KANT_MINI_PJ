@@ -633,3 +633,10 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 @supports not selector(::-webkit-scrollbar) {   /* 파이어폭스 */
   .soft-scroll { scrollbar-width: thin; scrollbar-color: var(--bar) transparent; }
 }
+
+/* 12/23 민규: 홈 "다가오는 일정" 준비 중 안내(점 3개 + 문구)를 카드 빈 공간 가운데로 */
+.home-one .soon.schedule-card { display: flex; flex-direction: column; }
+.home-one .soon.schedule-card .soon-box.schedule-preparing,
+.home-one .soon.schedule-card .soon-box.schedule-empty {
+  flex: 1; min-height: 6rem; justify-content: center; text-align: center; flex-wrap: wrap;
+}
