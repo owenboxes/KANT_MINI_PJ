@@ -12,7 +12,7 @@ import CheckList from "../components/CheckList.jsx";
 import CertTrends from "../components/CertTrends.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
-import { FIELDS, readFilters, buildQuery, countFilters, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
+import { FIELDS, readFilters, buildQuery, countFilters, eligibilityStatus, readLastFilters, saveLastFilters } from "../lib/filter.js";
 import { readMyCerts, saveMyCerts, pickedIds, toggleCert, recommend } from "../lib/myCerts.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
@@ -28,7 +28,7 @@ import "../styles/certAdd.css";
 export default function CertsPage() {
   const { search, state } = useLocation();
   const navigate = useNavigate();
-  const raw = readFilters(search);
+  const raw = search ? readFilters(search) : readLastFilters();
   const filters = { ...raw, field: [...new Set(raw.field)] };
   const n = countFilters(filters);
 
@@ -111,9 +111,11 @@ export default function CertsPage() {
 
   const openCert = openId ? findCert(openId) : null;
 
-  // 추천 결과가 있으면 조건을 기억해 둡니다. (홈 화면이 추천이 있는지 알 수 있게)
+  // 주소로 받은 조건을 이 탭에 기억해 두고, 주소는 /certs로 짧게 정리합니다. (홈도 이 조건을 같이 씀)
   useEffect(() => {
-    if (hasResult) saveLastFilters(filters);
+    if (!search) return;
+    saveLastFilters(filters);
+    navigate("/certs", { replace: true, state });
   }, [search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
