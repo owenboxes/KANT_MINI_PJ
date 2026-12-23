@@ -8,7 +8,7 @@
 // 시험 정보는 2026년 기준, 합격률(passRate)은 가장 최근 통계인 2025년 기준입니다.
 // difficulty는 PRD "값 산정 기준"(2026-12-22 확정)을 따릅니다: 마지막 단계 시험 합격률 50% 이상 쉬움, 35% 이상 50% 미만 보통, 35% 미만 어려움.
 //   단계별 합격률이 공개되지 않은 6종(리눅스마스터 1·2급, 네트워크관리사 1·2급, SQLP, ADP)은 전체 합격률로 계산했습니다(팀 결정, 영성 확인 2026-12-23). 화면에 필기·실기 값으로 오해되지 않게 "(전체)"를 붙였습니다.
-// recommendedJobs는 시행처·커리어넷·고용24 설명을 바탕으로 한 "제안", support.naeilCard는 2026년 훈련과정 유무 기준입니다(고용24 훈련 통합검색, 2026-12-23 조회. 자격증 이름으로 찾은 과정이 없으면 false).
+// recommendedJobs는 시행처·커리어넷·고용24 설명을 바탕으로 한 "제안", support.naeilCard는 2026년 훈련과정 유무 기준입니다(고용24 훈련 통합검색, 2026-12-23 조회. 자격증 이름으로 찾은 과정이 없으면 null).
 // 분야(category) 매핑은 PRD의 "제안"이며 확정 전입니다.
 // 응시 제한이 있는 12종의 규칙은 src/lib/filter.js의 ELIGIBILITY_RULES에 있습니다.
 
@@ -181,7 +181,7 @@ export const CERTS = [
     description: "게임 동작을 구현하는 프로그래밍 능력을 확인하는 국가기술자격",
     recommendedJobs: ["게임 프로그래머"],
     nextStep: ["정보처리산업기사 (기능사+실무 1년, 학력 조건, 실무 2년 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: false },
+    support: { youthExamFee50: false, naeilCard: null },
     review: [{ reviewer: "김**", text: "(예시 후기) 게임만 하던 제가 캐릭터를 직접 움직여 봤어요. 알고리즘은 종이에 그려 보니 풀렸어요." }]
   },
   // 통계연보 Ⅰ223쪽. 응시료·회차는 큐넷 종목 페이지(2026-12-23 조회). 팀 md에 없던 종목
@@ -273,7 +273,7 @@ export const CERTS = [
     description: "게임 시나리오와 시스템 등 게임 설계 능력을 확인하는 국가기술자격",
     recommendedJobs: ["게임 기획자"],
     nextStep: ["멀티미디어콘텐츠제작전문가 (응시 제한 없음)"],
-    support: { youthExamFee50: false, naeilCard: false },
+    support: { youthExamFee50: false, naeilCard: null },
     review: [{ reviewer: "정**", text: "(예시 후기) 좋아하는 게임을 뜯어보며 공부했어요. 재미있는 이유를 글로 설명하게 됐어요." }]
   },
   // 응시료·시험 방식은 KPC, 합격률은 민간자격정보서비스 qulId=326 (25,478÷38,185). 필기가 없어 written은 null
@@ -342,7 +342,7 @@ export const CERTS = [
     description: "데이터 구조와 모델링 기초 지식을 확인하는 등록 민간자격(비공인)",
     recommendedJobs: ["데이터 모델링 실무자", "데이터베이스 개발자"],
     nextStep: ["DAP (데이터아키텍처 전문가, DAsP 취득 시 응시 가능)"],
-    support: { youthExamFee50: false, naeilCard: false },
+    support: { youthExamFee50: false, naeilCard: null },
     review: [{ reviewer: "윤**", text: "(예시 후기) 표 하나 그리는 것도 어려웠어요. 업무를 그림으로 정리하다 보니 모델링이 보였어요." }]
   },
   // 합격률은 민간자격정보서비스 (2,097÷6,299). 필기가 없어 written은 null
@@ -388,7 +388,7 @@ export const CERTS = [
     description: "리눅스 서버의 구축·운영과 네트워크·보안 관리 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["리눅스 시스템 관리자", "서버 엔지니어"],
     nextStep: ["정보보안산업기사 (기능사+실무 1년, 학력 조건, 실무 2년 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: false },
+    support: { youthExamFee50: false, naeilCard: null },
     review: [{ reviewer: "임**", text: "(예시 후기) 2급에서 배운 명령어로 서버를 직접 만들어 봤어요. 설정을 망쳐 본 경험이 도움이 됐어요." }]
   },
   // 통계연보 Ⅰ269쪽
@@ -530,7 +530,7 @@ export const CERTS = [
     description: "컴퓨터 구조와 시스템 소프트웨어 지식을 확인하는 국가기술자격(기사)",
     recommendedJobs: ["시스템소프트웨어 개발자", "컴퓨터시스템 엔지니어"],
     nextStep: ["컴퓨터시스템응용기술사 (기사+실무 4년 등 필요)"],
-    support: { youthExamFee50: true, naeilCard: false },
+    support: { youthExamFee50: true, naeilCard: null },
     review: [{ reviewer: "황**", text: "(예시 후기) 컴퓨터 구조가 가장 큰 벽이었어요. 그림으로 흐름을 그리니 운영체제까지 연결됐어요." }]
   },
   // 합격률: 민간자격정보서비스 2025년. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정). 연습 링크는 SQLP 전용 문제은행
@@ -553,7 +553,7 @@ export const CERTS = [
     description: "SQL 고급 활용과 성능 튜닝 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["데이터베이스 개발자", "SQL 튜닝 전문가"],
     nextStep: ["DAP (데이터아키텍처 전문가, SQLP 취득 시 응시 가능)"],
-    support: { youthExamFee50: false, naeilCard: false },
+    support: { youthExamFee50: false, naeilCard: null },
     review: [{ reviewer: "전**", text: "(예시 후기) SQLD를 따고 욕심이 생겼어요. 느린 쿼리를 고쳐 보며 튜닝의 재미를 알았어요." }]
   },
   // 합격률: 민간자격정보서비스 2025년. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정). 연습 링크는 ADP 실기 기출 복원 모음(필기 무료 문제는 못 찾음)

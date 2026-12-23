@@ -134,7 +134,7 @@
 | 설명 · `description` | 자격증 소개 문장 | 글자 | 표시 계획 없음 | ✅ |
 | 추천 직무 · `recommendedJobs` | 이 자격증이 도움이 되는 직무 안내 | 글자 목록 (모르면 `["확인 중"]`) | 표시 계획 없음 | ✅ |
 | 다음 단계 · `nextStep` | 합격 후 이어서 볼 만한 자격증·공부 안내 | 글자 목록 (모르면 `["확인 중"]`) | 표시 계획 없음 | ✅ |
-| 비용 지원 · `support` | 청년 응시료 50% 지원, 국민내일배움카드 강의 여부 | 묶음: `youthExamFee50`(청년 응시료 50% 지원 대상, `true`·`false`·`"확인 중"`) · `naeilCard`(내일배움카드 강의 있음, `true`·`false`·`"확인 중"`) | 표시 계획 없음 | ✅ |
+| 비용 지원 · `support` | 청년 응시료 50% 지원, 국민내일배움카드 강의 여부 | 묶음: `youthExamFee50`(청년 응시료 50% 지원 대상, `true`·`false`·`"확인 중"`) · `naeilCard`(내일배움카드 강의 있음, `true`·`false`·못 찾으면 `null`) | 표시 계획 없음 | ✅ |
 | 후기 · `review` | 카드 아래에 보여 줄 질문·답변 (임의 데이터는 화면에 ‘예시 후기’ 표시) | 묶음 목록: `reviewer`(작성자, 글자) · `text`(후기, 글자) | ✅ (카드 아래) | 표시 계획 없음 |
 
 사용자 입력 항목(모두 건너뛰기 가능): 신분 `identity`(글자), 관심 분야 `field`(글자 목록. 개발 / 웹·디자인 / 데이터 / 서버·네트워크 중 선택), 학력 `edu`(글자. 고등학교 졸업 이하 / 전문대 졸업(예정)·재학 / 4년제 재학 / 4년제 졸업(예정) / 학점은행제 등 106학점 이상). 보유 자격증·취득 현황·종사 상태·세부 경력은 응시 제한이 있는 종목이 추가되거나 2차 AI 추천을 할 때 다시 넣는다.
@@ -148,7 +148,7 @@
 | 응시료 `fee` | 공식 금액을 그대로 옮김 | 2026년 금액, 기준 연도를 함께 표시 |
 | 시험일정 `schedule` | 공식 일정표의 연간 정기 시험 횟수 | 2026년, 기준 연도를 함께 표시 |
 | 청년 응시료 `support.youthExamFee50` | 지원 종목인지 공식 안내로 확인 | 한국산업인력공단 시행 시험에 적용된다는 조사 내용을 종목별로 원본 대조 |
-| 내일배움카드 `support.naeilCard` | 고용24에 훈련과정이 있는지 확인 | 2026년 과정이 있으면 `true`, 못 찾으면 `"확인 중"` |
+| 내일배움카드 `support.naeilCard` | 고용24에 훈련과정이 있는지 확인 | 2026년 과정이 있으면 `true`, 못 찾으면 `null` |
 
 - 리눅스마스터 2급은 1차를 `written`, 2차를 `practical`에 넣고 화면에는 ‘1차·2차’로 표시한다.
 - 단계 구분이 없는 전체 합격률만 있으면 난이도를 계산하지 않고 `null`(‘산정 중’)로 둔다. 현재 리눅스마스터 2급과 네트워크관리사 2급이 해당한다.
@@ -165,7 +165,7 @@
 
 ### 예시 데이터 2개
 
-SQLD(필기만)와 프로그래밍기능사(필기 + 실기). 시험 방식이 서로 달라 두 경우가 속성에 모두 들어가는지 점검한다. 값은 진홍 「시장조사 자격증정보출처」(2026-12-16)와 태호 합격률 자료(2026-12-22)에서 옮겼고, 팀원의 공식 원문 대조 전이라 `source.status`는 ‘확인 중’이다.
+SQLD(필기만)와 프로그래밍기능사(필기 + 실기). 시험 방식이 서로 달라 두 경우가 속성에 모두 들어가는지 점검한다. 값은 `src/data/certs.js`(2026-12-23 기준)와 같다.
 
 ```js
 {
@@ -174,21 +174,21 @@ SQLD(필기만)와 프로그래밍기능사(필기 + 실기). 시험 방식이 �
   category: ["데이터"],
   issuer: "한국데이터산업진흥원",
   eligibility: "제한 없음",
-  examFormat: "필기만 (데이터 모델링의 이해, SQL 기본 및 활용)",
-  fee: "확인 중",
-  schedule: "연 4회 (기준 연도 확인 중)",
-  passRate: { written: 41.68, practical: null, year: 2025 }, // 실기 없음
+  examFormat: "필기만, 90분 (데이터 모델링의 이해, SQL 기본 및 활용)",
+  fee: "50,000원 (2026년 기준)",
+  schedule: "연 4회 (2026년 기준)",
+  passRate: { written: 41.68, practical: null, year: 2025 },
   difficulty: "보통",
   steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
-  studyOrder: ["확인 중"],
-  links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "확인 중" },
+  studyOrder: ["데이터 모델링의 이해", "SQL 기본 및 활용"],
+  links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "https://www.sqldpass.com/past-exams?cert=SQLD" },
   source: { url: "https://www.dataq.or.kr/www/main.do", checkedAt: null, status: "확인 중" },
   imageUrl: null,
   description: "데이터 모델링과 SQL 활용 능력을 확인하는 국가공인 민간자격",
-  recommendedJobs: ["확인 중"],
-  nextStep: ["확인 중"],
-  support: { youthExamFee50: "확인 중", naeilCard: "확인 중" },
-  review: [{ reviewer: "작성자", text: "후기" }]
+  recommendedJobs: ["SQL·데이터베이스 개발자", "응용소프트웨어 개발자"],
+  nextStep: ["SQLP (SQL 전문가, SQLD 취득 시 응시 가능)"],
+  support: { youthExamFee50: false, naeilCard: true },
+  review: [{ reviewer: "이**", text: "(예시 후기) 엑셀만 쓰던 사무직이었어요. JOIN에서 며칠을 헤맸는데 표를 손으로 그려 보니 이해됐어요. 전공보다 직접 써 본 횟수가 중요했어요." }]
 }
 ```
 
@@ -199,21 +199,21 @@ SQLD(필기만)와 프로그래밍기능사(필기 + 실기). 시험 방식이 �
   category: ["개발"],
   issuer: "한국산업인력공단 (큐넷)",
   eligibility: "제한 없음",
-  examFormat: "필기 + 실기(작업형) (필기: 프로그래밍 언어, 응용SW기초기술, SQL 활용, 정보시스템 기초기술 / 실기: 기초프로그래밍 실무. 2027년 실기 방식 확인 중)",
-  fee: "확인 중",
+  examFormat: "필기 + 실기(작업형) (필기: 프로그래밍 언어, 응용SW기초기술, SQL 활용, 정보시스템 기초기술 / 실기: 기초프로그래밍 실무. 2026년 기준)",
+  fee: "필기 14,500원 / 실기 17,200원 (2026년 기준)",
   schedule: "연 4회 (2026년 기준)",
   passRate: { written: 71.1, practical: 41.2, year: 2025 },
   difficulty: "보통",
   steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
-  studyOrder: ["확인 중"],
-  links: { apply: "https://www.q-net.or.kr/", practice: "확인 중" },
-  source: { url: "https://www.q-net.or.kr/", checkedAt: null, status: "확인 중" },
+  studyOrder: ["프로그래밍 언어", "응용SW기초기술", "SQL 활용", "정보시스템 기초기술", "실기: 기초프로그래밍 실무"],
+  links: { apply: "https://www.q-net.or.kr/", practice: "https://www.comcbt.com/xe/j1" },
+  source: { url: "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=6921", checkedAt: "2026-12-23", status: "확인 완료" },
   imageUrl: null,
   description: "프로그래밍 언어와 SQL 등 기초 개발 능력을 확인하는 국가기술자격(기능사)",
-  recommendedJobs: ["확인 중"],
-  nextStep: ["확인 중"],
-  support: { youthExamFee50: "확인 중", naeilCard: "확인 중" },
-  review: [{ reviewer: "작성자", text: "후기" }]
+  recommendedJobs: ["응용소프트웨어 개발자", "시스템소프트웨어 개발자"],
+  nextStep: ["정보처리산업기사 (기능사+실무 1년, 학력 조건, 실무 2년 등 중 하나 필요)"],
+  support: { youthExamFee50: true, naeilCard: true },
+  review: [{ reviewer: "김**", text: "(예시 후기) 변수가 뭔지도 몰랐던 문과생이에요. 실기에서 한 번 떨어졌는데, 매일 코드 한 개씩 따라 치다 보니 어느 날 읽히더라고요. 합격 화면 보고 한참 웃었어요." }]
 }
 ```
 
