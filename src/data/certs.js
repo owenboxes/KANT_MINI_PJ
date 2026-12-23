@@ -1,21 +1,21 @@
-// 자격증 데이터 30종 = 기존 6종 + 추가 24종 (2026년 기준, 2026-12-23 공식 출처 대조용 초안)
+// 자격증 데이터 30종 = 기존 6종 + 추가 24종 (2026년 기준, 2026-12-23 팀원 원본 대조 완료)
 // 속성 이름·형태는 PRD.md "5️⃣ 데이터 설계"를 따릅니다.
 // 모르는 값은 "확인 중", 아직 계산하지 않은 값은 null 입니다.
-// 팀원이 원본과 대조한 자격증만 source.status를 "확인 완료"로, checkedAt을 대조한 날짜로 바꾸세요.
+// source.status "확인 완료"와 checkedAt은 팀원이 원본과 대조했다고 알려 준 내용입니다(2026-12-23). 값을 고치면 다시 대조한 뒤 날짜를 바꾸세요.
 // studyOrder는 시험 과목 순서, nextStep은 진홍 조사의 응시 조건을 바탕으로 한 "제안"입니다.
 // support.youthExamFee50은 나래 조사(2026년 기준, 한국산업인력공단 시행 시험만 대상)를 따르며, 공단이 시행하는 종목은 true입니다(종목별 원본 대조 필요).
 // 후기(review)는 과제용으로 지어낸 예시이며 실제 합격자의 후기가 아닙니다. 문구 앞의 "(예시 후기)"는 카드에 "예시 후기" 표시가 생기기 전까지 지우지 마세요(PRD 기준).
 // 시험 정보는 2026년 기준, 합격률(passRate)은 가장 최근 통계인 2025년 기준입니다.
 // difficulty는 PRD "값 산정 기준"(2026-12-22 확정)을 따릅니다: 마지막 단계 시험 합격률 50% 이상 쉬움, 35% 이상 50% 미만 보통, 35% 미만 어려움.
-//   리눅스마스터 2급(전체 26.37)·네트워크관리사 2급(전체 33.99)은 단계별 합격률이 없어 null(산정 중)입니다.
-// recommendedJobs는 시행처·커리어넷·고용24 설명을 바탕으로 한 "제안", support.naeilCard는 2026년 훈련과정 유무 기준입니다.
+//   단계별 합격률이 공개되지 않은 6종(리눅스마스터 1·2급, 네트워크관리사 1·2급, SQLP, ADP)은 전체 합격률로 계산했습니다(팀 결정, 영성 확인 2026-12-23). 화면에 필기·실기 값으로 오해되지 않게 "(전체)"를 붙였습니다.
+// recommendedJobs는 시행처·커리어넷·고용24 설명을 바탕으로 한 "제안", support.naeilCard는 2026년 훈련과정 유무 기준입니다(고용24 훈련 통합검색, 2026-12-23 조회. 자격증 이름으로 찾은 과정이 없으면 false).
 // 분야(category) 매핑은 PRD의 "제안"이며 확정 전입니다.
-// 추가 24종 중 "응시 제한 있음" 12종은 filter.js의 ELIGIBILITY_RULES를 채우기 전까지 화면에 모두 "응시 가능"으로 나옵니다.
+// 응시 제한이 있는 12종의 규칙은 src/lib/filter.js의 ELIGIBILITY_RULES에 있습니다.
 
 export const CERTS = [
   // 응시료: 큐넷 종목 페이지. 일정: 진홍 조사(2026년 기준).
   // 합격률: 2025년 정보처리기능사 시절 통계. PRD 기준 출처는 2026 국가기술자격 통계연보 Ⅰ270쪽(표 이름: 정보처리).
-  // 연습 링크: 옛 정보처리기능사 기출이 많아 현재 과목과 다를 수 있음. 내일배움카드: 근거를 못 찾아 "확인 중".
+  // 연습 링크: 옛 정보처리기능사 기출이 많아 현재 과목과 다를 수 있음.
   {
     id: "programming",
     name: "프로그래밍기능사",
@@ -30,12 +30,12 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["프로그래밍 언어", "응용SW기초기술", "SQL 활용", "정보시스템 기초기술", "실기: 기초프로그래밍 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.comcbt.com/xe/j1" },
-    source: { url: "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=6921", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=6921", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "프로그래밍 언어와 SQL 등 기초 개발 능력을 확인하는 국가기술자격(기능사)",
     recommendedJobs: ["응용소프트웨어 개발자", "시스템소프트웨어 개발자"],
     nextStep: ["정보처리산업기사 (기능사+실무 1년, 학력 조건, 실무 2년 등 중 하나 필요)"],
-    support: { youthExamFee50: true, naeilCard: "확인 중" },
+    support: { youthExamFee50: true, naeilCard: true },
     review: [{ reviewer: "김**", text: "(예시 후기) 변수가 뭔지도 몰랐던 문과생이에요. 실기에서 한 번 떨어졌는데, 매일 코드 한 개씩 따라 치다 보니 어느 날 읽히더라고요. 합격 화면 보고 한참 웃었어요." }]
   },
   // 응시료: 큐넷 종목 페이지. 실기 3시간·연습 링크: 큐넷 공개문제(2026).
@@ -55,7 +55,7 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["웹페이지구현", "웹페이지제작", "실기: 웹디자인 실무작업"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&brdId=Q006&code=1204&artlSeq=5199079" },
-    source: { url: "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7798", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7798", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "웹페이지 제작과 웹디자인 실무 능력을 확인하는 국가기술자격(기능사)",
     recommendedJobs: ["웹디자이너", "웹퍼블리셔"],
@@ -79,7 +79,7 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["데이터 모델링의 이해", "SQL 기본 및 활용"],
     links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "https://www.sqldpass.com/past-exams" },
-    source: { url: "https://www.dataq.or.kr/www/main.do", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.dataq.or.kr/www/main.do", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "데이터 모델링과 SQL 활용 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["SQL·데이터베이스 개발자", "응용소프트웨어 개발자"],
@@ -103,7 +103,7 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["데이터 이해", "데이터 분석 기획", "데이터 분석"],
     links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "https://www.sqldpass.com/past-exams?cert=ADSP" },
-    source: { url: "https://www.dataq.or.kr/www/main.do", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.dataq.or.kr/www/main.do", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "데이터 이해와 분석 기획·분석 기초 지식을 확인하는 국가공인 민간자격",
     recommendedJobs: ["데이터 분석 실무자", "데이터 분석 기획 실무자"],
@@ -112,7 +112,7 @@ export const CERTS = [
     review: [{ reviewer: "박**", text: "(예시 후기) 수학을 놓은 지 오래라 통계 부분은 덮고 싶었어요. 모르는 용어를 하나씩 내 말로 바꿔 적었더니 문제가 보였고, 비전공자인 저도 합격했어요." }]
   },
   // 일정: 진홍 조사(2026년 기준). 응시료: 나래 조사(2026년). 2027년 시험부터 인상 예정이라 갱신 필요.
-  // 합격률: 민간자격정보서비스(qulId=433) 2025년 26.37은 1차·2차 구분이 없어 written/practical에 넣지 않음(팀 결정 필요).
+  // 합격률: 민간자격정보서비스(qulId=433) 2025년 5,204÷19,731=26.37. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정)
   {
     id: "linux2",
     name: "리눅스마스터 2급",
@@ -122,12 +122,12 @@ export const CERTS = [
     examFormat: "1차 + 2차 (1차: 온라인 객관식 50문항 60분, 리눅스 일반 / 2차: 필기 80문항 100분, 리눅스 운영 및 관리·리눅스 활용)",
     fee: "1차 22,000원 / 2차 44,000원 (2026년 기준)",
     schedule: "연 4회 (2026년 기준)",
-    passRate: { written: "확인 중", practical: "확인 중", year: "확인 중" },
-    difficulty: null,
+    passRate: { written: "26.37%(전체)", practical: "26.37%(전체)", year: 2025 },
+    difficulty: "어려움",
     steps: ["1차 접수", "1차 시험(온라인)", "2차 접수", "2차 시험(고사장)", "합격 확인·자격증 발급"],
     studyOrder: ["1차: 리눅스 일반", "2차: 리눅스 운영 및 관리", "2차: 리눅스 활용"],
     links: { apply: "https://www.ihd.or.kr/memaccept1.do", practice: "https://www.ihd.or.kr/guidequestion.do" },
-    source: { url: "https://www.ihd.or.kr/introducesubject1.do", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.ihd.or.kr/introducesubject1.do", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "리눅스 기초 지식과 운영·관리·활용 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["리눅스 시스템 관리자", "서버 운영 담당자"],
@@ -135,8 +135,8 @@ export const CERTS = [
     support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "유**", text: "(예시 후기) 까만 화면이 무서워서 명령어 세 개로 시작했어요. 외우기보다 직접 쳐 보니 손이 먼저 기억하더라고요. 2차까지 붙고 나니 서버 일이 궁금해졌어요." }]
   },
-  // 응시자격·응시료: ICQA 네트워크관리사 검정 안내(2025년에 저장된 사본). 2026년 연 4회: IT위키 기준(진홍 조사는 2027년 연 4회).
-  // 합격률: 민간자격정보서비스(qulId=351) 2025년 33.99는 필기·실기 구분이 없어 written/practical에 넣지 않음(팀 결정 필요).
+  // 응시자격·응시료: ICQA 네트워크관리사 검정 안내(2026-12-23 조회). 2026년 연 4회: IT위키 기준(진홍 조사는 2027년 연 4회).
+  // 합격률: 민간자격정보서비스(qulId=351) 2025년 5,376÷15,817=33.99. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정)
   {
     id: "network2",
     name: "네트워크관리사 2급",
@@ -144,14 +144,14 @@ export const CERTS = [
     issuer: "한국정보통신자격협회 (ICQA)",
     eligibility: "제한 없음 (실기는 필기 합격일부터 2년 이내 응시)",
     examFormat: "필기 50문항 50분 + 실기 80분(작업·서술·선택형) (필기: 네트워크 일반, TCP/IP, NOS, 네트워크 운용기기 / 실기: LAN 전송매체, 네트워크 설계/구축, TCP/IP, NOS, 네트워크 운용기기)",
-    fee: "필기 43,000원 / 실기 78,000원 (실기는 2025년 공지 기준, 2026년 확인 중)",
+    fee: "필기 43,000원 / 실기 78,000원 (2026년 기준)",
     schedule: "연 4회 (2026년 기준)",
-    passRate: { written: "확인 중", practical: "확인 중", year: "확인 중" },
-    difficulty: null,
+    passRate: { written: "33.99%(전체)", practical: "33.99%(전체)", year: 2025 },
+    difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["네트워크 일반", "TCP/IP", "NOS (네트워크 운영체제)", "네트워크 운용기기", "실기: 네트워크 설계/구축 등"],
     links: { apply: "https://www.icqa.or.kr/cn/page/network", practice: "https://www.icqa.or.kr/cn/board/dataroom" },
-    source: { url: "https://www.icqa.or.kr/cn/page/network", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.icqa.or.kr/cn/page/network", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "네트워크 기초 지식과 설계·구축·운용 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["네트워크 관리자", "시스템 운영자"],
@@ -176,15 +176,15 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["게임 프로그래밍 방법론", "게임 알고리즘과 설계", "게임 콘텐츠 프로그래밍", "실기: 게임 프로그래밍 실무"],
     links: { apply: "https://www.kgq.or.kr/", practice: "https://www.kgq.or.kr/service/rslt/pb_list.do" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "게임 동작을 구현하는 프로그래밍 능력을 확인하는 국가기술자격",
     recommendedJobs: ["게임 프로그래머"],
     nextStep: ["정보처리산업기사 (기능사+실무 1년, 학력 조건, 실무 2년 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: false },
     review: [{ reviewer: "김**", text: "(예시 후기) 게임만 하던 제가 캐릭터를 직접 움직여 봤어요. 알고리즘은 종이에 그려 보니 풀렸어요." }]
   },
-  // 통계연보 Ⅰ223쪽. 과목·응시료는 큐넷 자료를 옮긴 민간 사이트. 팀 md에 없던 종목
+  // 통계연보 Ⅰ223쪽. 응시료·회차는 큐넷 종목 페이지(2026-12-23 조회). 팀 md에 없던 종목
   {
     id: "computer-graphics",
     name: "컴퓨터그래픽기능사",
@@ -192,14 +192,14 @@ export const CERTS = [
     issuer: "한국산업인력공단 (큐넷)",
     eligibility: "제한 없음",
     examFormat: "필기 + 실기(작업형) (필기: 시각디자인일반, 컴퓨터그래픽 / 실기: 컴퓨터그래픽운용 실무)",
-    fee: "필기 14,500원 / 실기 23,700원 (2026년 기준, 확인 중)",
-    schedule: "연 4회 (2026년 기준, 확인 중)",
+    fee: "필기 14,500원 / 실기 23,700원 (2026년 기준)",
+    schedule: "연 4회 (2026년 기준)",
     passRate: { written: 56.4, practical: 77.8, year: 2025 },
     difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["시각디자인일반", "컴퓨터그래픽", "실기: 컴퓨터그래픽운용 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1204&gSite=Q&gId=" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "그래픽 디자인 기초와 컴퓨터그래픽 작업 능력을 확인하는 국가기술자격(기능사)",
     recommendedJobs: ["그래픽 디자이너", "편집 디자이너"],
@@ -215,14 +215,14 @@ export const CERTS = [
     issuer: "한국산업인력공단 (큐넷)",
     eligibility: "제한 없음",
     examFormat: "필기 + 실기(작업형) (필기: 멀티미디어개론, 멀티미디어 기획 및 디자인, 멀티미디어 저작, 멀티미디어 제작 기술 / 실기: 멀티미디어콘텐츠제작 실무)",
-    fee: "필기 19,400원 / 실기 26,300원 (2026년 기준, 확인 중)",
+    fee: "필기 19,400원 / 실기 26,300원 (2026년 기준)",
     schedule: "연 3회 (2026년 기준)",
     passRate: { written: 45.1, practical: 64.9, year: 2025 },
     difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["멀티미디어개론", "멀티미디어 기획 및 디자인", "멀티미디어 저작", "멀티미디어 제작 기술", "실기: 멀티미디어콘텐츠제작 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1204&gSite=Q&gId=" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "멀티미디어 콘텐츠의 기획·디자인·제작 능력을 확인하는 국가기술자격",
     recommendedJobs: ["멀티미디어 디자이너", "영상 콘텐츠 제작자"],
@@ -245,12 +245,12 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["게임 그래픽 개론", "게임 그래픽 제작Ⅰ", "게임 그래픽 제작Ⅱ", "실기: 게임 그래픽 실무"],
     links: { apply: "https://www.kgq.or.kr/", practice: "https://www.kgq.or.kr/service/rslt/pb_list.do" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "게임 화면의 원화·그래픽 제작 능력을 확인하는 국가기술자격",
     recommendedJobs: ["게임 그래픽 디자이너", "게임 원화가"],
     nextStep: ["멀티미디어콘텐츠제작전문가 (응시 제한 없음)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "최**", text: "(예시 후기) 낙서만 하던 제가 원화를 끝까지 완성했어요. 실기는 시간 안에 마무리하는 연습이 컸어요." }]
   },
   // 통계연보 Ⅰ301쪽. 과목·응시료는 정부24 안내의 검색 결과. 분야(웹·디자인)는 팀 확인 필요
@@ -268,12 +268,12 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["게임 콘텐츠 기획", "게임 시스템 기획", "게임 레벨 기획", "실기: 게임기획 실무"],
     links: { apply: "https://www.kgq.or.kr/", practice: "https://www.kgq.or.kr/service/rslt/pb_list.do" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "게임 시나리오와 시스템 등 게임 설계 능력을 확인하는 국가기술자격",
     recommendedJobs: ["게임 기획자"],
     nextStep: ["멀티미디어콘텐츠제작전문가 (응시 제한 없음)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: false },
     review: [{ reviewer: "정**", text: "(예시 후기) 좋아하는 게임을 뜯어보며 공부했어요. 재미있는 이유를 글로 설명하게 됐어요." }]
   },
   // 응시료·시험 방식은 KPC, 합격률은 민간자격정보서비스 qulId=326 (25,478÷38,185). 필기가 없어 written은 null
@@ -285,13 +285,13 @@ export const CERTS = [
     eligibility: "제한 없음",
     examFormat: "실기만, 4문항 90분 (포토샵 실무작업, 70점 이상 합격)",
     fee: "42,000원 (2026년 기준, 결제대행수수료 별도)",
-    schedule: "연 12회 (2026년 기준, 확인 중)",
+    schedule: "연 12회 (2026년 기준)",
     passRate: { written: null, practical: 66.72, year: 2025 },
     difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["실기: 포토샵 실무작업"],
     links: { apply: "https://license.kpc.or.kr", practice: "https://license.kpc.or.kr/nasec/cmm/board/kpcBoard.do?bbsId=BBSMSTR_000000000107" },
-    source: { url: "https://license.kpc.or.kr/nasec/qlfint/qlfint/selectGtqinfomg.do", checkedAt: null, status: "확인 중" },
+    source: { url: "https://license.kpc.or.kr/nasec/qlfint/qlfint/selectGtqinfomg.do", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "포토샵을 이용한 그래픽 작업 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["그래픽 디자이너", "콘텐츠 디자이너"],
@@ -308,21 +308,21 @@ export const CERTS = [
     eligibility: "제한 없음",
     examFormat: "실기만, 4문항 90분 (포토샵 실무작업, 60점 이상 합격)",
     fee: "32,000원 (2026년 기준, 결제대행수수료 별도)",
-    schedule: "연 12회 (2026년 기준, 확인 중)",
+    schedule: "연 12회 (2026년 기준)",
     passRate: { written: null, practical: 83.67, year: 2025 },
     difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["실기: 포토샵 실무작업"],
     links: { apply: "https://license.kpc.or.kr", practice: "https://license.kpc.or.kr/nasec/cmm/board/kpcBoard.do?bbsId=BBSMSTR_000000000107" },
-    source: { url: "https://license.kpc.or.kr/nasec/qlfint/qlfint/selectGtqinfomg.do", checkedAt: null, status: "확인 중" },
+    source: { url: "https://license.kpc.or.kr/nasec/qlfint/qlfint/selectGtqinfomg.do", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "포토샵을 이용한 그래픽 작업 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["그래픽 디자인 보조", "콘텐츠 제작 실무자"],
     nextStep: ["GTQ 그래픽기술자격 1급"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "조**", text: "(예시 후기) 포토샵을 처음 켜 본 날이 생각나요. 단축키부터 익히니 작업이 훨씬 편해졌어요." }]
   },
-  // 합격률은 민간자격정보서비스 (2,012÷2,660). 과목은 대학 공지에 실린 안내라 원본 확인 필요
+  // 합격률은 민간자격정보서비스 (2,012÷2,660). 과목은 대학 공지에 실린 안내라 원본 확인 필요. 연습 링크는 무료 강의 사이트의 예상 문제 풀이
   {
     id: "dasp",
     name: "DAsP (데이터아키텍처 준전문가)",
@@ -336,13 +336,13 @@ export const CERTS = [
     difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["전사아키텍처 이해", "데이터 요건 분석", "데이터 표준화", "데이터 모델링"],
-    links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "확인 중" },
-    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=478", checkedAt: null, status: "확인 중" },
+    links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "https://www.ohmyschool.org/views/lecture/lecture_view.php?CM_CD=007005&PDT_SEQ=5010353" },
+    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=478", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "데이터 구조와 모델링 기초 지식을 확인하는 등록 민간자격(비공인)",
     recommendedJobs: ["데이터 모델링 실무자", "데이터베이스 개발자"],
     nextStep: ["DAP (데이터아키텍처 전문가, DAsP 취득 시 응시 가능)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: false },
     review: [{ reviewer: "윤**", text: "(예시 후기) 표 하나 그리는 것도 어려웠어요. 업무를 그림으로 정리하다 보니 모델링이 보였어요." }]
   },
   // 합격률은 민간자격정보서비스 (2,097÷6,299). 필기가 없어 written은 null
@@ -360,7 +360,7 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["실기: 파이썬"],
     links: { apply: "https://aice.study/info/aice/asso", practice: "https://aice.study/certi/practice" },
-    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=96468", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=96468", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "파이썬으로 데이터를 다루고 AI 모델을 만드는 능력을 확인하는 공인 민간자격",
     recommendedJobs: ["데이터 분석 실무자", "AI 모델링 실무자"],
@@ -368,7 +368,7 @@ export const CERTS = [
     support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "장**", text: "(예시 후기) 파이썬 첫 줄부터 오류였어요. 오류 문장을 읽는 습관이 생기니 겁이 줄었어요." }]
   },
-  // 전체 합격률 13.66(2025)만 있어 넣지 않음
+  // 합격률: 민간자격정보서비스 2025년. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정)
   {
     id: "linux1",
     name: "리눅스마스터 1급",
@@ -378,17 +378,17 @@ export const CERTS = [
     examFormat: "1차(필기) + 2차(필기 + 실기) (리눅스 실무의 이해, 리눅스 시스템 관리, 네트워크 및 서비스의 활용)",
     fee: "1차 55,000원 / 2차 77,000원 (2026년 기준)",
     schedule: "연 2회 (2026년 기준)",
-    passRate: { written: "확인 중", practical: "확인 중", year: 2025 },
-    difficulty: null,
+    passRate: { written: "13.66%(전체)", practical: "13.66%(전체)", year: 2025 },
+    difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["리눅스 실무의 이해", "리눅스 시스템 관리", "네트워크 및 서비스의 활용"],
     links: { apply: "https://www.ihd.or.kr/introducesubject1.do", practice: "https://www.ihd.or.kr/guidequestion.do" },
-    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=433", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=433", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "리눅스 서버의 구축·운영과 네트워크·보안 관리 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["리눅스 시스템 관리자", "서버 엔지니어"],
     nextStep: ["정보보안산업기사 (기능사+실무 1년, 학력 조건, 실무 2년 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: false },
     review: [{ reviewer: "임**", text: "(예시 후기) 2급에서 배운 명령어로 서버를 직접 만들어 봤어요. 설정을 망쳐 본 경험이 도움이 됐어요." }]
   },
   // 통계연보 Ⅰ269쪽
@@ -399,14 +399,14 @@ export const CERTS = [
     issuer: "한국산업인력공단 (큐넷)",
     eligibility: "제한 없음",
     examFormat: "필기 + 실기(작업형) (필기: 네트워크 구성, 정보기기 유지보수, 정보기기 설치운영 / 실기: 네트워크 운용 실무)",
-    fee: "필기 14,500원 / 실기 21,800원 (2026년 기준, 확인 중)",
+    fee: "필기 14,500원 / 실기 21,800원 (2026년 기준)",
     schedule: "연 3회 (2026년 기준)",
     passRate: { written: 56.0, practical: 86.3, year: 2025 },
     difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["네트워크 구성", "정보기기 유지보수", "정보기기 설치운영", "실기: 네트워크 운용 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1204&gSite=Q&gId=" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "정보기기 설치·유지보수와 네트워크 운용 기초를 확인하는 국가기술자격(기능사)",
     recommendedJobs: ["정보기기 운용·유지보수 담당자", "네트워크 운용 담당자"],
@@ -414,7 +414,8 @@ export const CERTS = [
     support: { youthExamFee50: true, naeilCard: true },
     review: [{ reviewer: "한**", text: "(예시 후기) 공유기 연결도 남에게 맡기던 사람이었어요. 이제 네트워크 구성을 직접 그려 봐요." }]
   },
-  // 2026년에 옛 통신선로·통신기기 기능사가 합쳐진 종목. 과목·횟수는 나무위키뿐이라 원본 확인 필요
+  // 2026년에 옛 통신선로·통신기기 기능사가 합쳐진 종목. 과목·응시료는 KCA 종목 페이지(2026-12-23 조회). 2회·4회는 기능사 제외라 일반 응시자는 연 1회
+  // 합격률: KCA 자격검정통계(cq.or.kr)의 통합 전 두 종목 2025년 인원 합산. 필기 (152+1)÷(619+7), 실기 (714+0)÷(759+1)
   {
     id: "telecom-craftsman",
     name: "정보통신기능사",
@@ -422,19 +423,19 @@ export const CERTS = [
     issuer: "한국방송통신전파진흥원 (KCA)",
     eligibility: "제한 없음",
     examFormat: "필기 + 실기(작업형)",
-    fee: "필기 14,500원 / 실기 확인 중",
-    schedule: "연 4회 (2026년 기준, 확인 중)",
-    passRate: { written: "확인 중", practical: "확인 중", year: "확인 중" },
-    difficulty: null,
+    fee: "필기 14,500원 / 실기 75,000원 (2026년 기준)",
+    schedule: "연 1회 (2026년 기준)",
+    passRate: { written: 24.4, practical: 93.9, year: 2025 },
+    difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["정보통신일반", "컴퓨터시스템", "통신시스템 구축·운용", "정보설비기준", "실기: 작업형"],
     links: { apply: "https://www.cq.or.kr/", practice: "https://www.cq.or.kr/qh_cusgm05_001.do" },
-    source: { url: "https://www.cq.or.kr/", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.cq.or.kr/", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "정보통신 설비를 다루는 기초 능력을 확인하는 국가기술자격(기능사)",
     recommendedJobs: ["통신설비 설치·수리원"],
     nextStep: ["정보통신산업기사 (기능사+실무 1년, 실무 2년 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "오**", text: "(예시 후기) 용어가 전부 외국어 같았어요. 실물을 보며 하나씩 짝지으니 외워졌어요." }]
   },
 
@@ -454,7 +455,7 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["정보시스템 기반 기술", "프로그래밍언어 활용", "데이터베이스 활용", "실기: 정보처리 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1204&gSite=Q&gId=" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "소프트웨어 개발과 데이터베이스 활용 능력을 확인하는 국가기술자격(산업기사)",
     recommendedJobs: ["응용소프트웨어 개발자", "데이터베이스 개발자"],
@@ -477,12 +478,12 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["소프트웨어설계", "소프트웨어개발", "데이터베이스구축", "프로그래밍언어활용", "정보시스템구축관리", "실기: 정보처리 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1204&gSite=Q&gId=" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "소프트웨어 설계·개발부터 시스템 구축 관리까지 확인하는 국가기술자격(기사)",
     recommendedJobs: ["응용소프트웨어 개발자", "시스템소프트웨어 개발자"],
     nextStep: ["정보관리기술사 (기사+실무 4년 등 필요)"],
-    support: { youthExamFee50: true, naeilCard: "확인 중" },
+    support: { youthExamFee50: true, naeilCard: true },
     review: [{ reviewer: "신**", text: "(예시 후기) 실기에서 한 번 떨어지고 다시 봤어요. 외운 것보다 코드를 직접 따라간 문제가 맞았어요." }]
   },
   // 통계연보 산업기사 표. 분야(개발)는 팀 확인 필요
@@ -500,15 +501,16 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["사무자동화시스템", "프로그래밍일반", "네트워크 일반", "실기: 사무자동화 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1204&gSite=Q&gId=" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "사무 업무의 전산화와 사무용 프로그램 활용 능력을 확인하는 국가기술자격(산업기사)",
     recommendedJobs: ["사무 전산 담당자", "사무 행정 담당자"],
     nextStep: ["정보처리기사 (산업기사+실무 1년, 4년제 졸업(예정) 등 중 하나 필요)"],
-    support: { youthExamFee50: true, naeilCard: "확인 중" },
+    support: { youthExamFee50: true, naeilCard: true },
     review: [{ reviewer: "권**", text: "(예시 후기) 매일 쓰던 사무 프로그램을 제대로 배웠어요. 회사 일도 덩달아 빨라졌어요." }]
   },
-  // 2026년에 전자계산기기사와 전자계산기조직응용기사가 합쳐진 새 종목이라 2025년 합격률이 없음 (옛 종목 값을 뺌)
+  // 2026년에 전자계산기기사와 전자계산기조직응용기사가 합쳐진 종목
+  // 합격률: 큐넷 종목별 검정현황(jmCd=1321, 1322)의 통합 전 두 종목 2025년 인원 합산. 필기 (40+257)÷(76+435), 실기 (9+133)÷(48+363)
   {
     id: "computer-system-engineer",
     name: "컴퓨터시스템기사",
@@ -516,60 +518,60 @@ export const CERTS = [
     issuer: "한국산업인력공단 (큐넷)",
     eligibility: "4년제 졸업(예정)(전공 무관), 산업기사+실무 1년, 기능사+실무 3년, 실무 4년 등 중 하나",
     examFormat: "필기 + 실기(필답형) (필기: 운영체제 및 시스템 소프트웨어, 컴퓨터 구조, 컴퓨터 프로그래밍, 디지털 회로 및 데이터 통신 / 실기: 컴퓨터시스템 실무)",
-    fee: "필기 19,400원 / 실기 22,600원 (2026년 기준, 확인 중)",
+    fee: "필기 19,400원 / 실기 22,600원 (2026년 기준)",
     schedule: "연 2회 (2026년 기준)",
-    passRate: { written: "확인 중", practical: "확인 중", year: "확인 중" },
-    difficulty: null,
+    passRate: { written: 58.1, practical: 34.5, year: 2025 },
+    difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["운영체제 및 시스템 소프트웨어", "컴퓨터 구조", "컴퓨터 프로그래밍", "디지털 회로 및 데이터 통신", "실기: 컴퓨터시스템 실무"],
     links: { apply: "https://www.q-net.or.kr/", practice: "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1204&gSite=Q&gId=" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "컴퓨터 구조와 시스템 소프트웨어 지식을 확인하는 국가기술자격(기사)",
     recommendedJobs: ["시스템소프트웨어 개발자", "컴퓨터시스템 엔지니어"],
     nextStep: ["컴퓨터시스템응용기술사 (기사+실무 4년 등 필요)"],
-    support: { youthExamFee50: true, naeilCard: "확인 중" },
+    support: { youthExamFee50: true, naeilCard: false },
     review: [{ reviewer: "황**", text: "(예시 후기) 컴퓨터 구조가 가장 큰 벽이었어요. 그림으로 흐름을 그리니 운영체제까지 연결됐어요." }]
   },
-  // 전체 합격률 3.59(2025)만 있어 넣지 않음
+  // 합격률: 민간자격정보서비스 2025년. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정). 연습 링크는 SQLP 3과목 문제를 제공하는 사이트
   {
     id: "sqlp",
     name: "SQLP (SQL 전문가)",
     category: ["데이터"],
     issuer: "한국데이터산업진흥원",
-    eligibility: "SQLD 취득, 학력·경력 등 조건 중 하나 (세부 조건 확인 중)",
+    eligibility: "학사 이상, 전문학사+실무 2년, 고졸+실무 4년, SQLD·DAP·DAsP 등 데이터베이스 관련 자격 보유 중 하나",
     examFormat: "필기 + 실기 함께 시행 (데이터 모델링의 이해, SQL 기본 및 활용, SQL 고급 활용 및 튜닝)",
     fee: "100,000원 (2026년 기준)",
     schedule: "연 2회 (2026년 기준)",
-    passRate: { written: "확인 중", practical: "확인 중", year: 2025 },
-    difficulty: null,
+    passRate: { written: "3.59%(전체)", practical: "3.59%(전체)", year: 2025 },
+    difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["데이터 모델링의 이해", "SQL 기본 및 활용", "SQL 고급 활용 및 튜닝"],
-    links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "확인 중" },
-    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=3675", checkedAt: null, status: "확인 중" },
+    links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "https://www.sqld.kr/" },
+    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=3675", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "SQL 고급 활용과 성능 튜닝 능력을 확인하는 국가공인 민간자격",
     recommendedJobs: ["데이터베이스 개발자", "SQL 튜닝 전문가"],
     nextStep: ["DAP (데이터아키텍처 전문가, SQLP 취득 시 응시 가능)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: false },
     review: [{ reviewer: "전**", text: "(예시 후기) SQLD를 따고 욕심이 생겼어요. 느린 쿼리를 고쳐 보며 튜닝의 재미를 알았어요." }]
   },
-  // 전체 합격률 1.23(2025)만 있어 넣지 않음
+  // 합격률: 민간자격정보서비스 2025년. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정). 연습 링크는 ADP 필기와 과목이 겹치는 ADsP 기출
   {
     id: "adp",
     name: "ADP (데이터분석 전문가)",
     category: ["데이터"],
     issuer: "한국데이터산업진흥원",
-    eligibility: "ADsP 취득, 학력+경력 등 조건 중 하나 (세부 조건 확인 중)",
+    eligibility: "ADsP 취득, 박사, 석사+실무 1년, 학사+실무 3년, 전문대 졸업+실무 6년, 고졸+실무 9년 중 하나",
     examFormat: "필기(객관식 + 서술) + 실기(CBT) (필기: 데이터 이해, 데이터 처리 기술 이해, 데이터 분석 기획, 데이터 분석, 데이터 시각화 / 실기: 데이터분석 실무)",
     fee: "필기 80,000원 / 실기 70,000원 (2026년 기준)",
     schedule: "연 2회 (2026년 기준)",
-    passRate: { written: "확인 중", practical: "확인 중", year: 2025 },
-    difficulty: null,
+    passRate: { written: "1.23%(전체)", practical: "1.23%(전체)", year: 2025 },
+    difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석", "데이터 시각화", "실기: 데이터분석 실무"],
-    links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "확인 중" },
-    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=13214", checkedAt: null, status: "확인 중" },
+    links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "https://www.sqldpass.com/past-exams?cert=ADSP" },
+    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=13214", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "데이터 분석의 기획부터 실무까지 확인하는 국가공인 민간자격",
     recommendedJobs: ["데이터 분석가", "데이터 사이언티스트"],
@@ -577,13 +579,13 @@ export const CERTS = [
     support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "홍**", text: "(예시 후기) ADsP로 시작해 여기까지 왔어요. 분석 결과를 글로 설명하는 연습이 가장 어려웠어요." }]
   },
-  // 통계연보 Ⅰ146쪽. 응시료는 민규 조사(공식 미확인)
+  // 통계연보 Ⅰ146쪽. 응시자격은 데이터자격검정센터 서류제출 안내(2025년 9월판)
   {
     id: "bigdata-engineer",
     name: "빅데이터분석기사",
     category: ["데이터"],
     issuer: "한국데이터산업진흥원",
-    eligibility: "4년제 졸업(예정)(전공 무관) 등 학력·경력 조건 중 하나 (세부 조건 확인 중)",
+    eligibility: "대학 졸업(예정)(전공 무관), 3년제 전문대 졸업+경력 1년, 2년제 전문대 졸업+경력 2년, 산업기사+경력 1년, 기능사+경력 3년, 경력 4년 등 중 하나",
     examFormat: "필기 + 실기 (필기: 빅데이터 분석 기획, 빅데이터 탐색, 빅데이터 모델링, 빅데이터 결과 해석 / 실기: 빅데이터 분석 실무)",
     fee: "필기 17,800원 / 실기 40,800원 (2026년 기준)",
     schedule: "연 2회 (2026년 기준)",
@@ -592,7 +594,7 @@ export const CERTS = [
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["빅데이터 분석 기획", "빅데이터 탐색", "빅데이터 모델링", "빅데이터 결과 해석", "실기: 빅데이터 분석 실무"],
     links: { apply: "https://www.dataq.or.kr/www/main.do", practice: "https://www.dataq.or.kr/www/sub/a_07.do" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "빅데이터의 분석 기획·모델링·해석 능력을 확인하는 국가기술자격(기사)",
     recommendedJobs: ["빅데이터 분석가", "데이터 분석 기획자"],
@@ -600,7 +602,7 @@ export const CERTS = [
     support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "고**", text: "(예시 후기) 통계가 무서웠던 비전공자예요. 작은 데이터를 직접 돌려 보니 개념이 이해됐어요." }]
   },
-  // 전체 합격률 30.59(2025)만 있어 넣지 않음
+  // 합격률: 민간자격정보서비스 2025년. 단계별 값이 공개되지 않아 전체 합격률을 필기·실기 칸에 같이 넣고 '(전체)'로 표시(팀 결정)
   {
     id: "network1",
     name: "네트워크관리사 1급",
@@ -610,20 +612,20 @@ export const CERTS = [
     examFormat: "필기 + 실기(작업·서술·선택형) (필기: 네트워크 일반, TCP/IP, NOS, 네트워크 운용기기, 정보보호개론)",
     fee: "필기 43,000원 / 실기 100,000원 (2026년 기준)",
     schedule: "연 2회 (2026년 기준)",
-    passRate: { written: "확인 중", practical: "확인 중", year: 2025 },
-    difficulty: null,
+    passRate: { written: "30.59%(전체)", practical: "30.59%(전체)", year: 2025 },
+    difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["네트워크 일반", "TCP/IP", "NOS (네트워크 운영체제)", "네트워크 운용기기", "정보보호개론", "실기: 네트워크 설계/구축 등"],
     links: { apply: "https://www.icqa.or.kr/cn/page/network", practice: "https://www.icqa.or.kr/cn/board/dataroom" },
-    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=351", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.pqi.or.kr/inf/qul/infQulBasDetail.do?qulId=351", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "네트워크 설계·보안·관리 전문 능력을 확인하는 등록 민간자격(비공인)",
     recommendedJobs: ["네트워크 엔지니어", "네트워크 관리자"],
     nextStep: ["정보보안산업기사 (기능사+실무 1년, 학력 조건, 실무 2년 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "양**", text: "(예시 후기) 2급에서 멈추지 않고 이어서 준비했어요. 보안 과목 덕분에 네트워크를 보는 눈이 넓어졌어요." }]
   },
-  // 통계연보 Ⅰ203쪽
+  // 통계연보 Ⅰ203쪽. 과목·응시료는 KCA 종목 페이지(2026-12-23 조회). 연습 링크는 필기 4과목이 겹치는 정보보안기사 기출
   {
     id: "security-industrial",
     name: "정보보안산업기사",
@@ -631,19 +633,19 @@ export const CERTS = [
     issuer: "한국방송통신전파진흥원 (KCA)",
     eligibility: "전문대 졸업(예정), 4년제 절반 이상 수료(전공 무관), 기능사+실무 1년, 실무 2년 등 중 하나",
     examFormat: "필기 + 실기(필답형)",
-    fee: "필기 19,400원 / 실기 20,800원 (2026년 기준, 확인 중)",
-    schedule: "연 3회 (2026년 기준, 확인 중)",
+    fee: "필기 19,400원 / 실기 20,800원 (2026년 기준)",
+    schedule: "연 3회 (2026년 기준)",
     passRate: { written: 40.4, practical: 30.4, year: 2025 },
     difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
-    studyOrder: ["확인 중"],
-    links: { apply: "https://www.cq.or.kr/", practice: "확인 중" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    studyOrder: ["시스템보안", "네트워크보안", "어플리케이션보안", "정보보안일반", "실기: 정보보안 실무"],
+    links: { apply: "https://www.cq.or.kr/", practice: "https://www.comcbt.com/xe/ccw" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "시스템·네트워크 보안 실무 기초를 확인하는 국가기술자격(산업기사)",
     recommendedJobs: ["정보보안 담당자", "보안 관제 담당자"],
     nextStep: ["정보보안기사 (산업기사+실무 1년, 4년제 졸업(예정) 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "손**", text: "(예시 후기) 해킹 뉴스가 궁금해서 시작했어요. 공격 방법을 알고 나니 막는 방법이 이해됐어요." }]
   },
   // 통계연보 Ⅰ146쪽
@@ -654,19 +656,19 @@ export const CERTS = [
     issuer: "한국방송통신전파진흥원 (KCA)",
     eligibility: "4년제 졸업(예정)(전공 무관), 산업기사+실무 1년, 기능사+실무 3년, 실무 4년 등 중 하나",
     examFormat: "필기 + 실기(필답형)",
-    fee: "필기 19,400원 / 실기 22,600원 (2026년 기준, 확인 중)",
-    schedule: "연 3회 (2026년 기준, 확인 중)",
+    fee: "필기 19,400원 / 실기 22,600원 (2026년 기준)",
+    schedule: "연 3회 (2026년 기준)",
     passRate: { written: 38.2, practical: 23.6, year: 2025 },
     difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["시스템보안", "네트워크보안", "어플리케이션보안", "정보보안일반", "정보보안관리 및 법규", "실기: 정보보안 실무"],
     links: { apply: "https://www.cq.or.kr/", practice: "https://www.comcbt.com/xe/ccw" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "시스템·네트워크 보안 설계와 관리 능력을 확인하는 국가기술자격(기사)",
     recommendedJobs: ["정보보호 전문가", "보안 엔지니어"],
     nextStep: ["정보관리기술사 (기사+실무 4년 등 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "배**", text: "(예시 후기) 실기에서 고배를 마시고 다시 도전했어요. 로그를 직접 읽어 본 연습이 답이 됐어요." }]
   },
   // 통계연보 Ⅰ205쪽
@@ -678,18 +680,18 @@ export const CERTS = [
     eligibility: "관련학과 전문대 졸업(예정), 기능사+실무 1년, 실무 2년, 같은 직무분야 자격 보유 등 중 하나",
     examFormat: "필기 + 실기(필답형)",
     fee: "필기 19,400원 / 실기 20,800원 (2026년 기준)",
-    schedule: "연 3회 (2026년 기준, 확인 중)",
+    schedule: "연 3회 (2026년 기준)",
     passRate: { written: 26.4, practical: 52.4, year: 2025 },
     difficulty: "쉬움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["정보전송일반", "정보통신기기", "정보통신네트워크", "컴퓨터 일반 및 정보설비 기준", "실기: 정보통신 실무"],
-    links: { apply: "https://www.cq.or.kr/", practice: "확인 중" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    links: { apply: "https://www.cq.or.kr/", practice: "https://www.comcbt.com/xe/fu" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "정보통신 설비의 시공·운용 능력을 확인하는 국가기술자격(산업기사)",
     recommendedJobs: ["통신 엔지니어", "통신설비 기술자"],
     nextStep: ["정보통신기사 (산업기사+실무 1년 등 중 하나 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "백**", text: "(예시 후기) 필기가 정말 큰 산이었어요. 틀린 문제를 모아 다시 푸니 약한 과목이 보였어요." }]
   },
   // 통계연보 Ⅰ148쪽
@@ -701,18 +703,18 @@ export const CERTS = [
     eligibility: "관련학과 4년제 졸업(예정), 산업기사+실무 1년, 기능사+실무 3년, 실무 4년, 같은 직무분야 기사 보유 등 중 하나",
     examFormat: "필기 + 실기(필답형)",
     fee: "필기 19,400원 / 실기 22,600원 (2026년 기준)",
-    schedule: "연 3회 (2026년 기준, 확인 중)",
+    schedule: "연 3회 (2026년 기준)",
     passRate: { written: 34.8, practical: 23.4, year: 2025 },
     difficulty: "어려움",
     steps: ["원서 접수", "준비", "시험", "합격 확인·자격증 발급"],
     studyOrder: ["정보전송일반", "정보통신기기", "정보통신네트워크", "정보시스템운용", "컴퓨터 일반 및 정보설비 기준", "실기: 정보통신 실무"],
-    links: { apply: "https://www.cq.or.kr/", practice: "확인 중" },
-    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: null, status: "확인 중" },
+    links: { apply: "https://www.cq.or.kr/", practice: "https://www.comcbt.com/xe/cey" },
+    source: { url: "https://www.q-net.or.kr/qnet/images/banner/2026%20qualification%20statistical%20yearbook%28pdf%29.pdf", checkedAt: "2026-12-23", status: "확인 완료" },
     imageUrl: null,
     description: "정보통신 시스템의 설계·시공·감리 능력을 확인하는 국가기술자격(기사)",
     recommendedJobs: ["통신 엔지니어", "통신망 설계·운영 기술자"],
     nextStep: ["정보통신기술사 (기사+실무 4년 등 필요)"],
-    support: { youthExamFee50: false, naeilCard: "확인 중" },
+    support: { youthExamFee50: false, naeilCard: true },
     review: [{ reviewer: "허**", text: "(예시 후기) 공식만 외우다 막혔어요. 신호가 지나가는 길을 그려 보니 문제가 풀렸어요." }]
   }
 ];
