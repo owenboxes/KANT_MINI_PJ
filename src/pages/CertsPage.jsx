@@ -37,6 +37,10 @@ export default function CertsPage() {
   const byKeyboardRef = useRef(false);
   // 홈에서 "조건 다시 고르기"로 들어오면(state.openFilter) 조건 팝업을 열린 채로 시작해요.
   const [filterOpen, setFilterOpen] = useState(Boolean(state?.openFilter));
+  // 12/23 민규: 홈에서 넘어오면 화면 맨 위에서 시작해요. (조건은 이 탭에 저장된 것을 그대로 써서 주소는 /certs만)
+  useEffect(() => {
+    if (state?.fromHome) window.scrollTo(0, 0);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const filterTriggerRef = useRef(null);
   const resetRef = useRef(null);
   const [my, setMy] = useState(readMyCerts);
