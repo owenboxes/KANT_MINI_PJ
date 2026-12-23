@@ -4,6 +4,7 @@ import Header from "../components/Header.jsx";
 import BrowseList from "../components/BrowseList.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import FilterDialog from "../components/FilterDialog.jsx";
+import HomeSamples from "../components/HomeSamples.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { buildQuery, countFilters, eligibilityStatus, filterCerts, readLastFilters, saveLastFilters } from "../lib/filter.js";
 import "../styles/scene.css";
@@ -21,7 +22,7 @@ const JOURNEY_STEPS = [
 
 // v2 · 홈 (와이어프레임 p.4 기준):
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나
-// - 인사말 → 2차 후보 카드 3장 → 내 자격증 여정 → 자격증 둘러보기 2열 → 확인 안내
+// - 인사말 → 로그인 후 예시 카드 3장 → 내 자격증 여정 → 자격증 둘러보기 2열 → 확인 안내
 // - 추천 자격증이 없으면: 인사말 아래에 시작하기(가제, → /)가 보임
 // - 추천 자격증이 있으면: 시작하기 대신 둘러보기 줄에 "조건 다시 고르기"(팝업)와 "추천 N개 보기"가 보임
 export default function HomePage() {
@@ -78,20 +79,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="home-cards" aria-label="2차 후보">
-          <article className="soon">
-            <div className="soon-head"><h2>학습 진도</h2><span className="soon-badge">2차 후보</span></div>
-            <div className="soon-box">진도 그래프 자리</div>
-          </article>
-          <article className="soon">
-            <div className="soon-head"><h2>오늘 할 일</h2><span className="soon-badge">2차 후보</span></div>
-            <div className="soon-box">할 일 목록 자리</div>
-          </article>
-          <article className="soon">
-            <div className="soon-head"><h2>다가오는 일정</h2><span className="soon-badge">2차 후보</span></div>
-            <div className="soon-box">일정 행 자리</div>
-          </article>
-        </section>
+        <HomeSamples />
 
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">
