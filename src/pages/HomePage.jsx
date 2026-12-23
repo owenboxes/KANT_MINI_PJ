@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
@@ -26,6 +26,17 @@ export default function HomePage() {
   // 이 탭에서 마지막으로 추천받은 조건
   const [filters] = useState(readLastFilters);
   const navigate = useNavigate();
+
+  // 아이폰 주소창 뒤 배경: 맨 위에서는 하늘색(밤은 남색), 내려가면 페이지 아래쪽 색으로 바꿔요. (색은 theme.css)
+  useEffect(() => {
+    const mark = () => document.body.toggleAttribute("data-scrolled", window.scrollY > 120);
+    mark();
+    window.addEventListener("scroll", mark, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", mark);
+      document.body.removeAttribute("data-scrolled");
+    };
+  }, []);
 
   function openCard(id, el) {
     triggerRef.current = el || null;
