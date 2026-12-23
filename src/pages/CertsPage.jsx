@@ -14,6 +14,7 @@ import CertTrends from "../components/CertTrends.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { FIELDS, readFilters, buildQuery, countFilters, currentFilters, eligibilityStatus, saveLastFilters } from "../lib/filter.js";
+import usePopupHistory from "../lib/usePopupHistory.js";
 import { readMyCerts, saveMyCerts, pickedIds, toggleCert, recommend } from "../lib/myCerts.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
@@ -32,7 +33,9 @@ export default function CertsPage() {
   const filters = currentFilters(search);
   const n = countFilters(filters);
 
-  const [openId, setOpenId] = useState(null);
+  // 팝업을 열 때 방문 기록을 하나 쌓아서, 뒤로가기를 누르면 홈이 아니라 추천 자격증 화면으로 돌아와요.
+  const { popup, openPopup, closePopup } = usePopupHistory();
+  const openId = popup?.name === "detail" ? popup.id : null;
   const triggerRef = useRef(null);
   const byKeyboardRef = useRef(false);
   // 홈에서 "조건 다시 고르기"로 들어오면(state.openFilter) 조건 칸을 펼친 채로 시작해요.
@@ -40,7 +43,7 @@ export default function CertsPage() {
   const panelRef = useRef(null);
   const resetRef = useRef(null);
   const [my, setMy] = useState(readMyCerts);
-  const [addOpen, setAddOpen] = useState(false);
+  const addOpen = popup?.name === "add";
   const addRef = useRef(null);
 
   // 홈 아래쪽에서 눌러 들어와도 펼친 칸이 보이게, 처음 한 번만 맨 위로 올립니다.
@@ -54,10 +57,10 @@ export default function CertsPage() {
   function openCard(id, el) {
     triggerRef.current = el || null;
     byKeyboardRef.current = Boolean(el && el.matches(":focus-visible")); // Tab 키로 골라서 열었는지
-    setOpenId(id);
+    openPopup({ name: "detail", id });
   }
   function closeCard() {
-    setOpenId(null);
+    closePopup();
     const el = triggerRef.current;
     if (!el || !el.isConnected) return;
     el.focus({ preventScroll: true });
@@ -106,7 +109,7 @@ export default function CertsPage() {
     setTimeout(() => addRef.current?.focus({ preventScroll: true }), 0);
   }
   function closeAdd() {
-    setAddOpen(false);
+    closePopup();
     (addRef.current || resetRef.current)?.focus({ preventScroll: true });
   }
 
@@ -154,7 +157,7 @@ export default function CertsPage() {
         {hasResult && (
           <div className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}>
             {shown.map((item) => <CertCard key={item.cert.id} item={item} onOpen={openCard} onRemove={removeCard} />)}
-            {left > 0 && <AddCertCard left={left} buttonRef={addRef} onOpen={() => setAddOpen(true)} />}
+            {left > 0 && <AddCertCard left={left} buttonRef={addRef} onOpen={() => openPopup({ name: "add" })} />}
           </div>
         )}
         {toCheck.length > 0 && <CheckList certs={toCheck} onOpen={openCard} onAdd={toggleMine} />}
