@@ -663,3 +663,26 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
 .home-one .soon.schedule-card .soon-box.schedule-empty {
   flex: 1; min-height: 6rem; justify-content: center; text-align: center; flex-wrap: wrap;
 }
+
+/* ───────── 12/23 민규: 누를 수 있는 박스는 마우스를 올리면 모두 같은 연보라 ─────────
+   기준 색: --primary-soft(#efeaff, 선택된 선택지·추천 칩 바탕과 같은 연보라)
+   진한 검정 버튼(.btn, 시작하기·결과 보기 같은 주 버튼)과 이미 고른 것(.on)은 그대로 */
+:root { --hover-soft: var(--primary-soft); }
+.pill-nav a:not(.on):hover,
+.login-btn:hover,
+.btn-sub:hover:not(:disabled),
+.dialog-close:hover,
+.index-shell .back-step-btn:hover, .index-shell .skip-btn:hover,
+.condition-bar .condition-reset:hover,
+.home-one .journey-head .condition-reset:hover,
+.home-one .journey-head .journey-more:hover,
+.option:not(.on):hover,
+.filter-dialog .option:not(.on):hover,
+.add-card:hover,
+.add-close:hover, .add-back:hover,
+.pick:not(.is-go):not(.is-on):hover,
+.pick.is-on:hover,
+a.go-link:hover {
+  background: var(--hover-soft); color: var(--primary-strong);
+}
+.card:hover, .browse-list a:hover { background: var(--hover-soft); border-color: rgba(124, 98, 232, .35); }   /* 카드는 글자색은 그대로 */
