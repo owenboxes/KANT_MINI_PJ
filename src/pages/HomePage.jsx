@@ -7,6 +7,7 @@ import FilterDialog from "../components/FilterDialog.jsx";
 import HomeSamples from "../components/HomeSamples.jsx";
 import { CERTS, findCert } from "../data/certs.js";
 import { buildQuery, countFilters, eligibilityStatus, filterCerts, readLastFilters, saveLastFilters } from "../lib/filter.js";
+import usePopupHistory from "../lib/usePopupHistory.js";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
@@ -24,22 +25,24 @@ const JOURNEY_STEPS = [
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나
 // - 인사말 → 로그인 후 예시 카드 3장 → 내 자격증 여정 → 자격증 둘러보기 2열 → 확인 안내
 // - 추천 자격증이 없으면: 인사말 아래에 시작하기(가제, → /)가 보임
-// - 추천 자격증이 있으면: 시작하기 대신 둘러보기 줄에 "조건 다시 고르기"(팝업)와 "추천 N개 보기"가 보임
+// - 둘러보기 줄: 제목 바로 옆에 "조건 다시 고르기"(팝업, 조건이 없으면 "조건 고르기")
+// - 둘러보기 목록: 관심 분야를 골랐을 때만 추천 자격증과 "추천 N개 보기"가 보이고, 아니면 "추천 자격증이 없어요"
 export default function HomePage() {
-  const [openId, setOpenId] = useState(null);
+  const { popup, openPopup, closePopup } = usePopupHistory();
+  const openId = popup?.name === "detail" ? popup.id : null;
+  const filterOpen = popup?.name === "filter";
   const triggerRef = useRef(null);
   // 이 탭에서 마지막으로 추천받은 조건. 홈 팝업에서 바꾸면 같이 저장합니다.
   const [filters, setFilters] = useState(readLastFilters);
-  const [filterOpen, setFilterOpen] = useState(false);
   const resetRef = useRef(null);
   const startRef = useRef(null);
 
   function openCard(id, el) {
     triggerRef.current = el || null;
-    setOpenId(id);
+    openPopup({ name: "detail", id });
   }
   function closeCard() {
-    setOpenId(null);
+    closePopup();
     const el = triggerRef.current;
     if (el && el.isConnected) el.focus({ preventScroll: true });
   }
@@ -48,13 +51,14 @@ export default function HomePage() {
 
   const picks = countFilters(filters) > 0 ? filterCerts(CERTS, filters).map((item) => item.cert) : [];
   const hasPicks = picks.length > 0;
+  const fieldPicks = filters.field.length > 0 ? picks : []; // 둘러보기에는 관심 분야를 골랐을 때만 추천을 보여 줌
 
   function changeFilters(next) {
     setFilters(next);
     saveLastFilters(next);
   }
   function closeFilters() {
-    setFilterOpen(false);
+    closePopup();
     // 조건을 모두 풀어 "조건 다시 고르기"가 사라졌으면 "시작하기"로 포커스를 보냅니다.
     const target = resetRef.current || startRef.current;
     if (target) target.focus({ preventScroll: true });
@@ -85,7 +89,6 @@ export default function HomePage() {
           <div className="journey-head">
             <h2>내 자격증 여정</h2>
             <span className="journey-note">추천받은 자격증 순서대로 이어져요 (예시)</span>
-            <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={() => setFilterOpen(true)}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
           </div>
           <div className="journey-card">
             <ol className="journey-steps">
@@ -110,13 +113,12 @@ export default function HomePage() {
         <section className="browse" aria-labelledby="browse-title">
           <div className="browse-head">
             <h2 id="browse-title">자격증 둘러보기</h2>
-            {hasPicks && (
-              <>
-                <Link to={"/certs" + buildQuery(filters)}>추천 {picks.length}개 보기</Link>
-              </>
-            )}
+            <button ref={resetRef} type="button" className="condition-reset" aria-haspopup="dialog" onClick={() => openPopup({ name: "filter" })}>{hasPicks ? "조건 다시 고르기" : "조건 고르기"}</button>
+            {fieldPicks.length > 0 && <Link to={"/certs" + buildQuery(filters)}>추천 {fieldPicks.length}개 보기</Link>}
           </div>
-          <BrowseList items={[...picks, ...CERTS.filter((c) => !picks.includes(c))]} filters={filters} pickIds={picks.map((c) => c.id)} onOpen={openCard} />
+          {fieldPicks.length > 0
+            ? <BrowseList items={fieldPicks} filters={filters} onOpen={openCard} />
+            : <p className="browse-empty" role="status">추천 자격증이 없어요</p>}
         </section>
 
         <footer className="home-foot">

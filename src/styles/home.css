@@ -147,10 +147,14 @@
 .home-one .journey-bar.is-empty::before { display: none; }
 .home-one .journey-actor { left: var(--fill); }
 
-.home-one .browse-head { display: flex; align-items: baseline; gap: var(--space-4); }
-.home-one .browse-head h2 { margin-right: auto; }
-.home-one .browse-head a { font-size: 0.875rem; font-weight: 700; color: var(--ink); }
-.home-one .browse-head .condition-reset { min-height: 0; }
+.home-one .browse-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.home-one .browse-head h2 { margin-bottom: 0; }
+.home-one .browse-head a { margin-left: auto; font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+/* 추천할 자격증이 없을 때: 눌리지 않는 안내라 그림자 없이 */
+.browse-empty {
+  margin: 0; padding: 1.5rem 1rem; border-radius: 1rem; background: rgba(124, 98, 232, .06);
+  color: var(--ink-sub); font-size: 0.9375rem; text-align: center;
+}
 .pick-badge {
   display: inline-block; margin-left: 0.375rem; padding: 0 0.5rem; border-radius: 999px;
   background: var(--brand); font-size: 0.75rem; font-weight: 700;

@@ -245,8 +245,8 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .certs-top h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
 .browse-thumb { width: 2rem; height: 2rem; display: inline-grid; place-items: center; overflow: hidden; }
 .browse-thumb img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
-.detail-image { background: linear-gradient(135deg, #f3efff, #fff6dc); }
-.detail-image img { filter: drop-shadow(0 10px 18px rgba(45, 35, 80, .16)); }
+.detail-image { background: linear-gradient(135deg, #f3efff, #fff6dc); overflow: hidden; }
+.detail-image img { width: 100%; height: 100%; min-height: 0; filter: drop-shadow(0 10px 18px rgba(45, 35, 80, .16)); }
 
 /* ───────── 자라봄 움직이는 캐릭터 (canvas) ─────────
    영상 상자 763×640 안에서 캐릭터 몸 중심은 왼쪽에서 39.1%, 발바닥은 위에서 85.7% (영성 님 character.css 기준).
@@ -279,7 +279,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .home-main .home-top .home-hero-ground { height: 6.5rem; }
 .home-main .home-top .home-hero-sky { padding-top: 1.5rem; }
 @media (max-width: 34rem) {
-  .home-main .home-top { margin-top: -6.5rem; padding-top: 6.5rem; padding-left: 1rem; padding-right: 1rem; }
+  .home-main .home-top { margin-top: -7.5rem; padding-top: 7.5rem; padding-left: 1rem; padding-right: 1rem; }
 }
 
 /* ───────── 홈 맨 위 자라봄: 영성 님 home 시안 캐릭터 (12/22 17:55) ─────────
@@ -533,13 +533,13 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 /* 12/23 1번 사진은 홈 풍경 아래의 진행 점(노란 막대·회색 점 2개)이었어요 → 홈에서도 없앰 */
 .home-one .home-dots { display: none; }
 
-/* 12/23 "조건 다시 고르기"는 "내 자격증 여정" 판 제목 줄 오른쪽 끝 (민규 결정). 조건이 없으면 "조건 고르기"로 보임 */
-.home-one .journey-head .condition-reset {
-  margin-left: auto; min-height: 2.25rem; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
+/* 12/23 "조건 다시 고르기"는 "자격증 둘러보기" 제목 바로 옆 (UX 검증안 ⑰). 조건이 없으면 "조건 고르기"로 보임 */
+.home-one .browse-head .condition-reset {
+  min-height: 2.25rem; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
   border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
   font-weight: 650; box-shadow: var(--shadow-1); cursor: pointer; white-space: nowrap;
 }
-.home-one .journey-head .condition-reset:hover { background: #fff; }
+.home-one .browse-head .condition-reset:hover { background: #fff; }
 .home-one .journey-head { flex-wrap: wrap; row-gap: .5rem; }
 
 /* ───────── 12/23 추천 목록 아래 "요즘 많이 찾는 IT 자격증" 패널 (B안 확정, 민규 코멘트로 다듬음) ───────── */

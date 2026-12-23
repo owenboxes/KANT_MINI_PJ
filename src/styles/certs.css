@@ -28,6 +28,26 @@
   padding: 0; border: 0; background: none; cursor: pointer;
 }
 
+/* "조건 다시 고르기"를 누르면 같은 상자 안에 펼쳐지는 선택 버튼 3줄: index의 선택 버튼(OptionGroup)을 작게 해서 다시 씀 */
+.condition-panel:not([hidden]) {
+  flex-basis: 100%; display: grid; gap: var(--space-2);
+  padding-top: var(--space-3); border-top: 1px solid var(--line-strong);
+}
+.condition-group { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+.condition-group-name { font-size: 0.875rem; font-weight: 700; }
+.condition-panel .options { justify-content: flex-start; gap: 0.5rem; width: auto; max-width: none; }
+.condition-panel .option, .condition-panel .option.on, .condition-panel .option.on:hover, .condition-panel .option:not(.on):hover {
+  width: auto; min-height: 2.5rem; padding: 0.25rem 0.875rem; font-size: 0.875rem;
+  border-width: 1px; border-radius: 999px; transform: none;
+}
+.condition-panel .option:not(.on), .condition-panel .option:not(.on):hover { box-shadow: none; }
+.condition-panel .option:not(.on):active, .condition-panel .option.on:active { border-radius: 999px; transform: scale(.98); }
+@media (max-width: 37.5rem) {
+  .condition-panel:not([hidden]) { gap: var(--space-3); }
+  .condition-group { grid-template-columns: minmax(0, 1fr); }
+  .condition-panel .option, .condition-panel .option.on, .condition-panel .option.on:hover, .condition-panel .option:not(.on):hover { min-height: 2.75rem; }
+}
+
 /* 필터 없음 / 결과 없음 상태 화면 */
 .filter-none { padding: var(--space-6) var(--space-4); }
 .filter-none .character { margin-bottom: var(--space-4); }
@@ -41,16 +61,24 @@
 
 /* 상세 팝업 */
 .detail-dialog {
-  width: min(60rem, calc(100% - 1.5rem)); max-height: calc(100% - 2rem); padding: 1.5rem 1.75rem;
+  width: min(60rem, calc(100% - 1.5rem)); max-height: calc(100% - 2rem); padding: 0; overflow: hidden;
   border: 2px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg); color: var(--ink);
 }
+.detail-dialog[open] { display: flex; flex-direction: column; }
 .detail-dialog::backdrop { background: rgba(43, 34, 51, .55); }
+/* 닫기 줄은 고정, 본문만 스크롤. 바깥 여백(margin)은 스크롤바가 둥근 모서리에 닿지 않게 하는 자리 */
+.detail-top { flex-shrink: 0; display: flex; justify-content: flex-end; padding: 0.75rem 1rem 0.5rem; }
+.detail-scroll {
+  min-height: 0; overflow-y: auto; margin: 0 0.5rem 1rem; padding: 0 1.25rem 0.5rem;
+  scrollbar-width: thin; scrollbar-color: rgba(31, 29, 43, .28) transparent;
+}
 .dialog-close {
-  position: sticky; top: 0; float: right; z-index: 5; width: 2.75rem; height: 2.75rem;
+  width: 2.75rem; height: 2.75rem;
   border: 2px solid var(--line-control); border-radius: 0.75rem; background: var(--paper); cursor: pointer;
 }
 @media (max-width: 37.5rem) {
-  .detail-dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; margin: 0; padding: 1rem; border: 0; }
+  .detail-dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; margin: 0; padding: 0; border: 0; }
+  .detail-scroll { margin: 0 0.25rem 1rem; padding: 0 0.75rem 0.5rem; }
 }
 
 /* 필터 팝업: index의 선택 버튼(OptionGroup)을 작게 해서 다시 씀 */
@@ -63,7 +91,6 @@
 .filter-head, .filter-foot { position: sticky; z-index: 2; background: var(--bg); }
 .filter-head { top: 0; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 0.5rem; }
 .filter-head h2 { margin: 0; font-size: 1.375rem; font-weight: 900; }
-.filter-head .dialog-close { position: static; float: none; }
 .filter-group { margin-bottom: 1.25rem; }
 .filter-group h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 800; }
 .filter-group small { margin-left: 0.25rem; color: var(--ink-sub); font-weight: 500; }

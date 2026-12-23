@@ -5,13 +5,14 @@ import DetailBody from "./DetailBody.jsx";
 // 닫히면 onClose가 불리고, 부르는 쪽이 직전에 누른 항목으로 포커스를 돌려줍니다.
 export default function DetailDialog({ cert, status, onClose }) {
   const ref = useRef(null);
+  const scrollRef = useRef(null); // 닫기 줄은 그대로 있고 이 상자만 스크롤됩니다.
 
   useEffect(() => {
     const dialog = ref.current;
     if (cert && !dialog.open) {
       dialog.showModal();
       dialog.focus({ preventScroll: true }); // 닫기 버튼이 눌린 것처럼 보이지 않게 팝업 자체에 포커스 (Tab 한 번이면 닫기 버튼)
-      dialog.scrollTop = 0;
+      scrollRef.current.scrollTop = 0;
     }
     if (!cert && dialog.open) dialog.close();
   }, [cert]);
@@ -34,8 +35,12 @@ export default function DetailDialog({ cert, status, onClose }) {
       onClose={onClose}
       onClick={onBackdropClick}
     >
-      <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>
-      {cert && <DetailBody cert={cert} status={status} inModal />}
+      <div className="detail-top">
+        <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>
+      </div>
+      <div ref={scrollRef} className="detail-scroll" tabIndex={0} role="region" aria-labelledby="detail-title">
+        {cert && <DetailBody cert={cert} status={status} inModal />}
+      </div>
     </dialog>
   );
 }
