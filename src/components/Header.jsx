@@ -46,6 +46,7 @@ export default function Header({ minimal = false }) {
         <nav className="pill-nav" aria-label="주요 메뉴">
           <NavLink to="/home" className={({ isActive }) => (isActive ? "on" : "")}>{navLabel("홈")}</NavLink>
           <NavLink to="/certs" className={({ isActive }) => (isActive ? "on" : "")}>{navLabel("추천 자격증")}</NavLink>
+          <NavLink to="/practice" className={({ isActive }) => (isActive ? "on" : "")}>{navLabel("연습 문제")}</NavLink>
         </nav>
       )}
       <button type="button" className="login-btn" onClick={onLogin}>로그인</button>

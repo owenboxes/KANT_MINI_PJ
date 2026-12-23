@@ -4,7 +4,8 @@ import Header from "../components/Header.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
 import HomeSamples from "../components/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
 import { findCert } from "../data/certs.js";
-import { buildQuery, countFilters, eligibilityStatus, readLastFilters } from "../lib/filter.js";
+import { buildQuery, countFilters, eligibilityStatus } from "../lib/filter.js";
+import { readLastFilters } from "../lib/lastFilters.js";
 import PotWalker from "../components/PotWalker.jsx";
 import { journeySteps } from "../lib/journey.js";
 import { pickedIds, readMyCerts, recommend } from "../lib/myCerts.js";
