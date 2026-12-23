@@ -94,7 +94,11 @@
 /* 카드가 포커스 테두리를 덮지 않게, 이 상자 안에서만 내용을 테두리 아래에 둠 */
 .detail-scroll > .detail-body { position: relative; z-index: -1; }
 .detail-scroll:focus-visible { outline-offset: -3px; }
+/* 휴대폰: 팝업을 열 때 내용 상자에 자동으로 가는 포커스가 "선택된 것"처럼 보이지 않게. 키보드를 쓰는 컴퓨터에서는 그대로 보임 */
+@media (hover: none) { .detail-scroll:focus-visible, .add-detail-scroll:focus-visible { outline: none; } }
 /* 스크롤 막대: theme.css의 .detail-dialog.soft-scroll과 같은 모양을 안쪽 상자에 맞춤 (막대 6px, 카드와 팝업 끝의 한가운데) */
+/* 마우스가 있는 기기만: 휴대폰은 막대가 자리를 차지하지 않아서, 오른쪽 여백을 없애면 카드가 화면 끝에 붙음 */
+@media (hover: hover) and (pointer: fine) {
 @supports selector(::-webkit-scrollbar) {
   .detail-dialog { --gap: 2.5rem; --bar-bottom: 1.5rem; --edge: calc((var(--gap) - 6px) / 2); }
   .detail-top { padding-right: var(--gap); }
@@ -102,6 +106,7 @@
   .detail-scroll.soft-scroll::-webkit-scrollbar { width: var(--gap); }
   .detail-scroll.soft-scroll::-webkit-scrollbar-thumb { border-width: var(--edge); }
   .detail-scroll.soft-scroll::-webkit-scrollbar-track { margin-block: calc(0px - var(--edge)) calc(var(--bar-bottom) - var(--edge)); }
+}
 }
 .dialog-close {
   position: sticky; top: 0; float: right; z-index: 5; width: 2.75rem; height: 2.75rem;
@@ -111,6 +116,8 @@
   .detail-dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; margin: 0; padding: 0; border: 0; }
   .detail-top { padding: 0.75rem 1rem 0.25rem; }
   .detail-scroll { padding: 0 1rem 1rem; }
+}
+@media (max-width: 37.5rem) and (hover: hover) and (pointer: fine) {
   @supports selector(::-webkit-scrollbar) {
     .detail-dialog { --gap: 1.25rem; --bar-bottom: 1rem; }
     .detail-top { padding-right: var(--gap); }

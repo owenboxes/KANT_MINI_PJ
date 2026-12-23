@@ -47,6 +47,7 @@ body {
     radial-gradient(60rem 50rem at 88% 100%, #cfe5ff 0%, rgba(207, 229, 255, 0) 62%),
     radial-gradient(56rem 44rem at 4% 100%, #ffeaa6 0%, rgba(255, 234, 166, 0) 60%),
     linear-gradient(160deg, #fdf1ec 0%, #f4efff 50%, #eef5ff 100%);
+  background-color: #fbeae6;   /* 휴대폰 상태 표시줄·주소창 뒤가 흰색으로 비지 않게 */
   background-attachment: fixed;
 }
 body { letter-spacing: -0.01em; }
@@ -640,6 +641,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 /* 상세보기: 막대를 안쪽 박스와 팝업 끝의 한가운데에 놓음.
    --gap(박스~팝업 끝 간격)만큼 스크롤 자리를 넓히고, 막대(6px) 양옆을 투명하게 비움.
    위아래는 첫 박스 시작(--bar-top)과 마지막 여백(--bar-bottom)까지만 움직임 */
+@media (hover: hover) and (pointer: fine) {   /* 휴대폰은 막대가 자리를 차지하지 않아서 제외 */
 @supports selector(::-webkit-scrollbar) {
   .detail-dialog.soft-scroll, .add-detail-scroll.soft-scroll { --edge: calc((var(--gap) - 6px) / 2); overflow-y: scroll; padding-right: 0; }
   .detail-dialog.soft-scroll { --gap: 2.5rem; --bar-top: 4.25rem; --bar-bottom: 1.5rem; }
@@ -653,6 +655,7 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
     .detail-dialog.soft-scroll { --gap: 1.25rem; --bar-top: 3.75rem; --bar-bottom: 1rem; }
     .add-detail-scroll.soft-scroll { --gap: 1.25rem; --bar-top: 1rem; --bar-bottom: 1rem; }
   }
+}
 }
 
 /* 팝업이 열려 있는 동안 뒤 화면은 스크롤되지 않게 잠금.
