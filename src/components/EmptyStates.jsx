@@ -19,7 +19,7 @@ export function FilterNone({ onPickFilters }) {
 // 결과 없음 화면 아래 "다른 자격증 둘러보기" 2줄 (와이어프레임 p.2: SQLD, ADsP)
 const OTHER_IDS = ["sqld", "adsp"];
 
-export function NoResult({ onPickFilters, onShowAll, onOpen, filters }) {
+export function NoResult({ onPickFilters, onShowAll, onOpen }) {
   const others = OTHER_IDS.map(findCert).filter(Boolean);
 
 
@@ -32,7 +32,7 @@ export function NoResult({ onPickFilters, onShowAll, onOpen, filters }) {
       </div>
 
       <h3 className="other-title">다른 자격증 둘러보기</h3>
-      <BrowseList items={others} filters={filters} onOpen={onOpen} />
+      <BrowseList items={others} onOpen={onOpen} />
     </section>
   );
 }
