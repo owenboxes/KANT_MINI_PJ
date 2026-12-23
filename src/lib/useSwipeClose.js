@@ -21,6 +21,7 @@ export default function useSwipeClose(dialogRef) {
       if (closing || e.touches.length !== 1 || !matches("(max-width: 37.5rem)")) return;
       const box = e.target.closest(".soft-scroll");
       if (box && box.scrollTop > 0) return;
+      if (document.documentElement.classList.contains("is-sheet") && window.scrollY > 0) return; // 페이지처럼 스크롤 중
       start = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       recent = [{ y: 0, time: e.timeStamp }];
     }
@@ -53,7 +54,7 @@ export default function useSwipeClose(dialogRef) {
       closing = close;
       if (!matches("(prefers-reduced-motion: reduce)")) {
         await dialog.animate(
-          [{ transform: `translateY(${moved}px)` }, { transform: close ? "translateY(100%)" : "none" }],
+          [{ transform: `translateY(${moved}px)` }, { transform: close ? "translateY(100vh)" : "none" }],
           { duration: 200, easing: "ease-out", fill: "forwards" }
         ).finished.then((a) => { if (close) dialog.close(); a.cancel(); }, () => {});
       } else if (close) dialog.close();

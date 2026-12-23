@@ -724,36 +724,36 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
 /* 12/23 영성: 좁은 화면에서는 밤하늘의 달이 제목 글자와 겹쳐서, 글자 아래 오른쪽 하늘로 옮김 */
 @media (max-width: 760px) { .home-main .home-top { --moon: 84% 58%; } }
 
-/* 12/23 영성: 휴대폰 상세 팝업은 화면 아래에 붙어 있어서, 아래 모서리를 각지게 (둥글면 뒤 배경이 비쳐 보임) */
+/* ───────── 12/23 영성: 휴대폰 팝업을 홈 화면처럼 페이지로 스크롤 (lib/useSheetPage.js) ─────────
+   처음에는 위에 뒤 화면이 조금 보이는 둥근 판으로 열리고, 내리면 판이 올라가 시계·주소창 뒤까지 화면 전체를 채움.
+   맨 위로 올리면 둥근 위쪽 끝이 다시 보임 */
 @media (max-width: 37.5rem) {
-  .detail-dialog, .detail-dialog.is-pulling { border-radius: 2rem 2rem 0 0; border-bottom: 0; }
-  .detail-dialog .detail-scroll { border-radius: 0; }
-}
+  html.is-sheet:has(dialog[open]) { overflow: visible; overscroll-behavior-y: none; }
+  html.is-sheet #root { position: fixed; top: var(--sheet-y, 0); left: 0; right: 0; }   /* 뒤 화면은 보던 자리에 멈춤 */
+  html.is-sheet body::before, html.is-sheet body::after { display: none; }
 
-/* 12/23 영성: 휴대폰 상세 팝업을 내리면 화면 전체를 채움 (DetailDialog.jsx가 data-full을 붙임)
-   상태 표시줄·주소창 뒤에는 body 배경색만 보여서, 그 색도 팝업과 같게 바꿔 한 장처럼 이어 줌 */
-@media (max-width: 37.5rem) {
-  .detail-dialog { transition: border-radius .2s ease, background-color .2s ease; }
-  .detail-dialog { background: #fafafa; }   /* 주소창 뒤 색과 똑같게 (반투명이면 경계가 보임) */
-  .detail-dialog[data-full] { border-radius: 0; border-color: transparent; }
-  .detail-dialog::before { transition: opacity .2s ease; }
-  .detail-dialog[data-full]::before { opacity: 0; }   /* 맨 위가 아닐 때는 내려서 닫을 수 없으니 손잡이도 숨김 */
+  html.is-sheet dialog.detail-dialog[open], html.is-sheet dialog.add-dialog[open] {
+    --sheet: #fafafa;
+    position: absolute; inset: 2.75rem 0 auto; display: block; width: 100%; max-width: 100%; margin: 0; overflow: visible;
+    height: auto; max-height: none; min-height: 100vh; min-height: 100lvh;   /* 짧은 내용도 끝까지 내리면 화면을 다 채우게 */
+    border: 0; border-radius: 2rem 2rem 0 0; background: var(--sheet); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.is-sheet dialog.add-dialog[open] { --sheet: #fcfbff; }
+
+  /* 안쪽 상자는 따로 스크롤하지 않고 내용 길이만큼 늘어남 */
+  html.is-sheet .detail-scroll.soft-scroll, html.is-sheet .add-detail-scroll.soft-scroll, html.is-sheet .add-list.soft-scroll { overflow: visible; }
+  html.is-sheet .detail-scroll { border-radius: 0; padding-bottom: 2rem; }
+
+  /* 닫기 버튼 줄은 위에 붙어 다님. 상세는 버튼만 떠 있고 내용이 그 뒤로 지나감 */
+  html.is-sheet .detail-top { position: sticky; top: 0; z-index: 3; pointer-events: none; }
+  html.is-sheet .detail-top .dialog-close { pointer-events: auto; }
+  html.is-sheet .add-detail-bar { position: sticky; top: 0; z-index: 3; border-radius: 2rem 2rem 0 0; }
+  html.is-sheet[data-sheet-full] .add-detail-bar { border-radius: 0; }
+  html.is-sheet .add-done { position: sticky; bottom: 1rem; z-index: 3; }
+  html.is-sheet .add-list .pick { scroll-margin-block: 7rem; }   /* 목록으로 돌아올 때 완료 버튼 뒤에 가리지 않게 */
 }
 @media (max-width: 37.5rem) and (hover: none) {
-  /* 처음 열었을 때부터 팝업 색으로: 아래쪽이 떠 보이지 않고 화면 끝까지 채워짐 */
-  body:has(dialog.detail-dialog[open]):has(.detail-dialog):has(.detail-scroll) { background-color: #fafafa; }
+  /* 시계 뒤는 body 배경색만 보임: 맨 위에서는 어두워진 뒤 화면 색, 내리면 팝업 색 */
+  html.is-sheet.is-sheet body:has(dialog[open]) { background: #baaab9; }
+  html.is-sheet.is-sheet[data-sheet-full] body:has(dialog[open]) { background: #fafafa; }
 }
-@media (prefers-reduced-motion: reduce) { .detail-dialog, .detail-dialog::before { transition: none; } }
-
-/* 12/23 영성: "자격증 직접 추가" 팝업도 상세 팝업과 똑같이 (아래쪽 채우기 + 상세보기를 내리면 화면 전체 채우기) */
-@media (max-width: 37.5rem) {
-  .add-dialog { transition: border-radius .2s ease, height .2s ease; }
-  .add-dialog::before { transition: opacity .2s ease; }
-  .add-dialog.is-detail { background: #fcfbff; }   /* 주소창 뒤 색과 똑같게 */
-  .add-dialog.is-detail[data-full] { height: 100%; max-height: 100%; border-radius: 0; }
-  .add-dialog.is-detail[data-full]::before { opacity: 0; }
-}
-@media (max-width: 37.5rem) and (hover: none) {
-  body:has(dialog.add-dialog[open]):has(.add-dialog):has(.add-dialog) { background-color: #fcfbff; }
-}
-@media (prefers-reduced-motion: reduce) { .add-dialog, .add-dialog::before { transition: none; } }
