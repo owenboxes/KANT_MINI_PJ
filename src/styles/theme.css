@@ -547,3 +547,5 @@ html[data-homelayout="b"] .home-one .browse-head { padding-bottom: .75rem; margi
   background: #f1ecff; color: var(--primary-strong); font-weight: 650;
   box-shadow: inset 0 0 0 1px rgba(124, 98, 232, .55);
 }
+/* 12/23 1번 사진은 홈 풍경 아래의 진행 점(노란 막대·회색 점 2개)이었어요 → 홈에서도 없앰 */
+.home-one .home-dots { display: none; }
