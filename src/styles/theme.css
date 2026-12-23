@@ -619,3 +619,17 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 }
 .logo-intro-text { gap: 0.75rem; }
 .logo-intro-word { width: clamp(11rem, 48vw, 20rem); height: auto; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .9)); }
+
+/* ───────── 12/23 영성: 팝업 스크롤 바 ─────────
+   둥근 모서리 밖으로 튀어나오지 않게 위아래를 띄운 얇은 막대로, 스크롤하는 동안만 보임 (lib/softScroll.js) */
+@property --bar { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.soft-scroll { --bar: transparent; transition: --bar .25s ease; }
+.soft-scroll[data-scrolling] { --bar: rgba(92, 68, 201, .45); }
+.soft-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+.soft-scroll::-webkit-scrollbar-button { display: none; }
+.soft-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 2rem; }
+.soft-scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: var(--bar) content-box; }
+.add-list.soft-scroll::-webkit-scrollbar-track, .add-detail-scroll.soft-scroll::-webkit-scrollbar-track { margin-block: 0.5rem 1.25rem; }
+@supports not selector(::-webkit-scrollbar) {   /* 파이어폭스 */
+  .soft-scroll { scrollbar-width: thin; scrollbar-color: var(--bar) transparent; }
+}
