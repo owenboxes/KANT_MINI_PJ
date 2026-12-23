@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import CertCard from "../components/CertCard.jsx";
@@ -6,8 +7,8 @@ import AddCertCard from "../components/AddCertCard.jsx";
 import AddCertDialog from "../components/AddCertDialog.jsx";
 import { DropGooFilter } from "../components/RemoveButton.jsx";
 import DetailDialog from "../components/DetailDialog.jsx";
-import FilterDialog from "../components/FilterDialog.jsx";
 import ConditionChips from "../components/ConditionChips.jsx";
+import ConditionPanel from "../components/ConditionPanel.jsx";
 import CheckList from "../components/CheckList.jsx";
 import CertTrends from "../components/CertTrends.jsx";
 import { FilterNone, NoResult } from "../components/EmptyStates.jsx";
@@ -20,7 +21,7 @@ import "../styles/certAdd.css";
 
 // v2 · certs (와이어프레임 p.2 기준):
 // - 상단 제목 줄: 좌측 "추천 자격증", 우측 "결과 N개"
-// - 알약형 조건 칩 바: 좌측 "내 조건" + 선택 칩, 우측 "조건 다시 고르기" (필터 팝업, 이동 없음)
+// - 알약형 조건 칩 바: 좌측 "내 조건" + 선택 칩, 우측 "조건 다시 고르기" (누르면 상자 안에서 펼치고 접음, 이동 없음)
 // - 카드 3열 그리드, 클릭 시 상세 팝업 (닫히면 누른 카드로 포커스 복귀)
 // - 추천 목록에는 "응시 가능"만. 자격을 더 확인해야 하는 자격증은 아래 CheckList에서 직접 추가
 // - 6종을 다 담지 않았으면 "+ 자격증 직접 추가" 카드 → 전체 자격증 팝업에서 추가·빼기·상세보기
@@ -35,18 +36,19 @@ export default function CertsPage() {
   const [openId, setOpenId] = useState(null);
   const triggerRef = useRef(null);
   const byKeyboardRef = useRef(false);
-  // 홈에서 "조건 다시 고르기"로 들어오면(state.openFilter) 조건 팝업을 열린 채로 시작해요.
-  const [filterOpen, setFilterOpen] = useState(Boolean(state?.openFilter));
-  const filterTriggerRef = useRef(null);
+  // 홈에서 "조건 다시 고르기"로 들어오면(state.openFilter) 조건 칸을 펼친 채로 시작해요.
+  const [panelOpen, setPanelOpen] = useState(Boolean(state?.openFilter));
+  const panelRef = useRef(null);
   const resetRef = useRef(null);
   const [my, setMy] = useState(readMyCerts);
   const [addOpen, setAddOpen] = useState(false);
   const addRef = useRef(null);
 
-  // 12/23 민규: 조건이 하나도 없으면 팝업 대신 첫 화면(로고 오프닝)부터 다시 시작해요.
-  function restartSetup() {
-    navigate("/");
-  }
+  // 홈 아래쪽에서 눌러 들어와도 펼친 칸이 보이게, 처음 한 번만 맨 위로 올립니다.
+  useLayoutEffect(() => {
+    if (state?.openFilter) window.scrollTo(0, 0);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   function showAll() {
     navigate("/certs" + buildQuery({ identity: "", field: [...FIELDS], edu: "" }), { replace: true });
   }
@@ -63,21 +65,17 @@ export default function CertsPage() {
     if (!byKeyboardRef.current) el.blur(); // 마우스로 열었으면 선택 표시(빼기 버튼·테두리)를 남기지 않음
   }
 
-  // 필터 팝업: 고를 때마다 주소의 조건만 바꿔 목록을 바로 갱신합니다. (뒤로가기 기록은 늘리지 않음)
-  function openFilters(e) {
-    filterTriggerRef.current = e.currentTarget;
-    setFilterOpen(true);
+  // 안내 화면의 "조건 고르기"·"조건 바꾸기": 조건 칸을 펼치고 첫 선택 버튼으로 포커스와 화면을 옮깁니다.
+  function showPanel() {
+    flushSync(() => setPanelOpen(true));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panelRef.current.querySelector("button").focus({ preventScroll: true });
+    panelRef.current.parentElement.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
   }
+  // 고를 때마다 주소의 조건만 바꿔 목록을 바로 갱신합니다. (뒤로가기 기록은 늘리지 않음)
   function changeFilters(next) {
     navigate("/certs" + buildQuery(next), { replace: true });
     saveLastFilters(next); // 모두 풀면 홈도 "추천 없음"이 되도록
-  }
-  function closeFilters() {
-    setFilterOpen(false);
-    // 누른 버튼이 사라졌으면(안내 화면 → 목록) "조건 다시 고르기"로 포커스를 보냅니다.
-    const el = filterTriggerRef.current;
-    const target = el && el.isConnected ? el : resetRef.current;
-    if (target) target.focus({ preventScroll: true });
   }
 
   const chips = [];
@@ -132,18 +130,28 @@ export default function CertsPage() {
           {n > 0 && <p className="result-count" aria-live="polite">결과 {shown.length}개</p>}
         </div>
 
-        <section className="condition-bar" aria-label="선택한 조건">
+        <section className={`condition-bar${panelOpen ? " is-open" : ""}`} aria-label="선택한 조건">
           <div className="condition-chips">
             <span className="condition-label">내 조건</span>
             {chips.length === 0
               ? <span className="condition-empty">선택된 조건 없음</span>
               : <ConditionChips filters={filters} />}
           </div>
-          <button ref={resetRef} type="button" className="condition-reset" aria-haspopup={n > 0 ? "dialog" : undefined} onClick={n > 0 ? openFilters : restartSetup}>조건 다시 고르기</button>
+          <button
+            ref={resetRef}
+            type="button"
+            className="condition-reset"
+            aria-expanded={panelOpen}
+            aria-controls="condition-panel"
+            onClick={() => setPanelOpen(!panelOpen)}
+          >
+            {panelOpen ? <>접기&nbsp;<span aria-hidden="true">▴</span></> : "조건 다시 고르기"}
+          </button>
+          <ConditionPanel id="condition-panel" open={panelOpen} filters={filters} onChange={changeFilters} panelRef={panelRef} />
         </section>
 
-        {n === 0 && <FilterNone onPickFilters={restartSetup} />}
-        {n > 0 && !hasResult && <NoResult onPickFilters={openFilters} onShowAll={showAll} onOpen={openCard} filters={filters} />}
+        {n === 0 && <FilterNone onPickFilters={showPanel} />}
+        {n > 0 && !hasResult && <NoResult onPickFilters={showPanel} onShowAll={showAll} onOpen={openCard} filters={filters} />}
         {hasResult && (
           <div className={`card-grid${state?.fromSetup ? " is-intro" : ""}`}>
             {shown.map((item) => <CertCard key={item.cert.id} item={item} filters={filters} onOpen={openCard} onRemove={removeCard} />)}
@@ -154,7 +162,6 @@ export default function CertsPage() {
         {hasResult && <CertTrends />}
       </main>
 
-      <FilterDialog open={filterOpen} filters={filters} count={shown.length} onChange={changeFilters} onClose={closeFilters} />
       <AddCertDialog open={addOpen} pickedIds={shownIds} filters={filters} onToggle={toggleMine} onClose={closeAdd} />
       <DetailDialog
         cert={openCert}

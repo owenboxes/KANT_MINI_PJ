@@ -28,6 +28,39 @@
   padding: 0; border: 0; background: none; cursor: pointer;
 }
 
+/* "조건 다시 고르기"를 누르면 같은 상자 안에 펼쳐지는 선택 버튼 3줄: index의 선택 버튼(OptionGroup)을 작게 해서 다시 씀.
+   고른 색은 theme.css 그대로 두고 크기·모서리·그림자만 덮음 */
+.condition-panel:not([hidden]) {
+  flex-basis: 100%; min-width: 0; display: grid; gap: var(--space-2);
+  padding-top: var(--space-3); border-top: 1px solid var(--line-strong);
+}
+.condition-group { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+.condition-group-name { font-size: 0.875rem; font-weight: 700; }
+.condition-panel .options { justify-content: flex-start; gap: 0.5rem; width: auto; max-width: none; }
+.condition-panel .option, .condition-panel .option.on, .condition-panel .option.on:hover, .condition-panel .option:not(.on):hover {
+  width: auto; min-height: 2.5rem; padding: 0.25rem 0.875rem; font-size: 0.875rem;
+  border-width: 1px; border-radius: 999px; transform: none;
+}
+.condition-panel .option:not(.on), .condition-panel .option:not(.on):hover { box-shadow: none; }
+.condition-panel .option:not(.on):active, .condition-panel .option.on:active { border-radius: 999px; transform: scale(.98); }
+@media (max-width: 37.5rem) {
+  /* 펼친 동안 위쪽 칩은 숨김: 고를 때 칩 줄이 늘어나 버튼이 아래로 밀리지 않게 */
+  .condition-bar.is-open .condition-chip, .condition-bar.is-open .condition-empty { display: none; }
+  .condition-group { grid-template-columns: minmax(0, 1fr); }
+  /* 버튼은 한 줄로 두고 옆으로 밀어 봄. 안쪽 여백은 포커스 테두리가 잘리지 않게 하는 자리 */
+  .condition-panel .options {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin;
+    margin: -0.375rem; padding: 0.375rem; scroll-padding-inline: 0.375rem;
+  }
+  .condition-panel .option, .condition-panel .option.on, .condition-panel .option.on:hover, .condition-panel .option:not(.on):hover {
+    flex-shrink: 0; min-height: 2.75rem; white-space: nowrap; box-shadow: none;
+  }
+}
+/* 손가락으로 미는 기기에서는 줄마다 생기는 스크롤 막대를 숨김 (마우스를 쓰는 좁은 창에서는 남겨 둠) */
+@media (max-width: 37.5rem) and (hover: none) {
+  .condition-panel .options { scrollbar-width: none; }
+}
+
 /* 필터 없음 / 결과 없음 상태 화면 */
 .filter-none { padding: var(--space-6) var(--space-4); }
 .filter-none .character { margin-bottom: var(--space-4); }
