@@ -8,13 +8,7 @@ export const TREND_SOURCES = {
   hrdk2024: { label: "한국산업인력공단 2025 국가기술자격통계연보, 뉴시스 2025.6.26 보도", year: 2024 }
 };
 
-// 카드 한 줄용: 자격증 id → 짧은 문장 + 출처
-export const CERT_TRENDS = {
-  adsp: { text: "응시자가 2025년 약 10만 명으로, 2021년보다 3배 넘게 늘었어요", source: "sedaily2025" },
-  sqld: { text: "응시자가 2025년 약 8.8만 명으로, 2021년보다 3배쯤 늘었어요", source: "sedaily2025" }
-};
-
-// 패널·말풍선용: 요즘 흐름
+// 패널: 요즘 흐름
 export const TREND_FACTS = [
   { title: "ADsP", stat: "72,502명", note: "2024년 응시자, 1년 새 26.7% 늘었어요 (2014년엔 1,404명)", source: "kdata2024" },
   { title: "SQLD", stat: "88,440명", note: "2025년 응시자, 2021년 29,144명에서 약 3배", source: "sedaily2025" },

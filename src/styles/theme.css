@@ -542,18 +542,8 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .home-one .journey-head .condition-reset:hover { background: #fff; }
 .home-one .journey-head { flex-wrap: wrap; row-gap: .5rem; }
 
-/* ───────── 12/23 추천 목록 빈 곳에 "요즘 흐름" 정보 (시안 A·B·C, 미리보기에서 html[data-certtrend]로 비교) ───────── */
-.trend-line, .trend-panel, .trend-tip { display: none; }
-html[data-certtrend="a"] .trend-line { display: block; }
-html[data-certtrend="b"] .trend-panel { display: block; }
-html[data-certtrend="c"] .trend-tip { display: flex; }
-
-/* A 카드 속 한 줄 */
-.trend-line { margin-top: .5rem; font-size: .8125rem; color: #4b3aa6; line-height: 1.45; }
-.trend-line small, .trend-src, .trend-tip-bubble small { color: var(--ink-sub); font-size: .6875rem; }
-.trend-up { color: var(--primary); font-size: .625rem; }
-
-/* B 요즘 흐름 패널 */
+/* ───────── 12/23 추천 목록 아래 "요즘 IT 자격증 흐름" 패널 (B안 확정) ───────── */
+.trend-src { color: var(--ink-sub); font-size: .6875rem; }
 .trend-panel {
   margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-lg);
   background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2);
@@ -571,13 +561,6 @@ html[data-certtrend="c"] .trend-tip { display: flex; }
 .trend-why h3 { margin: 0 0 .5rem; font-size: 1rem; }
 .trend-why ul { margin: 0; padding-left: 1.125rem; display: grid; gap: .25rem; font-size: .9375rem; }
 
-/* C 자라봄 말풍선 팁 */
-.trend-tip { margin-top: 2rem; align-items: flex-end; gap: .75rem; max-width: 44rem; }
-.trend-tip-char { flex: none; width: 4.5rem; height: 5.25rem; background: url("../assets/zarabom3d.webp") center bottom / contain no-repeat; }
-.trend-tip-bubble {
-  position: relative; margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 1.25rem 1.25rem 1.25rem .375rem;
-  background: var(--glass-strong); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-1); font-size: .9375rem; line-height: 1.6;
-}
 @media (max-width: 48rem) {
   .trend-stats { grid-template-columns: 1fr; }
 }
