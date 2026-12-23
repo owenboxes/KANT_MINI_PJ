@@ -9,6 +9,7 @@ import "../styles/index.css";
 import Zarabom from "../components/Zarabom.jsx";
 import { INDEX_MOTION } from "../lib/zarabomMotion.js";
 import LogoIntro from "../components/LogoIntro.jsx";
+import Crossfade from "../components/Crossfade.jsx";
 import ConditionChips from "../components/ConditionChips.jsx";
 
 // v2 · index (와이어프레임 p.1 기준):
@@ -41,7 +42,9 @@ export default function IndexPage() {
   const { state } = useLocation();
   const [intro, setIntro] = useState(state?.skipIntro ? "done" : "logo");
   const introShownRef = useRef(intro !== "done");
-  const headingRef = useRef(null);
+  const skyRef = useRef(null);
+  // 바뀌는 동안에는 전 질문과 새 질문의 제목이 같이 있어서, 새 제목만 골라 포커스를 줍니다.
+  const focusHeading = () => skyRef.current?.querySelector(".xfade:not(.is-out) .greeting")?.focus({ preventScroll: true });
   const didMountRef = useRef(false);
   const s = STEPS[step];
 
@@ -49,7 +52,7 @@ export default function IndexPage() {
 
   useEffect(() => {
     if (intro === "done") {
-      if (introShownRef.current && headingRef.current) headingRef.current.focus({ preventScroll: true });
+      if (introShownRef.current) focusHeading();
       return undefined;
     }
     const timer = setTimeout(() => setIntro(intro === "logo" ? "hello" : "done"), INTRO_MS[intro]);
@@ -75,7 +78,7 @@ export default function IndexPage() {
       return;
     }
     if (window.scrollY > 0) window.scrollTo(0, 0);
-    if (headingRef.current) headingRef.current.focus({ preventScroll: true });
+    focusHeading();
   }, [step]);
 
   // 연출 단계(2·5)는 자라봄 동작이 끝나면 넘어가요 (onMotionEnd).
@@ -115,7 +118,9 @@ export default function IndexPage() {
 
   return (
     <div className="index-shell scene" data-intro={intro}>
-      {intro !== "done" && <LogoIntro stage={intro} onSkip={() => setIntro("done")} />}
+      <Crossfade id={intro === "done" ? "intro-done" : "intro"}>
+        {intro !== "done" && <LogoIntro stage={intro} onSkip={() => setIntro("done")} />}
+      </Crossfade>
       <Header minimal />
       <main className="index-main">
         <section
@@ -127,10 +132,11 @@ export default function IndexPage() {
           data-fields={values.field.join(",")}
           data-edu={values.edu}
         >
-          <div className="stage-sky">
+          <div ref={skyRef} className="stage-sky-stack">
+          <Crossfade id={intro === "done" ? `step-${s.no}` : "hello"} className="stage-sky">
             <div className="stage-bubble-wrap">
-              <div key={`${s.no}-${intro}`} className="stage-bubble">
-                <h1 ref={headingRef} tabIndex={-1} className="greeting">{intro === "done" ? s.greeting : HELLO.greeting}</h1>
+              <div className="stage-bubble">
+                <h1 tabIndex={-1} className="greeting">{intro === "done" ? s.greeting : HELLO.greeting}</h1>
                 <p className="sub" aria-live="polite">{intro === "done" ? s.sub : HELLO.sub}</p>
               </div>
             </div>
@@ -140,10 +146,11 @@ export default function IndexPage() {
               <OptionGroup options={s.options} multi={s.type === "multi"} isSelected={isSelected} onChoose={choose} />
             )}
             {s.type === "multi" && <button type="button" className="btn next-btn" onClick={next}>다음</button>}
+          </Crossfade>
           </div>
 
           <div className="stage-ground">
-            <Zarabom play={intro === "logo" ? [] : (INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} skip={motionSkip} />
+            <Zarabom poster="wave" play={intro === "logo" ? [] : (INDEX_MOTION[s.no] || {}).play || []} onDone={onMotionEnd} skip={motionSkip} />
             <div className="exclaim" aria-hidden="true">!</div>
             <div className="seed-area" aria-hidden="true">
               <div className="sprout" />

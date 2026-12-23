@@ -762,3 +762,35 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
   html.is-sheet.is-sheet body:has(dialog[open]) { background: #baaab9; }
   html.is-sheet.is-sheet[data-sheet-full] body:has(dialog[open]) { background: #fafafa; }
 }
+
+/* ───────── 12/23 영성: 첫 화면 부드럽게 바꾸기 ───────── */
+/* 크로스 디졸브 (components/Crossfade.jsx). 움직임 없이 투명도만 바뀌어서 "동작 줄이기"에서도 그대로 씀 */
+.xfade { animation: xfadeIn .45s ease backwards; }
+.xfade:has(> .logo-intro) { position: relative; z-index: 20; }   /* 로고 화면은 맨 위에서 누를 수 있게 */
+.xfade.is-out, .xfade.is-out:has(> .logo-intro) { position: absolute; inset: 0; animation: xfadeOut .45s ease both; pointer-events: none; }
+@keyframes xfadeIn { from { opacity: 0; } }
+@keyframes xfadeOut { to { opacity: 0; } }
+.stage-sky-stack { flex: 1; display: flex; flex-direction: column; position: relative; z-index: 2; }
+.index-shell .stage-bubble { animation: bubbleFloat 4.6s ease-in-out infinite; }   /* 나타나는 효과는 크로스 디졸브가 대신함 */
+.index-shell .back-step-btn, .index-shell .skip-btn, .index-shell .skip-motion { animation: xfadeIn .45s ease backwards; }
+/* 로고: 제자리에서 나타났다가 제자리에서 흐려짐 */
+@keyframes logoIn {
+  0% { opacity: 0; }
+  25%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .index-shell .stage-bubble { animation: none; } }
+
+/* 캐릭터 첫 장면을 받는 동안에는 크기가 다른 정지 그림을 보여 주지 않음 (작았다가 갑자기 커져 보이던 문제) */
+.stage .stage-ground .zarabom.is-loading, .home-main .home-top .zarabom-home.is-loading { background-image: none; animation: none; }
+
+/* 질문 → 추천 목록: 화면 전환 기능이 없는 브라우저에서도 서서히 나타나게 */
+.certs-main.is-arriving { animation: xfadeIn .6s ease backwards; }
+
+/* 팝업을 열 때 자동으로 간 포커스는 테두리를 그리지 않음 (lib/softScroll.js의 quietFocus) */
+.detail-scroll[data-quiet]:focus-visible, .add-detail-scroll[data-quiet]:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {   /* base.css가 모든 애니메이션을 끄지만, 투명도만 바뀌는 크로스 디졸브는 남김 (없으면 전 글자가 겹쳐 보임) */
+  .index-shell .xfade { animation: xfadeIn .45s ease backwards !important; }
+  .index-shell .xfade.is-out { animation: xfadeOut .45s ease both !important; }
+  .certs-main.is-arriving { animation: xfadeIn .6s ease backwards !important; }
+}

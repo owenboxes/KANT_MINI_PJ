@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import DetailBody from "./DetailBody.jsx";
 import { CERTS, findCert } from "../data/certs.js";
-import { keepPageWidth, showBarOnScroll } from "../lib/softScroll.js";
+import { keepPageWidth, quietFocus, showBarOnScroll } from "../lib/softScroll.js";
 import useSwipeClose from "../lib/useSwipeClose.js";
 import useSheetPage from "../lib/useSheetPage.js";
 import { certImage } from "../lib/certImages.js";
@@ -47,7 +47,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
       lastSeen.current = detailId;
       bodyRef.current.scrollTop = 0;
       if (document.documentElement.classList.contains("is-sheet")) window.scrollTo(0, 0);
-      bodyRef.current.focus({ preventScroll: true });
+      quietFocus(bodyRef.current);
     } else if (lastSeen.current) {
       ref.current.querySelector(`[data-see="${lastSeen.current}"]`)?.focus();
     }
