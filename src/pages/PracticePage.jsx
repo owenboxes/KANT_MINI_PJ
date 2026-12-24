@@ -1,20 +1,165 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/common/Header.jsx";
+import LoginPrompt from "../components/common/LoginPrompt.jsx";
+import CertPicker from "../components/practice/CertPicker.jsx";
+import DayPicker from "../components/practice/DayPicker.jsx";
+import QuizCard from "../components/practice/QuizCard.jsx";
+import { loadQuiz } from "../data/quiz/index.js";
+import { buildQuery, countFilters } from "../lib/filter.js";
+import { readLastFilters } from "../lib/lastFilters.js";
+import { pickedIds, recommend } from "../lib/myCerts.js";
+import { ddayText, isQuizOpen, practiceCerts, questionsOf } from "../lib/quiz.js";
+import useMyCerts from "../lib/useMyCerts.js";
+import useUser from "../lib/useUser.js";
+import { completeTask, loadAnswers, saveAnswer } from "../lib/userStore.js";
+import zarabom from "../assets/zarabom-wave.webp";
 import "../styles/practice.css";
 
-// 연습 문제 (2차, 담당: 4번 연습 문제)
-// - 배경은 추천 자격증 화면과 같은 파스텔 배경 (theme.css의 body에 있어서 따로 넣지 않아요)
-// - 할 일(E1~E3): 자격증별 박스 접고 펼치기, D-30부터 하루 3문제, 맨 아래 공식 문제 링크
-// - 문제는 data/quiz/index.js의 QUIZ에서 가져와요.
+// 연습 문제 (2차, 담당: 나래)
+// - 시험이 30일 안으로 남은 자격증만 나와요. D-30에 1일차가 열리고, 하루에 3문제씩 늘어 D-1에 90문제가 모두 열려요.
+// - 로그인 전: 1일차 맛보기 3문제만. 고른 답은 저장하지 않아요.
+// - 로그인 후: 오늘까지 열린 날을 모두 풀 수 있고, 고른 답을 저장해요. (저장은 userStore.js)
 export default function PracticePage() {
+  const { status, answers } = useUser();
+  const { my } = useMyCerts();
+  const [filters] = useState(readLastFilters);
+  const [pickedCert, setPickedCert] = useState(null);
+  const signedIn = status === "in";
+
+  const mine = countFilters(filters) > 0
+    ? pickedIds(recommend(filters).ready.map((item) => item.cert.id), my, buildQuery(filters))
+    : my.added;
+  const list = practiceCerts(mine);
+  // 처음에는 풀 문제가 있는 자격증을 먼저 보여 줌
+  const now = list.find((item) => item.cert.id === pickedCert) || list.find((item) => isQuizOpen(item.cert.id)) || list[0];
+
   return (
     <>
       <Header />
       <main className="practice-main">
-        <h1>연습 문제</h1>
-        <section className="practice-card">
-          <p>연습 문제를 준비하고 있어요.</p>
-        </section>
+        {status === "loading" && <section className="practice-panel"><h1>연습 문제</h1><p role="status">문제를 준비하고 있어요…</p></section>}
+        {status !== "loading" && !now && <NoExam />}
+        {status !== "loading" && now && (
+          // key: 자격증이나 로그인 상태가 바뀌면 처음부터 다시 시작
+          <Quiz key={`${now.cert.id}-${status}`} item={now} list={list} signedIn={signedIn} saved={answers[now.cert.id]} onPickCert={setPickedCert} />
+        )}
+        {status === "out" && <LoginPrompt text="로그인하면 매일 3문제씩 풀 수 있어요" />}
+        {now && <Notice cert={now.cert} />}
       </main>
     </>
+  );
+}
+
+function Quiz({ item, list, signedIn, saved, onPickCert }) {
+  const { cert, exam } = item;
+  const open = signedIn ? item.open : 1;
+  const [pickedDay, setPickedDay] = useState(null);
+  const [index, setIndex] = useState(0);
+  const [panel, setPanel] = useState(""); // 열려 있는 고르기 상자: "" / "days" / "certs"
+  const [questions, setQuestions] = useState(null); // null = 불러오는 중
+  const [failed, setFailed] = useState(false);
+  const [local, setLocal] = useState({}); // 저장하지 않는 답: 로그인 전, 개발용 예시 문제
+  const [retry, setRetry] = useState({}); // "다시 풀기"를 누른 문제
+  const [message, setMessage] = useState("");
+  const day = Math.min(pickedDay ?? open, open);
+
+  useEffect(() => {
+    let alive = true;
+    async function load() {
+      // 저장한 답을 못 읽어도 문제는 풀 수 있게 함
+      const [quiz] = await Promise.all([loadQuiz(cert.id), signedIn && loadAnswers(cert.id)]);
+      let found = quiz.questions;
+      if (import.meta.env.DEV && found.length === 0) found = (await import("../components/practice/sampleQuestions.js")).sampleQuestions(cert.id);
+      if (alive) setQuestions(found);
+    }
+    load().catch((error) => {
+      console.error("연습 문제를 불러오지 못했어요.", error);
+      if (alive) setFailed(true);
+    });
+    return () => { alive = false; };
+  }, [cert.id, signedIn]);
+
+  const today = questions ? questionsOf(questions, day) : [];
+  const question = today[Math.min(index, today.length - 1)];
+  const answerOf = (q) => (retry[q.id] ? undefined : local[q.id] ?? saved?.[q.id]);
+
+  async function onPick(choice) {
+    setMessage("");
+    setRetry((r) => ({ ...r, [question.id]: false }));
+    if (!signedIn || question.sample) {
+      setLocal((l) => ({ ...l, [question.id]: choice }));
+      return;
+    }
+    const isLast = day === open && today.every((q) => q.id === question.id || answerOf(q) !== undefined);
+    if (!(await saveAnswer(cert.id, question.id, choice))) {
+      setMessage("답을 저장하지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.");
+      return;
+    }
+    if (isLast) completeTask("quiz"); // 오늘 3문제를 다 풀면 홈의 "오늘 할 일"에 체크
+  }
+  function pickDay(d) {
+    setPickedDay(d);
+    setIndex(0);
+    setPanel("");
+    setMessage("");
+  }
+  const toggle = (name) => setPanel(panel === name ? "" : name);
+
+  return (
+    <section className="practice-panel">
+      <div className="practice-head">
+        <div className="practice-title">
+          <h1>{!signedIn ? "맛보기 3문제" : day === open ? "오늘의 3문제" : "지난 3문제"}</h1>
+          <span className="practice-day-badge">{signedIn ? `${day}일차 / 30일차` : "1일차"}</span>
+        </div>
+        <div className="practice-info">
+          <p><strong>{cert.name}</strong> <strong>{ddayText(exam)}</strong></p>
+          {signedIn && (
+            <>
+              <button type="button" className="practice-toggle" aria-expanded={panel === "days"} aria-controls="practice-days" onClick={() => toggle("days")}>지난 문제</button>
+              <button type="button" className="practice-toggle" aria-expanded={panel === "certs"} aria-controls="practice-certs" onClick={() => toggle("certs")}>자격증 바꾸기</button>
+            </>
+          )}
+        </div>
+      </div>
+      <img className="practice-zarabom" src={zarabom} alt="" />
+
+      {panel === "days" && <DayPicker open={open} day={day} onPick={pickDay} />}
+      {panel === "certs" && <CertPicker list={list} certId={cert.id} onPick={(id) => (id === cert.id ? setPanel("") : onPickCert(id))} />}
+
+      {question ? (
+        <QuizCard question={question} day={day} index={today.indexOf(question)} picked={answerOf(question)}
+          results={today.map((q) => (answerOf(q) === undefined ? undefined : answerOf(q) === q.answer))}
+          onPick={onPick} onRetry={() => setRetry((r) => ({ ...r, [question.id]: true }))} onMove={(i) => { setIndex(i); setMessage(""); }} />
+      ) : (
+        <div className="practice-talk">
+          <div className="practice-bubble" role="status">
+            <h2>{failed ? "문제를 불러오지 못했어요" : questions ? "연습 문제를 준비하고 있어요" : "문제를 불러오고 있어요…"}</h2>
+            {(failed || questions) && <p>{failed ? "인터넷 연결을 확인하고 새로고침해 주세요." : "조금만 기다려 주세요. 문제를 확인하는 대로 보여 드릴게요."}</p>}
+          </div>
+        </div>
+      )}
+      <p className="practice-message" role="alert">{message}</p>
+    </section>
+  );
+}
+
+function NoExam() {
+  return (
+    <section className="practice-panel">
+      <h1>연습 문제</h1>
+      <p>지금은 시험이 30일 안으로 남은 자격증이 없어요. 시험 30일 전부터 하루 3문제씩 열려요.</p>
+      <Link className="btn" to="/certs">추천 자격증 보기</Link>
+    </section>
+  );
+}
+
+function Notice({ cert }) {
+  return (
+    <p className="practice-notice">
+      직접 만든 연습 문제예요. 실제 시험과 다를 수 있어요.{" "}
+      {cert.links?.apply && <>시험 정보는 <a href={cert.links.apply} target="_blank" rel="noopener noreferrer">시행 기관 공식 사이트<span className="practice-sr"> (새 창)</span></a>에서 확인하세요.</>}
+    </p>
   );
 }
