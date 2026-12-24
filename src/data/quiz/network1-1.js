@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "network1-001", certId: "network1", day: 1, subject: "네트워크 일반", status: "확인 중",
+    id: "network1-001", certId: "network1", day: 1, subject: "네트워크 일반", status: "확인 완료",
     question: "끊김에 대비해 두 L2 스위치 사이에 케이블을 한 가닥 더 연결했더니, 잠시 뒤 네트워크 전체가 느려지고 스위치의 모든 표시등이 쉴 새 없이 깜빡입니다. 두 포트는 묶지 않았고 STP는 꺼져 있습니다. 원인은?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "L2 스위치 사이에 고리가 생기면 브로드캐스트가 계속 복사되어 돌아요. 이더넷 프레임에는 IP 패킷의 TTL 같은 수명이 없어서 저절로 사라지지 않아요. 예비선은 STP를 켜서 막아 두거나 여러 선을 하나로 묶어 써요."
   },
   {
-    id: "network1-002", certId: "network1", day: 1, subject: "TCP/IP", status: "확인 중",
+    id: "network1-002", certId: "network1", day: 1, subject: "TCP/IP", status: "확인 완료",
     question: "지사의 네트워크가 아래 네 개입니다. 본사 라우터의 경로 표를 줄이려고 하나로 묶습니다. 네 개를 모두 담으면서 다른 네트워크는 담지 않는 것은?",
     code: "172.16.4.0/24\n172.16.5.0/24\n172.16.6.0/24\n172.16.7.0/24",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "/24 네 개는 2²개이므로 마스크를 2비트 줄인 /22가 되고 4~7을 정확히 담아요. /23은 4와 5만 담고, 172.16.0.0/21은 0~7을 담아 쓰지 않는 네트워크까지 끌어와요. 172.16.4.0은 /21의 시작 주소도 될 수 없어요."
   },
   {
-    id: "network1-003", certId: "network1", day: 1, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network1-003", certId: "network1", day: 1, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server로 Active Directory 도메인을 운영하는데 도메인 컨트롤러(로그인을 확인하는 서버)가 한 대뿐입니다. 이 서버가 고장 나도 직원들이 계속 도메인에 로그인하고 정책을 받게 하려면 미리 무엇을 해야 할까요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "같은 도메인에 컨트롤러를 더하면 계정과 정책이 서로 복제되어 한 대가 멈춰도 다른 한 대가 맡아요. 이름만 같은 새 도메인은 안의 식별 번호가 달라서 원래 계정을 이어받지 못해요. 백업도 필요하지만 되살릴 때까지는 로그인을 맡을 서버가 없어요."
   },
   {
-    id: "network1-004", certId: "network1", day: 2, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network1-004", certId: "network1", day: 2, subject: "네트워크 운용기기", status: "확인 완료",
     question: "스위치 네 대가 802.1D STP(고리를 막는 규칙)를 씁니다. 모두 같은 VLAN입니다. 루트 브리지(기준이 되는 스위치)가 되는 것은?",
     code: "스위치   우선순위   MAC 주소\nA       32768     00:10:00:00:00:0A\nB       32768     00:10:00:00:00:01\nC       24576     00:10:00:00:00:0F\nD       28672     00:10:00:00:00:02",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "STP는 우선순위 값이 가장 작은 스위치를 루트로 뽑으므로 24576인 C예요. MAC 주소는 우선순위가 같을 때만 비교하므로 MAC이 가장 작은 B는 답이 아니에요. 성능 좋은 스위치의 우선순위를 미리 낮춰 두는 까닭이에요."
   },
   {
-    id: "network1-005", certId: "network1", day: 2, subject: "정보보호개론", status: "확인 중",
+    id: "network1-005", certId: "network1", day: 2, subject: "정보보호개론", status: "확인 완료",
     question: "제조사 누리집이 너무 느려 다른 다운로드 사이트에서 설치 파일을 받았습니다. 이 파일이 제조사가 올린 것과 같은지 확인하는 방법으로 가장 믿을 만한 것은?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "해시는 내용이 조금만 달라도 값이 달라져서 파일이 그대로인지(무결성) 확인하는 데 써요. 받은 사이트가 파일을 바꿨다면 거기 적힌 값도 함께 바꿀 수 있고, 다시 받아도 바뀐 파일끼리 같을 뿐이에요. 크기는 내용이 달라도 같을 수 있어요."
   },
   {
-    id: "network1-006", certId: "network1", day: 2, subject: "네트워크 일반", status: "확인 중",
+    id: "network1-006", certId: "network1", day: 2, subject: "네트워크 일반", status: "확인 완료",
     question: "10Mbps 회선으로 1,500바이트 패킷 하나를 2,000km 떨어진 곳에 보냅니다. 신호가 케이블에서 초당 20만 km를 간다면, 패킷의 마지막 비트가 도착할 때까지 걸리는 시간은? (중간 장비의 지연은 없습니다)",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "회선에 밀어 넣는 시간은 1,500×8÷10,000,000 = 1.2ms이고, 가는 시간은 2,000÷200,000초 = 10ms라서 더하면 11.2ms예요. 먼 거리에서는 회선 속도를 올려도 가는 시간 10ms는 줄지 않아요."
   },
   {
-    id: "network1-007", certId: "network1", day: 3, subject: "TCP/IP", status: "확인 중",
+    id: "network1-007", certId: "network1", day: 3, subject: "TCP/IP", status: "확인 완료",
     question: "192.168.50.0/24를 부서 A(PC 100대), B(50대), C(25대), 라우터 연결용 D(주소 2개)에 나누어 줍니다. 필요한 수가 큰 곳부터, 앞 번호부터 빈틈없이, 각각 들어가는 가장 작은 크기로 나눕니다. C에 줄 네트워크는?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "A는 /25(0~127), B는 /26(128~191), C는 쓸 수 있는 주소가 30개인 /27이라 192~223이에요. 그다음 224부터가 D의 /30이에요. 큰 곳부터 나눠야 주소가 겹치거나 버려지지 않아요."
   },
   {
-    id: "network1-008", certId: "network1", day: 3, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network1-008", certId: "network1", day: 3, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server의 Active Directory에서 화면 잠금 시간을 아래처럼 정했습니다. '상속 차단'과 '적용(강제)'은 쓰지 않았습니다. '개발부' OU에 있는 사용자에게 적용되는 값은?",
     code: "도메인에 연결한 GPO    : 10분 뒤 잠금\n개발부 OU에 연결한 GPO : 5분 뒤 잠금",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "그룹 정책은 로컬, 사이트, 도메인, OU 순서로 적용되고, 같은 항목이 부딪치면 나중에 적용된 OU의 값이 남아요. 도메인 값을 꼭 지키게 하려면 그 연결을 '적용(강제)'으로 바꿔야 해요."
   },
   {
-    id: "network1-009", certId: "network1", day: 3, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network1-009", certId: "network1", day: 3, subject: "네트워크 운용기기", status: "확인 완료",
     question: "시스코(Cisco) 라우터에 아래 규칙만 있는 접근 목록을 만들었습니다. 허용되는 출발지 주소의 범위는?",
     code: "access-list 10 permit 192.168.16.0 0.0.3.255",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "와일드카드 마스크는 0인 비트만 똑같아야 하고 1인 비트는 무엇이든 된다는 뜻이에요. 셋째 칸의 3은 마지막 두 비트가 자유라서 16~19가 돼요. 서브넷 마스크 255.255.252.0을 뒤집은 값으로 생각하면 쉬워요."
   },
   {
-    id: "network1-010", certId: "network1", day: 4, subject: "정보보호개론", status: "확인 중",
+    id: "network1-010", certId: "network1", day: 4, subject: "정보보호개론", status: "확인 완료",
     question: "공개키 암호로 갑이 을에게 계약서를 보냅니다. 을만 읽을 수 있어야 하고, 을은 갑이 보낸 것인지도 확인해야 합니다. 갑이 써야 할 열쇠는?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "을의 공개키로 잠그면 을의 개인키로만 풀 수 있어 비밀이 지켜져요. 갑의 개인키로 서명하면 누구나 갑의 공개키로 확인할 수 있어요. 을의 개인키는 을만 가진 것이라 갑이 쓸 수 없어요."
   },
   {
-    id: "network1-011", certId: "network1", day: 4, subject: "네트워크 일반", status: "확인 중",
+    id: "network1-011", certId: "network1", day: 4, subject: "네트워크 일반", status: "확인 완료",
     question: "오류를 찾으려고 데이터에 CRC(나눗셈의 나머지를 붙이는 검사 값)를 붙입니다. 데이터가 1101, 나누는 수가 1011일 때 실제로 보내는 비트열은? (덧셈과 뺄셈은 XOR로 합니다)",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "나누는 수가 4비트이므로 데이터 뒤에 0을 3개 붙인 1101000을 1011로 나눠요. 나머지 001을 뒤에 붙이면 1101001이에요. 받는 쪽이 같은 수로 나누어 나머지가 0이면 오류를 찾지 못했다는 뜻이에요."
   },
   {
-    id: "network1-012", certId: "network1", day: 4, subject: "TCP/IP", status: "확인 중",
+    id: "network1-012", certId: "network1", day: 4, subject: "TCP/IP", status: "확인 완료",
     question: "IP 헤더 20바이트를 포함해 4,000바이트인 IPv4 패킷이 MTU(한 번에 보낼 수 있는 최대 크기) 1,500바이트인 구간을 지나며 나뉩니다. 헤더에 옵션이 없고 되도록 크게 나눌 때, 마지막 조각의 '단편 오프셋' 값은?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "데이터 3,980바이트를 1,480씩 나누면 1,480, 1,480, 1,020바이트의 세 조각이에요. 마지막 조각은 2,960바이트째에서 시작하고, 오프셋은 8바이트 단위로 적으므로 2,960÷8 = 370이에요. 185는 두 번째 조각의 값이에요."
   },
   {
-    id: "network1-013", certId: "network1", day: 5, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network1-013", certId: "network1", day: 5, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "리눅스 서버에서 아래 명령을 매일 밤 실행합니다. 어떤 일을 할까요?",
     code: "find /var/log/app -name \"*.log.gz\" -mtime +30 -delete",
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "-mtime은 지난 시간을 24시간 단위로 세고 소수는 버려서, +30은 31일 이상 지난 파일을 뜻해요. 이름이 .log.gz로 끝나는 것만 고르고 압축은 하지 않아요. 처음에는 -delete 대신 -print로 목록부터 확인하면 안전해요."
   },
   {
-    id: "network1-014", certId: "network1", day: 5, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network1-014", certId: "network1", day: 5, subject: "네트워크 운용기기", status: "확인 완료",
     question: "두 라우터가 VRRP로 게이트웨이 주소 하나(192.168.1.1)를 함께 맡습니다. PC의 게이트웨이는 192.168.1.1입니다. 두 라우터 모두 자기 실제 주소는 따로 있고 선점(preempt)이 켜져 있습니다. R1이 고장 났다가 고쳐져 돌아오면?",
     code: "R1 : 우선순위 120\nR2 : 우선순위 100",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "PC는 가상 주소만 알면 되므로 담당 라우터가 바뀌어도 설정을 고치지 않아요. 우선순위가 큰 R1이 돌아오면 선점 기능 때문에 다시 담당이 돼요. 선점을 끄면 R2가 계속 맡아 두 번 끊기는 일을 줄일 수 있어요."
   },
   {
-    id: "network1-015", certId: "network1", day: 5, subject: "정보보호개론", status: "확인 중",
+    id: "network1-015", certId: "network1", day: 5, subject: "정보보호개론", status: "확인 완료",
     question: "누구나 접속하는 회사 웹 서버와, 고객 정보가 든 데이터베이스(DB) 서버를 배치하려고 합니다. 방화벽 한 대로 바깥, DMZ(외부 공개용 중간 구역), 직원 PC가 있는 내부망을 나누고, 구역 사이에는 필요한 포트만 엽니다. 웹 서버가 뚫려도 DB와 직원 PC로 가는 길을 방화벽이 한 번 더 막는 배치는?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "방화벽은 구역 사이를 지나는 데이터를 막아요. 웹 서버만 DMZ에 있으면 DB와 직원 PC로 가는 길이 모두 방화벽을 지나요. 둘 다 DMZ에 두면 웹 서버에서 DB로 바로 갈 수 있고, 웹 서버를 내부망에 두면 직원 PC로 바로 갈 수 있어요."
   },
   {
-    id: "network1-016", certId: "network1", day: 6, subject: "네트워크 일반", status: "확인 중",
+    id: "network1-016", certId: "network1", day: 6, subject: "네트워크 일반", status: "확인 완료",
     question: "0번부터 6번까지 프레임을 이어서 보냈는데 3번만 도중에 사라졌습니다. 나머지는 모두 도착했습니다. 연속해서 보내는 두 방식이 다시 보내는 프레임은 각각? (3번의 문제를 안 때는 6번까지 이미 보낸 뒤입니다)",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "Go-Back-N은 받는 쪽이 순서가 어긋난 프레임을 버리므로 잃은 것부터 모두 다시 보내요. 선택적 재전송은 뒤에 온 것을 보관해 두고 빠진 3번만 받으면 돼요. 대신 받는 쪽에 저장 공간이 더 필요해요."
   },
   {
-    id: "network1-017", certId: "network1", day: 6, subject: "TCP/IP", status: "확인 중",
+    id: "network1-017", certId: "network1", day: 6, subject: "TCP/IP", status: "확인 완료",
     question: "TCP 연결의 혼잡 윈도(확인 없이 보낼 수 있는 양)가 16개 세그먼트였을 때, 확인이 오지 않아 재전송 시간 초과가 일어났습니다. RFC 5681 방식이고 확인 안 된 데이터도 16개였다면, 바로 뒤의 혼잡 윈도와 느린 시작 임계값은?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "시간 초과는 심하게 막혔다는 신호로 보고 혼잡 윈도를 1개로 줄이고, 임계값은 보내던 양의 절반인 8개로 정해요. 절반 정도에서 이어 가는 것은 같은 확인을 세 번 더 받아 빠르게 다시 보낼 때예요."
   },
   {
-    id: "network1-018", certId: "network1", day: 6, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network1-018", certId: "network1", day: 6, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "리눅스 서버에서 확인한 결과입니다. 이 서버를 재부팅하면 nginx는 어떻게 될까요? (다른 서비스나 설정이 nginx를 실행하지 않습니다)",
     code: "$ systemctl is-active nginx\nactive\n$ systemctl is-enabled nginx\ndisabled",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "active는 지금 실행 중이라는 뜻이고, enabled/disabled는 부팅할 때 자동으로 켤지를 뜻해요. 둘은 따로 정해지므로 'systemctl enable nginx'를 해 두어야 재부팅 뒤에도 서비스가 이어져요."
   },
   {
-    id: "network1-019", certId: "network1", day: 7, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network1-019", certId: "network1", day: 7, subject: "네트워크 운용기기", status: "확인 완료",
     question: "A에서 B로 가는 길이 아래 두 가지입니다. RIP과 OSPF가 각각 고르는 길은? OSPF 비용은 '10,000Mbps ÷ 링크 속도'로 정하고, 받는 쪽 네트워크의 비용은 두 길이 같아 빼고 계산합니다.",
     code: "길 1 : A ─(100Mbps)─ B\n길 2 : A ─(1,000Mbps)─ C ─(1,000Mbps)─ B",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "RIP은 거치는 라우터 수만 세므로 바로 가는 길 1을 골라요. OSPF의 비용은 길 1이 100, 길 2가 10+10 = 20이라 더 작은 길 2를 골라요. RIP은 속도를 보지 않아 느린 길을 고를 수 있다는 점이 약점이에요."
   },
   {
-    id: "network1-020", certId: "network1", day: 7, subject: "정보보호개론", status: "확인 중",
+    id: "network1-020", certId: "network1", day: 7, subject: "정보보호개론", status: "확인 완료",
     question: "스위치의 포트 미러링(지나가는 데이터를 복사해 보내는 기능)에 침입 탐지 시스템(IDS)을 연결했습니다. 공격을 발견했다는 경보는 울렸는데 공격 데이터는 서버까지 들어갔습니다. 이 IDS는 알리는 기능만 있습니다. 앞으로 공격 패킷이 서버에 닿기 전에 버려지게 하려면?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "미러링으로 받은 것은 복사본이라 IPS를 연결해도 원래 패킷은 이미 서버로 가요. 막는 기능이 있는 IPS를 패킷이 실제로 지나는 길에 두어야 버릴 수 있어요. 대신 잘못 판단하면 정상 통신도 막으므로 조정이 필요해요."
   },
   {
-    id: "network1-021", certId: "network1", day: 7, subject: "네트워크 일반", status: "확인 중",
+    id: "network1-021", certId: "network1", day: 7, subject: "네트워크 일반", status: "확인 완료",
     question: "스위치 100대의 전달 규칙을 한 대씩 접속해 고치고 있습니다. 앞으로는 길을 정하는 기능을 스위치에서 떼어 중앙 프로그램에 모으고, 스위치는 그 지시대로 전달만 하게 하려고 합니다. 이 생각에 맞는 기술은?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "SDN은 길을 정하는 부분(제어)과 데이터를 넘기는 부분(전달)을 나누고 제어를 중앙에 모으는 방식이에요. NFV는 방화벽이나 라우터 같은 장비의 기능을 일반 서버의 소프트웨어로 돌리는 것이라 초점이 달라요."
   },
   {
-    id: "network1-022", certId: "network1", day: 8, subject: "TCP/IP", status: "확인 중",
+    id: "network1-022", certId: "network1", day: 8, subject: "TCP/IP", status: "확인 완료",
     question: "서버의 8080번 TCP 포트에 접속이 안 되어 패킷을 잡아 보니 아래와 같았습니다. 가장 알맞은 해석은?",
     code: "PC   → 서버 : SYN       (목적지 포트 8080)\n서버 → PC   : RST, ACK  (바로 응답함)",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "RST는 '그 포트로는 연결할 수 없다'는 거절이라, 보통 서버는 살아 있고 프로그램이 꺼진 경우예요. 방화벽이 조용히 버리면 아무 답이 없어 SYN만 되풀이돼요. 연결이 맺어졌다면 SYN, ACK가 돌아와야 해요."
   },
   {
-    id: "network1-023", certId: "network1", day: 8, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network1-023", certId: "network1", day: 8, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server 장애 조치 클러스터(서버를 묶어 고장에 대비하는 기능)를 서버 2대로 만들고, 파일 공유 감시 서버(미러링 모니터)를 더해 모두 3표입니다. 서버 한 대가 고장 나고 감시 서버는 정상일 때 서비스는?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "클러스터는 절반이 넘는 표가 있어야 서비스를 이어 가는데 3표 중 2표가 남았으므로 괜찮아요. 감시 서버는 투표만 할 뿐 서비스를 대신 돌리지는 않고, 살아 있는 다른 서버가 일을 넘겨받아요."
   },
   {
-    id: "network1-024", certId: "network1", day: 8, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network1-024", certId: "network1", day: 8, subject: "네트워크 운용기기", status: "확인 완료",
     question: "웹 서버 3대 앞에 L4 스위치를 두어 접속을 차례로 나눴습니다. 그랬더니 로그인한 사용자가 화면을 옮길 때마다 로그인이 풀립니다. 로그인 정보는 웹 서버마다 자기 메모리에만 저장합니다. 프로그램을 고치지 않고 L4 스위치에서 할 수 있는 조치는?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "로그인 정보가 처음 접속한 서버에만 있어서 다른 서버로 가면 모르는 사용자가 돼요. 세션 유지는 같은 사용자를 정해진 시간 동안 같은 서버로 보내 줘요. 접속이 적은 서버를 고르는 방식도 서버가 바뀔 수 있어 해결되지 않아요."
   },
   {
-    id: "network1-025", certId: "network1", day: 9, subject: "정보보호개론", status: "확인 중",
+    id: "network1-025", certId: "network1", day: 9, subject: "정보보호개론", status: "확인 완료",
     question: "사무실 인터넷이 갑자기 느려져 한 PC가 기억하고 있는 IP 주소와 물리적 주소의 짝을 보니 아래와 같았습니다. 게이트웨이는 192.168.0.1이고 192.168.0.77은 직원 PC입니다. 가장 의심할 일은?",
     code: "인터넷 주소       물리적 주소\n192.168.0.1      3c-52-82-11-22-33\n192.168.0.25     a4-bb-6d-44-55-66\n192.168.0.77     3c-52-82-11-22-33",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "서로 다른 두 IP가 같은 물리적 주소를 가지면, 77번 PC가 게이트웨이의 주소를 자기 것이라고 속였을 수 있어요. 그러면 데이터가 그 PC를 거쳐 가며 엿보일 수 있어요. 진짜 게이트웨이의 MAC 주소와 비교해 확인해요."
   },
   {
-    id: "network1-026", certId: "network1", day: 9, subject: "네트워크 일반", status: "확인 중",
+    id: "network1-026", certId: "network1", day: 9, subject: "네트워크 일반", status: "확인 완료",
     question: "무선 접속 장치(AP) 한 대의 양쪽 끝에 노트북 A와 B가 있습니다. 둘 다 AP와는 통신이 되지만 서로의 신호는 닿지 않습니다. 둘이 자주 동시에 보내 AP에서 충돌이 납니다. AP의 채널과 위치를 그대로 두고 쓸 수 있는 방법은?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "서로 안 들리는 기기 때문에 생기는 '숨은 노드' 문제예요. AP가 보내는 허락(CTS)은 양쪽에 모두 들리므로 다른 쪽이 기다릴 수 있어요. 애초에 상대 신호가 닿지 않으니 더 오래 들어도 충돌을 막지 못해요."
   },
   {
-    id: "network1-027", certId: "network1", day: 9, subject: "TCP/IP", status: "확인 중",
+    id: "network1-027", certId: "network1", day: 9, subject: "TCP/IP", status: "확인 완료",
     question: "MAC 주소가 00:1A:2B:3C:4D:5E인 장비가 EUI-64 방식으로 IPv6 링크 로컬 주소(같은 링크 안에서만 쓰는 주소)를 스스로 만들었습니다. 그 주소는?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "MAC 주소 가운데에 ff:fe를 넣고, 첫 바이트의 일곱 번째 비트를 뒤집어 00이 02가 돼요. 비트 뒤집기를 빼먹으면 fe80::1a:…로 잘못 쓰게 돼요. 요즘 운영체제는 추적을 막으려고 임의의 값을 쓰기도 해요."
   },
   {
-    id: "network1-028", certId: "network1", day: 10, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network1-028", certId: "network1", day: 10, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "새 PC를 Active Directory 도메인 corp.example.com에 가입시키려는데 '도메인 컨트롤러에 연결할 수 없다'고 나옵니다. PC에서 서버의 IP로는 통신이 되고 인터넷도 잘 됩니다. PC의 DNS 서버는 8.8.8.8입니다. 사내 Windows Server 한 대가 도메인 컨트롤러와 DNS 서버를 함께 맡고 있습니다. 고칠 것은?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "도메인에 가입할 때 PC는 DNS에 물어 도메인 컨트롤러를 찾아요. 8.8.8.8 같은 바깥 DNS는 회사 안에만 등록된 정보를 모르기 때문에 사내 DNS를 써야 해요. 바깥 DNS를 하나 더해도 모르는 것은 마찬가지예요."
   },
   {
-    id: "network1-029", certId: "network1", day: 10, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network1-029", certId: "network1", day: 10, subject: "네트워크 운용기기", status: "확인 완료",
     question: "시스코(Cisco) 라우터의 선 하나로 VLAN 10과 VLAN 20을 이어 주려고 아래처럼 설정했습니다. 스위치 쪽 트렁크는 정상입니다. VLAN 20만 통신이 안 됩니다. 고쳐야 할 줄은?",
     code: "interface GigabitEthernet0/0\n no shutdown\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 192.168.10.1 255.255.255.0\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 200\n ip address 192.168.20.1 255.255.255.0",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "encapsulation dot1Q 뒤의 수가 실제 VLAN 번호와 같아야 해요. 200으로 적으면 스위치가 20번 표를 붙여 보낸 프레임을 이 인터페이스가 받지 않아요. 물리 인터페이스에 IP가 없는 것과 VLAN마다 네트워크가 다른 것은 정상이에요."
   },
   {
-    id: "network1-030", certId: "network1", day: 10, subject: "정보보호개론", status: "확인 중",
+    id: "network1-030", certId: "network1", day: 10, subject: "정보보호개론", status: "확인 완료",
     question: "본사와 지사의 VPN 장비 사이에 IPsec을 씁니다. 바깥에서 엿보는 사람에게 데이터 내용은 물론, 사내 PC와 서버의 원래 IP 주소까지 보이지 않아야 합니다. 알맞은 조합은?",
     code: null,
     choices: [

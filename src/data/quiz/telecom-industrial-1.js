@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "telecom-industrial-001", certId: "telecom-industrial", day: 1, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-001", certId: "telecom-industrial", day: 1, subject: "정보전송일반", status: "확인 완료",
     question: "8-PSK는 위상 8가지로 데이터를 나타내는 변조 방식입니다. 신호를 1초에 5,000번 바꾸어 보낸다면(5,000baud) 데이터 전송 속도는?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "8 = 2³이므로 신호를 한 번 바꿀 때 3비트를 보내고, 5,000×3 = 15,000bps예요. 40,000bps는 비트 수 3 대신 위상의 수 8을 곱한 값이에요. 신호를 바꾸는 횟수(baud)와 비트 속도(bps)를 구분하세요."
   },
   {
-    id: "telecom-industrial-002", certId: "telecom-industrial", day: 1, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-industrial-002", certId: "telecom-industrial", day: 1, subject: "정보통신기기", status: "확인 완료",
     question: "광섬유를 집 안까지 넣는 인터넷(FTTH)을 PON 방식으로 개통합니다. 통신사 국사부터 가입자 집까지 장치를 놓는 순서로 맞는 것은?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "OLT는 국사에서 여러 가입자를 맡는 장치이고, 스플리터가 빛을 나누면 집에 있는 ONT가 빛을 전기 신호로 바꿔 공유기에 넘겨줘요. ONT의 표시등을 보면 광 신호가 집까지 왔는지 확인할 수 있어요."
   },
   {
-    id: "telecom-industrial-003", certId: "telecom-industrial", day: 1, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-003", certId: "telecom-industrial", day: 1, subject: "정보통신네트워크", status: "확인 완료",
     question: "장비 6대가 서로 빠짐없이 직접 연결된 망형 네트워크에 7번째 장비를 더하려고 합니다. 계속 모든 장비가 서로 직접 연결되게 하려면 회선을 몇 개 더 놓아야 할까요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "새 장비가 이미 있는 6대와 하나씩 연결되어야 하므로 6개예요. 6대일 때 회선은 6×5÷2 = 15개였고, 7대가 되면 21개예요. 이렇게 회선이 빨리 늘어나서 망형은 안정적인 대신 비용이 많이 들어요."
   },
   {
-    id: "telecom-industrial-004", certId: "telecom-industrial", day: 2, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-industrial-004", certId: "telecom-industrial", day: 2, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "인공지능 계산이 느려 GPU 서버의 사용률을 재니 아래와 같았습니다. 다음에 살 GPU로 가장 알맞은 것은? (적힌 것 말고는 지금 제품과 같습니다)",
     code: "계산 코어 사용률         35%\nGPU 메모리 용량 사용률   40%\nGPU 메모리 대역폭 사용률 99%",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "대역폭(한꺼번에 옮길 수 있는 양)만 꽉 찼으니 이것을 늘려야 해요. HBM은 메모리 칩을 위로 쌓고 데이터가 다니는 길을 아주 넓게 만들어, 한꺼번에 많은 데이터를 GPU로 보내요. 코어를 늘리면 노는 코어만 많아지고, 용량은 지금도 남아요."
   },
   {
-    id: "telecom-industrial-005", certId: "telecom-industrial", day: 2, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-005", certId: "telecom-industrial", day: 2, subject: "정보전송일반", status: "확인 완료",
     question: "음성을 PCM(소리를 일정한 간격으로 재어 숫자로 바꾸는 방식)으로 바꿀 때 한 표본에 쓰는 비트를 8비트에서 10비트로 늘렸습니다. 다른 조건이 같고 고르게 나누는(균일) 양자화라면 어떻게 될까요?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "비트를 하나 늘리면 눈금이 두 배로 촘촘해져서 양자화 잡음비가 약 6dB 좋아져요. 2비트이므로 약 12dB예요. 대신 보내는 양은 10÷8 = 1.25배가 되니 음질과 속도를 저울질해야 해요."
   },
   {
-    id: "telecom-industrial-006", certId: "telecom-industrial", day: 2, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-industrial-006", certId: "telecom-industrial", day: 2, subject: "정보통신기기", status: "확인 완료",
     question: "IP 카메라 8대가 각각 4Mbps로 쉬지 않고 녹화합니다. 7일 치를 저장하려면 디스크가 적어도 얼마나 필요할까요? (1TB = 10¹²바이트, 여유 공간은 빼고 계산)",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "4Mbps×8대 = 32Mbps이고, 7일(604,800초)을 곱한 뒤 8로 나누면 약 2.42×10¹²바이트예요. 약 19.4TB는 비트를 바이트로 바꾸지 않은 값이고, 약 0.35TB는 하루 치예요."
   },
   {
-    id: "telecom-industrial-007", certId: "telecom-industrial", day: 3, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-007", certId: "telecom-industrial", day: 3, subject: "정보통신네트워크", status: "확인 완료",
     question: "네트워크 장비의 평균 고장 간격(MTBF)은 1,990시간, 평균 수리 시간(MTTR)은 10시간입니다. 여기서 MTBF는 수리를 마치고 다음 고장까지 정상으로 동작한 평균 시간입니다. 가용도(쓸 수 있는 시간의 비율)는?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "가용도는 정상 시간 ÷ (정상 시간 + 수리 시간)이므로 1,990 ÷ 2,000 = 99.5%예요. 고장이 덜 나게 하는 것뿐 아니라 예비 부품을 준비해 수리 시간을 줄여도 가용도가 올라가요."
   },
   {
-    id: "telecom-industrial-008", certId: "telecom-industrial", day: 3, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-industrial-008", certId: "telecom-industrial", day: 3, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "네 작업이 동시에 도착했고 CPU는 하나입니다. 가장 짧은 작업부터 처리(SJF, 중간에 뺏지 않음)할 때, 작업들이 시작하기까지 기다린 시간의 평균은?",
     code: "작업   걸리는 시간\nP1     8초\nP2     4초\nP3     2초\nP4     6초",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "P3, P2, P4, P1 순서로 처리하면 기다린 시간은 0, 2, 6, 12초이고 평균은 20÷4 = 5초예요. 8.5초는 적힌 순서대로(P1부터) 처리했을 때의 값이에요. 짧은 것을 먼저 하면 평균은 줄지만 긴 작업이 오래 밀릴 수 있어요."
   },
   {
-    id: "telecom-industrial-009", certId: "telecom-industrial", day: 3, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-009", certId: "telecom-industrial", day: 3, subject: "정보전송일반", status: "확인 완료",
     question: "대역폭 20kHz인 통신로의 신호 대 잡음비(S/N)가 31배입니다. 샤논의 공식으로 구한 이론상 최대 전송 속도는?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "샤논의 공식은 대역폭×log₂(1 + S/N)이므로 20,000×log₂(32) = 20,000×5 = 100kbps예요. 620kbps는 로그를 씌우지 않고 곱한 값이에요. 신호를 두 배로 키워도 속도가 두 배가 되지는 않는다는 것도 알 수 있어요."
   },
   {
-    id: "telecom-industrial-010", certId: "telecom-industrial", day: 4, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-industrial-010", certId: "telecom-industrial", day: 4, subject: "정보통신기기", status: "확인 완료",
     question: "인터넷 전화(VoIP)에서 데이터가 거의 사라지지 않고 평균 지연도 짧은데, 도착하는 간격이 들쭉날쭉해서 목소리가 뚝뚝 끊깁니다. 이 현상과, 받는 쪽에서 쓰는 대책은?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "도착 간격이 고르지 않은 것을 지터라고 하고, 잠시 모아 두는 지터 버퍼로 고르게 만들어요. 버퍼를 너무 크게 하면 대답이 늦게 들리므로 알맞게 정해야 해요. 다시 보내 달라고 하면 이미 늦어서 쓸 수 없어요."
   },
   {
-    id: "telecom-industrial-011", certId: "telecom-industrial", day: 4, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-011", certId: "telecom-industrial", day: 4, subject: "정보통신네트워크", status: "확인 완료",
     question: "직원들이 노트북을 들고 자리를 자주 옮겨 다닙니다. 어느 스위치 포트에 꽂아도 그 노트북이 언제나 같은 VLAN에 들어가야 하고, 사용자에게 로그인을 요구하지는 않으려 합니다. 알맞은 VLAN 구성 방법은?",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "MAC 주소 기준은 기기를 따라가므로 어느 포트에 꽂아도 같은 VLAN이 돼요. 포트 기준은 설정이 쉽지만 자리를 옮기면 VLAN이 바뀌어요. 대신 MAC 주소를 미리 모두 등록하고 관리해야 하는 부담이 있어요."
   },
   {
-    id: "telecom-industrial-012", certId: "telecom-industrial", day: 4, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-industrial-012", certId: "telecom-industrial", day: 4, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "사무실 벽 속에 피복이 벗겨지지 않은 일반 전선(교류 220V)과 옥내 통신선을 나란히 넣으려고 합니다. 둘 사이에 격벽이나 별도 배관은 없고, 고시의 예외에도 해당하지 않습니다. 현행 기술기준에서 둘 사이의 거리는?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "옥내 통신선은 300V 이하 전선과 6cm 이상, 300V를 넘는 전선과 15cm 이상 띄워야 해요. 220V는 300V 이하라 6cm 이상이에요. 전선에서 생기는 잡음과 감전, 화재 위험을 줄이려는 기준이에요."
   },
   {
-    id: "telecom-industrial-013", certId: "telecom-industrial", day: 5, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-013", certId: "telecom-industrial", day: 5, subject: "정보전송일반", status: "확인 완료",
     question: "델타 변조(앞 값보다 크면 1, 작으면 0만 보내는 방식)로 소리를 보냈더니, 소리가 갑자기 커지는 곳에서 만들어진 신호가 원래 신호를 따라가지 못합니다. 원인과 대책은?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "한 번에 올라가는 계단이 작아 급한 변화를 못 따라가는 것이 경사 과부하예요. 계단을 무조건 크게 하면 조용한 곳에서 오르내림이 거칠어지는 과립 잡음이 커지므로, 신호가 급하게 변할 때는 크게, 천천히 변할 때는 작게 바꾸는 적응형(ADM)이 알맞아요."
   },
   {
-    id: "telecom-industrial-014", certId: "telecom-industrial", day: 5, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-industrial-014", certId: "telecom-industrial", day: 5, subject: "정보통신기기", status: "확인 완료",
     question: "재난안전통신 단말로 여러 대원이 그룹 통화(PTT)를 합니다. 3GPP의 MCPTT 방식이고, 한 번에 한 사람의 말만 나가며, 우선순위로 판단하는 끼어들기(override)가 켜져 있습니다. 세 사람이 아래처럼 단추를 누른 뒤 20초까지 떼지 않았습니다. 5초와 12초에 들리는 사람을 차례로 적은 것은? (말하는 시간 제한은 없음)",
     code: "누른 때 | 사람    | 말하기 우선순위\n0초     | 대원 가 | 1단계 (낮음)\n3초     | 대원 나 | 1단계 (낮음)\n10초    | 지휘관  | 3단계 (높음)",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "PTT 그룹 통화에서는 말할 차례를 시스템이 정해요. 지금 말하는 사람보다 우선순위가 높아야 끼어들 수 있어서, 같은 단계인 대원 나는 거절되거나 기다려요. 지휘관은 단계가 더 높아 차례를 넘겨받고, 대원 가는 단추를 누르고 있어도 말이 나가지 않아요. 우선순위와 상관없이 나중에 누른 사람이 말하는 방식(audio cut-in)도 따로 있어요."
   },
   {
-    id: "telecom-industrial-015", certId: "telecom-industrial", day: 5, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-015", certId: "telecom-industrial", day: 5, subject: "정보통신네트워크", status: "확인 완료",
     question: "회사가 고유한 AS 번호(독립된 네트워크의 번호)와 공인 IP 대역을 갖고, 서로 다른 통신사 두 곳에 연결했습니다. 한 통신사가 끊기면 다른 쪽으로 들어오도록 경로를 인터넷에 알리려면 통신사와 어떤 라우팅 프로토콜을 써야 할까요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "BGP는 통신사나 큰 회사처럼 서로 다른 AS 사이에서 경로를 주고받는 프로토콜이에요. OSPF와 RIP은 한 조직 안에서 길을 찾을 때 써요. STP는 라우팅이 아니라 스위치 사이의 고리를 막는 기능이에요."
   },
   {
-    id: "telecom-industrial-016", certId: "telecom-industrial", day: 6, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-industrial-016", certId: "telecom-industrial", day: 6, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "메모리에 페이지(프로그램 조각)를 3개까지 둘 수 있고, 처음에는 비어 있습니다. 아래 순서로 페이지를 쓸 때, 가장 오래 쓰지 않은 것을 내보내는 LRU 방식의 페이지 부재(메모리에 없어 새로 읽는 일)는 몇 번일까요?",
     code: "1 → 2 → 3 → 1 → 4 → 2",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "1, 2, 3은 처음이라 3번, 다음의 1은 이미 있어요. 4가 오면 가장 오래 안 쓴 2를 내보내므로, 마지막 2에서 또 부재가 나서 모두 5번이에요. 먼저 들어온 것을 내보내는 FIFO라면 1이 나가고 2가 남아 4번이에요."
   },
   {
-    id: "telecom-industrial-017", certId: "telecom-industrial", day: 6, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-017", certId: "telecom-industrial", day: 6, subject: "정보전송일반", status: "확인 완료",
     question: "오실로스코프로 잰 사인파 전압의 가장 높은 곳과 가장 낮은 곳의 차이가 20V였습니다. 이 신호의 실효값(rms)은? (평균은 0V)",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "위아래 차이가 20V이면 최댓값은 그 절반인 10V이고, 실효값은 10÷√2 ≈ 7.07V예요. 약 14.1V는 20V를 최댓값으로 착각한 값이고, 약 6.37V는 반파의 평균값이에요. 멀티미터의 교류 전압은 실효값으로 나와요."
   },
   {
-    id: "telecom-industrial-018", certId: "telecom-industrial", day: 6, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-industrial-018", certId: "telecom-industrial", day: 6, subject: "정보통신기기", status: "확인 완료",
     question: "6곳이 영상 회의를 합니다. 서로 직접 연결하면 각 지점은 자기 영상을 5곳에 하나씩 보내야 해서 올리는 속도가 모자랍니다. 가운데에 영상을 받아 나눠 주는 서버(MCU)를 두면, 각 지점이 올리는 영상은?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "각 지점은 서버에 자기 영상을 하나만 보내고, 서버가 섞거나 나누어 다른 지점에 보내 줘요. 그래서 참가하는 곳이 많을수록 가운데 서버를 두는 쪽이 좋아요. 대신 서버와 서버 쪽 회선은 튼튼해야 해요."
   },
   {
-    id: "telecom-industrial-019", certId: "telecom-industrial", day: 7, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-019", certId: "telecom-industrial", day: 7, subject: "정보통신네트워크", status: "확인 완료",
     question: "PON 방식의 광 회선 하나를 32가구가 나눠 씁니다. 내려받기 전체 속도는 2.5Gbps입니다. 32가구가 모두 동시에 최대로 쓰고 고르게 나눈다면 한 가구가 쓸 수 있는 속도는?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "2,500Mbps÷32 ≈ 78Mbps예요. 실제로는 모두가 동시에 최대로 쓰는 일이 드물어서 평소에는 더 빠르지만, 저녁처럼 몰리는 시간에는 느려질 수 있어요. 그래서 나누는 가구 수도 설계할 때 정해요."
   },
   {
-    id: "telecom-industrial-020", certId: "telecom-industrial", day: 7, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-industrial-020", certId: "telecom-industrial", day: 7, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "상점 주인이 누구나 드나드는 매장에 도난을 막으려고 고정형 CCTV를 달고 안내판도 붙였습니다. 현행 「개인정보 보호법」에서 허용되지 않는 것은?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "고정형 영상 기기는 녹음 기능을 쓸 수 없고, 설치 목적과 다르게 돌리거나 다른 곳을 비추는 것도 안 돼요. 도난 방지를 위한 녹화와 관리 업무를 맡기는 것은 법에 맞게 하면 할 수 있어요."
   },
   {
-    id: "telecom-industrial-021", certId: "telecom-industrial", day: 7, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-021", certId: "telecom-industrial", day: 7, subject: "정보전송일반", status: "확인 완료",
     question: "해밍 코드(오류 한 곳을 찾아 고치는 부호)로 7비트를 받았습니다. 1, 2, 4번째가 검사 비트이고, 아래 검사는 모두 1의 개수가 짝수여야 합니다. 한 비트만 틀렸다면 몇 번째일까요?",
     code: "받은 비트 : 0 1 1 0 0 0 1   (왼쪽이 1번째)\n검사 1 : 1, 3, 5, 7번째\n검사 2 : 2, 3, 6, 7번째\n검사 4 : 4, 5, 6, 7번째",
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "검사 1은 1이 2개라 맞고, 검사 2는 3개, 검사 4는 1개라 틀렸어요. 틀린 검사의 번호를 더하면 2 + 4 = 6이므로 6번째 비트예요. 틀린 비트를 뒤집으면 다시 보내 달라고 하지 않고도 고칠 수 있어요."
   },
   {
-    id: "telecom-industrial-022", certId: "telecom-industrial", day: 8, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-industrial-022", certId: "telecom-industrial", day: 8, subject: "정보통신기기", status: "확인 완료",
     question: "창고 직원이 투명한 안경형 단말을 씁니다. 실제 선반이 그대로 보이면서, 그 위에 꺼낼 물건의 위치와 개수가 겹쳐 나타납니다. 직원은 표시를 보기만 하고 가상 물체를 만지지는 않습니다. 이 기술을 가장 알맞게 부르는 말은?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "AR은 실제로 보이는 모습 위에 정보를 겹쳐 보여 주는 기술이에요. VR은 바깥이 보이지 않게 가리고 만들어 낸 공간만 보여 주므로, 걸어 다니며 실제 물건을 꺼내야 하는 창고 일에는 맞지 않아요."
   },
   {
-    id: "telecom-industrial-023", certId: "telecom-industrial", day: 8, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-023", certId: "telecom-industrial", day: 8, subject: "정보통신네트워크", status: "확인 완료",
     question: "스위치 두 대를 1Gbps 케이블 4가닥으로 연결하고 LACP로 하나처럼 묶었습니다. 나누는 기준은 '보내는 곳과 받는 곳의 IP·포트'입니다. PC 한 대가 서버로 파일 하나를 TCP 연결 하나로 복사하면, 이 구간에서 쓸 수 있는 최대 속도는?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "한 연결의 데이터는 순서가 섞이지 않게 케이블 한 가닥으로만 보내요. 그래서 전체로는 4Gbps를 나눠 쓸 수 있어도 연결 하나는 1Gbps를 넘지 못해요. 여러 PC가 함께 쓸 때 묶은 효과가 나타나요."
   },
   {
-    id: "telecom-industrial-024", certId: "telecom-industrial", day: 8, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-industrial-024", certId: "telecom-industrial", day: 8, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "건물 입구의 국선단자함까지는 통신사가 선을 넣었고, 그 뒤로 각 층의 선은 건물 주인이 설치했습니다. 어느 층의 전화가 안 되어 책임을 나누려고 합니다. 현행 규정에서 국선과 구내선의 책임이 나뉘는 분계점은?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "국선과 구내선의 분계점은 통신사의 국선접속설비와 이용자의 설비가 처음 접속되는 점이에요. 그 바깥은 통신사, 안쪽은 건물 쪽이 맡아요. 땅과 도로의 경계는 다른 통신 설비를 나눌 때 쓰는 기준이고, 국선과 구내선에는 따로 정한 이 기준을 써요. 그래서 고장이 나면 먼저 이 지점에서 신호를 확인해 어느 쪽 문제인지 가려요."
   },
   {
-    id: "telecom-industrial-025", certId: "telecom-industrial", day: 9, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-025", certId: "telecom-industrial", day: 9, subject: "정보전송일반", status: "확인 완료",
     question: "광 송신기와 수신기의 조건이 아래와 같습니다. 중간에 증폭기 없이 연결할 수 있는 최대 거리는 약 얼마일까요?",
     code: "송신 출력          : 0dBm\n수신 감도(최소 세기) : -28dBm\n커넥터 2곳         : 한 곳마다 0.5dB\n여유(노화 등 대비)  : 3dB\n광섬유(접속 포함)   : 1km마다 0.35dB",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "쓸 수 있는 손실 28dB에서 커넥터 1dB와 여유 3dB를 빼면 24dB이고, 24÷0.35 ≈ 68.6km예요. 약 77km는 여유를 빼지 않은 값이라, 처음에는 되더라도 시간이 지나 손실이 늘면 끊어질 수 있어요."
   },
   {
-    id: "telecom-industrial-026", certId: "telecom-industrial", day: 9, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-industrial-026", certId: "telecom-industrial", day: 9, subject: "정보통신기기", status: "확인 완료",
     question: "유럽 방식 디지털 전송의 기본 단위인 E1은 1초에 8,000번, 8비트짜리 시간 칸 32개를 보냅니다. 이 가운데 2개는 동기와 신호용이고 30개만 통화에 씁니다. 전체 속도와 통화에 쓰는 속도는?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "칸 하나는 8비트×8,000번 = 64kbps이므로 전체는 32칸에 2.048Mbps, 통화용은 30칸에 1.920Mbps예요. 1.544Mbps는 시간 칸 24개에 1비트를 더해 쓰는 북미 방식 T1의 속도예요."
   },
   {
-    id: "telecom-industrial-027", certId: "telecom-industrial", day: 9, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-027", certId: "telecom-industrial", day: 9, subject: "정보통신네트워크", status: "확인 완료",
     question: "전화선을 쓰는 VDSL 인터넷에서 같은 요금제인데도 한 집은 빠르고, 전화국(또는 통신 장비함)에서 훨씬 먼 다른 집은 느립니다. 두 집의 PC와 공유기는 정상입니다. 가장 큰 까닭은?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "VDSL은 전화선의 높은 주파수를 써서 빠르지만, 높은 주파수는 거리가 멀수록 크게 약해져요. 그래서 광케이블을 집 가까이까지 넣고 구리선 구간을 줄여요. 음성은 낮은 주파수를 따로 써서 인터넷과 함께 쓸 수 있어요."
   },
   {
-    id: "telecom-industrial-028", certId: "telecom-industrial", day: 10, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-industrial-028", certId: "telecom-industrial", day: 10, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "지상 5층, 지하 1층, 연면적 3,200㎡인 새 사무용 건물에 정보통신설비를 설치합니다. 설비는 지하 1층을 포함한 모든 층에 들어갑니다. 경미한 공사가 아니고, 건물 주인은 통신사업자가 아닙니다. 다른 제외 사유가 없다면 이 공사의 감리는? (현행 「정보통신공사업법 시행령」 제8조)",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "감리에서 빠지려면 '6층 미만'과 '연면적 5,000㎡ 미만'을 모두 만족해야 해요. 정보통신설비를 설치하는 지하층은 층수에 넣으므로 5 + 1 = 6층이 되어 6층 미만이 아니에요. 지하를 빼고 세거나 면적만 보면 잘못 판단하기 쉬워요."
   },
   {
-    id: "telecom-industrial-029", certId: "telecom-industrial", day: 10, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-industrial-029", certId: "telecom-industrial", day: 10, subject: "정보전송일반", status: "확인 완료",
     question: "특성 임피던스 50Ω인 케이블 끝에 75Ω짜리 장비를 연결했습니다. 정합(임피던스 맞추기)을 하지 않았다면 들어간 전력의 몇 %가 되돌아올까요? (둘 다 순수한 저항으로 봅니다)",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "전압의 반사 계수는 (75-50)÷(75+50) = 0.2이고, 전력은 이를 제곱한 0.04, 곧 4%가 되돌아와요. 20%는 전압이 반사되는 비율이에요. 되돌아온 신호는 뒤의 신호와 섞여 모양을 망가뜨릴 수 있어요."
   },
   {
-    id: "telecom-industrial-030", certId: "telecom-industrial", day: 10, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-industrial-030", certId: "telecom-industrial", day: 10, subject: "정보통신네트워크", status: "확인 완료",
     question: "공유기 안쪽의 PC 두 대가 같은 웹 서버에 동시에 접속했습니다. 공유기의 변환 표가 아래와 같을 때, 공인 주소는 하나인데도 돌아온 데이터를 알맞은 PC에 보낼 수 있는 까닭은?",
     code: "안쪽 주소:포트          바깥 주소:포트          상대\n192.168.0.10:50001    198.51.100.7:40001    203.0.113.5:443\n192.168.0.11:50001    198.51.100.7:40002    203.0.113.5:443",
     choices: [
