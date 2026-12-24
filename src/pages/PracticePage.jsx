@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Header from "../components/common/Header.jsx";
 import LoginPrompt from "../components/common/LoginPrompt.jsx";
 import CertPicker from "../components/practice/CertPicker.jsx";
 import DayPicker from "../components/practice/DayPicker.jsx";
 import QuizCard from "../components/practice/QuizCard.jsx";
+import QuizDone from "../components/practice/QuizDone.jsx";
 import { loadQuiz } from "../data/quiz/index.js";
 import { buildQuery, countFilters } from "../lib/filter.js";
 import { readLastFilters } from "../lib/lastFilters.js";
@@ -21,14 +22,15 @@ import "../styles/practice.css";
 // - 로그인 전: 1일차 맛보기 3문제만. 고른 답은 저장하지 않아요.
 // - 로그인 후: 오늘까지 열린 날을 모두 풀 수 있고, 고른 답을 저장해요. (저장은 userStore.js)
 export default function PracticePage() {
-  const { status, answers } = useUser();
+  const { status, answers, ownedCerts } = useUser();
   const { my } = useMyCerts();
   const [filters] = useState(readLastFilters);
-  const [pickedCert, setPickedCert] = useState(null);
+  const { state: from } = useLocation(); // 홈의 "풀러 가기"로 오면 그 자격증 문제부터 보여 줌
+  const [pickedCert, setPickedCert] = useState(from?.certId ?? null);
   const signedIn = status === "in";
 
   const mine = countFilters(filters) > 0
-    ? pickedIds(recommend(filters).ready.map((item) => item.cert.id), my, buildQuery(filters))
+    ? pickedIds(recommend(filters, ownedCerts).ready.map((item) => item.cert.id), my, buildQuery(filters), ownedCerts)
     : my.added;
   const list = practiceCerts(mine);
   // 처음에는 풀 문제가 있는 자격증을 먼저 보여 줌
@@ -62,6 +64,7 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
   const [local, setLocal] = useState({}); // 저장하지 않는 답: 로그인 전, 개발용 예시 문제
   const [retry, setRetry] = useState({}); // "다시 풀기"를 누른 문제
   const [message, setMessage] = useState("");
+  const [reviewing, setReviewing] = useState(false); // 다 푼 뒤 문제를 다시 보는 중
   const day = Math.min(pickedDay ?? open, open);
 
   useEffect(() => {
@@ -84,8 +87,13 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
   const question = today[Math.min(index, today.length - 1)];
   const answerOf = (q) => (retry[q.id] ? undefined : local[q.id] ?? saved?.[q.id]);
 
+  const results = today.map((q) => (answerOf(q) === undefined ? undefined : answerOf(q) === q.answer));
+  // 오늘 문제를 다 풀었으면 결과 화면. 마지막 문제를 막 풀었을 때는 해설을 먼저 보고 "결과 보기"를 누름
+  const finished = signedIn && day === open && results.length > 0 && !results.includes(undefined);
+
   async function onPick(choice) {
     setMessage("");
+    setReviewing(true);
     setRetry((r) => ({ ...r, [question.id]: false }));
     if (!signedIn || question.sample) {
       setLocal((l) => ({ ...l, [question.id]: choice }));
@@ -101,6 +109,7 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
   function pickDay(d) {
     setPickedDay(d);
     setIndex(0);
+    setReviewing(false);
     setPanel("");
     setMessage("");
   }
@@ -132,9 +141,11 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
       {panel === "days" && <DayPicker open={open} day={day} onPick={pickDay} />}
       {panel === "certs" && <CertPicker list={list} certId={cert.id} onPick={(id) => (id === cert.id ? setPanel("") : onPickCert(id))} />}
 
-      {question ? (
+      {finished && !reviewing ? (
+        <QuizDone results={results} onReview={(i) => { setIndex(i); setReviewing(true); }} />
+      ) : question ? (
         <QuizCard question={question} day={day} index={today.indexOf(question)} picked={answerOf(question)}
-          results={today.map((q) => (answerOf(q) === undefined ? undefined : answerOf(q) === q.answer))}
+          results={results} onFinish={finished ? () => setReviewing(false) : null}
           onPick={onPick} onRetry={() => setRetry((r) => ({ ...r, [question.id]: true }))} onMove={(i) => { setIndex(i); setMessage(""); }} />
       ) : (
         <div className="practice-talk">

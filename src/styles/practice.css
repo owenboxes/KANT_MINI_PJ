@@ -92,6 +92,12 @@ p .practice-tag { margin-left: 0.5rem; }
 .practice-explain > div:first-child { flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.25rem; line-height: 1.6; }
 .practice-explain h3 { font-size: 1.125rem; }
 .practice-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+
+/* 오늘 문제를 다 풀었을 때 */
+.practice-main .practice-done-text { margin: 0.375rem 0 1.125rem; color: var(--ink-sub); line-height: 1.6; }
+.practice-done-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.practice-done-list .practice-choice .practice-tag.is-right { color: #0b6b49; }
+.practice-done-list .practice-choice .practice-tag.is-wrong { color: #a8182e; }
 .practice-message:empty { display: none; }
 .practice-message { padding: 0.75rem 1rem; border-radius: 0.875rem; background: #ffdcdf; color: #a8182e; font-weight: 600; }
 .practice-notice { font-size: 0.875rem; line-height: 1.6; }
@@ -99,10 +105,11 @@ p .practice-tag { margin-left: 0.5rem; }
 
 /* 로그인 안내: 글은 왼쪽, 버튼은 오른쪽 (상자 자체는 LoginPrompt.jsx) */
 .practice-main .login-prompt { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem 1.5rem; padding: 1.5rem 1.75rem; text-align: left; }
+.practice-main .login-prompt .btn { grid-column: 2; grid-row: 1 / span 3; } /* 글 전체 높이의 가운데에 */
 .practice-main .login-title { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 400; }
 .practice-main .login-title strong { font-size: 1.25rem; font-weight: 700; }
 .practice-main .login-title span { color: var(--ink-sub); }
-.practice-main .login-error, .practice-main .login-note { grid-column: 1 / -1; max-width: none; }
+.practice-main .login-error, .practice-main .login-note { grid-column: 1; max-width: none; }
 
 @media (hover: hover) {
   .practice-toggle:hover, .practice-choice:hover:not(:disabled), .practice-cert:hover { background: var(--primary-soft); color: var(--primary-strong); }
@@ -132,5 +139,6 @@ p .practice-tag { margin-left: 0.5rem; }
   .practice-actions { width: 100%; }
   .practice-result:empty { margin-top: -1.125rem; }
   .practice-main .login-prompt { grid-template-columns: 1fr; }
-  .practice-main .login-prompt .btn { justify-self: start; }
+  .practice-main .login-prompt .btn { grid-column: auto; grid-row: auto; justify-self: start; margin-block: 0.25rem; }
+  .practice-done-list { grid-template-columns: minmax(0, 1fr); }
 }
