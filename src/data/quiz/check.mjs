@@ -52,14 +52,14 @@ for (const { id, subjects, source, readyDays, parts } of QUIZ) {
     if (q.code !== null && !isText(q.code)) bad("code는 글자 또는 null");
     if (!Array.isArray(q.choices) || q.choices.length !== 4 || !q.choices.every(isText) || repeated(q.choices.map((c) => c.trim())).length > 0) bad("보기는 서로 다른 4개여야 함");
     if (![1, 2, 3, 4].includes(q.answer)) bad("answer는 1~4");
-    if (typeof q.checked !== "boolean") bad("checked는 true 또는 false");
+    if (!["확인 중", "확인 완료"].includes(q.status)) bad(`status는 "확인 중" 또는 "확인 완료"`);
   }
   repeated(questions.map((q) => q.id)).forEach((v) => errors.push(`${v}: 같은 번호가 또 있음`));
   repeated(questions.map((q) => `${q.question} ${q.code ?? ""}`.replace(/\s+/g, " ").trim())).forEach((v) => errors.push(`${id}: 같은 문제가 또 있음 "${v.slice(0, 30)}"`));
 
-  // 4. 하루 3문제인지. 버린 문제는 checked: false로 남기고 새 번호로 채우므로 4개 이상일 수도 있음
-  const checked = questions.filter((q) => q.checked);
-  const shownOn = (day) => checked.filter((q) => q.day === day).length;
+  // 4. 하루 3문제인지. 버린 문제는 "확인 중"으로 남기고 새 번호로 채우므로 4개 이상일 수도 있음
+  const done = questions.filter((q) => q.status === "확인 완료");
+  const shownOn = (day) => done.filter((q) => q.day === day).length;
   let ready = 0;
   while (ready < 30 && shownOn(ready + 1) === 3) ready += 1;
   if (readyDays !== ready) errors.push(`${id}: readyDays는 ${ready}이어야 함 (지금 ${readyDays})`);
@@ -68,9 +68,9 @@ for (const { id, subjects, source, readyDays, parts } of QUIZ) {
     const count = questions.filter((q) => q.day === day).length;
     const shown = shownOn(day);
     if (count < 3) errors.push(`${id} ${day}일 차: 문제가 ${count}개뿐`);
-    if (shown > 0 && day > ready) errors.push(`${id} ${day}일 차: 검증 완료 ${shown}개. 1일 차부터 하루에 꼭 3개씩 이어져야 함`);
+    if (shown > 0 && day > ready) errors.push(`${id} ${day}일 차: 확인 완료 ${shown}개. 1일 차부터 하루에 꼭 3개씩 이어져야 함`);
   }
-  console.log(`${id}: ${questions.length}/90문제, 검증 완료 ${checked.length}개, 화면에 낼 수 있는 날 ${ready}/30일`);
+  console.log(`${id}: ${questions.length}/90문제, 확인 완료 ${done.length}개, 화면에 낼 수 있는 날 ${ready}/30일`);
   console.log(`  과목별 ${subjects.map((s) => `${s} ${questions.filter((q) => q.subject === s).length}`).join(", ")} | 정답 1~4번 ${[1, 2, 3, 4].map((n) => questions.filter((q) => q.answer === n).length).join("/")}`);
 }
 

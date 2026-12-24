@@ -21,7 +21,11 @@
 //   choices   보기 4개
 //   answer    정답 번호 1~4
 //   explain   해설
-//   checked   검증이 끝나면 true. true인 문제만 화면에 나옴
+//   status    사용자에게 보여 줘도 되는 문제인지. certs.js의 source.status와 같은 값을 씀
+//             "확인 중"   아직 사람이 확인하지 않음. 화면에 안 나옴. 고친 문제도 여기로 되돌림
+//             "확인 완료" 사람이 문제·정답·해설을 읽고 맞다고 함. 화면에 나옴
+//
+// 사용자가 고른 답은 여기에 적지 않습니다. userStore.js의 saveAnswer가 사용자 DB에 { 문제 id: 고른 보기 번호 }로 저장합니다.
 //
 // 고친 뒤에는 검사: node src/data/quiz/check.mjs
 import { findCert } from "../certs.js";
@@ -281,5 +285,5 @@ export async function loadQuiz(id, { all = false } = {}) {
   if (!cert || !quiz) return null;
   const files = await Promise.all(quiz.parts.map((load) => load()));
   const questions = files.flatMap((file) => file.default);
-  return { cert, subjects: quiz.subjects, source: quiz.source, questions: all ? questions : questions.filter((q) => q.checked) };
+  return { cert, subjects: quiz.subjects, source: quiz.source, questions: all ? questions : questions.filter((q) => q.status === "확인 완료") };
 }
