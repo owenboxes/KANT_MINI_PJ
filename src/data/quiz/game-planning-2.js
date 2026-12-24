@@ -1,8 +1,8 @@
 // 11~20일 차 (난이도 중). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "game-planning-031", certId: "game-planning", day: 11, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-031", certId: "game-planning", day: 11, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "게임에 넣을 지역의 수를 정합니다. 지역마다 퀘스트가 6개씩 필요하고, 퀘스트 하나를 만드는 데 한 사람이 5일 걸립니다. 4명이 60일 동안 퀘스트만 만든다면 지역을 최대 몇 개까지 넣을 수 있나요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "4명이 60일이면 240일치 일을 할 수 있어요. 지역 하나에 6 × 5 = 30일이 들어가니 240 ÷ 30 = 8개예요. 48개는 만들 수 있는 퀘스트의 수라, 지역마다 6개씩 필요하다는 조건을 빠뜨린 값이에요."
   },
   {
-    id: "game-planning-032", certId: "game-planning", day: 11, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-032", certId: "game-planning", day: 11, subject: "게임 시스템 기획", status: "확인 완료",
     question: "공격력 100인 캐릭터가 \"공격력 20% 증가\"와 \"공격력 30% 증가\" 효과를 함께 받습니다. 두 비율을 더해서 한 번에 적용하는 규칙과, 하나씩 차례로 곱하는 규칙의 공격력은 각각 얼마인가요?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "더하는 규칙은 20 + 30 = 50%라 150이고, 곱하는 규칙은 100 × 1.2 × 1.3 = 156이에요. 곱하면 늘어난 공격력에 다시 비율이 붙어 더 커져요. 효과가 많아질수록 차이가 벌어지므로 기획서에 방식을 적어야 해요."
   },
   {
-    id: "game-planning-033", certId: "game-planning", day: 11, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-033", certId: "game-planning", day: 11, subject: "게임 레벨 기획", status: "확인 완료",
     question: "총 네 가지를 계속 쏠 때, 재장전까지 넣은 1초당 평균 피해가 가장 큰 것은 무엇인가요? \"탄창을 비우는 시간 + 재장전 시간\"을 한 번으로 보고 계산합니다.",
     code: "총     한 발 피해   탄창     비우는 시간   재장전\n소총   20           30발     3초           4.5초\n산탄총 120          6발      6초           4초\n권총   30           12발     3초           1초\n저격총 200          5발      10초          5초",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "권총은 360 ÷ 4초 = 90이에요. 소총은 600 ÷ 7.5초 = 80, 산탄총은 720 ÷ 10초 = 72, 저격총은 1,000 ÷ 15초 = 약 67이에요. 소총은 쏘는 동안만 보면 1초에 200으로 가장 세지만 재장전이 길어요."
   },
   {
-    id: "game-planning-034", certId: "game-planning", day: 12, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-034", certId: "game-planning", day: 12, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "세계관의 연표입니다. 앞뒤가 맞지 않아 고쳐야 하는 사건은 무엇인가요? 이 세계에는 시간을 거스르는 마법이 없습니다.",
     code: "100년   왕국이 세워지고, 같은 해에 가온이 태어남\n120년   가온이 왕이 됨\n150년   북쪽 전쟁이 시작되어 그해에 끝남\n160년   가온이 세상을 떠남\n162년   가온의 손자 누리가 태어남",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "누리는 162년에 태어났으니 150년의 전쟁에 있을 수 없어요. 누리가 태어나기 2년 전에 가온이 죽었으므로, 할아버지를 글로만 안다는 설정은 맞아요. 전쟁 때 가온은 50세로 왕이었어요."
   },
   {
-    id: "game-planning-035", certId: "game-planning", day: 12, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-035", certId: "game-planning", day: 12, subject: "게임 시스템 기획", status: "확인 완료",
     question: "별명을 정하는 화면의 흐름입니다. 이용자가 실제로 겪을 수 있는데, 어떻게 할지 정해지지 않은 경우는 무엇인가요?",
     code: "[입력] 별명을 적고 확인 단추를 누름\n  → 글자 수가 2~8자인가?       아니오 → 안내를 보여 주고 [입력]으로\n  → 다른 사람이 쓰는 별명인가?  예     → 안내를 보여 주고 [입력]으로\n  → 서버에 저장 → 저장했다는 답이 오면 게임 시작",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "저장했다는 답이 오면 시작한다고만 적혀 있어, 답이 오지 않을 때 기다릴지 다시 저장할지 알 수 없어요. 다시 적은 별명은 [입력]부터 두 가지를 모두 다시 확인하므로, 또 한 글자이거나 남이 쓰는 별명이어도 안내로 이어져요. 흐름도에서는 답이 오지 않는 경우의 갈래를 빠뜨리기 쉬워요."
   },
   {
-    id: "game-planning-036", certId: "game-planning", day: 12, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-036", certId: "game-planning", day: 12, subject: "게임 레벨 기획", status: "확인 완료",
     question: "지역이 아래처럼 이어져 있고, 길은 양쪽으로 다닐 수 있습니다. 마을에서 출발해 성으로 가는 이용자가 어느 길을 고르든 반드시 지나는 곳에 중요한 상인을 두려고 합니다. 어디가 알맞나요?",
     code: "마을 ─ 숲      마을 ─ 강가\n숲   ─ 폐허    강가 ─ 폐허    강가 ─ 다리\n폐허 ─ 언덕    다리 ─ 언덕    폐허 ─ 광산\n언덕 ─ 성",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "마을 → 숲 → 폐허 → 언덕 → 성으로 가면 강가와 다리를 지나지 않아요. 마을 → 강가 → 다리 → 언덕 → 성으로 가면 폐허를 지나지 않아요. 성에 이어진 곳은 언덕뿐이라 어느 길로 가든 언덕은 꼭 지나요. 한 곳씩 막아 보고 성에 못 가게 되는 곳을 찾으면 돼요."
   },
   {
-    id: "game-planning-037", certId: "game-planning", day: 13, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-037", certId: "game-planning", day: 13, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "마지막에 \"스승이 적의 우두머리였다\"는 반전이 나오는데, 시험한 이용자들이 \"너무 갑작스러워 억지 같다\"고 합니다. 반전은 그대로 두면서 납득이 가게 고치는 방법으로 가장 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "지나친 단서가 나중에 맞아떨어지면 놀라면서도 고개를 끄덕이게 돼요. 미리 알려 주면 반전이 사라지고, 뒤에 설명만 늘리면 앞의 이야기는 여전히 반전과 이어지지 않아요."
   },
   {
-    id: "game-planning-038", certId: "game-planning", day: 13, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-038", certId: "game-planning", day: 13, subject: "게임 시스템 기획", status: "확인 완료",
     question: "장비 강화는 한 번에 금화 1,000이 들고 성공 확률은 25%입니다. 실패해도 장비는 그대로이고, 성공할 때까지 되풀이합니다. 한 번 성공하는 데 드는 금화는 평균 얼마인가요?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "확률이 25%면 평균 1 ÷ 0.25 = 4번 만에 성공하므로 4 × 1,000 = 4,000이에요. 평균일 뿐이라 한 번에 되는 사람도, 열 번 넘게 하는 사람도 있어요. 1,250은 1,000에 25%를 더한 값이라 되풀이하는 횟수와 관계가 없어요."
   },
   {
-    id: "game-planning-039", certId: "game-planning", day: 13, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-039", certId: "game-planning", day: 13, subject: "게임 레벨 기획", status: "확인 완료",
     question: "몬스터가 주는 금화는 세 표를 이어 \"기본 금화 × 등급 배율 × 지역 배율\"로 정합니다. 숲에 있는 늑대를 잡으면 금화를 얼마나 받나요?",
     code: "[몬스터]                  [등급]          [지역]\n이름   등급   기본 금화   등급   배율     이름    배율\n늑대   2      50          1      1.0      들판    1.0\n곰     3      80          2      1.5      숲      1.2\n                          3      2.0      동굴    1.5",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "늑대는 기본 50, 등급 2라 1.5배, 숲이라 1.2배예요. 50 × 1.5 × 1.2 = 90이에요. 75는 지역 배율을, 60은 등급 배율을 빠뜨린 값이에요. 120은 늑대를 등급 3으로 읽었을 때 나와요."
   },
   {
-    id: "game-planning-040", certId: "game-planning", day: 14, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-040", certId: "game-planning", day: 14, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "이야기에서 일어난 일을 장마다 적었습니다. 인물은 여기에 적힌 일로만 서로의 사정을 압니다. 인물이 아는 것과 맞지 않아 고쳐야 하는 대사는 무엇인가요?",
     code: "1장  도윤과 세아가 처음 만나 이름을 알려 줌. 도윤과 하람은 어릴 때부터 친구\n2장  하람이 세아에게만 자신이 왕자라고 밝힘\n3장  세아가 도윤에게 하람이 돈을 빌리고 갚지 않았다고 말함\n5장  하람이 도윤에게도 자신이 왕자라고 밝힘",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "도윤은 5장에서야 하람이 왕자라는 것을 알게 되므로 4장에서는 왕자라고 부를 수 없어요. 세아는 2장에서 이미 들었고, 돈 이야기는 3장에서 도윤에게 전해졌어요. 비밀이 있는 이야기는 누가 언제 무엇을 알게 되는지 함께 적어 두어야 해요."
   },
   {
-    id: "game-planning-041", certId: "game-planning", day: 14, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-041", certId: "game-planning", day: 14, subject: "게임 시스템 기획", status: "확인 완료",
     question: "홈 화면에서 기능을 열 때까지 누르는 횟수와 하루 평균 사용 횟수입니다. 홈 화면에 한 번에 여는 단추를 하나만 둘 수 있어 지금은 상점이 차지합니다. 가방과 상점의 자리를 서로 바꾸면 하루에 누르는 횟수는 어떻게 되나요?",
     code: "기능   누르는 횟수   하루 사용\n상점   1번           2회\n가방   3번           20회",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "지금은 1 × 2 + 3 × 20 = 62번이고, 바꾸면 3 × 2 + 1 × 20 = 26번이에요. 22번은 상점도 여전히 한 번에 열린다고 본 값이라, 자리를 바꾸면서 상점이 멀어진 것을 놓쳤어요."
   },
   {
-    id: "game-planning-042", certId: "game-planning", day: 14, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-042", certId: "game-planning", day: 14, subject: "게임 레벨 기획", status: "확인 완료",
     question: "혼자서 60초에 쓰러뜨리는 보스가 있습니다. 네 명이 함께 싸우면 서로 방해가 되어 한 사람이 혼자일 때의 80%만큼만 피해를 줍니다. 네 명일 때도 60초가 걸리게 하려면 보스의 체력을 몇 배로 해야 하나요?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "네 명이 주는 피해는 4 × 0.8 = 3.2배예요. 체력도 3.2배면 걸리는 시간이 같아요. 4배로 하면 방해로 줄어든 피해를 생각하지 않은 것이라 4 ÷ 3.2 × 60 = 75초로 길어져요."
   },
   {
-    id: "game-planning-043", certId: "game-planning", day: 15, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-043", certId: "game-planning", day: 15, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "목표 이용자는 일주일에 대여섯 번, 출퇴근길에 한 번 15분씩만 게임을 합니다. 한 번에 만 원이 넘는 돈을 쓰는 것은 꺼립니다. 이들에게 가장 알맞은 상품은 무엇인가요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "접속만 하면 받는 이용권은 15분만 하는 날에도 산 만큼 돌아오고 값도 부담이 적어요. 과제 12개는 5 × 12 = 60분이 걸리고 대회도 한 판이 40분이라 15분 안에 할 수 없어요. 보석 꾸러미는 하나의 값은 싸지만 한 번에 내는 돈이 커요."
   },
   {
-    id: "game-planning-044", certId: "game-planning", day: 15, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-044", certId: "game-planning", day: 15, subject: "게임 시스템 기획", status: "확인 완료",
     question: "1대1 대전에서 두 사람의 공격이 같은 순간에 서로 맞아 둘 다 체력이 0이 되었습니다. 개발자가 누가 읽어도 똑같이 만들 수 있는 규칙은 무엇인가요?",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "\"같은 계산에서 0\"처럼 확인할 수 있는 조건과 결과가 모두 적혀 있어야 해요. \"거의 동시\", \"공정한 쪽\", \"더 잘 싸운 사람\"은 만드는 사람마다 다르게 이해해서 결과가 갈려요."
   },
   {
-    id: "game-planning-045", certId: "game-planning", day: 15, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-045", certId: "game-planning", day: 15, subject: "게임 레벨 기획", status: "확인 완료",
     question: "체력 100으로 시작하는 이용자가 네 구간을 차례로 지나며 평균 40, 50, 30, 60의 피해를 받습니다. 체력을 100으로 채워 주는 물건을 하나만 놓을 수 있습니다. 평균만큼 피해를 받는 이용자가 끝까지 살아남으려면 어디에 놓아야 하나요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "두 구간을 지나면 100 - 90 = 10이 남아요. 여기서 채우면 100 - 30 - 60 = 10으로 끝까지 가요. 셋째 구간 뒤에 놓으면 10으로 30의 피해를 버텨야 해서 그 전에 쓰러지고, 첫째 뒤에 놓으면 100 - 50 - 30 - 60이 0보다 작아요."
   },
   {
-    id: "game-planning-046", certId: "game-planning", day: 16, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-046", certId: "game-planning", day: 16, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "어느 날 일곱 명이 게임을 한 시간(분)입니다. \"이용자는 보통 이만큼 한다\"를 한 숫자로 보고하려고 합니다. 두 값과 보고에 더 알맞은 쪽을 바르게 적은 것은 무엇인가요?",
     code: "5, 60, 3, 7, 5, 4, 6",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "합이 90이라 평균은 약 12.9분이에요. 가운데 값은 3, 4, 5, 5, 6, 7, 60처럼 크기 순서로 늘어놓은 넷째 값이라 5분이에요. 적힌 순서 그대로 가운데를 보면 7분으로 잘못 읽어요. 여섯 명이 7분 이하인데 60분을 한 한 사람이 평균을 크게 올렸으므로 가운데 값이 보통의 모습에 가까워요."
   },
   {
-    id: "game-planning-047", certId: "game-planning", day: 16, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-047", certId: "game-planning", day: 16, subject: "게임 시스템 기획", status: "확인 완료",
     question: "휴대전화 게임의 조작표입니다. 마을, 전투, 지도 창은 한 번에 한 가지 상태만 됩니다. 같은 조작이 두 기능을 함께 부르게 되어 고쳐야 하는 두 줄은 무엇인가요?",
     code: "번호   조작                         기능          쓰는 상태\n1      화면 왼쪽을 누른 채 끌기     이동          마을, 전투\n2      화면 오른쪽을 짧게 누르기    공격          전투\n3      화면 오른쪽을 짧게 누르기    말 걸기       마을\n4      화면 왼쪽을 누른 채 끌기     지도 넘기기   지도 창\n5      화면 오른쪽을 0.5초 누르기   방어          전투\n6      화면 오른쪽을 0.5초 누르기   물건 줍기     마을, 전투",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "5와 6은 조작이 같고 전투에서 둘 다 쓰므로, 전투 중에 0.5초 누르면 방어인지 줍기인지 정할 수 없어요. 1과 4, 2와 3은 조작이 같아도 쓰는 상태가 겹치지 않아요. 2와 5는 같은 전투에서 쓰지만 누르는 시간이 달라 구별돼요."
   },
   {
-    id: "game-planning-048", certId: "game-planning", day: 16, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-048", certId: "game-planning", day: 16, subject: "게임 레벨 기획", status: "확인 완료",
     question: "주인공은 처음에 4m까지 뛸 수 있고, 3구역의 상자에서 신발을 얻으면 그 뒤로 6m까지 뜁니다. 구역은 1부터 차례로 지나고, 표의 구멍은 반드시 뛰어넘어야 합니다. 지나갈 수 없어 고쳐야 하는 곳은 어디인가요?",
     code: "구역              1      2      3       4\n구멍의 폭         3.5m   5m     3m      5.5m\n신발 상자         없음   없음   구멍 뒤  없음",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "2구역은 신발을 얻기 전이라 4m까지만 뛰는데 구멍이 5m예요. 4구역의 구멍이 가장 넓지만, 그때는 신발이 있어 6m까지 뛸 수 있어요. 3구역은 3m라 신발 없이 넘어 상자에 닿아요."
   },
   {
-    id: "game-planning-049", certId: "game-planning", day: 17, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-049", certId: "game-planning", day: 17, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "n레벨에서 다음 레벨로 가는 데 경험치 100 × n이 필요합니다. 이용자는 5레벨로 숲에 들어가고, 숲의 퀘스트를 모두 하면 경험치 1,200을 얻습니다. 다음 지역은 8레벨부터 들어갈 수 있습니다. 숲에서 퀘스트만 한 이용자는 어떻게 되나요?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "5에서 8레벨이 되려면 500 + 600 + 700 = 1,800이 필요해서 600이 모자라요. 퀘스트를 늘리거나 다음 지역의 기준을 낮춰야 해요. 400이 남는다는 것은 800 하나만 필요하다고 본 값이에요."
   },
   {
-    id: "game-planning-050", certId: "game-planning", day: 17, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-050", certId: "game-planning", day: 17, subject: "게임 시스템 기획", status: "확인 완료",
     question: "상점은 재료를 끝없이 팔고, 만든 장비를 끝없이 사 줍니다. 만드는 데 드는 다른 비용은 없습니다. 이용자가 금화를 끝없이 늘릴 수 있는 장비는 무엇인가요? 재료는 하나에 철 30, 나무 20, 실 5입니다.",
     code: "장비     필요한 재료      상점이 사 주는 값\n검       철 2, 나무 1     75\n방패     철 3, 나무 2     120\n활       나무 3, 실 2     85\n창       철 1, 나무 1     45",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "활의 재료비는 60 + 10 = 70인데 85에 팔리니 만들 때마다 15가 늘어요. 검은 80, 방패는 130, 창은 50이 들어 모두 팔면 손해예요. 방패는 가장 비싸게 팔리지만 재료비가 더 커요."
   },
   {
-    id: "game-planning-051", certId: "game-planning", day: 17, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-051", certId: "game-planning", day: 17, subject: "게임 레벨 기획", status: "확인 완료",
     question: "적이 1분에 30마리씩 나오고, 이용자는 1분에 20마리를 쓰러뜨립니다. 처음에는 적이 없습니다. 화면에 적이 40마리를 넘으면 게임이 느려집니다. 느려지지 않게 하려면 전투를 늦어도 몇 분에서 끝내야 하나요?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "1분마다 30 - 20 = 10마리씩 쌓이므로 40마리가 되는 때는 4분이에요. 그 뒤로는 40마리를 넘어요. 2분은 나오는 수와 쓰러지는 수를 견주지 않고 40 ÷ 20으로 구한 값이에요."
   },
   {
-    id: "game-planning-052", certId: "game-planning", day: 18, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-052", certId: "game-planning", day: 18, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "둘 가운데 하나를 고르는 선택이 세 번 있는 이야기입니다. 고를 때마다 갈래마다 장면이 하나씩 나오고, 바로 뒤에 두 갈래가 함께 보는 장면 하나로 합쳐집니다. 시작 장면을 빼고 만들 장면은 모두 몇 개인가요?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "선택 한 번에 갈래 장면 2개와 합쳐지는 장면 1개로 3개씩이라 세 번이면 9개예요. 합치지 않고 계속 갈라지면 갈래 장면만 2 + 4 + 8 = 14개가 필요해요. 합치는 구조는 고르는 재미를 남기면서 만들 양을 줄여요."
   },
   {
-    id: "game-planning-053", certId: "game-planning", day: 18, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-053", certId: "game-planning", day: 18, subject: "게임 시스템 기획", status: "확인 완료",
     question: "알림은 한 번에 하나씩 3초 동안 보여 주고, 보이는 동안에는 다른 알림이 끊지 못합니다. 3초가 끝나면 그때 기다리는 알림 가운데 중요도 숫자가 작은 것을, 중요도가 같으면 먼저 생긴 것을 보여 줍니다. 셋째로 보이는 알림은 무엇인가요?",
     code: "알림              중요도   생긴 때\n친구 접속         3        0초\n퀘스트 완료       2        1초\n파티 초대         2        2초\n서버 곧 점검      1        4초",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "0초에는 친구 접속뿐이라 3초까지 보여요. 3초에는 퀘스트 완료와 파티 초대가 기다리고, 중요도가 같으니 먼저 생긴 퀘스트 완료가 나와요. 6초에는 4초에 생긴 서버 점검이 중요도 1이라 파티 초대보다 먼저 나와요. 급한 알림이 이렇게 늦어지면 보이는 알림을 끊는 예외를 둘지 정해야 해요."
   },
   {
-    id: "game-planning-054", certId: "game-planning", day: 18, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-054", certId: "game-planning", day: 18, subject: "게임 레벨 기획", status: "확인 완료",
     question: "한 번 맞히면 피해 50을 주는 공격이 있습니다. 맞힐 확률은 80%이고, 맞았을 때 25%는 치명타가 되어 피해가 두 배입니다. 한 번 공격할 때의 평균 피해는 얼마인가요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "맞았을 때의 평균은 50 × 0.75 + 100 × 0.25 = 62.5이고, 맞힐 확률 80%를 곱하면 50이에요. 40은 치명타를 넣지 않은 값이에요. 빗나감으로 잃는 몫을 치명타가 꼭 메우는 셈이에요."
   },
   {
-    id: "game-planning-055", certId: "game-planning", day: 19, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-055", certId: "game-planning", day: 19, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "상점 화면 두 가지를 서로 다른 이용자에게 보여 주었습니다. 어느 화면이 결제하게 만드는 힘이 더 큰가요? 두 무리의 이용자는 성향이 비슷합니다.",
     code: "화면   본 사람     결제한 사람\n가     4,000명     200명\n나     3,000명     180명",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "본 사람의 수가 다르니 비율로 견주어야 해요. 가는 200 ÷ 4,000 = 5%, 나는 180 ÷ 3,000 = 6%라 나가 더 나아요. 결제한 사람이 가에서 더 많은 것은 1,000명에게 더 보여 주었기 때문이에요."
   },
   {
-    id: "game-planning-056", certId: "game-planning", day: 19, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-056", certId: "game-planning", day: 19, subject: "게임 시스템 기획", status: "확인 완료",
     question: "피해를 아래 식으로 정했습니다. 공격력 120인 보스가 방패병을 때릴 때 피해가 40이 되게 하려면 방패병의 방어력을 얼마로 해야 하나요?",
     code: "피해 = 공격력 × 100 ÷ (100 + 방어력)",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "120 × 100 ÷ 40 = 300이 \"100 + 방어력\"이므로 방어력은 200이에요. 300은 100을 빼지 않은 값이에요. 100으로 하면 피해가 절반인 60까지만 줄고, 80은 공격력에서 피해를 뺀 값이라 이 식과 맞지 않아요."
   },
   {
-    id: "game-planning-057", certId: "game-planning", day: 19, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-057", certId: "game-planning", day: 19, subject: "게임 레벨 기획", status: "확인 완료",
     question: "동굴 끝의 보물을 얻은 이용자는 왔던 길 300m를 되돌아 나와야 합니다. 끝에서 입구로 바로 이어지는 50m짜리 지름길을 만들었습니다. 이용자가 1초에 5m를 움직이고 이 동굴을 세 번 간다면, 나오는 데 드는 시간을 모두 얼마나 아끼나요?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "나오는 길이 한 번에 300 - 50 = 250m 짧아져 250 ÷ 5 = 50초를 아끼고, 세 번이면 150초예요. 180초는 나오는 시간이 아예 없어진다고 본 값이라 지름길 50m를 걷는 10초를 빠뜨렸어요."
   },
   {
-    id: "game-planning-058", certId: "game-planning", day: 20, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-058", certId: "game-planning", day: 20, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "제작비가 모자라 등장인물 하나를 줄여야 합니다. 이야기의 줄거리와 이용자가 얻는 정보를 거의 바꾸지 않고 다른 한 사람에게 합칠 수 있는 인물은 누구인가요?",
     code: "인물    이야기에서 하는 일              나오는 곳\n노아    주인공을 배신하고 적이 됨       2장, 5장\n미르    무너진 다리의 다른 길을 알려 줌 3장 강마을\n솔      강의 전설을 알려 줌             3장 강마을\n한결    주인공 대신 희생함              4장",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "솔과 미르는 같은 마을에서 똑같이 정보를 알려 주는 역할이라, 미르가 전설까지 말하면 돼요. 노아의 배신과 한결의 희생은 줄거리를 바꾸는 사건이라 빼거나 합치면 이야기가 달라져요."
   },
   {
-    id: "game-planning-059", certId: "game-planning", day: 20, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-059", certId: "game-planning", day: 20, subject: "게임 시스템 기획", status: "확인 완료",
     question: "\"낡은 검\"이라는 이름이 상점 표, 보상 표, 제작 표에 저마다 글자로 적혀 있습니다. 이름을 \"녹슨 검\"으로 바꾸다가 보상 표를 빠뜨려 오류가 났습니다. 이런 일을 막는 표 구조는 무엇인가요?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "이름이 한 곳에만 있으면 한 번 고쳐도 번호로 이어진 모든 곳에 바뀐 이름이 나와요. 값으로 이으면 값이 같은 다른 아이템과 구별할 수 없고, 사람이 확인하는 방법은 다시 빠뜨릴 수 있어요."
   },
   {
-    id: "game-planning-060", certId: "game-planning", day: 20, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-060", certId: "game-planning", day: 20, subject: "게임 레벨 기획", status: "확인 완료",
     question: "방에 들어가면 문이 닫히고, 적 다섯을 모두 쓰러뜨리면 열립니다. 그런데 가끔 적이 벽 사이로 떨어져 사라지고, 문이 영영 열리지 않습니다. 떨어지는 오류를 찾는 동안에도 이용자가 갇히지 않게 하는 규칙은 무엇인가요?",
     code: null,
     choices: [

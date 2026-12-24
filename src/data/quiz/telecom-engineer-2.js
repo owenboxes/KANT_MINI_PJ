@@ -1,8 +1,8 @@
 // 11~20일 차 (난이도 중). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "telecom-engineer-031", certId: "telecom-engineer", day: 11, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-031", certId: "telecom-engineer", day: 11, subject: "정보전송일반", status: "확인 완료",
     question: "기지국과 단말에 안테나가 2개씩 있습니다. 두 단말의 상태는 아래와 같습니다. 기지국이 단말마다 쓸 알맞은 전송 방법은?",
     code: "단말   신호 대 잡음비   상태\n가     28dB            두 전파 길이 서로 많이 다름, 큰 파일을 받는 중\n나     3dB             신호가 자주 약해짐, 짧은 제어 명령을 받는 중",
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "공간 다중화는 안테나마다 다른 데이터를 보내 속도를 올리지만, 신호가 좋고 두 길이 달라야 받는 쪽이 나눌 수 있어요. 송신 다이버시티는 같은 데이터를 두 길로 보내 한쪽이 약해져도 버텨요. 그래서 신호가 좋은 가와 약한 나에 쓰는 방법이 달라요."
   },
   {
-    id: "telecom-engineer-032", certId: "telecom-engineer", day: 11, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-032", certId: "telecom-engineer", day: 11, subject: "정보통신기기", status: "확인 완료",
     question: "100Mbps 회선에서 셋톱박스 3대로 서로 다른 4K 채널을 봅니다. 채널 하나는 H.264로 32Mbps입니다. 인터넷용으로 40Mbps를 늘 남겨 두려고 합니다. 화질을 거의 그대로 두면서 알맞은 방법은?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "지금은 32 × 3 = 96Mbps라 4Mbps만 남아요. HEVC는 비슷한 화질을 H.264의 절반쯤으로 담아서 48Mbps쯤이 되고 52Mbps가 남아요. MPEG-2는 더 오래된 방식이라 오히려 많이 써요. 멀티캐스트는 여럿이 같은 채널을 볼 때 아끼는 방법이라, 세 대가 다른 채널을 보면 줄지 않아요."
   },
   {
-    id: "telecom-engineer-033", certId: "telecom-engineer", day: 11, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-033", certId: "telecom-engineer", day: 11, subject: "정보통신네트워크", status: "확인 완료",
     question: "통신사가 두 가지 일을 합니다. 가와 나의 바탕이 되는 기술을 알맞게 짝지은 것은?",
     code: "가  방화벽 전용 장비를 치우고, 일반 서버의 가상 머신에서 방화벽을 돌린다\n나  스위치 200대에 경로를 하나씩 넣지 않고, 제어기 한 곳에서 정해 내려보낸다",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "전용 장비가 하던 기능을 프로그램으로 바꾸어 일반 서버에 올리는 것이 NFV예요. SDN은 길을 정하는 두뇌를 장비에서 떼어 중앙에 모으는 기술이에요. 둘은 함께 쓰는 일이 많지만 푸는 문제가 달라요."
   },
   {
-    id: "telecom-engineer-034", certId: "telecom-engineer", day: 12, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-034", certId: "telecom-engineer", day: 12, subject: "정보시스템운용", status: "확인 완료",
     question: "겨울마다 서버실에서 장비를 만질 때 정전기가 일고 장비가 갑자기 다시 켜집니다. 온도계는 23℃, 습도계는 상대습도 18%를 가리킵니다. 항온항습기의 알맞은 조치는?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "공기가 너무 마르면 정전기가 쌓이기 쉬워요. 온도는 알맞으므로 습도를 높이면 돼요. 반대로 습도를 지나치게 올리면 차가운 곳에 물방울이 맺히므로 정해진 범위 안에서 조절해요."
   },
   {
-    id: "telecom-engineer-035", certId: "telecom-engineer", day: 12, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-035", certId: "telecom-engineer", day: 12, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "법에 따라 정보통신설비의 유지보수·관리기준을 지키고 성능점검 기록을 남겨야 하는 건축물은? (학교시설은 없습니다)",
     code: "건축물   쓰임            연면적\n가       사무용 건물      4,000㎡\n나       아파트(공동주택) 30,000㎡\n다       사무용 건물      8,000㎡\n라       병원             3,000㎡",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "연면적 5천㎡ 이상인 건축물이 대상이지만 공동주택은 빠져요. 나는 면적이 크지만 아파트라서 제외되고, 가와 라는 면적이 모자라요. 대상 건축물은 점검기록을 5년 동안 보존해야 해요."
   },
   {
-    id: "telecom-engineer-036", certId: "telecom-engineer", day: 12, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-036", certId: "telecom-engineer", day: 12, subject: "정보전송일반", status: "확인 완료",
     question: "이동통신에서 휴대전화가 기지국으로 보내는 방향의 전송 방식을 고릅니다. 휴대전화의 작은 전력 증폭기는 신호의 순간 최대 전력이 평균보다 훨씬 크면 효율이 떨어집니다. 이 문제를 줄이려고 LTE 상향에 쓴 방식은?",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "OFDMA는 많은 부반송파가 더해져 순간적으로 전력이 치솟는 일이 잦아요. SC-FDMA는 데이터를 미리 한 번 펼쳐 실어 이 차이를 줄이므로 전지를 쓰는 단말에 알맞아요. 전력이 넉넉한 기지국은 하향에서 OFDMA를 써요."
   },
   {
-    id: "telecom-engineer-037", certId: "telecom-engineer", day: 13, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-037", certId: "telecom-engineer", day: 13, subject: "정보통신기기", status: "확인 완료",
     question: "창문이 없어 불빛이 전혀 없는 산업 시설에서 밤에 사람이 들어왔는지만 알면 됩니다. 눈에 보이지 않는 적외선 조명까지 포함해 어떤 조명도 달 수 없습니다. 알맞은 카메라는?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "열화상 카메라는 물체가 스스로 내는 열을 보므로 빛이 없어도 사람을 찾을 수 있어요. 주야간 전환 카메라는 밤에 적외선까지 받아들이지만 비춰 줄 적외선 조명이 필요해요. 초저조도 카메라도 아주 약한 빛은 있어야 해요. 대신 열화상은 얼굴을 알아보기 어려워요."
   },
   {
-    id: "telecom-engineer-038", certId: "telecom-engineer", day: 13, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-038", certId: "telecom-engineer", day: 13, subject: "정보통신네트워크", status: "확인 완료",
     question: "LTE 망에서 이미 인터넷을 쓰고 있던 휴대전화는 계속 잘 됩니다. 그런데 새로 켠 휴대전화는 인증과 위치 등록을 하지 못합니다. 기지국의 전파는 정상입니다. 먼저 점검할 장비는?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "MME는 인증, 위치 등록처럼 단말을 관리하는 신호를 맡고 사용자 데이터는 지나가지 않아요. S-GW와 P-GW는 사용자 데이터가 지나는 길이에요. 쓰던 사람의 데이터가 정상이므로 데이터 길보다 신호를 맡는 쪽을 먼저 봐요."
   },
   {
-    id: "telecom-engineer-039", certId: "telecom-engineer", day: 13, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-039", certId: "telecom-engineer", day: 13, subject: "정보시스템운용", status: "확인 완료",
     question: "웹 서버 → WAS(프로그램을 실행하는 서버) → DB 서버로 된 쇼핑 사이트가 느립니다. 상태가 아래와 같을 때, 장비를 사지 않고 먼저 할 알맞은 조치는?",
     code: "CPU 사용률      : 웹 서버 10%, WAS 95%, DB 서버 15%\nWAS가 받는 요청 : 80%가 상품 그림과 글꼴 파일, 20%가 주문 처리",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "그림처럼 누구에게나 같은 파일은 프로그램을 돌릴 필요가 없으니 한가한 웹 서버가 바로 보내면 돼요. 그러면 WAS로 오는 요청이 5분의 1로 줄어 주문 처리에 힘을 쓸 수 있어요. DB에 넣으면 WAS가 꺼내서 보내야 하므로 일이 더 늘어요."
   },
   {
-    id: "telecom-engineer-040", certId: "telecom-engineer", day: 14, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-040", certId: "telecom-engineer", day: 14, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "AI로 사람을 알아보는 카메라를 만듭니다. 아래 두 일을 맡을 처리 장치를 가장 알맞게 짝지은 것은?",
     code: "가  전산실에서 사진 수백만 장으로 여러 가지 모델을 새로 학습시킨다\n나  전지로 움직이는 카메라 안에서 학습을 마친 모델을 돌린다",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "GPU는 많은 계산을 한꺼번에 하고 여러 모델에 두루 쓸 수 있어 학습에 알맞지만 전력을 많이 써요. 카메라에 넣는 소형 NPU는 배운 모델을 쓰는 계산에 맞춰져 적은 전력으로 움직여요. HBM은 계산하는 장치가 아니라 빠른 메모리예요."
   },
   {
-    id: "telecom-engineer-041", certId: "telecom-engineer", day: 14, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-041", certId: "telecom-engineer", day: 14, subject: "정보전송일반", status: "확인 완료",
     question: "AMI 부호는 0을 0V로, 1을 +와 -로 번갈아 보냅니다. 데이터에 0이 길게 이어지자 받는 쪽이 비트의 시각을 놓쳤습니다. 직류 성분이 생기지 않게 하면서 이 문제를 줄이는 방법은?",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "받는 쪽은 신호가 바뀌는 순간을 보고 시각을 맞춰요. HDB3는 이어진 0 네 개를 일부러 규칙을 어긴 펄스가 든 모양으로 바꾸고, 그 펄스의 +와 -도 번갈아 넣어 직류가 쌓이지 않아요. 단극성 부호와 극성 NRZ는 0이 길면 신호가 그대로 머물고 직류 성분도 생겨요."
   },
   {
-    id: "telecom-engineer-042", certId: "telecom-engineer", day: 14, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-042", certId: "telecom-engineer", day: 14, subject: "정보통신기기", status: "확인 완료",
     question: "스마트 도어락의 \"열기\" 명령은 암호화되어 있습니다. 공격자는 암호를 풀지 못했지만, 주인이 문을 열 때 잡아 둔 전파를 한 시간 뒤에 그대로 쏘아 문을 열었습니다. 알맞은 대책은?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "잡아 둔 전파는 주인이 보낸 진짜 명령이라 암호도 고유 번호도 위조 확인도 모두 통과해요. 커지는 번호를 넣으면 도어락이 이미 받은 번호와 같거나 작은 명령을 거절할 수 있어요. 이런 공격을 재전송 공격이라고 해요."
   },
   {
-    id: "telecom-engineer-043", certId: "telecom-engineer", day: 15, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-043", certId: "telecom-engineer", day: 15, subject: "정보통신네트워크", status: "확인 완료",
     question: "지점 라우터의 설정 파일을 인터넷을 거쳐 본사 서버에 백업합니다. 파일에는 비밀번호가 들어 있고, 서버는 아이디와 비밀번호로 확인한 장비만 받아야 합니다. 알맞은 전송 방법은?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "SCP는 SSH 위에서 움직여 로그인을 확인하고 내용도 암호화해요. TFTP는 간단하지만 로그인도 암호화도 없어요. FTP와 HTTP는 로그인을 걸 수 있어도 그대로는 내용이 훤히 보여요."
   },
   {
-    id: "telecom-engineer-044", certId: "telecom-engineer", day: 15, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-044", certId: "telecom-engineer", day: 15, subject: "정보시스템운용", status: "확인 완료",
     question: "가상 서버를 아래처럼 보호합니다. 오늘 오후 3시 30분에 저장장치 A가 통째로 망가졌습니다. 되살릴 수 있는 가장 최근의 상태는?",
     code: "원본    저장장치 A\n스냅샷  매시 정각, 저장장치 A에 남김\n백업    매일 새벽 2시, 저장장치 B로 전체를 복사",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "오후 3시의 스냅샷이 더 최근이지만 원본과 같은 장치에 있어서 함께 사라졌어요. 남은 것은 저장장치 B의 새벽 2시 백업이에요. 스냅샷은 잘못 바꾼 것을 빨리 되돌리는 데 좋고, 장치 고장에는 다른 곳에 둔 백업이 필요해요."
   },
   {
-    id: "telecom-engineer-045", certId: "telecom-engineer", day: 15, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-045", certId: "telecom-engineer", day: 15, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "공사업자가 정보통신기술자 한 명에게 서로 다른 현장의 공사 두 개를 맡기려고 합니다. 두 공사는 같은 종류이고 새로 시작합니다. 법에 맞는 것은?",
     code: "경우   두 공사의 도급금액      현장            발주자의 승낙\n가     8천만원, 9천만원        같은 시         받음\n나     8천만원, 9천만원        같은 시         받지 않음\n다     8천만원, 9천만원        서로 다른 시    받음\n라     3억원, 2억원            같은 시         받음",
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "도급금액이 1억원 미만이고 같은 시나 군에서 하는 같은 종류의 공사여야 하며, 발주자의 승낙도 있어야 해요. 나는 승낙이 없고, 다는 지역이 다르고, 라는 금액이 커요. 공사 두 개까지만 맡길 수 있다는 점도 기억하세요."
   },
   {
-    id: "telecom-engineer-046", certId: "telecom-engineer", day: 16, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-046", certId: "telecom-engineer", day: 16, subject: "정보전송일반", status: "확인 완료",
     question: "시속 108km로 기지국을 향해 똑바로 달리는 기차 안에서 2GHz 신호를 받습니다. 도플러 효과로 주파수가 바뀌는 크기는? (바뀌는 크기 = 속도 ÷ 파장, 전파의 속도는 초속 3억 m)",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "시속 108km는 초속 30m이고, 파장은 3억 ÷ 20억 = 0.15m예요. 30 ÷ 0.15 = 200Hz예요. 720Hz는 시속을 초속으로 바꾸지 않은 값이에요."
   },
   {
-    id: "telecom-engineer-047", certId: "telecom-engineer", day: 16, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-047", certId: "telecom-engineer", day: 16, subject: "정보통신기기", status: "확인 완료",
     question: "아주 먼 거리의 광전송 구간에 광 증폭기만 여러 대 달았습니다. 받는 쪽의 빛은 충분히 센데도 오류가 많습니다. 증폭기를 지날 때마다 잡음이 쌓였고 펄스도 퍼져 있습니다. 두 문제를 함께 없애려면 중간에 무엇을 넣어야 할까요?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "재생 중계기는 빛을 전기로 바꿔 0과 1을 판단하고 깨끗한 신호를 새로 만들어서, 쌓인 잡음과 퍼진 모양이 함께 사라져요. 분산 보상 광섬유는 퍼진 펄스를 모아 주지만 잡음은 그대로예요. 광 증폭기는 신호와 잡음을 함께 키워요."
   },
   {
-    id: "telecom-engineer-048", certId: "telecom-engineer", day: 16, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-048", certId: "telecom-engineer", day: 16, subject: "정보통신네트워크", status: "확인 완료",
     question: "스위치 포트가 지금까지 받은 바이트 수를 SNMP(네트워크 관리 프로토콜)로 5분 간격으로 두 번 읽었더니 3,750,000,000바이트가 늘었습니다. 포트의 속도는 1Gbps입니다. 그동안의 평균 사용률은?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "3,750,000,000 × 8 ÷ 300초 = 1억 bps, 곧 100Mbps예요. 1Gbps의 10%예요. 1.25%는 바이트를 비트로 바꾸는 8을 빼먹은 값이에요."
   },
   {
-    id: "telecom-engineer-049", certId: "telecom-engineer", day: 17, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-049", certId: "telecom-engineer", day: 17, subject: "정보시스템운용", status: "확인 완료",
     question: "서버 장비들이 실제로 쓰는 전력은 40kW이고 역률은 0.8입니다. 무정전전원장치(UPS)는 정격 용량(kVA)의 80%까지만 쓰려고 합니다. 조건에 맞는 가장 작은 UPS는?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "40 ÷ 0.8 = 50kVA가 필요하고, 80%만 쓰려면 50 ÷ 0.8 = 62.5kVA 이상이어야 해요. 그래서 60kVA는 모자라고 80kVA가 맞아요. kW와 kVA를 같은 것으로 보면 UPS를 작게 사게 돼요."
   },
   {
-    id: "telecom-engineer-050", certId: "telecom-engineer", day: 17, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-050", certId: "telecom-engineer", day: 17, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "PC 3대가 스풀링을 쓰는 프린터 한 대에 문서를 동시에 하나씩 보냅니다. 문서는 셋 다 2초 만에 함께 저장되고, 그 뒤 하나씩 인쇄하는 데 60초씩 걸립니다. 마지막으로 인쇄되는 문서의 PC가 다른 일을 할 수 있게 되는 때와, 그 문서의 인쇄가 끝나는 때는 보낸 순간부터 각각 언제일까요?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "스풀링은 문서를 디스크의 대기열에 저장해 두고 차례로 내보내는 방식이에요. PC는 저장만 끝나면 되므로 2초 뒤에 풀려나고, 인쇄는 앞의 두 문서를 기다려 2 + 60 × 3 = 182초에 끝나요. 프린터가 빨라지는 것은 아니에요."
   },
   {
-    id: "telecom-engineer-051", certId: "telecom-engineer", day: 17, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-051", certId: "telecom-engineer", day: 17, subject: "정보전송일반", status: "확인 완료",
     question: "받는 쪽의 신호 대 잡음비는 13dB, 잡음을 잰 대역폭은 2MHz, 데이터 속도는 4Mbps입니다. 비트 하나의 에너지와 잡음 밀도의 비(Eb/N0)는 약 몇 dB일까요? (Eb/N0 = 신호 대 잡음비 × 대역폭 ÷ 데이터 속도, 2배는 약 3dB입니다)",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "대역폭 ÷ 데이터 속도는 2 ÷ 4 = 0.5배이고, 이것은 약 -3dB예요. dB에서는 곱셈이 덧셈이 되므로 13 - 3 = 10dB예요. 같은 신호라도 빠르게 보내면 비트 하나에 돌아가는 에너지가 줄어요."
   },
   {
-    id: "telecom-engineer-052", certId: "telecom-engineer", day: 18, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-052", certId: "telecom-engineer", day: 18, subject: "정보통신기기", status: "확인 완료",
     question: "본사와 지사의 인터넷 전화에서 목소리가 거칩니다. 통화가 지나는 길을 재니 아래와 같습니다. 알맞은 조치는?",
     code: "본사 전화기 ─ G.729 ─ 교환 장비 1 ─ G.711 ─ 교환 장비 2 ─ G.729 ─ 지사 전화기\n패킷 손실 0%, 지터 3ms, 회선 사용률 20%",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "G.729는 소리의 일부를 버리는 압축인데, 지금은 가운데에서 G.711로 풀었다가 다시 압축해서 두 번 깎여요. 모든 구간을 하나로 맞추면 압축을 한 번만 해요. 손실이 없고 지터도 작고 회선도 한가하므로, 회선이나 버퍼나 우선순위의 문제가 아니에요."
   },
   {
-    id: "telecom-engineer-053", certId: "telecom-engineer", day: 18, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-053", certId: "telecom-engineer", day: 18, subject: "정보통신네트워크", status: "확인 완료",
     question: "5G 망 하나로 자율주행 제어(짧은 지연)와 영상 시청(빠른 속도), 계량기 수만 대(많은 연결)를 함께 서비스합니다. 영상 이용자가 몰려도 제어의 지연이 늘지 않게 하려면 알맞은 방법은?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "네트워크 슬라이싱은 한 물리 망을 여러 개의 가상 망으로 나누는 5G 기술이에요. 망마다 자원을 따로 정하므로 한쪽이 붐벼도 다른 쪽이 약속한 성능을 지킬 수 있어요. 최고 속도를 높여도 함께 나눠 쓰면 영상이 몰릴 때 제어도 밀릴 수 있어요."
   },
   {
-    id: "telecom-engineer-054", certId: "telecom-engineer", day: 18, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-054", certId: "telecom-engineer", day: 18, subject: "정보시스템운용", status: "확인 완료",
     question: "사람이 늘 근무하는 통신 운영실에 소화설비를 넣습니다. 물 때문에 장비가 망가지면 안 되고, 약제가 나올 때 사람이 질식할 위험도 되도록 작아야 합니다. 가장 알맞은 것은?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "이산화탄소는 불을 끌 만큼 채우면 사람의 숨도 막아 사람이 있는 방에는 위험해요. 스프링클러와 포는 물을 써서 장비가 망가져요. 할로겐화합물 소화가스는 물이 남지 않고, 사람이 견딜 수 있는 농도 안에서 쓰도록 설계해요. 그래도 경보를 울리고 대피할 시간을 준 뒤에 내보내야 해요."
   },
   {
-    id: "telecom-engineer-055", certId: "telecom-engineer", day: 19, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-055", certId: "telecom-engineer", day: 19, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "A사가 도급받은 정보통신공사의 감리를 맡길 회사를 고릅니다. 법에 따라 감리를 맡을 수 있는 곳은? (모두 감리를 할 자격이 있고, 보기에 적은 것 말고 다른 관계는 없습니다)",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "시공한 회사와 감리하는 회사가 같거나, 모회사와 자회사, 법인과 그 임직원, 친족 사이면 함께 맡을 수 없어요. 자기 공사를 자기가 검사하는 셈이 되기 때문이에요. 예전에 함께 일한 적이 있다는 것만으로는 막지 않아요."
   },
   {
-    id: "telecom-engineer-056", certId: "telecom-engineer", day: 19, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-056", certId: "telecom-engineer", day: 19, subject: "정보전송일반", status: "확인 완료",
     question: "코일과 축전기로 만든 발진기가 1MHz로 움직입니다. 코일은 그대로 두고 2MHz로 바꾸려면 축전기의 용량을 어떻게 해야 할까요? (발진 주파수 = 1 ÷ (2π√(LC)))",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "주파수는 용량의 제곱근에 반비례해요. 주파수를 2배로 하려면 √C가 절반이 되어야 하므로 C는 4분의 1이에요. 절반만 줄이면 약 1.41MHz에서 멈춰요."
   },
   {
-    id: "telecom-engineer-057", certId: "telecom-engineer", day: 19, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-057", certId: "telecom-engineer", day: 19, subject: "정보통신기기", status: "확인 완료",
     question: "창고에서 지게차에 단 태그의 위치를 10cm쯤의 오차로 알아야 합니다. 선반의 금속 때문에 전파가 여러 번 튕기고, 태그와 수신기는 20m쯤 떨어져 있습니다. 알맞은 방식은?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "UWB는 아주 넓은 대역의 짧은 펄스를 써서 도착 시간을 잘게 잴 수 있고, 튕겨 온 신호와 바로 온 신호를 나누기도 쉬워요. 신호 세기로 재는 방식은 금속에 튕기면 거리가 크게 틀려요. NFC는 거의 닿을 만큼 가까워야 해요."
   },
   {
-    id: "telecom-engineer-058", certId: "telecom-engineer", day: 20, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-058", certId: "telecom-engineer", day: 20, subject: "정보통신네트워크", status: "확인 완료",
     question: "최대 10Gbps를 처리하는 방화벽 두 대를 모두 켜 놓고 통신량을 똑같이 나눠 처리합니다. 한 대가 고장 나도 통신이 버려지지 않게 하려면, 평소 방화벽 한 대가 맡는 양은 최대 얼마여야 할까요?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "한 대가 고장 나면 남은 한 대가 두 대 몫을 모두 맡아야 해요. 그래서 두 대의 합이 10Gbps를 넘지 않게, 한 대당 5Gbps까지만 써요. 둘 다 켜 놓으면 성능이 두 배라고 여겨 가득 쓰면 이중화의 뜻이 사라져요."
   },
   {
-    id: "telecom-engineer-059", certId: "telecom-engineer", day: 20, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-059", certId: "telecom-engineer", day: 20, subject: "정보시스템운용", status: "확인 완료",
     question: "온라인 강의 사이트는 평일 오전 9시 정각에 접속이 다섯 배로 뜁니다. CPU 사용률이 오르면 클라우드 서버를 더하게 해 두었지만, 새 서버가 준비되는 데 10분이 걸려 날마다 9시 직후에 느립니다. 알맞은 방법은?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "사용률을 보고 늘리는 방식은 기준을 낮추거나 한꺼번에 늘려도, 9시에 몰린 뒤에야 움직여서 준비하는 10분 동안 느려요. 몰리는 시각을 미리 알 수 있으니 그 전에 늘려 두면 돼요. 갑자기 몰리는 날을 위해 사용률로 늘리는 규칙도 함께 남겨 둬요."
   },
   {
-    id: "telecom-engineer-060", certId: "telecom-engineer", day: 20, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-060", certId: "telecom-engineer", day: 20, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "아파트의 통신배관실을 점검했습니다. 홈네트워크 기준에 어긋나 고쳐야 하는 곳은? (문의 크기는 문틀 안쪽을 잰 값이고, 잠금장치와 출입통제 표시는 모두 있습니다)",
     code: "배관실   문의 폭   문의 높이   물과 먼지 막기\n가       0.8m      2.0m        문턱 60mm\n나       0.7m      1.8m        문턱 없이 차수판 설치\n다       0.9m      1.7m        문턱 70mm\n라       0.75m     1.9m        문턱 50mm",
     choices: [

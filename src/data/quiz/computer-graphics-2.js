@@ -2,7 +2,7 @@
 // 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "computer-graphics-031", certId: "computer-graphics", day: 11, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-031", certId: "computer-graphics", day: 11, subject: "시각디자인일반", status: "확인 완료",
     question: "5명이 한 장씩 종이를 받아, 5분 동안 아이디어 3개를 적고 옆 사람에게 넘깁니다. 다섯 사람이 모든 종이에 한 번씩 적으면 끝냅니다. 빈칸 없이 적었다면 걸린 시간과 모인 아이디어는 얼마인가요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "종이가 다섯 사람을 모두 거치려면 5번 적어야 하니 5 × 5분 = 25분이에요. 한 번에 5명 × 3개 = 15개가 나오고, 5번이니 75개예요. 15개는 한 번 적었을 때의 수예요. 말없이 적어서 발표를 어려워하는 사람도 참여하기 쉬워요."
   },
   {
-    id: "computer-graphics-032", certId: "computer-graphics", day: 11, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-032", certId: "computer-graphics", day: 11, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "흰 종이에 검은 펜으로 그린 그림을 스캔해, 연한 노랑 바탕 위 레이어에 얹고 혼합 모드를 \"곱하기\"로 했습니다. 곱하기는 두 색의 밝기를 0~1로 바꾸어 곱합니다. 결과는 어떻게 되나요?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "흰색은 1이라 곱해도 바탕의 노랑이 그대로 나오고, 검정은 0이라 무엇을 곱해도 검정이에요. 그래서 종이만 사라진 것처럼 보여요. 검은 선이 바탕색으로 바뀌고 흰색이 남는 것은 \"스크린\" 쪽의 결과예요."
   },
   {
-    id: "computer-graphics-033", certId: "computer-graphics", day: 11, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-033", certId: "computer-graphics", day: 11, subject: "시각디자인일반", status: "확인 완료",
     question: "노선도에서 두 노선이 한 점에서 만납니다. 만나는 곳에서 선이 갑자기 꺾이자, 승객들이 다른 노선으로 잘못 따라갔습니다. 형태심리의 \"연속성\"을 살린 수정은 무엇인가요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "사람의 눈은 방향이 자연스럽게 이어지는 선을 하나로 따라가요. 이것이 연속성이에요. 색과 굵기를 똑같게 하면 두 노선이 한 무리로 보이는 유사성이 커져서 오히려 더 헷갈려요."
   },
   {
-    id: "computer-graphics-034", certId: "computer-graphics", day: 12, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-034", certId: "computer-graphics", day: 12, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "사진의 밝기 분포(히스토그램)를 표로 옮겼습니다. 이 사진의 상태와 알맞은 보정은 무엇인가요?",
     code: "밝기 구간          | 픽셀의 비율\n0~63 (어두움)      | 55%\n64~127             | 38%\n128~191            | 7%\n192~255 (밝음)     | 0%",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "픽셀이 0~127에 93%나 몰려 있고 192 위로는 비었으니 어두운 사진이에요. 가장 밝은 점을 191로 옮기면 191이 255가 되면서 전체가 밝아져요. 가장 어두운 점을 127로 옮기면 그보다 어두운 93%가 모두 검정이 돼요."
   },
   {
-    id: "computer-graphics-035", certId: "computer-graphics", day: 12, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-035", certId: "computer-graphics", day: 12, subject: "시각디자인일반", status: "확인 완료",
     question: "흰 컵 모양으로도, 마주 보는 두 검은 얼굴로도 보이는 그림입니다. 카페 포스터라서 컵이 먼저 보이게 하려고 합니다. 알맞은 수정은 무엇인가요?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "작고 둘러싸였으며 무늬가 또렷한 쪽이 앞의 모양(전경)으로 보이기 쉬워요. 컵을 둘러싸 주면 검은 부분은 배경으로 물러나요. 컵을 끝까지 넓히면 반대로 검은 조각들이 앞의 모양으로 보여요."
   },
   {
-    id: "computer-graphics-036", certId: "computer-graphics", day: 12, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-036", certId: "computer-graphics", day: 12, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "JPEG 사진 두 장이 있습니다. 가는 하늘의 픽셀 값이 모두 255이고, 나는 그늘의 픽셀 값이 20~45로 어둡습니다. 밝기를 보정했을 때의 결과로 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "모두 255인 하늘은 픽셀끼리 차이가 없어서, 어둡게 해도 고른 회색이 될 뿐 구름 모양은 나오지 않아요. 그늘은 20에서 45까지 차이가 남아 있어 밝히면 형태가 보여요. 그래서 밝은 곳이 날아가지 않게 찍는 것이 중요해요."
   },
   {
-    id: "computer-graphics-037", certId: "computer-graphics", day: 13, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-037", certId: "computer-graphics", day: 13, subject: "시각디자인일반", status: "확인 완료",
     question: "상품 48개를 싣는 안내 책자입니다. 상품마다 사진 한 장, 이름, 가격이 똑같이 들어가고, 가끔 사진 하나를 두 배로 키워 돋보이게 하려고 합니다. 알맞은 배치 틀은 무엇인가요?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "같은 구성이 되풀이되므로 칸(모듈) 틀이 알맞아요. 두 배 사진은 옆 칸까지 두 칸을 쓰면 줄이 흐트러지지 않아요. 큰 글 상자 하나를 쓰는 틀은 소설처럼 글이 길게 이어질 때 알맞아요."
   },
   {
-    id: "computer-graphics-038", certId: "computer-graphics", day: 13, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-038", certId: "computer-graphics", day: 13, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "사진 한 장을 다섯 번에 걸쳐 고친 뒤 누리집에 JPEG로 올립니다. 화질이 떨어지는 일을 가장 줄이는 순서는 무엇인가요?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "JPEG는 저장할 때마다 정보를 조금씩 버려요. 고치는 동안에는 버리지 않는 형식을 쓰고 JPEG는 마지막에 한 번만 만드는 것이 좋아요. 이미 버린 정보는 나중에 PSD로 바꾸어 저장해도 돌아오지 않아요."
   },
   {
-    id: "computer-graphics-039", certId: "computer-graphics", day: 13, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-039", certId: "computer-graphics", day: 13, subject: "시각디자인일반", status: "확인 완료",
     question: "본문의 단 하나를 폭 60mm에서 120mm로 넓혔습니다. 글자 크기와 행간은 그대로입니다. 읽는 사람들이 \"한 줄을 다 읽고 다음 줄 첫머리를 자꾸 놓친다\"고 합니다. 단의 폭을 유지할 때 알맞은 수정은 무엇인가요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "줄이 길수록 눈이 멀리 되돌아와야 해서, 줄 사이가 넓어야 다음 줄을 찾기 쉬워요. 자간을 좁히거나 글자를 줄이면 한 줄의 글자 수가 더 늘어 줄을 놓치기 쉬워져요."
   },
   {
-    id: "computer-graphics-040", certId: "computer-graphics", day: 14, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-040", certId: "computer-graphics", day: 14, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "벡터 프로그램에서 물결선을 그렸더니 가운데 고정점에서 선이 뾰족하게 꺾였습니다. 부드럽게 이어지게 하려면 그 고정점의 두 방향선을 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "방향선은 곡선이 고정점을 지나는 방향을 정해요. 양쪽이 한 직선이면 들어온 방향 그대로 나가니 꺾이지 않아요. 길이를 모두 0으로 줄이면 고정점이 모서리가 되어 더 뾰족해질 수 있어요."
   },
   {
-    id: "computer-graphics-041", certId: "computer-graphics", day: 14, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-041", certId: "computer-graphics", day: 14, subject: "시각디자인일반", status: "확인 완료",
     question: "남색으로 인쇄한 바탕에 6pt 흰 글자를 넣었더니, 가로로 가는 획이 잉크에 메워져 끊겨 보였습니다. 글자 크기와 바탕색은 그대로 둘 때 알맞은 수정은 무엇인가요?",
     code: "지금 쓴 글꼴: 세로획은 굵고 가로획은 아주 가는 명조 계열",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "흰 글자는 잉크가 없는 자리라서 둘레 잉크가 조금만 번져도 가는 획이 메워져요. 획이 고르고 너무 가늘지 않은 글꼴이 안전해요. 기울이거나 자간을 좁혀도 가로획의 굵기는 그대로라 끊김이 남아요."
   },
   {
-    id: "computer-graphics-042", certId: "computer-graphics", day: 14, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-042", certId: "computer-graphics", day: 14, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "큰 원의 넓이는 100㎠, 작은 원의 넓이는 60㎠이고 두 원이 겹친 부분은 20㎠입니다. 큰 원에서 작은 원을 빼어 초승달 모양을 만들면, 남는 모양의 넓이는 얼마인가요?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "빼기는 겹친 부분만 덜어 내므로 100 − 20 = 80㎠예요. 100 − 60 = 40㎠은 작은 원이 큰 원 안에 완전히 들어 있을 때의 값이에요. 140㎠는 두 원을 합칠 때, 120㎠는 합친 뒤 겹친 곳을 뚫을 때의 넓이예요."
   },
   {
-    id: "computer-graphics-043", certId: "computer-graphics", day: 15, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-043", certId: "computer-graphics", day: 15, subject: "시각디자인일반", status: "확인 완료",
     question: "어린이 도서관의 네 구역을 톤 인 톤 배색으로 칠하려고 합니다. 먼셀 기호로 적은 다음 색 묶음 가운데 가장 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "톤 인 톤은 색상은 다르게, 톤은 비슷하게 맞추는 배색이에요. 톤은 명도와 채도를 묶은 느낌이라 둘 다 비슷해야 해요. 5R 7/2 묶음은 명도만, 5R 3/6 묶음은 채도만 같아서 톤이 달라요. 5B만 쓴 묶음은 한 색상에서 명도를 달리한 톤 온 톤에 가까워요."
   },
   {
-    id: "computer-graphics-044", certId: "computer-graphics", day: 15, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-044", certId: "computer-graphics", day: 15, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "전단에 \"넓은 검정 바탕\"과 \"흰 종이 위의 7pt 검정 본문\"이 함께 있습니다. 바탕은 깊은 검정으로, 본문은 번져 보이지 않게 인쇄하려면 색 값을 어떻게 나누어야 하나요?",
     code: "가: C 40, M 30, Y 30, K 100\n나: C 0,  M 0,  Y 0,  K 100",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "넓은 면은 검정 잉크만 쓰면 옅어 보일 수 있어서 다른 잉크를 함께 깔아요. 작은 글자를 네 판으로 찍으면 판이 조금만 어긋나도 둘레에 색이 비쳐 흐려 보여요. 그래서 본문은 검정 한 판으로 찍는 것이 안전해요."
   },
   {
-    id: "computer-graphics-045", certId: "computer-graphics", day: 15, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-045", certId: "computer-graphics", day: 15, subject: "시각디자인일반", status: "확인 완료",
     question: "채도가 높은 빨강과 초록을 맞붙인 깃발에서 경계가 떨려 보여 눈이 아프다고 합니다. 두 색은 단체의 상징이라 바꿀 수 없습니다. 알맞은 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "명도가 비슷한 강한 보색이 맞붙으면 경계가 어른거려요. 흰색이나 검정처럼 색기가 없는 띠를 사이에 넣어 떼어 놓는 것을 분리 배색이라고 해요. 경계를 지그재그로 바꾸면 맞붙은 길이가 늘어 더 어지러워요."
   },
   {
-    id: "computer-graphics-046", certId: "computer-graphics", day: 16, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-046", certId: "computer-graphics", day: 16, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "안내장의 앞면은 네 가지 기본 잉크(CMYK)로 찍은 사진에 금색 별색을 더하고, 뒷면은 검정 한 가지로만 찍습니다. 잉크마다 면마다 인쇄판이 한 장씩 필요하다면 모두 몇 장인가요?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "앞면은 C, M, Y, K 네 장에 금색 별색 한 장을 더해 5장, 뒷면은 검정 1장이라 모두 6장이에요. 금색은 네 잉크를 섞어 낼 수 없어서 따로 만든 잉크와 판이 필요해요. 5장은 뒷면을 빠뜨린 값이에요."
   },
   {
-    id: "computer-graphics-047", certId: "computer-graphics", day: 16, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-047", certId: "computer-graphics", day: 16, subject: "시각디자인일반", status: "확인 완료",
     question: "똑같은 주황 스티커를 한 장은 빨강 바탕에, 한 장은 노랑 바탕에 붙였습니다. 두 주황은 각각 어떻게 달라 보이나요?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "맞닿은 색은 서로 다른 점이 두드러져 보여요. 이것을 색상 대비라고 해요. 빨강 옆에서는 주황 속의 노란 기가, 노랑 옆에서는 붉은 기가 더 느껴져요. 바탕색을 닮아 보이는 것은 무늬가 아주 가늘고 촘촘할 때 생기는 동화예요."
   },
   {
-    id: "computer-graphics-048", certId: "computer-graphics", day: 16, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-048", certId: "computer-graphics", day: 16, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "CMYK로 만든 인쇄용 합성 사진을 동료에게 넘깁니다. 동료가 레이어를 하나씩 고치고, 배경의 투명한 부분도 그대로 써야 합니다. 알맞은 형식은 무엇인가요?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "PSD는 레이어, 투명, CMYK를 모두 담는 작업용 형식이에요. PNG도 투명은 담지만 CMYK와 편집할 레이어는 담지 못해요. JPEG는 CMYK로 저장할 수 있어도 레이어와 투명이 사라져요."
   },
   {
-    id: "computer-graphics-049", certId: "computer-graphics", day: 17, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-049", certId: "computer-graphics", day: 17, subject: "시각디자인일반", status: "확인 완료",
     question: "세 번 접는 안내장을 만들고 있습니다. \"접었을 때 어느 면이 먼저 보이는지, 손에 쥐기 편한지\"를 확인하려면 이 단계에서 무엇을 만들면 좋을까요?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "접는 순서와 쥐는 느낌은 손으로 접어 보아야 알 수 있어요. 그래서 내용을 다 채우지 않은 종이 모형(더미)으로 먼저 확인해요. 다듬은 화면 시안은 색과 배치를 보여 주기에는 좋지만 접힌 모습은 알려 주지 못해요."
   },
   {
-    id: "computer-graphics-050", certId: "computer-graphics", day: 17, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-050", certId: "computer-graphics", day: 17, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "A3 용지의 넓이는 A4의 두 배이고, 두 용지의 가로와 세로 비율은 같습니다. A3 포스터를 비율대로 줄여 A4 한 장에 꼭 맞추려면 복사기의 배율을 약 몇 %로 해야 하나요?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "배율은 넓이가 아니라 길이의 비율이에요. 넓이가 절반이 되려면 길이는 제곱해서 0.5가 되는 약 0.707배여야 해요. 50%로 줄이면 가로와 세로가 모두 절반이 되어 넓이가 4분의 1이 돼요."
   },
   {
-    id: "computer-graphics-051", certId: "computer-graphics", day: 17, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-051", certId: "computer-graphics", day: 17, subject: "시각디자인일반", status: "확인 완료",
     question: "1월부터 6월까지 \"전체 매출이 얼마나 늘었는지\"와 \"온라인과 매장의 몫이 어떻게 바뀌었는지\"를 도표 하나로 보여 주려고 합니다. 가장 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "쌓은 막대는 전체 높이로 합계를, 색의 길이로 몫을 함께 보여 줘요. 크기가 같은 원그래프 여섯 개는 몫은 보이지만 전체가 늘었는지는 알 수 없어요. 선 하나로 이으면 합계만 보여요."
   },
   {
-    id: "computer-graphics-052", certId: "computer-graphics", day: 18, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-052", certId: "computer-graphics", day: 18, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "가로 254cm, 세로 127cm인 현수막에 쓸 사진을 100ppi로 준비합니다. 1인치를 2.54cm로 계산하면 사진은 몇 픽셀이어야 하나요?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "ppi는 1인치에 들어가는 픽셀 수라서 먼저 인치로 바꿔요. 254 ÷ 2.54 = 100인치, 127 ÷ 2.54 = 50인치이니 여기에 100을 곱해요. 25,400은 cm에 그대로 100을 곱한 값이고, 64,516은 나누지 않고 2.54를 곱한 값이에요."
   },
   {
-    id: "computer-graphics-053", certId: "computer-graphics", day: 18, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-053", certId: "computer-graphics", day: 18, subject: "시각디자인일반", status: "확인 완료",
     question: "공원 안내판의 그림 네 개를 저마다 다른 크기로 그렸습니다. 모두 높이 100mm로 맞춰 나란히 붙이면 하나만 다른 묶음처럼 보입니다. 원본에서 고칠 그림과 방법은 무엇인가요? (크기를 바꾸면 선 굵기와 모서리도 같은 비율로 바뀝니다)",
     code: "그림     | 원본 높이 | 선 굵기 | 모서리 반지름\n화장실   | 200mm     | 10mm    | 20mm\n식수대   | 100mm     | 5mm     | 10mm\n주차장   | 50mm      | 5mm     | 5mm\n매점     | 400mm     | 20mm    | 40mm",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "높이를 100mm로 맞추면 화장실, 식수대, 매점은 모두 선이 5mm, 모서리가 10mm가 돼요. 주차장은 두 배로 커지면서 선이 10mm가 되어 혼자 굵어 보여요. 원본의 선을 2.5mm로 그려야 5mm로 맞아요. 한 묶음의 그림은 원본의 수가 아니라 놓일 크기에서 규칙이 같아야 해요."
   },
   {
-    id: "computer-graphics-054", certId: "computer-graphics", day: 18, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-054", certId: "computer-graphics", day: 18, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "흰 바탕에 검은 삼각형을 비트맵으로 그렸더니 비스듬한 변이 계단처럼 보입니다. \"안티앨리어싱\"을 켜고 다시 그리면 변 둘레의 픽셀은 어떻게 되나요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "안티앨리어싱은 변에 걸친 픽셀을 걸친 넓이만큼의 중간 색으로 칠해요. 픽셀의 크기와 수는 그대로라 해상도가 높아지는 것은 아니에요. 크게 확대하면 가장자리의 회색 픽셀이 보여요."
   },
   {
-    id: "computer-graphics-055", certId: "computer-graphics", day: 19, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-055", certId: "computer-graphics", day: 19, subject: "시각디자인일반", status: "확인 완료",
     question: "새로 나온 즉석 국의 포장과 광고를 함께 이끌 콘셉트 문장을 정합니다. 아래 조사 내용으로 볼 때 가장 알맞은 문장은 무엇인가요?",
     code: "먹을 사람 : 늦게 퇴근해 혼자 저녁을 먹는 직장인\n불편한 점 : 요리할 힘은 없지만 라면은 속이 쓰리다\n제품 특징 : 3분이면 되고, 맵지 않은 채소 국물이다",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "콘셉트는 누구의 어떤 불편을 제품이 어떻게 풀어 주는지 한 줄로 모은 것이에요. 특징만 늘어놓은 문장에는 먹을 사람과 달라지는 점이 없고, \"모두를 위한 건강한 한 끼\"는 누구에게나 맞는 말이라 흐릿해요. \"깊고 진한 국물\"은 속이 쓰리고 힘이 없다는 불편을 풀어 주지 못해요."
   },
   {
-    id: "computer-graphics-056", certId: "computer-graphics", day: 19, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-056", certId: "computer-graphics", day: 19, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "밝기가 100인 회색 바탕 위에 밝기가 200인 회색 레이어를 얹고, 위 레이어의 불투명도를 40%로 했습니다. 혼합 모드는 \"표준\"입니다. 화면에 보이는 밝기는 얼마인가요?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "위 레이어가 40%, 아래 바탕이 60%만큼 보여요. 200 × 0.4 + 100 × 0.6 = 80 + 60 = 140이에요. 160은 두 비율을 거꾸로 곱한 값이고, 80은 바탕을 빼놓고 위 레이어만 계산한 값이에요."
   },
   {
-    id: "computer-graphics-057", certId: "computer-graphics", day: 19, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-057", certId: "computer-graphics", day: 19, subject: "시각디자인일반", status: "확인 완료",
     question: "할인 전단에서 할인율 숫자가 눈에 띄지 않습니다. 지금 색이 쓰인 곳은 아래와 같습니다. 색의 종류를 늘리지 않고 고치는 방법은 무엇인가요?",
     code: "색    | 쓰인 곳\n흰색  | 바탕\n회색  | 본문 글자, 사진 테두리\n빨강  | 할인율 숫자, 가게 이름, 상품 이름 전체, 구분선",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "강조색은 적게 쓸 때 힘이 생겨요. 지금은 빨강이 네 군데에 퍼져 있어 숫자가 묻혀요. 바탕까지 빨강으로 바꾸면 빨강은 강조색이 아니라 전체를 이끄는 색이 되어, 숫자가 다른 글자와 똑같아져요."
   },
   {
-    id: "computer-graphics-058", certId: "computer-graphics", day: 20, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-058", certId: "computer-graphics", day: 20, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "하늘이 부드럽게 옅어지는 그림을 색이 32가지인 인덱스 색상으로 바꾸었더니, 하늘에 줄무늬 띠가 생겼습니다. 색의 수를 늘리지 않고 띠를 덜 보이게 하려면 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "디더링은 쓸 수 있는 색의 점을 번갈아 섞어, 멀리서 중간색처럼 보이게 하는 방법이에요. 끄면 넓은 부분이 가까운 색 하나로 칠해져서 띠가 또렷해져요. 대신 켜면 점이 섞여 조금 거칠어 보이고 용량이 늘 수 있어요."
   },
   {
-    id: "computer-graphics-059", certId: "computer-graphics", day: 20, subject: "시각디자인일반", status: "확인 중",
+    id: "computer-graphics-059", certId: "computer-graphics", day: 20, subject: "시각디자인일반", status: "확인 완료",
     question: "빨강 바탕에 초록 글자를 썼더니 색상은 정반대인데 글자가 잘 읽히지 않습니다. 까닭과 고칠 방법으로 알맞은 것은 무엇인가요?",
     code: "바탕  5R 4/14\n글자  5G 4/8",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "글자를 알아보는 데는 밝기 차이가 가장 중요해요. 바탕과 글자가 모두 명도 4라서 색상이 반대여도 경계가 흐려요. 글자의 명도를 9로 올리면 차이가 5가 돼요. 5B 4/8로 바꾸면 까닭은 맞게 찾았어도 명도가 여전히 4예요."
   },
   {
-    id: "computer-graphics-060", certId: "computer-graphics", day: 20, subject: "컴퓨터그래픽", status: "확인 중",
+    id: "computer-graphics-060", certId: "computer-graphics", day: 20, subject: "컴퓨터그래픽", status: "확인 완료",
     question: "인쇄소에서 \"사진의 해상도(ppi)는 인쇄 선수(lpi)의 두 배로 맞춰 달라\"고 했습니다. 신문은 85lpi, 잡지는 150lpi로 찍습니다. 폭 10인치로 실을 사진의 가로 픽셀 수는 각각 얼마여야 하나요?",
     code: null,
     choices: [

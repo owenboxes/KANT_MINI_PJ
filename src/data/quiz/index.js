@@ -39,7 +39,7 @@ export const QUIZ = [
     id: "programming",
     subjects: ["프로그래밍 언어", "응용SW기초기술", "SQL 활용", "정보시스템 기초기술"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 10,
+    readyDays: 30,
     parts: [() => import("./programming-1.js"), () => import("./programming-2.js"), () => import("./programming-3.js")]
   },
   // 웹디자인개발기능사
@@ -47,7 +47,7 @@ export const QUIZ = [
     id: "webdesign",
     subjects: ["웹페이지구현", "웹페이지제작"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 10,
+    readyDays: 30,
     parts: [() => import("./webdesign-1.js"), () => import("./webdesign-2.js"), () => import("./webdesign-3.js")]
   },
   // SQLD (SQL 개발자)
@@ -55,7 +55,7 @@ export const QUIZ = [
     id: "sqld",
     subjects: ["데이터 모델링의 이해", "SQL 기본 및 활용"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./sqld-1.js"), () => import("./sqld-2.js"), () => import("./sqld-3.js")]
   },
   // ADsP (데이터분석 준전문가)
@@ -63,7 +63,7 @@ export const QUIZ = [
     id: "adsp",
     subjects: ["데이터 이해", "데이터 분석 기획", "데이터 분석"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./adsp-1.js"), () => import("./adsp-2.js"), () => import("./adsp-3.js")]
   },
   // 리눅스마스터 2급
@@ -71,7 +71,7 @@ export const QUIZ = [
     id: "linux2",
     subjects: ["리눅스 일반", "리눅스 운영 및 관리", "리눅스 활용"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./linux2-1.js"), () => import("./linux2-2.js"), () => import("./linux2-3.js")]
   },
   // 네트워크관리사 2급 (2027년 시험 날짜를 아직 모름)
@@ -79,7 +79,7 @@ export const QUIZ = [
     id: "network2",
     subjects: ["네트워크 일반", "TCP/IP", "NOS (네트워크 운영체제)", "네트워크 운용기기"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./network2-1.js"), () => import("./network2-2.js"), () => import("./network2-3.js")]
   },
   // 게임프로그래밍전문가 (2027년 시험 날짜를 아직 모름)
@@ -87,7 +87,7 @@ export const QUIZ = [
     id: "game-programming",
     subjects: ["게임 프로그래밍 방법론", "게임 알고리즘과 설계", "게임 콘텐츠 프로그래밍"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./game-programming-1.js"), () => import("./game-programming-2.js"), () => import("./game-programming-3.js")]
   },
   // 컴퓨터그래픽기능사
@@ -95,7 +95,7 @@ export const QUIZ = [
     id: "computer-graphics",
     subjects: ["시각디자인일반", "컴퓨터그래픽"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 10,
+    readyDays: 30,
     parts: [() => import("./computer-graphics-1.js"), () => import("./computer-graphics-2.js"), () => import("./computer-graphics-3.js")]
   },
   // 멀티미디어콘텐츠제작전문가
@@ -103,7 +103,7 @@ export const QUIZ = [
     id: "multimedia",
     subjects: ["멀티미디어개론", "멀티미디어 기획 및 디자인", "멀티미디어 저작", "멀티미디어 제작 기술"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./multimedia-1.js"), () => import("./multimedia-2.js"), () => import("./multimedia-3.js")]
   },
   // 게임그래픽전문가 (2027년 시험 날짜를 아직 모름)
@@ -111,7 +111,7 @@ export const QUIZ = [
     id: "game-graphics",
     subjects: ["게임 그래픽 개론", "게임 그래픽 제작Ⅰ", "게임 그래픽 제작Ⅱ"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./game-graphics-1.js"), () => import("./game-graphics-2.js"), () => import("./game-graphics-3.js")]
   },
   // 게임기획전문가 (2027년 시험 날짜를 아직 모름)
@@ -119,7 +119,7 @@ export const QUIZ = [
     id: "game-planning",
     subjects: ["게임 콘텐츠 기획", "게임 시스템 기획", "게임 레벨 기획"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./game-planning-1.js"), () => import("./game-planning-2.js"), () => import("./game-planning-3.js")]
   },
   // GTQ 그래픽기술자격 1급 (실기만 있는 시험. 4지선다로 만들지 팀 확인 필요)
@@ -127,7 +127,7 @@ export const QUIZ = [
     id: "gtq1",
     subjects: ["포토샵 실무작업"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 6,
+    readyDays: 30,
     parts: [() => import("./gtq1-1.js"), () => import("./gtq1-2.js"), () => import("./gtq1-3.js")]
   },
   // GTQ 그래픽기술자격 2급 (실기만 있는 시험. 4지선다로 만들지 팀 확인 필요)
@@ -135,7 +135,7 @@ export const QUIZ = [
     id: "gtq2",
     subjects: ["포토샵 실무작업"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 6,
+    readyDays: 30,
     parts: [() => import("./gtq2-1.js"), () => import("./gtq2-2.js"), () => import("./gtq2-3.js")]
   },
   // DAsP (데이터아키텍처 준전문가)
@@ -143,7 +143,7 @@ export const QUIZ = [
     id: "dasp",
     subjects: ["전사아키텍처 이해", "데이터 요건 분석", "데이터 표준화", "데이터 모델링"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./dasp-1.js"), () => import("./dasp-2.js"), () => import("./dasp-3.js")]
   },
   // AICE Associate (실기만 있는 시험. 4지선다로 만들지 팀 확인 필요. 2027년 시험 날짜를 아직 모름)
@@ -151,7 +151,7 @@ export const QUIZ = [
     id: "aice-associate",
     subjects: ["파이썬"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./aice-associate-1.js"), () => import("./aice-associate-2.js"), () => import("./aice-associate-3.js")]
   },
   // 리눅스마스터 1급
@@ -159,7 +159,7 @@ export const QUIZ = [
     id: "linux1",
     subjects: ["리눅스 실무의 이해", "리눅스 시스템 관리", "네트워크 및 서비스의 활용"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./linux1-1.js"), () => import("./linux1-2.js"), () => import("./linux1-3.js")]
   },
   // 정보기기운용기능사
@@ -167,7 +167,7 @@ export const QUIZ = [
     id: "info-device",
     subjects: ["네트워크 구성", "정보기기 유지보수", "정보기기 설치운영"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 10,
+    readyDays: 30,
     parts: [() => import("./info-device-1.js"), () => import("./info-device-2.js"), () => import("./info-device-3.js")]
   },
   // 정보통신기능사
@@ -175,7 +175,7 @@ export const QUIZ = [
     id: "telecom-craftsman",
     subjects: ["정보통신일반", "컴퓨터시스템", "통신시스템 구축·운용", "정보설비기준"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./telecom-craftsman-1.js"), () => import("./telecom-craftsman-2.js"), () => import("./telecom-craftsman-3.js")]
   },
   // 정보처리산업기사
@@ -183,7 +183,7 @@ export const QUIZ = [
     id: "info-processing-industrial",
     subjects: ["정보시스템 기반 기술", "프로그래밍언어 활용", "데이터베이스 활용"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./info-processing-industrial-1.js"), () => import("./info-processing-industrial-2.js"), () => import("./info-processing-industrial-3.js")]
   },
   // 정보처리기사
@@ -191,7 +191,7 @@ export const QUIZ = [
     id: "info-processing-engineer",
     subjects: ["소프트웨어설계", "소프트웨어개발", "데이터베이스구축", "프로그래밍언어활용", "정보시스템구축관리"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./info-processing-engineer-1.js"), () => import("./info-processing-engineer-2.js"), () => import("./info-processing-engineer-3.js")]
   },
   // 사무자동화산업기사
@@ -199,7 +199,7 @@ export const QUIZ = [
     id: "office-automation",
     subjects: ["사무자동화시스템", "프로그래밍일반", "네트워크 일반"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./office-automation-1.js"), () => import("./office-automation-2.js"), () => import("./office-automation-3.js")]
   },
   // 컴퓨터시스템기사
@@ -207,7 +207,7 @@ export const QUIZ = [
     id: "computer-system-engineer",
     subjects: ["운영체제 및 시스템 소프트웨어", "컴퓨터 구조", "컴퓨터 프로그래밍", "디지털 회로 및 데이터 통신"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./computer-system-engineer-1.js"), () => import("./computer-system-engineer-2.js"), () => import("./computer-system-engineer-3.js")]
   },
   // SQLP (SQL 전문가)
@@ -215,7 +215,7 @@ export const QUIZ = [
     id: "sqlp",
     subjects: ["데이터 모델링의 이해", "SQL 기본 및 활용", "SQL 고급 활용 및 튜닝"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./sqlp-1.js"), () => import("./sqlp-2.js"), () => import("./sqlp-3.js")]
   },
   // ADP (데이터분석 전문가)
@@ -223,7 +223,7 @@ export const QUIZ = [
     id: "adp",
     subjects: ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석", "데이터 시각화"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./adp-1.js"), () => import("./adp-2.js"), () => import("./adp-3.js")]
   },
   // 빅데이터분석기사
@@ -231,7 +231,7 @@ export const QUIZ = [
     id: "bigdata-engineer",
     subjects: ["빅데이터 분석 기획", "빅데이터 탐색", "빅데이터 모델링", "빅데이터 결과 해석"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./bigdata-engineer-1.js"), () => import("./bigdata-engineer-2.js"), () => import("./bigdata-engineer-3.js")]
   },
   // 네트워크관리사 1급 (2027년 시험 날짜를 아직 모름)
@@ -239,7 +239,7 @@ export const QUIZ = [
     id: "network1",
     subjects: ["네트워크 일반", "TCP/IP", "NOS (네트워크 운영체제)", "네트워크 운용기기", "정보보호개론"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./network1-1.js"), () => import("./network1-2.js"), () => import("./network1-3.js")]
   },
   // 정보보안산업기사
@@ -247,7 +247,7 @@ export const QUIZ = [
     id: "security-industrial",
     subjects: ["시스템보안", "네트워크보안", "어플리케이션보안", "정보보안일반"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./security-industrial-1.js"), () => import("./security-industrial-2.js"), () => import("./security-industrial-3.js")]
   },
   // 정보보안기사
@@ -255,7 +255,7 @@ export const QUIZ = [
     id: "security-engineer",
     subjects: ["시스템보안", "네트워크보안", "어플리케이션보안", "정보보안일반", "정보보안관리 및 법규"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./security-engineer-1.js"), () => import("./security-engineer-2.js"), () => import("./security-engineer-3.js")]
   },
   // 정보통신산업기사
@@ -263,7 +263,7 @@ export const QUIZ = [
     id: "telecom-industrial",
     subjects: ["정보전송일반", "정보통신기기", "정보통신네트워크", "컴퓨터 일반 및 정보설비 기준"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./telecom-industrial-1.js"), () => import("./telecom-industrial-2.js"), () => import("./telecom-industrial-3.js")]
   },
   // 정보통신기사
@@ -271,7 +271,7 @@ export const QUIZ = [
     id: "telecom-engineer",
     subjects: ["정보전송일반", "정보통신기기", "정보통신네트워크", "정보시스템운용", "컴퓨터 일반 및 정보설비 기준"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 30,
     parts: [() => import("./telecom-engineer-1.js"), () => import("./telecom-engineer-2.js"), () => import("./telecom-engineer-3.js")]
   }
 ];

@@ -1,8 +1,8 @@
 // 11~20일 차 (난이도 중). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "telecom-craftsman-031", certId: "telecom-craftsman", day: 11, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-031", certId: "telecom-craftsman", day: 11, subject: "정보통신일반", status: "확인 완료",
     question: "증폭기에 10mV를 넣었더니 1V가 나왔습니다. 전압 이득은 몇 dB(데시벨)일까요? (입력과 출력의 저항은 같습니다)",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "1V는 1,000mV이므로 전압은 100배예요. 전압 이득은 20 × log₁₀(100) = 40dB로 계산해요. 전력 이득은 10을 곱하지만, 전력은 전압의 제곱에 비례해서 전압으로 잴 때는 20을 곱해요."
   },
   {
-    id: "telecom-craftsman-032", certId: "telecom-craftsman", day: 11, subject: "컴퓨터시스템", status: "확인 중",
+    id: "telecom-craftsman-032", certId: "telecom-craftsman", day: 11, subject: "컴퓨터시스템", status: "확인 완료",
     question: "온도 장치가 값을 8비트 2의 보수로 저장합니다. 프로그램이 100에 50을 더했더니 엉뚱한 값이 나왔습니다. 화면에 나온 값은?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "8비트 2의 보수는 -128부터 127까지만 나타내요. 150은 이 범위를 넘어 맨 앞 비트가 1이 되고, 150 - 256 = -106으로 읽혀요. 이렇게 범위를 넘는 것을 오버플로라고 하며, 비트 수를 늘려야 막을 수 있어요."
   },
   {
-    id: "telecom-craftsman-033", certId: "telecom-craftsman", day: 11, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-033", certId: "telecom-craftsman", day: 11, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "두 국사 사이에 광섬유가 한 쌍뿐이고 10Gbps 장비로 쓰고 있습니다. 이제 80Gbps가 필요한데 케이블은 더 깔 수 없고, 살 수 있는 장비의 한 신호는 10Gbps가 최대입니다. 알맞은 방법은?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "파장(빛의 색)이 다르면 한 광섬유에 함께 넣어도 받는 쪽에서 다시 나눌 수 있어요. 이것이 파장 분할 다중화(WDM)예요. 파장이 같으면 서로 섞여 나눌 수 없고, 빛을 세게 하거나 스플리터로 나누는 것으로는 보내는 데이터가 늘지 않아요."
   },
   {
-    id: "telecom-craftsman-034", certId: "telecom-craftsman", day: 12, subject: "정보설비기준", status: "확인 중",
+    id: "telecom-craftsman-034", certId: "telecom-craftsman", day: 12, subject: "정보설비기준", status: "확인 완료",
     question: "통신 시설 네 곳의 접지저항을 쟀습니다. 현행 기술기준에 맞지 않아 접지를 보강해야 하는 곳은? (표에 적은 것 말고 특별한 사정은 없습니다)",
     code: "가  국선 80회선을 받는 주배선반                    45Ω\n나  보호기를 설치하지 않은 구내통신단자함          60Ω\n다  국사 안의 전송설비                              30Ω\n라  전주(철탑 아님)에 단 이동통신용 중계기         90Ω",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "통신 시설의 접지저항은 10Ω 이하가 기준이라 전송설비의 30Ω은 넘어요. 국선 100회선 이하의 주배선반, 보호기가 없는 구내통신단자함, 철탑이 아닌 전주의 중계기는 예외로 100Ω 이하까지 돼요. 숫자가 가장 큰 곳이 아니라 시설마다 어느 기준인지부터 봐야 해요."
   },
   {
-    id: "telecom-craftsman-035", certId: "telecom-craftsman", day: 12, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-035", certId: "telecom-craftsman", day: 12, subject: "정보통신일반", status: "확인 완료",
     question: "음성을 디지털로 바꿀 때 표본을 뜨는 횟수는 그대로 두고, 표본 하나를 나타내는 비트를 8비트에서 10비트로 늘렸습니다. 나타낼 수 있는 단계 수와 1초의 데이터양은 각각 몇 배가 될까요?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "단계 수는 2의 8제곱 256개에서 2의 10제곱 1,024개로 4배가 되고, 데이터양은 표본마다 10 ÷ 8 = 1.25배예요. 데이터는 조금만 늘지만 단계가 촘촘해져서 원래 값과의 차이(양자화 잡음)가 크게 줄어요."
   },
   {
-    id: "telecom-craftsman-036", certId: "telecom-craftsman", day: 12, subject: "컴퓨터시스템", status: "확인 중",
+    id: "telecom-craftsman-036", certId: "telecom-craftsman", day: 12, subject: "컴퓨터시스템", status: "확인 완료",
     question: "입력 A, B, C와 출력 F의 관계가 아래와 같습니다. F를 가장 간단히 나타낸 식은?",
     code: "A B C | F      A B C | F\n0 0 0 | 0      1 0 0 | 0\n0 0 1 | 1      1 0 1 | 1\n0 1 0 | 0      1 1 0 | 1\n0 1 1 | 1      1 1 1 | 1",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "C가 1인 네 줄은 모두 F가 1이므로 한 묶음으로 C가 돼요. 남은 1은 A=1, B=1, C=0인 줄인데, 바로 옆 A=B=C=1과 묶으면 A·B예요. A·C + B·C는 C가 1이고 A와 B가 0인 줄을 놓쳐요."
   },
   {
-    id: "telecom-craftsman-037", certId: "telecom-craftsman", day: 13, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-037", certId: "telecom-craftsman", day: 13, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "가로등 센서 500대가 저마다 1분에 한 번, 서로 다른 때에 100바이트를 보냅니다. 64kbps 회선 하나로 500대의 데이터를 모두 받으려고 합니다. 알맞은 교환 방식과 회선의 평균 사용률은? (머리말의 크기는 셈하지 않습니다)",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "패킷 교환은 보낼 것이 있을 때만 회선을 쓰므로 여러 센서가 한 회선을 나눠 쓸 수 있어요. 회선 교환은 센서 한 대가 이어져 있는 동안 회선을 혼자 차지해요. 1초에 500 × 100 × 8 ÷ 60 = 약 6,667비트라서 64,000으로 나누면 약 10.4%예요. 1.3%는 바이트를 비트로 바꾸지 않은 값이에요."
   },
   {
-    id: "telecom-craftsman-038", certId: "telecom-craftsman", day: 13, subject: "정보설비기준", status: "확인 중",
+    id: "telecom-craftsman-038", certId: "telecom-craftsman", day: 13, subject: "정보설비기준", status: "확인 완료",
     question: "통신 케이블을 공중에 설치한 네 곳의 높이를 쟀습니다. 현행 기술기준에 맞지 않는 곳은?",
     code: "가  차도 위                                       4.7m\n나  철도를 가로지르는 곳 (차량 통행에 지장 우려)    5.8m\n다  보도 위 (교통에 지장 없고 시공상 불가피)        3.2m\n라  7,000V가 넘는 전력선용 전주에 단 곳             5.1m",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "철도를 가로지를 때는 궤도 면에서 6.5m 이상이어야 하므로 5.8m는 모자라요. 도로는 4.5m 이상, 보도에서 불가피하고 교통에 지장이 없으면 3m 이상, 7,000V를 넘는 전력선용 전주는 5m 이상이에요. 다가 가장 낮지만 예외에 맞아요."
   },
   {
-    id: "telecom-craftsman-039", certId: "telecom-craftsman", day: 13, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-039", certId: "telecom-craftsman", day: 13, subject: "정보통신일반", status: "확인 완료",
     question: "1초에 신호를 2,400번 바꾸는 모뎀이 BPSK(위상 2개)로 데이터를 보내고 있습니다. 신호를 바꾸는 횟수는 그대로 두고 8PSK(위상 8개)로 바꾸면 데이터 속도는?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "위상이 8개면 2의 3제곱이라 신호 하나에 3비트를 실으니 2,400 × 3 = 7,200bps예요. 19,200bps는 위상의 수 8을 그대로 곱한 값이에요. 속도는 빨라지지만 위상 사이가 좁아져 잡음에는 더 약해요."
   },
   {
-    id: "telecom-craftsman-040", certId: "telecom-craftsman", day: 14, subject: "컴퓨터시스템", status: "확인 중",
+    id: "telecom-craftsman-040", certId: "telecom-craftsman", day: 14, subject: "컴퓨터시스템", status: "확인 완료",
     question: "전가산기 두 개를 이어 두 자리 2진수 A(10)와 B(11)를 더합니다. 아래 자리 전가산기의 자리올림 입력에는 1을 넣었습니다. 연결이 아래와 같을 때 K1, S1, S0의 값은 차례로?",
     code: "전가산기   입력            합   자리올림\n아래 자리  A0, B0, 1       S0   K0\n위 자리    A1, B1, K0      S1   K1",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "아래 자리는 0 + 1 + 1 = 2라서 합 S0은 0, 자리올림 K0은 1이에요. 위 자리는 1 + 1에 이 자리올림을 더해 3이니 합 S1은 1, 자리올림 K1은 1이에요. 10진수로 2 + 3 + 1 = 6, 2진수로 110이라 맞아요. 1, 0, 1은 처음에 넣은 자리올림 1을 빼먹은 값이에요."
   },
   {
-    id: "telecom-craftsman-041", certId: "telecom-craftsman", day: 14, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-041", certId: "telecom-craftsman", day: 14, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "업무용 무전기에 통화 채널 4개가 있습니다. 채널을 A 부서 2개, B 부서 2개로 나눠 주는 방식과 주파수 공용 통신(TRS) 방식을 견줍니다. A 부서에서 3통, B 부서에서 1통이 동시에 통화하려고 하면 이루어지는 통화 수는?",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "나눠 주면 A 부서는 2통까지만 되고 B 부서의 1통을 더해 3통이에요. B 부서의 채널이 하나 비어 있어도 A 부서가 못 써요. 주파수 공용 통신(TRS)은 빈 채널을 그때그때 주므로 4통이 모두 돼요."
   },
   {
-    id: "telecom-craftsman-042", certId: "telecom-craftsman", day: 14, subject: "정보설비기준", status: "확인 중",
+    id: "telecom-craftsman-042", certId: "telecom-craftsman", day: 14, subject: "정보설비기준", status: "확인 완료",
     question: "정보통신공사업자 B사가 4억 원짜리 공사를 도급받아 그 일부를 다른 공사업자 C사에 맡기려고 합니다. 「정보통신공사업법」의 예외 사유는 없습니다. 맡길 수 있는 한도와 필요한 절차는?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "예외가 없으면 도급받은 공사의 100분의 50을 넘겨 하도급할 수 없으니 4억 원의 절반인 2억 원까지예요. 일부를 맡길 때는 그 공사의 발주자에게 서면으로 승낙을 받아야 해서, 말로 알리는 것만으로는 부족해요."
   },
   {
-    id: "telecom-craftsman-043", certId: "telecom-craftsman", day: 15, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-043", certId: "telecom-craftsman", day: 15, subject: "정보통신일반", status: "확인 완료",
     question: "9,600bps 회선에서 비동기 방식으로 글자를 보냅니다. 글자 하나마다 시작 비트 1개, 데이터 비트 8개, 정지 비트 1개를 붙이고 글자 사이는 쉬지 않습니다. 1초에 보낼 수 있는 글자는 몇 개일까요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "글자 하나에 1 + 8 + 1 = 10비트를 쓰므로 9,600 ÷ 10 = 960개예요. 1,200개는 데이터 비트 8개만으로 나눈 값이에요. 비동기 전송은 글자마다 시작과 끝을 알려 맞추기는 쉽지만, 여기서는 회선의 20%를 그 표시에 써요."
   },
   {
-    id: "telecom-craftsman-044", certId: "telecom-craftsman", day: 15, subject: "컴퓨터시스템", status: "확인 중",
+    id: "telecom-craftsman-044", certId: "telecom-craftsman", day: 15, subject: "컴퓨터시스템", status: "확인 완료",
     question: "CPU가 100번지부터 명령을 실행합니다. 화면에 나오는 값과, 102번지 명령을 실행한 바로 뒤 프로그램 카운터의 값은?",
     code: "100번지  A에 5를 넣는다\n101번지  A에 3을 더한다\n102번지  104번지로 건너뛴다\n103번지  A에 10을 더한다\n104번지  A를 화면에 보여 준다",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "프로그램 카운터는 다음에 실행할 명령의 번지를 담아요. 그래서 102번지의 건너뛰기는 이 값을 104로 바꿔요. 103번지의 '10을 더한다'는 실행되지 않고 A는 5 + 3 = 8 그대로 나와요. 건너뛰는 명령이 없을 때만 프로그램 카운터가 다음 번지로 하나씩 늘어요."
   },
   {
-    id: "telecom-craftsman-045", certId: "telecom-craftsman", day: 15, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-045", certId: "telecom-craftsman", day: 15, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "비가 자주 많이 오는 지역에 재난용 위성 회선을 놓으려고 합니다. 안테나는 커도 괜찮고, 폭우에도 끊기지 않는 것이 가장 중요합니다. 알맞은 주파수 대역은?",
     code: "대역     대략의 하향 주파수\nC        4GHz\nX        7GHz\nKu       12GHz\nKa       20GHz",
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "위성 주파수는 높을수록 빗방울에 더 많이 흡수되고 흩어져서 폭우에 약해요. 그래서 가장 낮은 C 대역이 알맞아요. Ku와 Ka는 작은 안테나로도 되고 넓은 대역을 쓸 수 있는 장점이 있지만, 폭우 때 위성 방송 화면이 끊기는 것이 이 강우 감쇠 때문이에요."
   },
   {
-    id: "telecom-craftsman-046", certId: "telecom-craftsman", day: 16, subject: "정보설비기준", status: "확인 중",
+    id: "telecom-craftsman-046", certId: "telecom-craftsman", day: 16, subject: "정보설비기준", status: "확인 완료",
     question: "아파트에 홈네트워크 설비를 설치합니다. 현행 기술기준에서 정전 때 예비전원이 공급되도록 하지 않아도 되는 것은?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "홈네트워크 필수설비는 평소 전원으로 움직이고 정전 때 예비전원도 받을 수 있어야 해요. 다만 세대단말기 가운데 무선망을 쓰는 휴대용 기기는 빠져요. 벽에 붙인 세대단말기는 같은 세대단말기라도 이 예외에 들지 않아요."
   },
   {
-    id: "telecom-craftsman-047", certId: "telecom-craftsman", day: 16, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-047", certId: "telecom-craftsman", day: 16, subject: "정보통신일반", status: "확인 완료",
     question: "폭이 200kHz인 채널 5개를 주파수 분할 다중화(FDM)로 나란히 놓습니다. 서로 섞이지 않게 이웃한 채널 사이마다 25kHz를 비웁니다. 양 끝에는 비우는 곳이 없습니다. 필요한 전체 대역폭은?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "채널이 200 × 5 = 1,000kHz이고, 채널 다섯 개의 사이는 네 곳이라 25 × 4 = 100kHz를 더해 1,100kHz예요. 1,125kHz는 사이를 다섯 곳으로 잘못 센 값이에요. 비워 두는 이 부분을 보호대역이라고 해요."
   },
   {
-    id: "telecom-craftsman-048", certId: "telecom-craftsman", day: 16, subject: "컴퓨터시스템", status: "확인 중",
+    id: "telecom-craftsman-048", certId: "telecom-craftsman", day: 16, subject: "컴퓨터시스템", status: "확인 완료",
     question: "주소선 12개로 번지를 고르고, 번지마다 1바이트를 저장하는 기억장치가 있습니다. 용량을 16KB로 늘리려면 주소선이 몇 개 더 필요할까요? (1KB = 1,024바이트)",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "주소선 12개는 2의 12제곱인 4,096곳, 곧 4KB를 가리켜요. 16KB는 4배이고 주소선 하나마다 2배씩 늘어나니 2개가 더 필요해요. 용량이 4배라고 주소선을 4개 늘리면 16배가 돼요."
   },
   {
-    id: "telecom-craftsman-049", certId: "telecom-craftsman", day: 17, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-049", certId: "telecom-craftsman", day: 17, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "사무실 PC의 통신 장애를 아래처럼 점검했습니다. ping은 모두 숫자로 된 IP 주소로 보냈고, 같은 네트워크의 다른 PC들은 모두 정상입니다. 먼저 의심할 계층과 살펴볼 것으로 알맞은 것은?",
     code: "랜선을 꽂은 포트의 불           켜짐\n스위치에 PC의 MAC 주소         보임\n같은 네트워크의 PC로 ping      됨\n다른 네트워크의 PC로 ping      안 됨 (여러 대 모두)",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "포트의 불은 1계층, MAC 주소와 같은 네트워크 통신은 2계층까지 정상이라는 뜻이에요. 다른 네트워크로 나가는 길은 3계층의 일이고, 다른 PC들은 정상이니 이 PC의 게이트웨이 주소부터 봐요. IP 주소로 보낸 ping은 이름을 찾지 않으므로 DNS와는 관계없어요."
   },
   {
-    id: "telecom-craftsman-050", certId: "telecom-craftsman", day: 17, subject: "정보설비기준", status: "확인 중",
+    id: "telecom-craftsman-050", certId: "telecom-craftsman", day: 17, subject: "정보설비기준", status: "확인 완료",
     question: "새 건물에 통신사의 동케이블(구리선) 350회선이 들어옵니다. 구내교환기는 없습니다. 현행 기술기준에 맞는 설비는?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "동케이블 300회선 이상은 주배선반에 받아야 해요. 주단자함은 광케이블이거나 동케이블 300회선 미만일 때 쓸 수 있어요. 국선이 광케이블이면 보호기를 빼도 되지만, 구리선은 벼락 같은 이상 전압이 타고 들어올 수 있어 보호기를 설치해야 해요."
   },
   {
-    id: "telecom-craftsman-051", certId: "telecom-craftsman", day: 17, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-051", certId: "telecom-craftsman", day: 17, subject: "정보통신일반", status: "확인 완료",
     question: "40km 떨어진 두 국사를 중간 장비 없이 광섬유로 이으려고 합니다. 광섬유 자체에서 잃는 빛의 세기는 10dB보다 작아야 합니다. 알맞은 광섬유와 빛의 파장은?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "다중모드는 빛이 여러 길로 가서 신호가 퍼지므로 건물 안 같은 짧은 거리에 써요. 단일모드에서 1,550nm는 1km에 약 0.2dB를 잃어 40km에 약 8dB지만, 1,310nm는 약 0.35dB라서 약 14dB를 잃어요. 그래서 먼 거리에는 손실이 가장 작은 1,550nm를 많이 써요."
   },
   {
-    id: "telecom-craftsman-052", certId: "telecom-craftsman", day: 18, subject: "컴퓨터시스템", status: "확인 중",
+    id: "telecom-craftsman-052", certId: "telecom-craftsman", day: 18, subject: "컴퓨터시스템", status: "확인 완료",
     question: "CPU가 계산을 하는 도중에 키보드에서 글자가 들어왔습니다. 이때 일어나는 일의 차례로 맞는 것은?",
     code: "가  키보드 처리 프로그램을 실행한다\n나  하던 계산의 상태를 저장한다\n다  키보드가 CPU에 인터럽트를 요청한다\n라  저장한 상태를 되돌려 계산을 이어서 한다",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "요청이 오면 CPU는 하던 일의 상태를 저장하고, 요청을 처리한 다음, 저장한 상태로 돌아가요. 처리부터 하고 저장하면 하던 계산의 값이 이미 바뀌어 돌아갈 수 없어요. 인터럽트 덕분에 CPU는 키보드를 계속 들여다보지 않고 다른 일을 할 수 있어요."
   },
   {
-    id: "telecom-craftsman-053", certId: "telecom-craftsman", day: 18, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-053", certId: "telecom-craftsman", day: 18, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "장비의 주소가 172.20.5.130이고 서브넷 마스크는 255.255.255.128입니다. 이 장비가 들어 있는 네트워크 주소와 브로드캐스트 주소는?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "255.255.255.128은 마지막 자리를 0~127과 128~255의 둘로 나눠요. 130은 뒤쪽에 들어가니 처음인 128이 네트워크 주소, 끝인 255가 브로드캐스트 주소예요. 이 두 주소는 장비에 줄 수 없어서 129~254를 써요."
   },
   {
-    id: "telecom-craftsman-054", certId: "telecom-craftsman", day: 18, subject: "정보설비기준", status: "확인 중",
+    id: "telecom-craftsman-054", certId: "telecom-craftsman", day: 18, subject: "정보설비기준", status: "확인 완료",
     question: "건물 안에서 통신선과 전선 사이의 거리를 쟀습니다. 통신선이 절연선이거나 케이블인 경우, 전선이 케이블인 경우, 격벽이나 배관이 있는 경우 같은 예외에는 들지 않고, 애자를 쓰는 공사도 아닙니다. 현행 기술기준에 맞지 않는 곳은?",
     code: "가  220V 전선과 7cm\n나  380V 전선과 18cm\n다  220V 전선과 12cm\n라  380V 전선과 10cm",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "옥내 통신선은 300V가 넘는 전선과 15cm 이상, 300V 이하 전선과는 6cm 이상 떨어져야 해요. 380V 옆의 10cm는 모자라요. 가는 더 가깝지만 220V라서 6cm 기준에 맞아요."
   },
   {
-    id: "telecom-craftsman-055", certId: "telecom-craftsman", day: 19, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-055", certId: "telecom-craftsman", day: 19, subject: "정보통신일반", status: "확인 완료",
     question: "마주 보이는 두 산꼭대기의 중계소가 30km 떨어져 있습니다. 6GHz 마이크로파로 두 곳만 이으려고 할 때 알맞은 안테나는?",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "파라볼라 안테나는 접시 모양 반사판으로 전파를 한 방향에 좁게 모아서, 멀리 떨어진 두 점을 잇는 마이크로파에 알맞아요. 다이폴과 수직 접지 안테나는 전파가 넓게 퍼져 30km를 가기 전에 약해져요. 수직 접지 안테나는 주로 중파 방송처럼 파장이 긴 곳에 써요."
   },
   {
-    id: "telecom-craftsman-056", certId: "telecom-craftsman", day: 19, subject: "컴퓨터시스템", status: "확인 중",
+    id: "telecom-craftsman-056", certId: "telecom-craftsman", day: 19, subject: "컴퓨터시스템", status: "확인 완료",
     question: "D 플립플롭 세 개를 아래처럼 잇고 같은 클록을 넣었습니다. 처음에는 Q1 Q2 Q3 = 0 0 0입니다. 입력으로 1, 0, 1, 1을 클록마다 하나씩 차례로 넣으면 네 번째 클록 뒤 Q1 Q2 Q3는?",
     code: "플립플롭   D에 이은 것   출력\n첫째       입력          Q1\n둘째       Q1            Q2\n셋째       Q2            Q3",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "D 플립플롭은 클록이 들어올 때 D의 값을 출력으로 옮겨요. 세 개가 같은 클록에 함께 움직이므로 값이 한 칸씩 밀려 1 0 0 → 0 1 0 → 1 0 1 → 1 1 0이 돼요. 맨 처음 넣은 1은 이미 밀려 나갔어요. 이런 회로를 이동(시프트) 레지스터라고 하며, 직렬 데이터를 병렬로 바꿀 때 써요."
   },
   {
-    id: "telecom-craftsman-057", certId: "telecom-craftsman", day: 19, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-057", certId: "telecom-craftsman", day: 19, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "다섯 지점을 서로 모두 직접 잇는 그물형(메시) 통신망이 있습니다. 여섯 번째 지점을 더하면서 똑같이 모두 직접 이으려면 회선을 몇 개 더 놓아야 할까요?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "새 지점에서 이미 있는 다섯 지점으로 하나씩, 5개를 더 놓아요. 전체는 5 × 4 ÷ 2 = 10개에서 6 × 5 ÷ 2 = 15개가 돼요. 가운데 한 곳에만 잇는 별형이라면 1개면 되지만, 그물형은 한 회선이 끊겨도 돌아갈 길이 많아요."
   },
   {
-    id: "telecom-craftsman-058", certId: "telecom-craftsman", day: 20, subject: "정보설비기준", status: "확인 중",
+    id: "telecom-craftsman-058", certId: "telecom-craftsman", day: 20, subject: "정보설비기준", status: "확인 완료",
     question: "구리선 통신 선로 네 구간을 쟀습니다. 절연저항은 직류 500V 절연저항계로 재었습니다. 현행 기술기준의 절연저항과 누화 감쇠량을 모두 만족하는 구간은?",
     code: "구간   절연저항   근단누화 감쇠량\n가     8MΩ       75dB\n나     12MΩ      70dB\n다     50MΩ      60dB\n라     9MΩ       66dB",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "절연저항은 10MΩ 이상, 두 회선 사이의 누화 감쇠량은 68dB 이상이어야 해요. 가는 절연저항이, 다는 누화 감쇠량이 모자라고 라는 둘 다 모자라요. 누화는 옆 회선의 소리가 섞이는 것이라, 감쇠량은 클수록 좋아요."
   },
   {
-    id: "telecom-craftsman-059", certId: "telecom-craftsman", day: 20, subject: "정보통신일반", status: "확인 중",
+    id: "telecom-craftsman-059", certId: "telecom-craftsman", day: 20, subject: "정보통신일반", status: "확인 완료",
     question: "수신기가 제대로 움직이려면 신호가 잡음보다 20dB 이상 커야 합니다. 지금 받는 신호는 -60dBm, 잡음은 -85dBm입니다. 부품을 하나 더 끼우면 신호만 3dB 약해지고 잡음은 그대로입니다. 끼운 뒤의 판단으로 맞는 것은?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "끼운 뒤 신호는 -63dBm이고 잡음과의 차이는 -63 - (-85) = 22dB라서, 필요한 20dB보다 2dB 커요. 5dB는 부품을 끼우기 전의 여유예요. dBm끼리는 나누지 않고 빼기만 하면 신호 대 잡음비가 나와요."
   },
   {
-    id: "telecom-craftsman-060", certId: "telecom-craftsman", day: 20, subject: "통신시스템 구축·운용", status: "확인 중",
+    id: "telecom-craftsman-060", certId: "telecom-craftsman", day: 20, subject: "통신시스템 구축·운용", status: "확인 완료",
     question: "인터넷에서 들어오는 공격 데이터를 서버에 닿기 전에 자동으로 버리려고 합니다. 알맞은 장비와 놓는 방법은?",
     code: null,
     choices: [

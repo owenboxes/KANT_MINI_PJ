@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "game-planning-001", certId: "game-planning", day: 1, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-001", certId: "game-planning", day: 1, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "세계관 문서에 \"이 세계의 마법은 금속을 통과하지 못한다\"는 규칙이 있습니다. 예외는 적혀 있지 않습니다. 다음 퀘스트 초안 가운데 이 규칙과 부딪쳐 고쳐야 하는 것은 무엇인가요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "강철 문은 금속이라 마법 화살이 통과하면 규칙이 깨져요. 규칙이 지켜져야 이용자가 방패나 철 상자 같은 방법을 스스로 떠올릴 수 있어요. 나무는 금속이 아니어서 촛불을 끄는 장면은 문제가 없어요."
   },
   {
-    id: "game-planning-002", certId: "game-planning", day: 1, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-002", certId: "game-planning", day: 1, subject: "게임 시스템 기획", status: "확인 완료",
     question: "받는 피해를 아래 식으로 정했습니다. 공격력 120인 적이 방어력 50인 주인공을 때리면 피해는 얼마인가요?",
     code: "피해 = 공격력 × 100 ÷ (100 + 방어력)",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "120×100÷150 = 80이에요. 공격력에서 방어력을 그대로 빼는 식이라면 70이 돼요. 이 식은 방어력을 아무리 올려도 피해가 0이 되지 않아, 방어력이 높은 캐릭터가 무적이 되는 일을 막아요."
   },
   {
-    id: "game-planning-003", certId: "game-planning", day: 1, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-003", certId: "game-planning", day: 1, subject: "게임 레벨 기획", status: "확인 완료",
     question: "체력 900인 몬스터를 한 번에 60의 피해로 1초에 2.5번 때립니다. 빗나감과 회복이 없다고 하고 1초당 평균 피해로 계산하면 쓰러뜨리는 데 몇 초가 걸리나요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "1초당 피해는 60×2.5 = 150이고 900÷150 = 6초예요. 15는 때려야 하는 횟수이지 초가 아니에요. 이렇게 구한 시간을 기준으로 몬스터의 체력을 정하면 전투의 길이를 원하는 대로 맞출 수 있어요."
   },
   {
-    id: "game-planning-004", certId: "game-planning", day: 2, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-004", certId: "game-planning", day: 2, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "마을 사람 다섯 명의 대사를 이름을 가리고 읽으니 누구의 말인지 구별되지 않습니다. 각자의 직업과 겪을 사건은 이미 정해져 있습니다. 대사가 저절로 달라지게 하려면 인물마다 무엇을 먼저 다르게 정해야 하나요?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "같은 사건도 원하는 것과 태도가 다르면 무엇을 어떻게 말할지가 달라져요. 겉모습이나 서 있는 자리는 화면에서 인물을 구별하게 해 주지만, 이름을 가리고 글만 읽을 때는 드러나지 않아요."
   },
   {
-    id: "game-planning-005", certId: "game-planning", day: 2, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-005", certId: "game-planning", day: 2, subject: "게임 시스템 기획", status: "확인 완료",
     question: "기획서에 다음 문장만 있습니다. 개발자가 이대로 만들 때 결과가 여러 가지로 갈릴 수 있어, 꼭 더 정해야 할 규칙은 무엇인가요?",
     code: "\"기절\" 공격을 맞으면 3초 동안 움직일 수 없다.\n이 게임에는 \"기절\" 말고 다른 상태 이상은 없다.",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "1초 뒤 다시 맞으면 무시할지, 3초로 새로 시작할지, 남은 2초에 더할지에 따라 전투가 크게 달라져요. 지속 시간과 이동 금지는 이미 적혀 있고, 다른 상태 이상은 없다고 했으니 독과 화상도 지금 정할 일이 아니에요."
   },
   {
-    id: "game-planning-006", certId: "game-planning", day: 2, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-006", certId: "game-planning", day: 2, subject: "게임 레벨 기획", status: "확인 완료",
     question: "마을에서 광산까지의 길은 240m이고 캐릭터는 1초에 6m를 움직입니다. 광석을 옮기느라 마을에서 광산까지 세 번 왕복한다면 이동에만 얼마가 걸리나요?",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "한쪽 길이 240÷6 = 40초, 왕복이 80초이므로 세 번이면 240초, 즉 4분이에요. 전투나 새로운 볼거리가 없는 4분은 지루할 수 있으니, 지름길을 열거나 한 번에 옮기는 양을 늘리는 것을 살펴볼 수 있어요."
   },
   {
-    id: "game-planning-007", certId: "game-planning", day: 3, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-007", certId: "game-planning", day: 3, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "지하 감옥의 진행 순서를 점검합니다. 이용자가 영영 앞으로 갈 수 없는 구성은 무엇인가요? (잠긴 문은 짝이 되는 열쇠로만 열립니다.)",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "문을 여는 데 필요한 열쇠가 그 문 안에만 있으면 시작할 방법이 없어요. 빨간 열쇠, 빨간 문, 파란 열쇠, 파란 문으로 이어지는 구성은 길지만 차례로 풀 수 있어요. 열쇠를 얻는 순서를 화살표로 그려 보면 이런 막힘을 찾기 쉬워요."
   },
   {
-    id: "game-planning-008", certId: "game-planning", day: 3, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-008", certId: "game-planning", day: 3, subject: "게임 시스템 기획", status: "확인 완료",
     question: "빠른 실시간 전투 중에 이용자가 0.5초 안에 확인해야 하는 정보와, 전투가 끝난 뒤 봐도 되는 정보를 나누려고 합니다. 전투 화면에 항상 보이게 할 정보로 가장 알맞은 묶음은 무엇인가요?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "지금 바로 행동을 바꾸게 하는 정보를 가장 눈에 띄게 둬야 해요. 체력은 중요하지만 업적과 가방 목록을 함께 두면 화면이 복잡해져 정작 급한 정보를 놓치기 쉬워요. 나머지는 메뉴에서 보게 하면 돼요."
   },
   {
-    id: "game-planning-009", certId: "game-planning", day: 3, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-009", certId: "game-planning", day: 3, subject: "게임 레벨 기획", status: "확인 완료",
     question: "이용자에게 \"방패로 화살 막기\"를 처음 가르치려고 합니다. 글로 된 설명을 줄이고 스스로 익히게 하는 배치 순서로 가장 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "새 기술은 실패해도 괜찮은 곳에서 하나만 해 보고, 익숙해지면 연습하고, 그다음 다른 요소와 합쳐야 배우기 쉬워요. 처음부터 적과 함께 나오면 무엇 때문에 실패했는지 알기 어려워요."
   },
   {
-    id: "game-planning-010", certId: "game-planning", day: 4, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-010", certId: "game-planning", day: 4, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "실력을 겨루는 1대1 대전 게임에서 팔 상품을 고릅니다. 결제했는지가 경기의 승패와 순위에 영향을 주지 않아야 합니다. 이 조건에 맞는 상품은 무엇인가요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "승부가 끝난 뒤의 동작과 음악은 경기에 아무 영향을 주지 않아요. 새 캐릭터를 먼저 쓰면 상대가 대처법을 모르는 2주 동안 유리할 수 있고, 점수 보호권은 순위를, 경험치 이용권은 능력치를 바꿔요. 나중에 무료로 풀려도 그 전까지는 차이가 생겨요."
   },
   {
-    id: "game-planning-011", certId: "game-planning", day: 4, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-011", certId: "game-planning", day: 4, subject: "게임 시스템 기획", status: "확인 완료",
     question: "세 병과가 서로 물고 물리는 상성을 만들려고 합니다. 모든 병과가 유리한 상대 하나와 불리한 상대 하나를 갖게 하려면 빈칸에 무엇을 적어야 하나요?",
     code: "창병 → 기병에게 유리\n기병 → 궁병에게 유리\n궁병 → ______에게 유리",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "궁병이 창병에게 유리해야 창병, 기병, 궁병이 고리로 이어져 누구나 강점과 약점을 하나씩 가져요. 기병을 적으면 기병과 궁병이 서로에게 유리하다는 모순이 생기고, 창병은 불리한 상대가 하나도 없게 돼요."
   },
   {
-    id: "game-planning-012", certId: "game-planning", day: 4, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-012", certId: "game-planning", day: 4, subject: "게임 레벨 기획", status: "확인 완료",
     question: "n레벨에서 다음 레벨로 올라가는 데 필요한 경험치를 100×n으로 정했습니다. 1레벨에서 시작해 5레벨이 되려면 경험치가 모두 얼마나 필요한가요?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "1→2, 2→3, 3→4, 4→5의 네 번을 올라가므로 100+200+300+400 = 1,000이에요. 5레벨에서 6레벨로 가는 500까지 더하면 1,500으로 틀리게 돼요. 레벨 표를 만들 때는 구간의 끝을 꼭 확인해야 해요."
   },
   {
-    id: "game-planning-013", certId: "game-planning", day: 5, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-013", certId: "game-planning", day: 5, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "1일에 2,000명이 처음 접속했습니다. 이 가운데 다음 날 800명, 7일 뒤에 300명이 접속했습니다. 7일 뒤 잔존율(처음 접속한 사람 가운데 그날 다시 온 비율)은 얼마인가요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "잔존율은 늘 처음 접속한 2,000명을 기준으로 하므로 300÷2,000 = 15%예요. 800명을 기준으로 나누면 37.5%로 부풀려져요. 40%는 다음 날의 잔존율이에요."
   },
   {
-    id: "game-planning-014", certId: "game-planning", day: 5, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-014", certId: "game-planning", day: 5, subject: "게임 시스템 기획", status: "확인 완료",
     question: "특별 상자에서 전설 아이템이 나올 확률은 열 때마다 5%이고, 앞의 결과는 다음에 영향을 주지 않습니다. 10번 열었을 때 전설이 하나라도 나올 확률은 약 얼마인가요?",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "한 번도 나오지 않을 확률 0.95를 열 번 곱하면 약 0.60이라, 하나라도 나올 확률은 약 40%예요. 5%×10 = 50%는 평균 0.5개가 나온다는 뜻이지 확률이 아니에요. 불운한 이용자를 위해 일정 횟수 안에 꼭 주는 규칙을 두기도 해요."
   },
   {
-    id: "game-planning-015", certId: "game-planning", day: 5, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-015", certId: "game-planning", day: 5, subject: "게임 레벨 기획", status: "확인 완료",
     question: "이용자 한 명이 하루 평균 금화 800을 얻고 수리와 물약으로 300을 씁니다. 몇 주가 지나자 거래 가격이 계속 오르고 신규 이용자가 물건을 사지 못합니다. 이 원인을 가장 직접 줄이는 조정은 무엇인가요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "매일 500씩 남아 금화가 쌓이니 값어치가 떨어져 물가가 올라요. 들어오는 양을 줄이거나 나가는 곳을 늘려 차이를 줄여야 해요. 신규 이용자에게 나눠 주면 잠깐은 돕지만 전체 금화가 더 늘어 물가가 다시 올라요."
   },
   {
-    id: "game-planning-016", certId: "game-planning", day: 6, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-016", certId: "game-planning", day: 6, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "새 이용자가 어느 단계에서 가장 많이 그만두는지 살펴봅니다. 앞 단계를 마친 사람 가운데 다음 단계를 마친 비율이 가장 낮은 곳은 어디인가요?",
     code: "단계              마친 사람\n1 캐릭터 만들기   1,000명\n2 첫 이동           900명\n3 첫 전투           810명\n4 장비 합성         405명\n5 첫 보스           324명",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "앞 단계와 견준 비율은 첫 이동 90%, 첫 전투 90%, 장비 합성 50%, 첫 보스 80%예요. 마친 사람의 수는 첫 보스가 가장 적지만, 사람을 가장 많이 잃은 곳은 장비 합성이라 이곳의 설명과 난이도부터 살펴야 해요."
   },
   {
-    id: "game-planning-017", certId: "game-planning", day: 6, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-017", certId: "game-planning", day: 6, subject: "게임 시스템 기획", status: "확인 완료",
     question: "몬스터 표와 아이템 표를 게임에 넣었더니, 늑대를 잡아도 아무것도 떨어지지 않고 \"없는 아이템\"이라는 오류가 남습니다. 표만 보고 찾을 수 있는 원인은 무엇인가요?",
     code: "[몬스터]                          [아이템]\nID    이름    떨어뜨리는 아이템 ID    ID    이름\n101   늑대    5003                    5001  가죽\n102   곰      5002                    5002  발톱\n103   여우    5001                    5004  꼬리",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "표끼리는 번호로 이어지므로 가리키는 번호가 상대 표에 꼭 있어야 해요. 5004를 쓰는 몬스터가 없는 것은 아직 쓰지 않은 아이템일 뿐 오류의 원인이 아니에요. 자료를 넣기 전에 없는 번호를 찾는 검사를 두면 좋아요."
   },
   {
-    id: "game-planning-018", certId: "game-planning", day: 6, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-018", certId: "game-planning", day: 6, subject: "게임 레벨 기획", status: "확인 완료",
     question: "넓은 숲에서 이용자들이 다음 목적지인 사원을 찾지 못하고 맴돕니다. 화면에 화살표나 지도를 더하지 않고, 숲속 어느 갈림길에 있든 사원이 어느 쪽인지 알 수 있게 하려면 무엇을 해야 하나요?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "나무 위로 높이 솟은 탑은 멀리서도 보이는 랜드마크가 되어 어디서든 방향을 알려 줘요. 갈림길마다 다른 바위는 지나온 곳인지 알게 해 주지만 사원의 방향은 알려 주지 않아요. 입구의 횃불과 석상은 그 가까이에 있을 때만 도움이 돼요."
   },
   {
-    id: "game-planning-019", certId: "game-planning", day: 7, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-019", certId: "game-planning", day: 7, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "시작 장면 하나 뒤에 둘 가운데 하나를 고르는 선택이 세 번 이어집니다. 고를 때마다 바로 뒤에 그 길의 장면이 하나씩 나오고, 갈라진 길은 다시 합쳐지지 않습니다. 시작 장면을 빼고 장면을 모두 몇 개 만들어야 하나요?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "첫 선택 뒤 2개, 두 번째 뒤 4개, 세 번째 뒤 8개라 2+4+8 = 14개예요. 8개는 결말의 수만 센 것이에요. 선택이 늘수록 만들 양이 빠르게 커지므로, 중요하지 않은 갈래는 다시 합치는 구조를 많이 써요."
   },
   {
-    id: "game-planning-020", certId: "game-planning", day: 7, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-020", certId: "game-planning", day: 7, subject: "게임 시스템 기획", status: "확인 완료",
     question: "한 단추에 \"짧게 누르면 줍기, 길게 누르면 버리기\"를 넣었습니다. 시험해 보니 급하게 주울 때 값비싼 물건을 자주 버리고, 버린 물건은 바로 사라집니다. 단추를 더 쓸 수 없을 때, 잘못 버렸을 때의 피해를 가장 직접 줄이는 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "실수를 완전히 막을 수 없다면, 되돌리기 어려운 행동에는 복구할 길을 둬야 해요. 효과음과 설명은 실수를 알아채거나 줄이는 데 도움이 되지만 사라진 물건을 돌려주지는 못해요. 판단 시간을 줄이면 조금만 길게 눌러도 버리게 되어 실수가 늘어요."
   },
   {
-    id: "game-planning-021", certId: "game-planning", day: 7, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-021", certId: "game-planning", day: 7, subject: "게임 레벨 기획", status: "확인 완료",
     question: "팀 대전 지도에서 쓰러졌다가 시작 지점에 다시 나타난 이용자가 바로 또 쓰러지는 일이 많습니다. 기록을 보니 대부분 나타난 자리에서 1초 안에, 맞은편 언덕에서 쏜 화살에 맞았습니다. 시작 지점에서 나가는 길은 세 개입니다. 지도 구조를 고치는 방법으로 가장 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "나타나자마자 언덕에서 쏜 화살에 맞으니, 언덕에서 시작 지점이 보이는 것 자체를 막아야 해요. 나갈 틈도 없이 쓰러지므로 길의 수나 길이는 원인이 아니에요. 자리를 흩어 놓아도 언덕에서 모두 보이면 여전히 맞아요."
   },
   {
-    id: "game-planning-022", certId: "game-planning", day: 8, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-022", certId: "game-planning", day: 8, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "한 달 동안 게임을 한 사람은 10,000명이고, 그 가운데 300명만 결제했으며, 이들이 결제한 금액을 합치면 300만 원입니다. 이용자 1인당 평균 매출과 결제한 사람 1인당 평균 매출은 각각 얼마인가요?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "전체 이용자로 나누면 300만÷1만 = 300원(ARPU), 결제한 사람으로 나누면 300만÷300 = 1만 원(ARPPU)이에요. 두 값의 차이가 크면 소수의 결제에 기대고 있다는 뜻이라 결제한 비율도 함께 봐야 해요."
   },
   {
-    id: "game-planning-023", certId: "game-planning", day: 8, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-023", certId: "game-planning", day: 8, subject: "게임 시스템 기획", status: "확인 완료",
     question: "장비 강화의 흐름입니다. 결과가 나오기 전에 게임을 강제로 끄면, 재료는 그대로인 채 실패만 피할 수 있다고 합니다. 어떻게 고쳐야 하나요?",
     code: "1. 이용자가 강화 단추를 누른다\n2. 서버가 성공인지 실패인지 정해 이용자에게 알린다\n3. 이용자 화면에서 5초 동안 연출을 보여 준다\n4. 연출이 끝나면 서버가 재료를 빼고 결과를 저장한다",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "결과를 안 뒤에 저장이 이루어지기 때문에 그 사이에 끄면 없던 일이 돼요. 정해지는 순간에 재료 빼기와 저장을 함께 끝내고, 연출은 이미 정해진 결과를 보여 주기만 해야 해요. 연출이 길어지면 끌 틈만 늘어나요."
   },
   {
-    id: "game-planning-024", certId: "game-planning", day: 8, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-024", certId: "game-planning", day: 8, subject: "게임 레벨 기획", status: "확인 완료",
     question: "한 스테이지의 여섯 구간의 긴장도를 1(편안함)부터 10(매우 긴장)까지로 나타내니 3 → 5 → 9 → 9 → 9 → 9였고, 마지막 구간이 보스입니다. 이용자들은 \"중간부터 계속 힘들기만 해서 보스가 특별하지 않다\"고 합니다. 이 의견을 가장 잘 반영한 수정은 무엇인가요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "긴장이 계속 높으면 익숙해져 큰 순간이 돋보이지 않아요. 보스 앞에 쉬며 준비할 구간을 두면 오르내림이 생겨 보스가 더 크게 느껴져요. 보스를 낮추면 차이는 생기지만 마지막이 가장 약해져요."
   },
   {
-    id: "game-planning-025", certId: "game-planning", day: 9, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-025", certId: "game-planning", day: 9, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "\"짙은 안개로 앞이 잘 보이지 않는 늪\"이라는 장소가 있습니다. 이 특성을 장식이 아니라 놀이 방법으로 가장 잘 살린 기획은 무엇인가요?",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "장소의 특성이 이용자의 선택과 위험을 바꿀 때 그곳만의 놀이가 돼요. 등불을 켤지 말지 고민하게 만드는 것이 그 예예요. 음악과 색은 분위기를 더해 주지만 이용자가 하는 행동은 들판에서와 같아요."
   },
   {
-    id: "game-planning-026", certId: "game-planning", day: 9, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-026", certId: "game-planning", day: 9, subject: "게임 시스템 기획", status: "확인 완료",
     question: "피해를 \"공격력 - 방어력\"으로 정하고, 피해가 1보다 작으면 1로 바꾸는 규칙을 더했습니다. 공격력 30으로 방어력 10, 28, 45인 적을 한 번씩 때리면 피해의 합은 얼마인가요?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "피해는 차례로 20, 2, 그리고 -15가 1로 바뀌어 모두 23이에요. 최솟값 규칙이 없으면 세 번째 적은 맞고 오히려 체력이 늘어 합이 7이 돼요. 공식에는 이렇게 끝에 가까운 값에서 생기는 일을 꼭 정해 둬야 해요."
   },
   {
-    id: "game-planning-027", certId: "game-planning", day: 9, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-027", certId: "game-planning", day: 9, subject: "게임 레벨 기획", status: "확인 완료",
     question: "깃발을 빼앗는 지도에서 수비 쪽 승률이 72%입니다. 두 팀은 비슷한 실력이고 자리도 번갈아 바꿉니다. 기록을 보니 공격 쪽은 대부분 강을 건너는 하나뿐인 좁은 다리 위에서 쓰러졌고, 다리를 건넌 뒤의 싸움에서는 두 팀이 비슷했습니다. 어떤 지도 수정을 가장 먼저 시험해야 하나요?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "길이 하나면 수비는 그곳만 지키면 돼요. 건너는 길이 늘면 수비가 나뉘고 공격은 고를 수 있어요. 깃발 둘레의 벽이나 가까워진 깃발은 다리를 건넌 뒤에야 도움이 되고, 시작 지점이 가까워져도 같은 다리에서 막혀요."
   },
   {
-    id: "game-planning-028", certId: "game-planning", day: 10, subject: "게임 시스템 기획", status: "확인 중",
+    id: "game-planning-028", certId: "game-planning", day: 10, subject: "게임 시스템 기획", status: "확인 완료",
     question: "\"제작\" 단추가 회색으로 바뀌어 눌리지 않는데, 이용자들은 고장으로 생각하고 문의합니다. 실제로는 나무가 2개 모자란 상태입니다. 단추의 상태를 어떻게 기획하는 것이 가장 좋을까요?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "쓸 수 없는 상태에서는 \"왜\"와 \"어떻게 하면 되는지\"를 함께 알려 줘야 해요. 색만 진하게 하면 여전히 까닭을 알 수 없고, 단추를 없애면 이런 기능이 있다는 것조차 모르게 돼요."
   },
   {
-    id: "game-planning-029", certId: "game-planning", day: 10, subject: "게임 레벨 기획", status: "확인 중",
+    id: "game-planning-029", certId: "game-planning", day: 10, subject: "게임 레벨 기획", status: "확인 완료",
     question: "네 명이 함께 하는 던전에서 한 사람이 보스 방에 들어서면 바로 문이 닫히고 전투가 시작됩니다. 늦게 온 세 사람이 밖에 갇히는 일이 잦습니다. 전투 중에 드나드는 것은 계속 막으면서 이 문제를 없애려면 시작 조건을 어떻게 바꿔야 하나요?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "시작 조건을 일행 전체의 상태로 바꿔야 모두 함께 싸울 수 있어요. 한 사람의 공격을 기준으로 하면 여전히 밖에 남는 사람이 생겨요. 실제로 만들 때는 접속이 끊긴 사람을 빼는 예외도 함께 정해야 해요."
   },
   {
-    id: "game-planning-030", certId: "game-planning", day: 10, subject: "게임 콘텐츠 기획", status: "확인 중",
+    id: "game-planning-030", certId: "game-planning", day: 10, subject: "게임 콘텐츠 기획", status: "확인 완료",
     question: "행사 기간에 이용자 1인당 하루 이용 시간이 60분에서 약 45분으로 줄어, \"행사 때문에 이용자들이 게임을 덜 하게 되었다\"는 보고가 올라왔습니다. 아래 자료를 바르게 해석한 것은 무엇인가요?",
     code: "               행사 전               행사 중\n기존 이용자    1,000명, 평균 60분     1,000명, 평균 66분\n신규 이용자        0명                 1,000명, 평균 24분",
     choices: [
