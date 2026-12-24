@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import AccountButton from "./AccountButton.jsx";
 import ddajagoWord from "../../assets/ddajago-font.svg"; // 태호 12/23 글자 로고
 
 // 지금 있는 메뉴에는 색 없이도 알 수 있게 ✓ 기호를 붙입니다. (aria-current="page"는 NavLink가 넣어 줌)
@@ -13,32 +13,9 @@ function navLabel(text) {
 }
 
 // 공통 헤더 (와이어프레임 v2 기준):
-// - index(minimal=true): 로고 + "로그인 · 준비 중"만 표시 (p.1)
-// - home/certs/detail(minimal=false): 로고 + 알약 메뉴(홈, 추천 자격증) + "로그인 · 준비 중" (p.2~4)
+// - index(minimal=true): 로고 + 로그인 버튼만 표시 (p.1)
+// - home/certs/detail(minimal=false): 로고 + 알약 메뉴(홈, 추천 자격증, 연습 문제) + 로그인 버튼 (p.2~4)
 export default function Header({ minimal = false }) {
-  const [toast, setToast] = useState(false);
-  const timer = useRef(null);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  useEffect(() => {
-    if (!toast) return undefined;
-    function onKey(e) {
-      if (e.key !== "Escape") return;
-      if (document.querySelector("dialog[open]")) return;
-      clearTimeout(timer.current);
-      setToast(false);
-    }
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [toast]);
-
-  function onLogin() {
-    setToast(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(false), 2500);
-  }
-
   return (
     <header className={`site-header${minimal ? " is-minimal" : ""}`}>
       <Link className="logo" to="/" aria-label="따자go 처음으로"><img className="logo-word" src={ddajagoWord} width="2544" height="1077" alt="" /></Link>
@@ -49,8 +26,7 @@ export default function Header({ minimal = false }) {
           <NavLink to="/practice" className={({ isActive }) => (isActive ? "on" : "")}>{navLabel("연습 문제")}</NavLink>
         </nav>
       )}
-      <button type="button" className="login-btn" onClick={onLogin}>로그인</button>
-      {toast && <p className="toast" role="status" aria-live="polite">로그인 기능은 준비 중이에요.</p>}
+      <AccountButton />
     </header>
   );
 }
