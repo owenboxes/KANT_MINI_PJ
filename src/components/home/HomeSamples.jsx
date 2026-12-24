@@ -146,10 +146,13 @@ function SampleCards({ status, opened, setOpened }) {
       </div>
       <div className="sample-body">
         <div className="sample-content" inert={locked} aria-hidden={locked || undefined}>{content}</div>
-        {locked && status === "out" && (
-          <LoginPrompt text="로그인 시, 기능이 제공됩니다" note={false}>
-            <button type="button" className="sample-more" onClick={() => setOpened(title)}>예시 보기</button>
-          </LoginPrompt>
+        {/* 예시를 볼 때도 지우지 않고 투명하게만 해서, 안내가 서서히 사라지고 다시 나타나게 함 */}
+        {status === "out" && (
+          <div className="sample-cover" inert={!locked} aria-hidden={!locked || undefined}>
+            <LoginPrompt text="로그인 시, 기능이 제공됩니다" note={false}>
+              <button type="button" className="sample-more" onClick={() => setOpened(title)}>예시 보기</button>
+            </LoginPrompt>
+          </div>
         )}
       </div>
     </article>
@@ -165,7 +168,7 @@ export default function HomeSamples({ first }) {
 
   return (
     <section className="home-samples" aria-label="공부 기록과 일정">
-      {status === "out" && <p className="sample-note">{opened ? "예시 화면이에요. 로그인하면 내 기록으로 바뀌어요." : `로그인하면 ${LOGIN_NOTE}`}</p>}
+      {status === "out" && <p className="sample-note">로그인하면 {LOGIN_NOTE}</p>}
       <div className="home-cards">
         {status === "in" ? <MyCards first={first} /> : <SampleCards status={status} opened={opened} setOpened={setOpened} />}
         <UpcomingSchedule events={first ? examEvents(first.id, first.name) : undefined} name={first?.name} guide={first ? checkGuide(first.id) : null} />
