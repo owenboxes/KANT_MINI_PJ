@@ -183,6 +183,13 @@ export async function saveTodayTasks(tasks) { // tasks: [{ id, text, done }]
   const months = { ...state.months, [month]: { ...state.months[month], [day]: tasks } };
   return save({ months }, ["months", month], { days: { [day]: tasks } });
 }
+// 오늘 할 일이 아직 없으면 tasks를 저장. 이미 있으면 그대로 둠 (하루 동안 바뀌지 않게)
+export async function startToday(tasks) {
+  const { month, day } = today();
+  if (!(await loadMonth(month))) return false;
+  if (state.months[month][day]?.length || tasks.length === 0) return true;
+  return saveTodayTasks(tasks);
+}
 export async function setTaskDone(taskId, done) {
   const { month, day } = today();
   if (!(await loadMonth(month))) return false;
