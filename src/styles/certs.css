@@ -241,19 +241,19 @@
   }
 }
 
-/* ───────── 2차: 이름 검색·정렬, 접수 안내, 취득 안내 (추천 자격증 와이어프레임) ───────── */
+/* ───────── 2차: 정렬, 접수 안내, 취득 안내 (추천 자격증 와이어프레임) ───────── */
 .is-narrow { display: none; }
 
-/* 제목 줄 오른쪽: 필터(정렬) 버튼 + 검색창 */
+/* 제목 줄 오른쪽: 필터(정렬) 버튼 */
 .certs-top { align-items: center; }
 .cert-tools { flex: 1; min-width: 0; display: flex; justify-content: flex-end; align-items: center; gap: 0.75rem; }
 .sort-box { position: relative; flex: none; }
-.sort-button, .cert-search input, .sort-select {
+.sort-button, .sort-select {
   height: 2.75rem; border: 1px solid var(--line-control); border-radius: 999px;
   background: #fff; color: var(--ink); font: inherit; box-shadow: var(--shadow-1);
 }
 .sort-button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0 1rem; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; }
-.sort-button svg, .search-go { color: var(--primary-strong); }
+.sort-button svg { color: var(--primary-strong); }
 .sort-button[aria-expanded="true"] { border-color: var(--primary); background: var(--primary-soft); }
 .sort-menu {
   position: absolute; top: calc(100% + 0.375rem); right: 0; z-index: 10; min-width: 100%; width: 12rem; padding: 0.375rem;
@@ -266,14 +266,7 @@
 }
 .sort-menu button:hover { background: #f1eefb; }
 .sort-menu button[aria-pressed="true"] { background: var(--primary-soft); color: #4b3aa6; font-weight: 700; }
-.cert-search { position: relative; flex: 0 1 33.33%; min-width: 14rem; }
-.cert-search input { width: 100%; padding: 0 3rem 0 1.125rem; font-size: 1rem; }   /* 16px보다 작으면 아이폰이 화면을 확대함 */
-.cert-search input::placeholder { color: var(--ink-sub); opacity: 1; }
-.search-go, .search-clear {
-  position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
-  border: 0; border-radius: 50%; background: none; font: inherit; cursor: pointer;
-}
-.search-clear, .sort-select { display: none; }
+.sort-select { display: none; }
 
 /* 순서 안내 + 결과 수 */
 .condition-bar:has(~ .list-guide) { margin-bottom: 1rem; }
@@ -284,7 +277,7 @@
 .owned-note a { color: inherit; font-weight: 700; }
 .certs-wait { margin: 0; padding: 4rem 1rem; text-align: center; color: var(--ink-sub); }
 
-/* 목록 자리 안내 (검색 결과 없음, 모두 취득) */
+/* 목록 자리 안내 (모두 취득) */
 .no-result.list-notice { max-width: none; margin: 0 0 1.5rem; text-align: center; }
 .list-notice .character { margin-bottom: var(--space-4); }
 .list-notice .empty-title { margin-bottom: var(--space-2); word-break: keep-all; overflow-wrap: anywhere; }
@@ -317,13 +310,10 @@
 
 @media (max-width: 48rem) {
   .certs-top { flex-wrap: wrap; }
-  .cert-tools { flex: 0 0 100%; gap: 0.625rem; }
-  .cert-search { flex: 1 1 auto; min-width: 0; }
   .certs-top .is-narrow { display: block; }
   .list-guide .is-narrow { display: inline; }
   .list-guide .is-wide { display: none; }
-  .sort-box, .search-go { display: none; }
-  .search-clear { display: grid; }
+  .sort-box { display: none; }
   .sort-select {
     display: block; flex: 0 0 8.25rem; min-width: 0; padding: 0 2rem 0 1rem; font-size: 1rem; appearance: none; -webkit-appearance: none;
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235c44c9' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 2l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.875rem center / 0.75rem;

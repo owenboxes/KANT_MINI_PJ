@@ -1,4 +1,4 @@
-// 추천 목록의 이름 검색과 정렬. 화면과 무관한 계산만 모아 둡니다. 담당: 태호
+// 자격증 이름 검색(전체 자격증 팝업)과 정렬(추천 목록). 화면과 무관한 계산만 모아 둡니다. 담당: 태호
 import { applyInfo } from "./applyInfo.js";
 import { LEVELS } from "./filter.js";
 
@@ -27,7 +27,7 @@ export function sortItems(items, sort) {
 
 // 이름 일부만 넣어도 찾고, 띄어쓰기와 대소문자는 구분하지 않아요.
 const plain = (text) => text.toLowerCase().replace(/\s/g, "");
-export function searchItems(items, word) {
+export function searchCerts(certs, word) {
   const key = plain(word);
-  return key ? items.filter(({ cert }) => plain(cert.name).includes(key)) : items;
+  return key ? certs.filter((cert) => plain(cert.name).includes(key)) : certs;
 }
