@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import LoginPrompt from "./LoginPrompt.jsx";
 import useUser from "../../lib/useUser.js";
 import { logout } from "../../lib/userStore.js";
+import { keepPageWidth } from "../../lib/softScroll.js";
 
 // 헤더 오른쪽 버튼. 담당: 영성
 // - 로그인 전: "로그인" → 안내 창 → 구글 로그인
@@ -32,6 +33,11 @@ export default function AccountButton() {
     };
   }, [open]);
 
+  function openLogin() {
+    keepPageWidth(); // 창이 열리면 스크롤바가 사라지므로, 그 폭만큼 비워 뒤 화면이 밀리지 않게
+    dialog.current.showModal();
+  }
+
   function onLogout() {
     setOpen(false);
     if (pathname === "/mypage") navigate("/certs"); // 마이페이지에서는 추천 자격증으로, 다른 화면에서는 그대로 (PRD_2차)
@@ -57,7 +63,7 @@ export default function AccountButton() {
 
   return (
     <>
-      <button type="button" className={`login-btn${status === "loading" ? " login-wait" : ""}`} onClick={() => dialog.current.showModal()}>로그인</button>
+      <button type="button" className={`login-btn${status === "loading" ? " login-wait" : ""}`} onClick={openLogin}>로그인</button>
       <dialog className="login-dialog" ref={dialog} aria-label="로그인" onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>
         <div className="login-dialog-body">
           <button type="button" className="login-close" aria-label="닫기" onClick={() => dialog.current.close()}>×</button>
