@@ -9,7 +9,8 @@ import { readLastFilters } from "../lib/lastFilters.js";
 import useUser from "../lib/useUser.js";
 import PotWalker from "../components/character/PotWalker.jsx";
 import { journeySteps } from "../lib/journey.js";
-import { pickedIds, readMyCerts, recommend } from "../lib/myCerts.js";
+import { pickedIds, recommend } from "../lib/myCerts.js";
+import useMyCerts from "../lib/useMyCerts.js";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
@@ -55,7 +56,7 @@ export default function HomePage() {
 
   // 추천 목록(/certs)에 보이는 것과 같은 개수: 응시 가능한 추천 - 뺀 것 + 직접 추가한 것
   // ownedCerts를 넘기면 취득한 자격증이 빠져요. 규칙은 filter.js·myCerts.js에 있어요 (PRD_2차.md "기능 2", B2)
-  const my = readMyCerts();
+  const { my } = useMyCerts();
   const picks = countFilters(filters) > 0
     ? pickedIds(recommend(filters, ownedCerts).ready.map((item) => item.cert.id), my, buildQuery(filters), ownedCerts)
     : [];

@@ -19,7 +19,8 @@ import { FIELDS, readFilters, buildQuery, countFilters, eligibilityStatus } from
 import { currentFilters, saveLastFilters } from "../lib/lastFilters.js";
 import { glideCards, shrinkAway } from "../lib/cardMotion.js";
 import usePopupHistory from "../lib/usePopupHistory.js";
-import { readMyCerts, saveMyCerts, pickedIds, toggleCert, recommend } from "../lib/myCerts.js";
+import { pickedIds, toggleCert, recommend } from "../lib/myCerts.js";
+import useMyCerts from "../lib/useMyCerts.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
 import "../styles/certAdd.css";
@@ -48,8 +49,7 @@ export default function CertsPage() {
   const [panelOpen, setPanelOpen] = useState(Boolean(state?.openFilter));
   const panelRef = useRef(null);
   const resetRef = useRef(null);
-  const [my, setMy] = useState(readMyCerts);
-  const myRef = useRef(my); // 카드를 연달아 빠르게 빼도 항상 최신 목록에서 계산하게
+  const { my, readMy, changeMy } = useMyCerts(); // 로그인하면 직접 추가한 자격증이 계정에 저장됨
   const gridRef = useRef(null);
   const [undo, setUndo] = useState(null); // 방금 뺀 카드 { id, name, before }
   const addOpen = popup?.name === "add";
@@ -108,14 +108,9 @@ export default function CertsPage() {
   const left = CERTS.length - shown.length;
   const toCheck = check.map((item) => item.cert).filter((c) => !shownIds.includes(c.id));
 
-  function changeMine(next) {
-    myRef.current = next;
-    setMy(next);
-    saveMyCerts(next);
-  }
   function toggleMine(id) {
     setUndo(null);
-    changeMine(toggleCert(id, recommended, myRef.current, query));
+    changeMy(toggleCert(id, recommended, readMy(), query)); // 연달아 빠르게 눌러도 항상 최신 목록에서 계산
   }
   const cardBox = (id) => gridRef.current?.querySelector(`[data-cert-id="${id}"]`)?.closest(".card-wrap");
 
@@ -125,16 +120,16 @@ export default function CertsPage() {
     if (!box || box.inert) return; // 사라지는 중에 또 누른 경우
     box.inert = true;
     await shrinkAway(box);
-    const before = myRef.current;
+    const before = readMy();
     glideCards(gridRef.current, () => {
-      changeMine(toggleCert(id, recommended, before, query));
+      changeMy(toggleCert(id, recommended, before, query));
       setUndo({ id, name: findCert(id).name.replace(/\s*\(.*\)$/, ""), before });
     });
     addRef.current?.focus({ preventScroll: true });
   }
   function undoRemove() {
     glideCards(gridRef.current, () => {
-      changeMine(undo.before);
+      changeMy(undo.before);
       setUndo(null);
     });
     cardBox(undo.id)?.querySelector(".card").focus({ preventScroll: true });
