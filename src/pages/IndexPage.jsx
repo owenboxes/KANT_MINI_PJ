@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Header from "../components/Header.jsx";
-import OptionGroup from "../components/OptionGroup.jsx";
-import StepFooter from "../components/StepFooter.jsx";
-import { IDENTITIES, FIELDS, EDUCATIONS, saveLastFilters } from "../lib/filter.js";
+import Header from "../components/common/Header.jsx";
+import OptionGroup from "../components/common/OptionGroup.jsx";
+import StepFooter from "../components/index/StepFooter.jsx";
+import { IDENTITIES, FIELDS, EDUCATIONS } from "../lib/filter.js";
+import { saveLastFilters } from "../lib/lastFilters.js";
 import "../styles/scene.css";
 import "../styles/index.css";
-import Zarabom from "../components/Zarabom.jsx";
+import Zarabom from "../components/character/Zarabom.jsx";
 import { INDEX_MOTION } from "../lib/zarabomMotion.js";
-import LogoIntro from "../components/LogoIntro.jsx";
-import Crossfade from "../components/Crossfade.jsx";
-import ConditionChips from "../components/ConditionChips.jsx";
+import LogoIntro from "../components/index/LogoIntro.jsx";
+import Crossfade from "../components/index/Crossfade.jsx";
+import ConditionChips from "../components/common/ConditionChips.jsx";
 
 // v2 · index (와이어프레임 p.1 기준):
 // - 헤더: 로고 + "로그인 · 준비 중"만 배치 (알약 메뉴 없음)

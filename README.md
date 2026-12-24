@@ -1,6 +1,6 @@
 # KANT_MINI_PJ
 
-DWAI(가안): 비전공자가 자신의 조건과 관심 분야에 맞는 IT 자격증을 같은 형식으로 비교하고, 준비를 시작하도록 돕는 가이드 사이트예요. (팀 FLEX)
+따자go: 비전공자가 자신의 조건과 관심 분야에 맞는 IT 자격증을 같은 형식으로 비교하고, 준비를 시작하도록 돕는 가이드 사이트예요. (팀 FLEX)
 
 - 문제 정의: 비전공자는 자격증 정보가 여러 곳에 흩어져 있고 난이도·준비 기간 기준도 불명확해서, 자신이 응시할 수 있는 자격증과 준비 순서를 판단하기 어려워요. (자세한 내용은 [PRD.md](PRD.md))
 - 화면 4개: 메인, 홈, 목록, 상세 (자세한 내용은 [PRD.md](PRD.md))
@@ -59,4 +59,5 @@ git switch -c fe/이름-작업
 | `.codex/config.toml` | Codex 설정 |
 | `PRD.md` | 무엇을 만드는지 |
 | `package.json`, `vite.config.js` | React·Vite 설정 |
-| `src/` | 화면 코드 (`pages` 화면, `components` 부품, `data` 자격증 데이터, `lib` 필터 계산, `styles` 스타일) |
+| `src/` | 화면 코드 (`pages` 화면, `components` 부품(`common` 공통, `index` 첫 화면, `home` 홈, `certs` 추천 목록, `character` 캐릭터), `data` 자격증 데이터, `lib` 필터 계산, `styles` 스타일) |
+| `docs/` | 팀 지침, QA 체크리스트 |

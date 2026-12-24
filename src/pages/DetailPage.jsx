@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate, useSearchParams, Link } from "react-router-dom";
-import Header from "../components/Header.jsx";
-import DetailBody from "../components/DetailBody.jsx";
-import { NotFound } from "../components/EmptyStates.jsx";
+import Header from "../components/common/Header.jsx";
+import DetailBody from "../components/common/DetailBody.jsx";
+import { NotFound } from "../components/common/EmptyStates.jsx";
 import { findCert } from "../data/certs.js";
-import { countFilters, currentFilters, eligibilityStatus, readFilters, saveLastFilters } from "../lib/filter.js";
+import { countFilters, eligibilityStatus, readFilters } from "../lib/filter.js";
+import { currentFilters, saveLastFilters } from "../lib/lastFilters.js";
 import "../styles/detail.css";
 
 // 상세 화면 (와이어프레임 v2 p.3 기준):

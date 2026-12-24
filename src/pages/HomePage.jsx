@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Header from "../components/Header.jsx";
-import DetailDialog from "../components/DetailDialog.jsx";
-import HomeSamples from "../components/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
+import Header from "../components/common/Header.jsx";
+import DetailDialog from "../components/common/DetailDialog.jsx";
+import HomeSamples from "../components/home/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
 import { findCert } from "../data/certs.js";
-import { buildQuery, countFilters, eligibilityStatus, readLastFilters } from "../lib/filter.js";
-import PotWalker from "../components/PotWalker.jsx";
+import { buildQuery, countFilters, eligibilityStatus } from "../lib/filter.js";
+import { readLastFilters } from "../lib/lastFilters.js";
+import PotWalker from "../components/character/PotWalker.jsx";
 import { journeySteps } from "../lib/journey.js";
 import { pickedIds, readMyCerts, recommend } from "../lib/myCerts.js";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
 import "../styles/detail.css";
-import ZarabomHome from "../components/ZarabomHome.jsx";
+import ZarabomHome from "../components/character/ZarabomHome.jsx";
 
 // v2 · 홈 (와이어프레임 p.4 기준):
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나

@@ -1,0 +1,11 @@
+/* 마이페이지 (담당: 2번 자격증)
+   theme.css가 가장 나중에 적용돼요. 다른 화면과 섞이지 않게 클래스 이름은 mypage- 로 시작하세요. theme.css는 고치지 않아요. */
+.mypage-main { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem 4rem; }
+.mypage-main h1 { margin: 0.5rem 0 1rem; font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
+.mypage-card {
+  padding: 1.5rem; border: 1px solid var(--glass-edge); border-radius: var(--radius-lg);
+  background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.mypage-card h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+.mypage-card p { margin: 0; }
+@media (max-width: 34rem) { .mypage-main { padding-left: 1rem; padding-right: 1rem; } }

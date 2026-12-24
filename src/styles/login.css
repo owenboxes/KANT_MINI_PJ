@@ -1,0 +1,7 @@
+/* 로그인 관련 모양 (담당: 1번 로그인). 클래스 이름은 login- 으로 시작하세요. theme.css는 고치지 않아요. */
+.login-prompt {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 2.5rem 1.5rem; text-align: center;
+  border: 1px solid var(--glass-edge); border-radius: var(--radius-lg);
+  background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.login-prompt p { margin: 0; font-weight: 600; }
