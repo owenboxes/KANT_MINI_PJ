@@ -5,6 +5,7 @@ import LoginPrompt from "../components/common/LoginPrompt.jsx";
 import CertPicker from "../components/practice/CertPicker.jsx";
 import DayPicker from "../components/practice/DayPicker.jsx";
 import QuizCard from "../components/practice/QuizCard.jsx";
+import PracticeSide from "../components/practice/PracticeSide.jsx";
 import QuizDone from "../components/practice/QuizDone.jsx";
 import { loadQuiz } from "../data/quiz/index.js";
 import { buildQuery, countFilters } from "../lib/filter.js";
@@ -46,13 +47,18 @@ export default function PracticePage() {
           // key: 자격증이나 로그인 상태가 바뀌면 처음부터 다시 시작
           <Quiz key={`${now.cert.id}-${status}`} item={now} list={list} signedIn={signedIn} saved={answers[now.cert.id]} onPickCert={setPickedCert} />
         )}
-        {status === "out" && <LoginPrompt text={<><strong>내일도 새 문제를 풀고 싶다면?</strong><span>로그인하면 매일 3문제씩, 30일 동안 90문제를 풀 수 있어요.</span></>} />}
+        {status === "out" && !now && <PracticeLogin />}
         {now && <Notice cert={now.cert} />}
       </main>
     </>
   );
 }
 
+function PracticeLogin() {
+  return <LoginPrompt text={<><strong>내일도 새 문제를 풀고 싶다면?</strong><span>로그인하면 매일 3문제씩, 30일 동안 90문제를 풀 수 있어요.</span></>} />;
+}
+
+// 넓은 화면: 왼쪽 문제, 오른쪽 PracticeSide(로그인 전에는 로그인 안내). 좁은 화면: 문제 아래에 로그인 안내
 function Quiz({ item, list, signedIn, saved, onPickCert }) {
   const { cert, exam } = item;
   const open = signedIn ? item.open : 1;
@@ -114,47 +120,52 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
   const toggle = (name) => setPanel(panel === name ? "" : name);
 
   return (
-    <section className="practice-panel">
-      <div className="practice-head">
-        <div className="practice-title">
-          <h1>{!signedIn ? "맛보기 3문제" : day === open ? "오늘의 3문제" : `${day}일차 다시 보기`}</h1>
-          <span className="practice-day-badge">{signedIn ? `${open}일차 / 30일차` : "1일차"}</span>
-        </div>
-        <div className="practice-info">
-          <p><strong>{cert.name}</strong>{signedIn && <> <strong>{ddayText(exam)}</strong></>}</p>
-          {signedIn && (
-            <>
-              <button type="button" className="practice-toggle" aria-expanded={panel === "days"} aria-controls="practice-days" onClick={() => toggle("days")}>
-                <Icon><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></Icon>지난 문제
-              </button>
-              <button type="button" className="practice-toggle" aria-expanded={panel === "certs"} aria-controls="practice-certs" onClick={() => toggle("certs")}>
-                <Icon><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" /></Icon>자격증 바꾸기
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-      <img className="practice-zarabom" src={zarabom} alt="" />
-
-      {panel === "days" && <DayPicker open={open} day={day} onPick={pickDay} />}
-      {panel === "certs" && <CertPicker list={list} certId={cert.id} onPick={(id) => (id === cert.id ? setPanel("") : onPickCert(id))} />}
-
-      {finished && !reviewing ? (
-        <QuizDone results={results} onReview={(i) => { setIndex(i); setReviewing(true); }} />
-      ) : question ? (
-        <QuizCard question={question} day={day} index={today.indexOf(question)} picked={answerOf(question)}
-          results={results} onFinish={finished ? () => setReviewing(false) : null}
-          onPick={onPick} onRetry={() => setRetry((r) => ({ ...r, [question.id]: true }))} onMove={(i) => { setIndex(i); setMessage(""); }} />
-      ) : (
-        <div className="practice-talk">
-          <div className="practice-bubble" role="status">
-            <h2>{failed ? "문제를 불러오지 못했어요" : questions ? "연습 문제를 준비하고 있어요" : "문제를 불러오고 있어요…"}</h2>
-            {(failed || questions) && <p>{failed ? "인터넷 연결을 확인하고 새로고침해 주세요." : "조금만 기다려 주세요. 문제를 확인하는 대로 보여 드릴게요."}</p>}
+    <div className="practice-layout">
+      <section className="practice-panel">
+        <div className="practice-head">
+          <div className="practice-title">
+            <h1>{!signedIn ? "맛보기 3문제" : day === open ? "오늘의 3문제" : `${day}일차 다시 보기`}</h1>
+            <span className="practice-day-badge">{signedIn ? `${open}일차 / 30일차` : "1일차"}</span>
+          </div>
+          <div className="practice-info">
+            <p><strong>{cert.name}</strong>{signedIn && <> <strong>{ddayText(exam)}</strong></>}</p>
+            {signedIn && (
+              <>
+                <button type="button" className="practice-toggle" aria-expanded={panel === "days"} aria-controls="practice-days" onClick={() => toggle("days")}>
+                  <Icon><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></Icon>지난 문제
+                </button>
+                <button type="button" className="practice-toggle" aria-expanded={panel === "certs"} aria-controls="practice-certs" onClick={() => toggle("certs")}>
+                  <Icon><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" /></Icon>자격증 바꾸기
+                </button>
+              </>
+            )}
           </div>
         </div>
-      )}
-      <p className="practice-message" role="alert">{message}</p>
-    </section>
+        <img className="practice-zarabom" src={zarabom} alt="" />
+
+        {panel === "days" && <DayPicker open={open} day={day} onPick={pickDay} />}
+        {panel === "certs" && <CertPicker list={list} certId={cert.id} onPick={(id) => (id === cert.id ? setPanel("") : onPickCert(id))} />}
+
+        {finished && !reviewing ? (
+          <QuizDone results={results} onReview={(i) => { setIndex(i); setReviewing(true); }} />
+        ) : question ? (
+          <QuizCard question={question} day={day} index={today.indexOf(question)} picked={answerOf(question)}
+            results={results} onFinish={finished ? () => setReviewing(false) : null}
+            onPick={onPick} onRetry={() => setRetry((r) => ({ ...r, [question.id]: true }))} onMove={(i) => { setIndex(i); setMessage(""); }} />
+        ) : (
+          <div className="practice-talk">
+            <div className="practice-bubble" role="status">
+              <h2>{failed ? "문제를 불러오지 못했어요" : questions ? "연습 문제를 준비하고 있어요" : "문제를 불러오고 있어요…"}</h2>
+              {(failed || questions) && <p>{failed ? "인터넷 연결을 확인하고 새로고침해 주세요." : "조금만 기다려 주세요. 문제를 확인하는 대로 보여 드릴게요."}</p>}
+            </div>
+          </div>
+        )}
+        <p className="practice-message" role="alert">{message}</p>
+      </section>
+      {signedIn
+        ? <PracticeSide item={item} list={list} day={day} questions={questions} answers={saved} onPickDay={pickDay} onPickCert={onPickCert} />
+        : <PracticeLogin />}
+    </div>
   );
 }
 
