@@ -13,6 +13,6 @@ export const STUDY_MONTH = {
 // 처음에 체크된 개수(2개)는 위 done의 오늘 값과 같아야 합니다.
 export const TODAY_TASKS = [
   { text: "ADsP 1과목 요약 읽기", done: true },
-  { text: "연습 문제 20개 풀기", done: true },
-  { text: "오답 노트 정리", done: false }
+  { id: "quiz", text: "오늘의 연습 문제 3개 풀기", done: false }, // 체크 대신 "풀러 가기" 버튼이 나와요
+  { text: "오답 노트 정리", done: true }
 ];

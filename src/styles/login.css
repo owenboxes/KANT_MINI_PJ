@@ -25,8 +25,8 @@
 }
 .login-menu a:hover, .login-menu button:hover { background: var(--primary-soft); }
 
-/* 로그인 안내 창 */
-.login-dialog { width: min(26rem, calc(100% - 2rem)); margin: auto; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-3); }
+/* 로그인 안내 창. right: 창이 열리면 스크롤 바가 사라지므로, 그 폭만큼 빼고 가운데를 잡아 뒤 화면과 줄을 맞춤 (softScroll.js의 keepPageWidth) */
+.login-dialog { right: var(--page-bar, 0px); width: min(26rem, calc(100% - 2rem)); margin: auto; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-3); }
 .login-dialog::backdrop { background: rgba(31, 29, 43, .4); }
 .login-dialog-body { position: relative; }
 .login-dialog .login-prompt { border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 3rem; }

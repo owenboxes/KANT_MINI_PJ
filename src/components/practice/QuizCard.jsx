@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 
 // 문제 하나: 말풍선(문제) → 보기 4개 → 정답과 해설.
+// onFinish: 오늘 문제를 다 풀었을 때 "결과 보기"를 누르면 부름. 아직이면 null
 // picked: 고른 보기 번호(1~4), 아직 안 골랐으면 undefined / results: 그날 문제들의 결과 [true, false, undefined]
-export default function QuizCard({ question, day, index, results, picked, onPick, onRetry, onMove }) {
+export default function QuizCard({ question, day, index, results, picked, onPick, onRetry, onMove, onFinish }) {
   const { question: text, code, choices, answer, explain, sample } = question;
   const done = picked !== undefined;
   const right = picked === answer;
@@ -65,6 +66,7 @@ export default function QuizCard({ question, day, index, results, picked, onPick
             <div className="practice-actions">
               <button type="button" className="btn-sub" onClick={onRetry}>다시 풀기</button>
               {next !== -1 && <button type="button" className="btn" onClick={() => move(next)}>다음 문제 풀기</button>}
+              {onFinish && <button type="button" className={left === -1 && index < results.length - 1 ? "btn-sub" : "btn"} onClick={onFinish}>결과 보기</button>}
             </div>
           </div>
         )}
