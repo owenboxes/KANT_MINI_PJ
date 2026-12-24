@@ -64,7 +64,13 @@
 p .practice-tag { margin-left: 0.5rem; }
 .practice-tag.is-right { background: #e5f6ee; color: #0b6b49; }
 .practice-tag.is-wrong { background: #ffdcdf; color: #a8182e; }
-.practice-code { margin: 0.875rem 0 0; padding: 0.875rem 1.125rem; border-radius: 0.875rem; background: #fff; color: var(--ink); font-size: 0.9375rem; line-height: 1.6; overflow-x: auto; }
+/* 코드 글꼴: D2Coding(네이버, 무료). 한글이 영문의 두 배 폭이라 코드 속 표가 줄이 맞아요. 코드가 있는 문제에서만 내려받음 */
+@font-face {
+  font-family: "D2Coding"; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/d2coding-code.woff2") format("woff2");
+}
+.practice-code code { font-family: "D2Coding", Consolas, Menlo, monospace; font-variant-ligatures: none; }
+.practice-code { margin: 0.875rem 0 0; padding: 0.875rem 1.125rem; border-radius: 0.875rem; background: #fff; color: var(--ink); font-size: 1rem; line-height: 1.6; overflow-x: auto; tab-size: 4; }
 .practice-steps { display: flex; gap: 0.5rem; margin: 0.25rem 0 -0.75rem; } /* 막대는 얇아도 누르는 칸은 넓게 */
 .practice-steps button { flex: 1; padding: 0.625rem 0; border: 0; background: none; cursor: pointer; }
 .practice-steps i { display: block; height: 0.4375rem; border-radius: 999px; background: #d5caf7; }
