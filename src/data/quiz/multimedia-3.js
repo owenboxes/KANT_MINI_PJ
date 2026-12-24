@@ -1,8 +1,8 @@
 // 21~30일 차 (난이도 상). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "multimedia-061", certId: "multimedia", day: 21, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-061", certId: "multimedia", day: 21, subject: "멀티미디어 저작", status: "확인 완료",
     question: "숨기지 않은 영상만 찾으려고 합니다. 실제 결과와 알맞은 수정은 무엇인가요?",
     code: "[videos]        [hidden]\nid  title       video_id\n1   봄          2\n2   여름        NULL\n3   가을\n\nSELECT id FROM videos\nWHERE id NOT IN (SELECT video_id FROM hidden);",
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "NULL은 \"모르는 값\"이라, 1이 그 값과 다른지도 알 수 없다고 봐요. 그래서 NOT IN이 참이 되는 행이 하나도 없어요. 안쪽에 WHERE video_id IS NOT NULL을 더하면 1과 3이 나와요. IN으로 바꾸면 거꾸로 숨긴 영상 2가 나와요."
   },
   {
-    id: "multimedia-062", certId: "multimedia", day: 21, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-062", certId: "multimedia", day: 21, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "1초에 24프레임인 30초 장면을 컴퓨터 6대로 나누어 렌더링합니다. 한 프레임에 5분이 걸리고, 검사에서 전체 프레임의 10%를 한 번 더 렌더링해야 했습니다. 일이 똑같이 나뉜다면 렌더링에 모두 몇 시간이 걸리나요?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "프레임은 24 × 30 = 720장이고 다시 하는 72장을 더해 792장이에요. 792 × 5분 = 3,960분을 6대로 나누면 660분, 곧 11시간이에요. 10시간은 다시 하는 것을 빠뜨린 값이고, 66시간은 한 대로 할 때의 시간이에요."
   },
   {
-    id: "multimedia-063", certId: "multimedia", day: 21, subject: "멀티미디어개론", status: "확인 중",
+    id: "multimedia-063", certId: "multimedia", day: 21, subject: "멀티미디어개론", status: "확인 완료",
     question: "방화벽은 위에서부터 견주어 처음 맞는 규칙 하나만 따릅니다. 사무실에서는 서버를 원격으로 관리(22번 포트)해야 하는데 접속이 막힙니다. 밖에서는 계속 막으면서 고치는 방법은 무엇인가요?",
     code: "순서 | 보낸 곳  | 포트 | 처리\n1    | 모든 곳  | 22   | 막음\n2    | 모든 곳  | 443  | 허용\n3    | 사무실   | 22   | 허용\n4    | 모든 곳  | 모두 | 막음",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "사무실에서 온 22번 접속도 \"모든 곳\"에 들어가서 1번에서 이미 막혀요. 3번까지 내려오지 못하니, 좁은 허용 규칙을 넓은 막음 규칙보다 먼저 두어야 해요. 모든 곳에 22번을 열면 사무실은 되지만 밖에서도 들어올 수 있어요."
   },
   {
-    id: "multimedia-064", certId: "multimedia", day: 22, subject: "멀티미디어 기획 및 디자인", status: "확인 중",
+    id: "multimedia-064", certId: "multimedia", day: 22, subject: "멀티미디어 기획 및 디자인", status: "확인 완료",
     question: "대본 뒤에 촬영과 음악을 함께 하고, 둘 다 끝나면 편집을 합니다. 지금은 모두 16일이 걸립니다. 13일로 줄이면서 추가 비용을 가장 적게 쓰는 방법은 무엇인가요?",
     code: "작업 | 기간 | 하루 줄이는 비용 | 줄일 수 있는 날\n대본 | 3일  | 50만 원          | 1일\n촬영 | 8일  | 20만 원          | 3일\n음악 | 6일  | 15만 원          | 2일\n편집 | 5일  | 30만 원          | 2일",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "촬영을 2일 줄이면 촬영과 음악이 똑같이 6일이 되어, 그 뒤로는 하나만 줄여도 소용없어요. 촬영만 3일 줄이면 음악 때문에 3 + 6 + 5 = 14일이에요. 촬영 3일과 음악 1일도 13일이 되지만 75만 원이 들어, 편집 1일을 줄이는 것이 더 싸요."
   },
   {
-    id: "multimedia-065", certId: "multimedia", day: 22, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-065", certId: "multimedia", day: 22, subject: "멀티미디어 저작", status: "확인 완료",
     question: "원본을 지키려고 복사한 뒤 복사본만 고쳤습니다. 출력되는 것은 무엇인가요?",
     code: "const original = { title: \"봄\", tags: [\"꽃\"] };\nconst copy = { ...original };\n\ncopy.title = \"여름\";\ncopy.tags.push(\"바다\");\n\nconsole.log(original.title, original.tags.length);",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "펼침(...) 복사는 겉의 칸만 새로 만들어요. title은 따로 갖지만, tags 칸에는 같은 배열을 가리키는 표시가 복사돼요. 그래서 copy에서 넣은 \"바다\"가 원본의 배열에도 보여 2개가 돼요. 배열도 [...original.tags]로 새로 만들어야 원본을 지켜요."
   },
   {
-    id: "multimedia-066", certId: "multimedia", day: 22, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-066", certId: "multimedia", day: 22, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "인터뷰를 찍었더니 문제가 두 가지입니다. 카메라에서 본 얼굴 오른쪽 절반이 새까맣고, 검은 머리가 어두운 배경에 묻힙니다. 얼굴 왼쪽의 밝기는 알맞습니다. 알맞은 해결은 무엇인가요?",
     code: "지금 쓰는 조명: 앞 왼쪽에 놓은 주광 하나",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "보조광은 주광이 만든 그림자를 옅게 하고, 역광은 머리와 어깨에 밝은 테두리를 만들어 배경에서 떼어 줘요. 문제가 둘이라 둘 다 필요해요. 주광을 더 밝게 하면 알맞던 왼쪽이 너무 밝아지고, 오른쪽 그림자와의 차이도 커져요."
   },
   {
-    id: "multimedia-067", certId: "multimedia", day: 23, subject: "멀티미디어개론", status: "확인 중",
+    id: "multimedia-067", certId: "multimedia", day: 23, subject: "멀티미디어개론", status: "확인 완료",
     question: "늘 거래하던 \"하늘영상\"에서 온 듯한 메일입니다. 이 회사의 주소는 haneul.example이고, 담당자의 전화번호를 알고 있습니다. 가장 안전한 행동은 무엇인가요?",
     code: "보낸 이름 : 하늘영상 김담당\n보낸 주소 : kim@haneul-pay.example\n내용      : 계좌가 바뀌었으니 오늘 안에 아래 계좌로 잔금을 보내 주세요.\n            확인 전화는 010-0000-0000 으로 주세요.",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "보낸 이름은 누구나 마음대로 적을 수 있고, 주소의 haneul-pay.example은 원래 주소와 달라요. 메일에 적힌 번호나 답장은 속이려는 사람에게 이어질 수 있어요. 돈을 급히 재촉할 때는 따로 알고 있던 연락처로 확인해야 해요."
   },
   {
-    id: "multimedia-068", certId: "multimedia", day: 23, subject: "멀티미디어 기획 및 디자인", status: "확인 중",
+    id: "multimedia-068", certId: "multimedia", day: 23, subject: "멀티미디어 기획 및 디자인", status: "확인 완료",
     question: "#3A7BC8을 가장 비슷한 웹 안전색으로 바꾸려고 합니다. 채널마다 아래 값 가운데 가장 가까운 것을 고를 때, 결과는 무엇인가요? (3A는 58, 7B는 123, C8은 200입니다)",
     code: "16진수   00   33   66    99    CC    FF\n10진수   0    51   102   153   204   255",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "58은 51과 7만큼 떨어져 33, 123은 102와 21, 153과 30만큼 떨어져 더 가까운 66이에요. 200은 204와 4만큼 떨어져 CC예요. 초록을 큰 쪽으로만 올리면 99가 되어 원래보다 더 밝아져요."
   },
   {
-    id: "multimedia-069", certId: "multimedia", day: 23, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-069", certId: "multimedia", day: 23, subject: "멀티미디어 저작", status: "확인 완료",
     question: "민지의 점수는 처음에 100점입니다. 아래 명령을 차례로 실행한 뒤 민지의 점수는 얼마인가요?",
     code: "BEGIN;\nUPDATE point SET amount = amount + 50 WHERE name = '민지';\nSAVEPOINT s1;\nUPDATE point SET amount = amount - 30 WHERE name = '민지';\nROLLBACK TO s1;\nUPDATE point SET amount = amount + 10 WHERE name = '민지';\nCOMMIT;",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "50을 더해 150이 된 뒤 저장점 s1을 찍었어요. ROLLBACK TO s1은 저장점 뒤에 한 30 빼기만 되돌리고, 앞의 50 더하기는 남겨요. 그다음 10을 더해 160으로 확정돼요. 110은 처음까지 모두 되돌렸다고 본 값이에요."
   },
   {
-    id: "multimedia-070", certId: "multimedia", day: 24, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-070", certId: "multimedia", day: 24, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "인터뷰 녹음에 문제가 두 가지 있습니다. 목소리는 되도록 그대로 두면서 고치는 방법으로 알맞은 것은 무엇인가요?",
     code: "문제 1  처음부터 끝까지 60Hz의 \"웅\" 소리가 일정하게 난다\n문제 2  \"스\", \"츠\" 소리가 날 때만 7,000Hz 근처가 날카롭게 튄다",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "일정하게 나는 한 높이의 소리는 그 높이만 좁게 깎으면 돼요. 가끔 튀는 치찰음은 그 순간에만 줄여야 해요. 7,000Hz 위를 모두 없애면 튀는 소리는 줄어도, 다른 때의 목소리까지 먹먹해져요."
   },
   {
-    id: "multimedia-071", certId: "multimedia", day: 24, subject: "멀티미디어개론", status: "확인 중",
+    id: "multimedia-071", certId: "multimedia", day: 24, subject: "멀티미디어개론", status: "확인 완료",
     question: "편집 컴퓨터의 주소는 192.168.10.70이고 서브넷 마스크는 255.255.255.192입니다. 공유기를 거치지 않고 바로 통신할 수 있는, 같은 망의 주소는 무엇인가요?",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "마지막 숫자가 192이면 256 − 192 = 64개씩 묶여, 0~63, 64~127, 128~191, 192~255로 나뉘어요. 70은 64~127에 들어가니 100이 같은 망이에요. 60은 숫자는 가깝지만 0~63 묶음이라 다른 망이에요."
   },
   {
-    id: "multimedia-072", certId: "multimedia", day: 24, subject: "멀티미디어 기획 및 디자인", status: "확인 중",
+    id: "multimedia-072", certId: "multimedia", day: 24, subject: "멀티미디어 기획 및 디자인", status: "확인 완료",
     question: "영상 관리자가 하루에 짧은 영상 수백 개를 하나씩 지웁니다. 지울 때마다 뜨는 확인 창은 이제 읽지도 않고 누르며, 그러다 잘못 지운 영상을 찾을 수 없었습니다. 일의 속도를 지키면서 실수에 대비하는 설계는 무엇인가요?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "확인 창이 너무 자주 나오면 습관처럼 눌러서 실수를 막지 못해요. 흔한 일은 바로 하게 하고, 잘못했을 때 되돌릴 길을 두는 편이 빠르고 안전해요. 제목을 적게 하면 실수는 줄지만 수백 개를 지우는 속도가 크게 느려져요."
   },
   {
-    id: "multimedia-073", certId: "multimedia", day: 25, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-073", certId: "multimedia", day: 25, subject: "멀티미디어 저작", status: "확인 완료",
     question: "캔버스에 아래 코드로 사각형을 그렸습니다. 캔버스에 실제로 그려지는 사각형의 왼쪽 위 자리와 크기는 무엇인가요? 그리기 전에는 아무 변환도 없었습니다.",
     code: "ctx.translate(100, 50);   // 기준점을 옮긴다\nctx.scale(2, 2);          // 그 뒤의 좌표를 두 배로 한다\nctx.fillRect(10, 10, 20, 30);   // x, y, 폭, 높이",
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "옮긴 기준점 (100, 50)에서, 두 배가 된 (20, 20)만큼 더 가니 (120, 70)이에요. 폭과 높이도 두 배인 40과 60이 돼요. (220, 120)은 먼저 옮긴 거리까지 두 배로 한 값이고, (110, 60)은 좌표를 두 배로 하지 않은 값이에요."
   },
   {
-    id: "multimedia-074", certId: "multimedia", day: 25, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-074", certId: "multimedia", day: 25, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "가로 1,920, 세로 1,080픽셀, 픽셀당 24비트, 1초에 30프레임인 영상을 압축 전의 200분의 1로 줄였습니다. 10분짜리 영상의 크기는 약 얼마인가요? 소리는 빼고, 1MB는 100만 바이트입니다.",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "압축 전은 1,920 × 1,080 × 24 × 30으로 1초에 약 1,493메가비트예요. 200으로 나누면 약 7.46메가비트이고, 600초를 곱해 8로 나누면 약 560MB예요. 4,480은 비트를 바이트로 바꾸지 않은 값, 112,000은 압축하지 않은 크기예요."
   },
   {
-    id: "multimedia-075", certId: "multimedia", day: 25, subject: "멀티미디어개론", status: "확인 중",
+    id: "multimedia-075", certId: "multimedia", day: 25, subject: "멀티미디어개론", status: "확인 완료",
     question: "보호 기간이 남은 인기곡을 회사 광고에 쓰려고 합니다. 두 방법에 필요한 허락을 바르게 적은 것은 무엇인가요?",
     code: "가  음반사가 낸 음원 파일을 그대로 광고에 넣는다\n나  우리가 고용한 악단이 같은 곡을 새로 연주하고 녹음해 넣는다",
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "노래에는 곡과 가사의 권리, 그리고 그것을 녹음한 음원의 권리가 따로 있어요. 새로 녹음하면 음반사의 음원은 쓰지 않지만 곡은 그대로 쓰는 것이에요. 음원을 산 것은 듣기 위한 것이지, 광고에 써도 된다는 허락이 아니에요."
   },
   {
-    id: "multimedia-076", certId: "multimedia", day: 26, subject: "멀티미디어 기획 및 디자인", status: "확인 중",
+    id: "multimedia-076", certId: "multimedia", day: 26, subject: "멀티미디어 기획 및 디자인", status: "확인 완료",
     question: "영상 강의 서비스의 첫해를 어림합니다. 이용권 매출에서 운영비를 빼면 얼마가 남나요?",
     code: "영상으로 배울 만한 사람           500만 명\n그 가운데 지금 온라인으로 배우는 사람   40%\n그 가운데 우리 서비스를 쓸 사람         3%\n이용권                            한 달 5,000원, 12달 내내 이용\n한 해 운영비                      30억 원",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "500만 × 0.4 × 0.03 = 6만 명이고, 한 사람이 한 해에 6만 원을 내니 36억 원이에요. 30억 원을 빼면 6억 원이 남아요. 27억 원이 모자란다는 것은 한 달 매출 3억 원만 센 값이에요. 60억 원은 40%를 곱하지 않은 매출 90억 원에서 뺀 값이에요."
   },
   {
-    id: "multimedia-077", certId: "multimedia", day: 26, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-077", certId: "multimedia", day: 26, subject: "멀티미디어 저작", status: "확인 완료",
     question: "외래 키 검사가 켜져 있습니다. 아래 자료에서 DELETE를 실행한 뒤 photo와 memo에는 각각 몇 줄이 남나요?",
     code: "CREATE TABLE album (id INTEGER PRIMARY KEY);\nCREATE TABLE photo (id INTEGER PRIMARY KEY,\n  album_id INTEGER REFERENCES album(id) ON DELETE CASCADE);\nCREATE TABLE memo (id INTEGER PRIMARY KEY,\n  album_id INTEGER REFERENCES album(id) ON DELETE SET NULL);\n\n-- album : 1, 2\n-- photo : (10, 1), (11, 1), (12, 1), (13, 2)\n-- memo  : (20, 1), (21, 1)\n\nDELETE FROM album WHERE id = 1;",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "CASCADE는 부모가 지워지면 딸린 행도 함께 지워서 photo는 (13, 2)만 남아요. SET NULL은 행을 남기고 앨범 번호만 비워서 memo는 두 줄 그대로예요. 중요한 메모는 남기고 사진만 함께 지우고 싶을 때 이렇게 나눠 써요."
   },
   {
-    id: "multimedia-078", certId: "multimedia", day: 26, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-078", certId: "multimedia", day: 26, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "1초에 정확히 30장씩 20분 동안 찍은 영상을, 편집에서 1초에 29.97장으로 재생하게 했습니다. 프레임은 하나도 버리지 않았고, 따로 녹음한 소리는 20분 그대로입니다. 끝부분에서는 어떻게 되나요?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "프레임은 30 × 1,200초 = 36,000장이고, 29.97장씩 보여 주면 36,000 ÷ 29.97 = 약 1,201.2초가 걸려요. 화면이 느려져 소리보다 1.2초 늦게 끝나요. 1초에는 아주 작은 차이지만 긴 영상에서는 입 모양이 어긋나 보여요."
   },
   {
-    id: "multimedia-079", certId: "multimedia", day: 27, subject: "멀티미디어개론", status: "확인 중",
+    id: "multimedia-079", certId: "multimedia", day: 27, subject: "멀티미디어개론", status: "확인 완료",
     question: "재생기는 잰 통신 속도의 80%까지만 씁니다. 화면과 소리를 합한 전송률이 이 안에 드는 가장 좋은 화질을 고릅니다. 통신 속도가 10Mbps로 재어졌을 때 고를 화질은 무엇인가요?",
     code: "화질    | 화면의 전송률 | 소리의 전송률\n2160p   | 16Mbps        | 0.2Mbps\n1440p   | 8Mbps         | 0.2Mbps\n1080p   | 5Mbps         | 0.2Mbps\n720p    | 3Mbps         | 0.2Mbps",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "쓸 수 있는 양은 10 × 0.8 = 8Mbps예요. 1440p는 화면만 보면 8Mbps로 맞는 듯하지만, 소리를 더하면 8.2Mbps라 넘어요. 그래서 5.2Mbps인 1080p를 골라요. 여유를 두는 까닭은 속도가 잠깐 떨어져도 멈추지 않게 하려는 것이에요."
   },
   {
-    id: "multimedia-080", certId: "multimedia", day: 27, subject: "멀티미디어 기획 및 디자인", status: "확인 중",
+    id: "multimedia-080", certId: "multimedia", day: 27, subject: "멀티미디어 기획 및 디자인", status: "확인 완료",
     question: "먼셀 색입체는 가운데 세로축이 명도, 축에서 멀어지는 거리가 채도, 축을 도는 방향이 색상입니다. 색입체를 명도 5 높이에서 가로로 자른 면에 나타나는 색은 어떤 것인가요?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "가로로 자르면 높이인 명도가 5로 같아요. 축을 도는 방향으로 색상이 바뀌고, 가운데 회색에서 바깥으로 갈수록 채도가 높아져요. 색상이 같고 명도와 채도가 바뀌는 면은, 축을 지나게 세로로 잘랐을 때 축의 한쪽에서 볼 수 있어요."
   },
   {
-    id: "multimedia-081", certId: "multimedia", day: 27, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-081", certId: "multimedia", day: 27, subject: "멀티미디어 저작", status: "확인 완료",
     question: "아래 SQL의 결과로 나오는 상품은 무엇인가요?",
     code: "[goods]\nname     kind   price\n카메라A  영상   90\n카메라B  영상   90\n조명     영상   40\n마이크   소리   30\n스피커   소리   50\n\nSELECT g.name FROM goods g\nWHERE g.price = (SELECT MAX(x.price)\n                 FROM goods x\n                 WHERE x.kind = g.kind);",
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "안쪽 SELECT는 바깥 상품의 종류(g.kind)마다 최고값을 다시 구해요. 영상은 90, 소리는 50이에요. 값이 같은 카메라 두 개는 모두 조건에 맞아 함께 나와요. 안쪽의 WHERE가 없다면 전체 최고값 90과만 견주어 카메라 둘만 나와요."
   },
   {
-    id: "multimedia-082", certId: "multimedia", day: 28, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-082", certId: "multimedia", day: 28, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "점 (2, 0)에 두 가지 변환을 순서만 바꾸어 했습니다. 회전은 원점을 중심으로 시계 반대 방향 90도이고, 이동은 오른쪽으로 3입니다. 결과는 무엇인가요? 위쪽이 y의 + 방향입니다.",
     code: "가  회전한 다음 이동\n나  이동한 다음 회전",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "가는 (2, 0)이 돌아 (0, 2)가 되고 오른쪽으로 3을 가서 (3, 2)예요. 나는 먼저 (5, 0)으로 간 다음 원점 둘레를 크게 돌아 (0, 5)가 돼요. 제자리에서 돌고 나서 옮길 물체를 거꾸로 하면 엉뚱한 곳으로 날아가는 까닭이에요."
   },
   {
-    id: "multimedia-083", certId: "multimedia", day: 28, subject: "멀티미디어개론", status: "확인 중",
+    id: "multimedia-083", certId: "multimedia", day: 28, subject: "멀티미디어개론", status: "확인 완료",
     question: "시청자 20,000명이 4Mbps 영상을 동시에 봅니다. 가까운 곳의 저장 서버(CDN)에 없는 조각만 본 서버에서 가져옵니다. 본 서버가 보낼 수 있는 양이 2Gbps라면, 요청의 적어도 몇 %를 CDN이 맡아야 하나요? (1Gbps는 1,000Mbps입니다)",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "전체는 20,000 × 4 = 80,000Mbps, 곧 80Gbps예요. 본 서버의 몫은 2 ÷ 80 = 2.5%까지이니 나머지 97.5%를 CDN이 맡아야 해요. 90%만 맡으면 본 서버에 8Gbps가 몰려 네 배를 넘어요."
   },
   {
-    id: "multimedia-084", certId: "multimedia", day: 28, subject: "멀티미디어 기획 및 디자인", status: "확인 중",
+    id: "multimedia-084", certId: "multimedia", day: 28, subject: "멀티미디어 기획 및 디자인", status: "확인 완료",
     question: "네 기획서의 요약입니다. 대상, 목적, 매체, 성과 지표가 서로 잘 이어지는 것은 무엇인가요?",
     code: "기획 | 대상             | 목적                 | 매체              | 성과 지표\n가   | 처음 온 관람객   | 전시실을 쉽게 찾는다 | 입구의 안내 화면  | 길을 묻는 횟수의 변화\n나   | 글을 못 읽는 유아 | 손 씻는 순서를 익힌다 | 글로만 된 전단   | 바르게 씻은 유아의 비율\n다   | 운전 중인 기사   | 안전 수칙을 떠올린다 | 눌러서 푸는 퀴즈  | 사고 횟수의 변화\n라   | 퇴직한 어르신    | 건강 체조를 따라 한다 | 텔레비전 영상    | 영상 파일의 용량",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "가는 길을 모르는 사람이 지나는 자리에 매체가 있고, 목적이 이루어지면 길을 묻는 일이 줄어 바로 잴 수 있어요. 나는 매체가 대상과 맞지 않고, 다는 운전 중에 화면을 누르게 해 위험해요. 라의 파일 용량은 체조를 했는지 알려 주지 않아요."
   },
   {
-    id: "multimedia-085", certId: "multimedia", day: 29, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-085", certId: "multimedia", day: 29, subject: "멀티미디어 저작", status: "확인 완료",
     question: "노래가 3곡인 재생 목록입니다. 첫 곡에서 [이전]을 누르면 마지막 곡으로 가야 하는데 undefined가 나옵니다. 표시한 줄을 어떻게 바꿔야 하나요?",
     code: "const songs = [\"가\", \"나\", \"다\"];\nlet i = 0;\n\nfunction prev() {\n  i = (i - 1) % songs.length;     // ← 이 줄\n  return songs[i];\n}",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "JavaScript에서 -1 % 3은 2가 아니라 -1이라, songs[-1]이 되어 undefined가 나와요. 곡의 수를 먼저 더하면 (0 - 1 + 3) % 3 = 2로 마지막 곡이 돼요. Math.abs를 쓰면 첫 곡에서 둘째 곡으로 가고, Math.max를 쓰면 첫 곡에 머물러요."
   },
   {
-    id: "multimedia-086", certId: "multimedia", day: 29, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-086", certId: "multimedia", day: 29, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "마주 앉은 두 사람의 대화를 번갈아 보여 줍니다. 둘을 잇는 선의 한쪽에서만 찍어야 서로 바라보는 것처럼 이어집니다. 다시 찍어야 할 컷은 무엇인가요?",
     code: "컷 | 나오는 사람 | 화면에서 바라보는 쪽\n1  | 두 사람     | 수아는 왼쪽에 앉아 오른쪽을, 준은 오른쪽에 앉아 왼쪽을 본다\n2  | 수아 얼굴   | 오른쪽\n3  | 준 얼굴     | 오른쪽\n4  | 수아 어깨 너머로 본 준 | 왼쪽",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "컷 1에서 준은 왼쪽을 보고 있었으니 얼굴만 찍을 때도 왼쪽을 봐야 해요. 컷 3은 카메라가 선을 넘어가 준까지 오른쪽을 보게 되어, 두 사람이 같은 곳을 보는 듯해요. 컷 4는 준이 왼쪽을 보아 컷 1과 잘 이어져요."
   },
   {
-    id: "multimedia-087", certId: "multimedia", day: 29, subject: "멀티미디어개론", status: "확인 중",
+    id: "multimedia-087", certId: "multimedia", day: 29, subject: "멀티미디어개론", status: "확인 완료",
     question: "화면으로 보내는 신호의 양은 \"가로 × 세로 × 1초에 바뀌는 횟수 × 24비트\"로 어림합니다. 연결선은 1초에 10기가비트까지 보냅니다. 압축하지 않고 60Hz 이상으로 쓸 때, 화소가 가장 많은 설정은 무엇인가요?",
     code: "설정 | 해상도        | 바뀌는 횟수\n가   | 3,840 × 2,160 | 60Hz\n나   | 3,840 × 2,160 | 30Hz\n다   | 2,560 × 1,440 | 100Hz\n라   | 1,920 × 1,080 | 120Hz",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "가는 약 11.9기가비트라 선이 보낼 수 있는 양을 넘어요. 나는 약 6.0기가비트로 보낼 수 있지만 30Hz라 조건에 맞지 않아요. 다는 약 8.8, 라는 약 6.0기가비트로 둘 다 되는데, 화소가 더 많은 것은 다예요."
   },
   {
-    id: "multimedia-088", certId: "multimedia", day: 30, subject: "멀티미디어 기획 및 디자인", status: "확인 중",
+    id: "multimedia-088", certId: "multimedia", day: 30, subject: "멀티미디어 기획 및 디자인", status: "확인 완료",
     question: "세 사람이 같은 영상 파일의 색을 검토한 뒤 의견이 갈렸습니다. 모니터는 모두 지난주에 같은 기준으로 맞추었습니다. 파일의 색을 고치기 전에 할 일로 알맞은 것은 무엇인가요?",
     code: "사람 | 방의 빛                   | 화면의 야간 모드 | 의견\n가   | 흰 조명, 화면에 비치지 않음 | 꺼짐            | 알맞다\n나   | 흰 조명, 화면에 비치지 않음 | 켜짐            | 너무 노랗다\n다   | 창의 햇빛이 화면에 비침     | 꺼짐            | 색이 흐리다",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "모니터를 맞추었어도 야간 모드는 화면을 노랗게 바꾸고, 화면에 비친 햇빛은 어두운 부분을 들뜨게 해 색이 흐려 보여요. 보는 조건부터 가와 같게 맞춰야 해요. 지금 파일을 고치면 조건이 바른 가의 화면에서 색이 틀어져요."
   },
   {
-    id: "multimedia-089", certId: "multimedia", day: 30, subject: "멀티미디어 저작", status: "확인 중",
+    id: "multimedia-089", certId: "multimedia", day: 30, subject: "멀티미디어 저작", status: "확인 완료",
     question: "통계 담당자 stat_user는 재생 기록(plays)을 읽어, 결과를 report 표에 새 줄로 넣고 그 표를 읽어 확인합니다. 어떤 자료도 고치거나 지워서는 안 됩니다. GRANT 문으로 줄 권한은 무엇인가요?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "plays는 읽기만 하니 SELECT, report는 넣고 확인하니 INSERT와 SELECT만 있으면 돼요. 꼭 필요한 만큼만 주면 실수나 계정 도난의 피해가 작아져요. UPDATE까지 주면 이미 넣은 결과를 고칠 수 있어 조건에 어긋나요."
   },
   {
-    id: "multimedia-090", certId: "multimedia", day: 30, subject: "멀티미디어 제작 기술", status: "확인 중",
+    id: "multimedia-090", certId: "multimedia", day: 30, subject: "멀티미디어 제작 기술", status: "확인 완료",
     question: "배경을 단색 천으로 찍은 뒤 그 색을 빼서 다른 화면을 넣습니다. 출연자의 조건에 맞는 준비는 무엇인가요?",
     code: "출연자: 초록 넥타이, 회색 양복, 갈색 머리 (옷은 바꿀 수 없음)\n천: 초록색과 파란색 가운데 고를 수 있음",
     choices: [

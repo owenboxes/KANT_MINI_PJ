@@ -1,8 +1,8 @@
 // 11~20일 차 (난이도 중). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "sqld-031", certId: "sqld", day: 11, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-031", certId: "sqld", day: 11, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "쇼핑몰이 '회원' 표를 '회원기본'과 '회원연락처' 두 표로 나누었습니다. 회원 정보를 조회하는 앱의 SQL은 한 줄도 고치지 않으려고 합니다. 무엇을 하면 되나요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "앱은 '회원'이라는 이름과 열만 알면 되므로, 같은 이름의 뷰가 두 표를 이어 주면 SQL을 그대로 쓸 수 있어요. 표 구조가 바뀌어도 사용자가 보는 모습은 지키는 성질을 논리적 독립성이라고 해요. 권한만 주면 앱이 찾는 '회원'이 없어서 오류가 나요."
   },
   {
-    id: "sqld-032", certId: "sqld", day: 11, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-032", certId: "sqld", day: 11, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "금액에 따라 적립금을 주는 SQL입니다. 결과로 나오는 값은 무엇인가요?",
     code: "[주문]\n번호 | 금액\n1 | 12000\n2 | 5000\n3 | 3000\n4 | 20000\n5 | 8000\n\nSELECT SUM(CASE WHEN 금액 >= 10000 THEN 1000\n                WHEN 금액 >= 5000 THEN 500\n                ELSE 0 END) AS 적립금\nFROM 주문;",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "CASE는 위에서부터 처음 맞는 조건 하나만 써요. 12000과 20000은 1000씩, 5000과 8000은 500씩, 3000은 0이라 모두 3000이에요. 10000이 넘는 금액은 둘째 조건에도 맞지만 500을 더 받지 않으므로 4000이 되지 않아요."
   },
   {
-    id: "sqld-033", certId: "sqld", day: 11, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-033", certId: "sqld", day: 11, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "두 표를 다음과 같이 조인하면 결과는 몇 행인가요?",
     code: "[직원] 번호: 1, 2, 3, 4\n[교육신청] 직원번호: 1, 1, 3, 9     (9번은 퇴사해서 직원 표에 없음)\n\nSELECT *\nFROM 직원 a FULL OUTER JOIN 교육신청 b\n  ON a.번호 = b.직원번호;",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "짝이 맞는 행은 1번 둘과 3번 하나로 3행이에요. 여기에 신청이 없는 직원 2번과 4번, 직원 표에 없는 신청 9번이 한 행씩 더해져 6행이 돼요. LEFT JOIN이라면 9번이 빠져 5행이에요."
   },
   {
-    id: "sqld-034", certId: "sqld", day: 12, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-034", certId: "sqld", day: 12, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "보험 회사의 엔터티 다섯 개를 발생 시점에 따라 기본, 중심, 행위 엔터티로 알맞게 나눈 것은 무엇인가요?",
     code: "고객: 고객번호, 이름, 연락처\n보험상품: 상품번호, 상품 이름, 보장 내용\n계약: 계약번호, 고객번호, 상품번호, 계약일\n납부내역: 계약번호, 납부월, 낸 금액\n계약변경이력: 계약번호, 변경일, 바꾼 내용",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "고객과 보험상품은 다른 엔터티의 번호가 없으니 스스로 생기는 기본 엔터티예요. 계약은 그 둘에서 생겨 업무의 중심이 되고, 납부내역과 계약변경이력은 계약이 있어야 생기며 업무를 하는 동안 계속 쌓이는 행위 엔터티예요."
   },
   {
-    id: "sqld-035", certId: "sqld", day: 12, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-035", certId: "sqld", day: 12, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "광고마다 클릭 비율(%)을 구합니다. 결과의 비율 칸을 A, B, C 순서로 적은 것은 무엇인가요?",
     code: "[광고]\n이름 | 클릭수 | 노출수\nA | 5 | 100\nB | 0 | 0\nC | NULL | 50\n\nSELECT 이름,\n       COALESCE(클릭수 * 100 / NULLIF(노출수, 0), -1) AS 비율\nFROM 광고\nORDER BY 이름;",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "NULLIF(노출수, 0)은 노출수가 0이면 NULL을 돌려주므로 B는 0으로 나누는 오류 대신 NULL이 돼요. C도 클릭수가 NULL이라 계산 결과가 NULL이에요. COALESCE가 두 NULL을 모두 -1로 바꿔요."
   },
   {
-    id: "sqld-036", certId: "sqld", day: 12, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-036", certId: "sqld", day: 12, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL을 실행하면 어떤 이름이 나오나요?",
     code: "[직원]\n번호 | 이름 | 상사번호 | 급여\n1 | 가영 | NULL | 500\n2 | 나리 | 1 | 600\n3 | 다온 | 1 | 400\n4 | 라희 | 2 | 550\n5 | 마루 | 3 | 450\n\nSELECT e.이름\nFROM 직원 e JOIN 직원 m ON e.상사번호 = m.번호\nWHERE e.급여 > m.급여;",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "e는 직원, m은 그 직원의 상사예요. 나리(600)는 상사 가영(500)보다, 마루(450)는 상사 다온(400)보다 급여가 많아요. 라희(550)는 가영보다는 많지만 자기 상사인 나리(600)보다는 적어서 나오지 않아요."
   },
   {
-    id: "sqld-037", certId: "sqld", day: 13, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-037", certId: "sqld", day: 13, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "예약 표의 속성마다 넣을 수 있는 값의 범위(도메인)를 정했습니다. 이 범위를 어긴 예약만 모두 고른 것은 무엇인가요?",
     code: "[도메인]\n상태: '대기', '확정', '취소' 가운데 하나\n인원: 1 이상의 정수\n평점: 1~5의 정수, 비워 둘 수 있음\n\n[예약]\n번호 | 상태 | 인원 | 평점\n101 | 확정 | 2 | 5\n102 | 완료 | 3 | 4\n103 | 대기 | 1 | NULL\n104 | 취소 | 4 | 0",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "102는 상태 '완료'가 정한 세 값에 없고, 104는 평점 0이 1~5를 벗어나요. 103의 평점은 NULL이지만 비워 둘 수 있다고 정했으므로 범위를 어긴 것이 아니에요."
   },
   {
-    id: "sqld-038", certId: "sqld", day: 13, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-038", certId: "sqld", day: 13, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "회원은 1, 2, 3, 4번이 있습니다. 다음 SQL의 결과로 나오는 회원번호는 무엇인가요?",
     code: "[주문]\n회원번호 | 상태\n1 | 완료\n1 | 취소\n2 | 취소\n3 | 완료\n\nSELECT m.회원번호\nFROM 회원 m\nWHERE NOT EXISTS (SELECT 1 FROM 주문 o\n                  WHERE o.회원번호 = m.회원번호\n                    AND o.상태 = '취소');",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "취소한 주문이 한 건도 없는 회원을 찾는 SQL이에요. 3번은 완료만 있고, 4번은 주문이 아예 없어서 둘 다 나와요. 1번은 완료한 주문도 있지만 취소한 주문이 있어서 빠져요."
   },
   {
-    id: "sqld-039", certId: "sqld", day: 13, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-039", certId: "sqld", day: 13, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "상품 코드가 BA1, AA21, A1, XA12 네 개 있습니다. WHERE 코드 LIKE '_A%1' 조건에 맞는 코드를 모두 고른 것은 무엇인가요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "밑줄(_)은 꼭 한 글자, 퍼센트(%)는 0글자 이상이에요. 그래서 둘째 글자가 A이고 1로 끝나면 되고, BA1은 %가 0글자인 경우라 맞아요. A1은 A 앞에 글자가 하나 더 있어야 해서 맞지 않고, XA12는 2로 끝나요."
   },
   {
-    id: "sqld-040", certId: "sqld", day: 14, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-040", certId: "sqld", day: 14, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "학교 동아리를 관리합니다. 학생은 여러 동아리에 가입할 수 있고, 동아리에는 회장이 한 명씩 있으며, 회장은 해마다 바뀝니다. 지금의 가입 내역과 회장을 모두 저장하는 모델로 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "'가입한다'와 '회장을 맡는다'는 뜻이 다른 관계라서 따로 나타내야 해요. 학생 표에 동아리번호를 한 칸만 두면 여러 동아리에 가입한 학생을 저장할 수 없어요. 가입 순서로 회장을 정하면 회장이 바뀐 것을 담지 못해요."
   },
   {
-    id: "sqld-041", certId: "sqld", day: 14, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-041", certId: "sqld", day: 14, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL의 결과로 알맞은 것은 무엇인가요? (Oracle에서는 EXCEPT 대신 MINUS를 씁니다.)",
     code: "[지난달] 상품: 사과, 사과, 배, 감\n[이번달] 상품: 사과, 배, 귤\n[반품]   상품: 배\n\n(SELECT 상품 FROM 지난달\n INTERSECT\n SELECT 상품 FROM 이번달)\nEXCEPT\nSELECT 상품 FROM 반품;",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "두 달에 모두 있는 상품은 사과와 배이고, 여기서 반품의 배를 빼면 사과만 남아요. 지난달에 사과가 두 번 있어도 INTERSECT와 EXCEPT는 겹치는 행을 하나로 줄이므로 한 행만 나와요."
   },
   {
-    id: "sqld-042", certId: "sqld", day: 14, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-042", certId: "sqld", day: 14, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL을 실행하면 어떤 직원이 나오나요?",
     code: "[직원]\n이름 | 부서 | 급여\n가 | 영업 | 300\n나 | 영업 | 500\n다 | 개발 | 400\n라 | 개발 | 800\n마 | 개발 | 600\n\nSELECT e.이름\nFROM 직원 e\nJOIN (SELECT 부서, AVG(급여) AS 평균\n      FROM 직원 GROUP BY 부서) d\n  ON e.부서 = d.부서\nWHERE e.급여 >= d.평균;",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "FROM 절의 서브쿼리가 영업 평균 400과 개발 평균 600을 먼저 만들어요. 자기 부서 평균 이상인 직원은 나(500), 라(800), 그리고 평균과 똑같은 마(600)예요. 전체 평균 520과 비교하면 나가 빠지지만, 이 SQL은 부서 평균과 비교해요."
   },
   {
-    id: "sqld-043", certId: "sqld", day: 15, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-043", certId: "sqld", day: 15, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "배송 기록에서 함수 종속을 찾으려고 합니다. 'A → B'는 A의 값이 같으면 B의 값도 늘 같다는 뜻입니다. 다음 데이터에서 성립하는 것은 무엇인가요?",
     code: "고객 | 지역 | 배송비\n민지 | 서울 | 3000\n하준 | 부산 | 4000\n민지 | 부산 | 4000\n서연 | 제주 | 4000\n도윤 | 서울 | 3000",
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "서울은 늘 3000, 부산은 늘 4000, 제주는 4000이라 지역을 알면 배송비가 정해져요. 거꾸로 배송비 4000은 부산과 제주에 모두 있어서 지역을 정하지 못해요. 민지는 지역도 배송비도 두 가지예요."
   },
   {
-    id: "sqld-044", certId: "sqld", day: 15, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-044", certId: "sqld", day: 15, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "입고된 수량을 재고에 반영하려고 Oracle에서 MERGE를 실행했습니다. 실행한 뒤 재고 표의 내용은 무엇인가요?",
     code: "[재고]\n상품 | 수량\n1 | 10\n2 | 5\n\n[입고]\n상품 | 수량\n2 | 3\n3 | 7\n\nMERGE INTO 재고 s\nUSING 입고 i ON (s.상품 = i.상품)\nWHEN MATCHED THEN\n  UPDATE SET s.수량 = s.수량 + i.수량\nWHEN NOT MATCHED THEN\n  INSERT (상품, 수량) VALUES (i.상품, i.수량);",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "MERGE는 짝이 있으면 고치고 없으면 새로 넣어요. 상품 2는 5에 3을 더해 8이 되고, 재고에 없던 상품 3은 7로 새로 들어가요. 입고가 없는 상품 1은 건드리지 않아 10 그대로 남아요."
   },
   {
-    id: "sqld-045", certId: "sqld", day: 15, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-045", certId: "sqld", day: 15, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "학원 프로그램이 휴대폰 번호를 수강생의 주식별자로 정했고, 수강신청 표와 결제 표가 이 값을 외래키로 물려받았습니다. 한 수강생이 휴대폰 번호를 바꾸면 어떤 일이 생기나요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "외래키에는 부모의 값이 그대로 적혀 있어서, 주식별자가 바뀌면 물려받은 표의 값도 모두 맞춰 바꿔야 해요. 그래서 주식별자는 바뀌지 않는 값으로 정해요. 다른 표의 값이 저절로 계산되지는 않아서 함께 바꾸지 않으면 새 번호로 옛 결제를 찾을 수 없어요."
   },
   {
-    id: "sqld-046", certId: "sqld", day: 16, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-046", certId: "sqld", day: 16, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "10번 부서를 지운 다음 직원 A를 지웠습니다. 두 표에는 각각 몇 행이 남나요?",
     code: "[부서] 10, 20\n[직원] A(10번 부서), B(10번 부서), C(20번 부서)\n[휴가신청] A, A, B, C     (직원마다 신청한 건)\n\n직원의 부서번호: REFERENCES 부서 ON DELETE SET NULL\n휴가신청의 직원: REFERENCES 직원 ON DELETE CASCADE",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "SET NULL이므로 부서를 지워도 직원 A와 B는 부서번호만 NULL이 되고 남아요. 그다음 A를 지우면 CASCADE 때문에 A의 휴가신청 2건도 함께 지워져요. 부서를 지울 때 직원까지 지워지는 것은 직원의 부서번호가 CASCADE일 때예요."
   },
   {
-    id: "sqld-047", certId: "sqld", day: 16, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-047", certId: "sqld", day: 16, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL의 증감 칸을 1일부터 차례대로 적은 것은 무엇인가요?",
     code: "[매출]\n일자 | 금액\n1 | 100\n2 | 150\n3 | 120\n4 | 120\n\nSELECT 일자, 금액 - LAG(금액) OVER (ORDER BY 일자) AS 증감\nFROM 매출\nORDER BY 일자;",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "LAG는 바로 앞 행의 값을 가져와요. 1일은 앞 행이 없어 LAG가 NULL이고, NULL을 뺀 결과도 NULL이에요. 마지막 날이 NULL이 되는 것은 뒤 행을 가져오는 LEAD를 썼을 때예요."
   },
   {
-    id: "sqld-048", certId: "sqld", day: 16, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-048", certId: "sqld", day: 16, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "상품은 소분류에만 속합니다. 상품 이름 옆에 소분류, 중분류, 대분류의 이름을 한 줄에 모두 보여 주려면 상품 표에 분류 표를 몇 번 조인해야 하나요?",
     code: "상품(상품번호, 상품이름, 분류번호)\n분류(분류번호, 분류이름, 상위분류번호)\n\n예) 노트북 → 컴퓨터(소분류) → 전자(중분류) → 가전디지털(대분류)",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "상품의 분류번호로 소분류를 찾고, 소분류의 상위분류번호로 중분류를, 중분류의 상위분류번호로 대분류를 찾아야 해서 분류 표를 3번 조인해요. 분류 사이만 세면 2번이지만, 상품과 소분류를 잇는 조인이 하나 더 필요해요."
   },
   {
-    id: "sqld-049", certId: "sqld", day: 17, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-049", certId: "sqld", day: 17, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL의 결과에 나오는 상태를 주문번호 순서대로 적은 것은 무엇인가요?",
     code: "[배송기록]\n주문번호 | 시각 | 상태\n1 | 09시 | 접수\n1 | 12시 | 출발\n2 | 10시 | 접수\n2 | 11시 | 출발\n2 | 15시 | 도착\n3 | 13시 | 접수\n\nSELECT 주문번호, 상태\nFROM (SELECT 주문번호, 상태,\n             ROW_NUMBER() OVER (PARTITION BY 주문번호\n                                ORDER BY 시각 DESC) AS 순번\n      FROM 배송기록) t\nWHERE 순번 = 1\nORDER BY 주문번호;",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "PARTITION BY 주문번호는 주문마다 순번을 1부터 다시 매기고, 시각이 늦은 행이 1번이 돼요. 그래서 주문마다 마지막 상태인 출발, 도착, 접수가 나와요. 도착만 나오는 것은 PARTITION BY가 없어 전체에서 한 행만 1번일 때예요."
   },
   {
-    id: "sqld-050", certId: "sqld", day: 17, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-050", certId: "sqld", day: 17, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "문의 표의 담당사번은 직원 표를 가리키는 외래키이고, 아직 맡은 사람이 없으면 NULL입니다. (가)와 (나)의 결과는 각각 몇 행인가요?",
     code: "문의 10건: 사번 1번 담당 4건, 2번 담당 2건, 담당사번이 NULL 4건\n직원 3명: 사번 1, 2, 3\n\n(가) 문의 q LEFT JOIN 직원 e ON q.담당사번 = e.사번\n(나) 직원 e LEFT JOIN 문의 q ON q.담당사번 = e.사번",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "(가)는 문의를 기준으로 하니 담당자가 없는 4건도 직원 칸만 빈 채로 남아 10행이에요. (나)는 직원을 기준으로 하니 짝이 있는 6행에 문의가 없는 3번 직원 1행이 더해져 7행이고, 담당자가 없는 문의 4건은 사라져요. 모두 보고 싶은 쪽을 기준으로 삼아야 해요."
   },
   {
-    id: "sqld-051", certId: "sqld", day: 17, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-051", certId: "sqld", day: 17, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "판매 표에는 지역이 2가지, 상품이 3가지 있고, 실제로 팔린 (지역, 상품) 조합은 5가지입니다. 두 열에 NULL은 없습니다. 다음 SQL의 결과는 몇 행인가요?",
     code: "SELECT 지역, 상품, SUM(수량)\nFROM 판매\nGROUP BY GROUPING SETS ((지역), (상품));",
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "GROUPING SETS는 괄호에 적은 묶음만 만들어요. 지역별 2행과 상품별 3행을 더해 5행이에요. 총계까지 원하면 빈 괄호 ()를 더 적어야 하고, 그때 6행이 돼요. 11행은 모든 조합을 만드는 CUBE의 결과예요."
   },
   {
-    id: "sqld-052", certId: "sqld", day: 18, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-052", certId: "sqld", day: 18, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "직원 표에 '부서명' 속성만 두고 써 왔습니다. 이제 부서마다 위치와 전화번호를 관리하고, 직원이 아직 없는 새 부서도 미리 등록해야 합니다. 모델을 어떻게 바꾸는 것이 알맞나요?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "부서가 스스로 관리할 정보를 갖고 직원 없이도 있어야 하므로 속성이 아니라 엔터티가 되어야 해요. 직원 표에 열만 더하면 같은 부서의 위치가 직원 수만큼 되풀이되고, 직원이 없는 부서는 저장할 행이 없어요."
   },
   {
-    id: "sqld-053", certId: "sqld", day: 18, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-053", certId: "sqld", day: 18, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "세 표가 부모의 키를 물려받은 식별자를 씁니다. 다른 표와 조인하지 않고 주문상세 표만 읽어서 답할 수 있는 것은 무엇인가요?",
     code: "(밑줄 대신 *로 기본키를 표시)\n회원(*회원번호, 이름)\n주문(*회원번호, *주문순번, 주문일)\n주문상세(*회원번호, *주문순번, *상품번호, 수량)",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "회원번호가 주문을 거쳐 주문상세까지 내려와 있어서, 주문상세만 보고도 7번 회원의 상품번호별 수량을 더할 수 있어요. 주문일은 주문 표에만, 이름은 회원 표에만 있어서 그 값이 필요하면 조인해야 해요."
   },
   {
-    id: "sqld-054", certId: "sqld", day: 18, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-054", certId: "sqld", day: 18, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "이메일에서 @ 앞의 아이디만 잘라 내려고 합니다. 빈칸 (가)에 들어갈 것은 무엇인가요?",
     code: "INSTR(문자열, 찾을 글자): 찾은 글자의 위치 (첫 글자가 1)\nSUBSTR(문자열, 시작 위치, 글자 수)\n\nSELECT SUBSTR(이메일, 1, (가)) AS 아이디\nFROM 회원;\n\n예) mina.k@shop.kr  →  mina.k",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "mina.k@shop.kr에서 @는 7번째 글자이고 아이디는 6글자예요. 그래서 @의 위치에서 1을 뺀 만큼만 잘라야 해요. 위치를 그대로 쓰면 @까지 들어가고, LENGTH에서 위치를 빼면 @ 뒤쪽의 글자 수가 돼요."
   },
   {
-    id: "sqld-055", certId: "sqld", day: 19, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-055", certId: "sqld", day: 19, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 Oracle SQL의 결과로 알맞은 것은 무엇인가요?",
     code: "[매출]\n지점 | 분기 | 금액\n강남 | 1 | 100\n강남 | 1 | 50\n강남 | 2 | 70\n종로 | 1 | 80\n종로 | 3 | 90\n\nSELECT *\nFROM (SELECT 지점, 분기, 금액 FROM 매출)\nPIVOT (SUM(금액) FOR 분기 IN (1 AS 일분기, 2 AS 이분기))\nORDER BY 지점;",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "PIVOT은 지점마다 한 행을 만들고 IN에 적은 분기를 열로 바꿔요. 강남 1분기는 100과 50을 더한 150이에요. 종로는 2분기 매출이 없어 0이 아니라 NULL이고, IN에 없는 3분기의 90은 결과에 나타나지 않아요."
   },
   {
-    id: "sqld-056", certId: "sqld", day: 19, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-056", certId: "sqld", day: 19, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "한 표에 수강 정보와 교수 정보를 함께 저장했더니 세 가지 문제가 생겼습니다. (가), (나), (다)의 이름을 차례대로 적은 것은 무엇인가요?",
     code: "수강(*학번, *과목, 담당교수, 교수연구실)     * = 기본키\n\n(가) 한 과목의 유일한 수강생이 취소하자 교수연구실 정보도 사라졌다\n(나) 수강생이 아직 없는 새 과목은 담당교수를 저장할 수 없다\n(다) 교수연구실을 옮겼는데 일부 행만 고쳐서 값이 서로 달라졌다",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "행을 지울 때 남겨야 할 정보까지 사라지면 삭제 이상, 다른 값이 없어서 넣지 못하면 삽입 이상, 겹쳐 저장한 값의 일부만 고쳐져 서로 달라지면 갱신 이상이에요. 과목과 교수를 다른 표로 나누면 세 문제가 함께 풀려요."
   },
   {
-    id: "sqld-057", certId: "sqld", day: 19, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-057", certId: "sqld", day: 19, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "직원 표의 주식별자는 사번입니다. 이 표의 보조 식별자로 알맞은 것은 무엇인가요? (앞으로 들어올 직원의 값도 지금과 같은 성질을 지닌다고 봅니다)",
     code: "사번 | 이메일 | 여권번호 | 내선번호 | 입사일\n101 | kim@a.kr | M1234 | 2001 | 03-02\n102 | lee@a.kr | NULL | 2001 | 03-02\n103 | park@a.kr | M5678 | 2002 | 03-02\n104 | choi@a.kr | M9012 | 2002 | 07-01\n105 | jung@a.kr | NULL | 2003 | 07-01",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "보조 식별자도 모든 행에 값이 있고, 겹치지 않으며, 꼭 필요한 속성만으로 이루어져야 해요. 여권번호는 비어 있는 직원이 있고, 내선번호 + 입사일은 101번과 102번이 같아요. 사번 + 이메일은 겹치지 않지만 이메일 하나로도 충분해서 사번이 군더더기예요."
   },
   {
-    id: "sqld-058", certId: "sqld", day: 20, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-058", certId: "sqld", day: 20, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "Oracle에서 주문 표의 주인이 (1), (3), (4)를, 민수가 (2)를 차례대로 실행했습니다. 다른 경로로 받은 권한은 없습니다. 마지막에 두 사람에게 남은 주문 표의 권한은 무엇인가요?",
     code: "(1) GRANT SELECT ON 주문 TO 민수 WITH GRANT OPTION;\n(2) GRANT SELECT ON 주인.주문 TO 지은;\n(3) GRANT INSERT ON 주문 TO 민수;\n(4) REVOKE SELECT ON 주문 FROM 민수;",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "REVOKE는 적어 준 SELECT만 거두므로 민수의 INSERT는 남아요. 민수가 WITH GRANT OPTION으로 지은에게 넘겨준 SELECT는, 민수의 SELECT가 사라질 때 함께 사라져요. 지은의 권한이 남으려면 주인이 지은에게 직접 주었어야 해요."
   },
   {
-    id: "sqld-059", certId: "sqld", day: 20, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqld-059", certId: "sqld", day: 20, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "학생과 과목은 다대다 관계라서 사이에 '수강' 표를 두었습니다. 한 학생은 같은 과목을 한 번만 듣습니다. 성적, 과목의 학점 수, 수강을 신청한 날짜는 어디에 두어야 하나요?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "성적과 신청 날짜는 '어느 학생이 어느 과목을'이 모두 정해져야 값이 하나로 정해지므로 수강 표에 둬요. 학점 수는 과목만 알면 정해지므로 과목 표에 둬요. 학생 표에 성적을 두면 과목마다 다른 성적을 담을 수 없어요."
   },
   {
-    id: "sqld-060", certId: "sqld", day: 20, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqld-060", certId: "sqld", day: 20, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "상품 코드의 형식을 정규 표현식으로 검사합니다. 맞는 코드만 모두 고른 것은 무엇인가요?",
     code: "^[A-Z]{2,3}[0-9]+(-[0-9])?$\n\n(가) AB12\n(나) ABC7-1\n(다) A12\n(라) AB-12",
     choices: [

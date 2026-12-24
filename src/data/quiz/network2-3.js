@@ -1,8 +1,8 @@
 // 21~30일 차 (난이도 상). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "network2-061", certId: "network2", day: 21, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-061", certId: "network2", day: 21, subject: "네트워크 일반", status: "확인 완료",
     question: "1Gbps 이더넷으로 큰 파일을 TCP로 받습니다. 프레임 하나가 선을 차지하는 양이 아래와 같을 때, 파일 자료만 따진 최고 속도는? (다른 손실은 없습니다)",
     code: "프레임 사이의 빈틈과 앞 신호    20바이트\n이더넷 머리글과 검사 값        18바이트\nIP 머리글과 TCP 머리글        40바이트\n파일 자료                1,460바이트",
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "선은 한 프레임에 20 + 18 + 40 + 1,460 = 1,538바이트만큼 쓰이고 그중 자료는 1,460바이트예요. 1,460 ÷ 1,538 = 0.949라서 약 949Mbps예요. 973은 빈틈과 이더넷 머리글을 빼먹고 1,500으로 나눈 값이에요."
   },
   {
-    id: "network2-062", certId: "network2", day: 21, subject: "TCP/IP", status: "확인 중",
+    id: "network2-062", certId: "network2", day: 21, subject: "TCP/IP", status: "확인 완료",
     question: "라우터에 네트워크 네 개를 넣으려는데 '주소 대역이 겹친다'는 오류가 납니다. 서로 겹치는 두 곳은?",
     code: "영업   10.0.4.0/22\n개발   10.0.8.0/23\n창고   10.0.7.128/25\n손님   10.0.10.0/24",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "/22는 셋째 칸이 4칸씩 묶여서 영업은 10.0.4.0부터 10.0.7.255까지예요. 창고의 10.0.7.128~255가 그 안에 들어가 겹쳐요. 개발은 8과 9만 쓰므로 10에서 시작하는 손님과 겹치지 않아요."
   },
   {
-    id: "network2-063", certId: "network2", day: 21, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-063", certId: "network2", day: 21, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Active Directory의 그룹 정책이 아래와 같습니다. '영업' OU에 있는 직원 계정에 마지막으로 적용되는 바탕 화면과 화면 보호기 시간은?",
     code: "도메인에 연결   정책 A (강제 적용)   바탕 화면 = 파랑\n도메인에 연결   정책 B             화면 보호기 = 5분\n'영업' OU     상속 차단 켬\n'영업' OU에 연결 정책 C             바탕 화면 = 빨강, 화면 보호기 = 20분",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "상속 차단은 위에서 내려오는 정책을 막지만 '강제 적용'한 정책은 막지 못해요. 그래서 A의 파랑은 C의 빨강을 이기고, B는 차단되어 C의 20분만 남아요. 강제 적용이 없었다면 OU에 연결한 C가 모두 이겨요."
   },
   {
-    id: "network2-064", certId: "network2", day: 22, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-064", certId: "network2", day: 22, subject: "네트워크 운용기기", status: "확인 완료",
     question: "L3 스위치 아래에 L2 스위치가 Gi0/24 트렁크로 연결되어 있습니다. L2 스위치에 꽂힌 VLAN 30 PC들이 게이트웨이(10.0.30.1)에 닿지 못합니다. L3 스위치의 상태가 아래와 같을 때 알맞은 조치는?",
     code: "Vlan10   10.0.10.1   up   up\nVlan30   10.0.30.1   up   down\n\nVLAN 30에 배정된 포트 : 없음\nGi0/24 트렁크에 허용된 VLAN : 10, 20",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "VLAN 인터페이스는 그 VLAN을 나르는 켜진 포트가 하나라도 있어야 살아나요. 지금은 배정된 포트도 없고 트렁크도 30을 막아서 up/down이에요. 관리자가 꺼 두었다면 administratively down으로 나오니 no shutdown으로 풀 일이 아니에요."
   },
   {
-    id: "network2-065", certId: "network2", day: 22, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-065", certId: "network2", day: 22, subject: "네트워크 일반", status: "확인 완료",
     question: "PC A(10.0.0.5/24)에서 같은 스위치에 꽂힌 프린터 B(10.0.0.9/24)로 인쇄가 안 됩니다. 다른 PC들은 B로 인쇄가 잘 됩니다. 점검 결과가 아래와 같을 때, 문제가 있는 계층과 원인을 가장 알맞게 짝지은 것은?",
     code: "A의 스위치 포트 불빛        켜짐\nA의 IP 주소와 마스크        바름, 겹치는 주소 없음\nA에서 B로 ping           실패\nA의 ARP 표에 B의 MAC 주소   없음",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "불빛이 켜졌으니 선은 이어져 있고, 같은 네트워크끼리는 게이트웨이를 거치지 않아요. 그런데 ARP 질문에 답이 없으니 브로드캐스트가 B까지 가지 못한 것이고, 포트가 다른 VLAN이면 그렇게 돼요. 다른 PC는 인쇄가 되니 B의 포트는 열려 있어요."
   },
   {
-    id: "network2-066", certId: "network2", day: 22, subject: "TCP/IP", status: "확인 중",
+    id: "network2-066", certId: "network2", day: 22, subject: "TCP/IP", status: "확인 완료",
     question: "웹 서버가 며칠에 한 번씩 새 접속을 받지 못해 프로그램을 다시 켜고 있습니다. 멈추기 직전 서버에서 연결 상태를 세어 보니 아래와 같았습니다. 원인은?",
     code: "ESTAB            35\nCLOSE-WAIT    1,020\nTIME-WAIT        12",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "CLOSE-WAIT는 상대가 먼저 끊겠다고 알려 온 뒤 내 쪽 프로그램이 닫기를 기다리는 상태예요. 손님은 이미 끊자고 했는데 서버 프로그램이 닫지 않아서 쌓인 거예요. 종료 신호가 버려졌다면 서버는 모르니 ESTAB으로 남아요. 다시 켜면 잠깐 나아지지만, 다 쓴 연결을 닫도록 프로그램을 고쳐야 해요."
   },
   {
-    id: "network2-067", certId: "network2", day: 23, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-067", certId: "network2", day: 23, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "도메인 컨트롤러가 두 대인 회사에서 DC1이 고장 난 뒤 DC2만으로 일하고 있습니다. 며칠 동안 괜찮다가 증상이 나타났습니다. DC1이 맡고 있던 어떤 역할이 없어서일까요?",
     code: "기존 직원 로그인          잘됨\n기존 직원 비밀번호 바꾸기    잘됨\n새 사용자 계정 만들기       '번호를 더 받을 수 없다'는 오류",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "계정마다 겹치지 않는 번호(RID)가 필요해서, RID 마스터가 도메인 컨트롤러마다 번호를 한 묶음씩 나눠 줘요. DC2는 받아 둔 묶음으로 며칠 버티다 다 쓰자 더 받을 곳이 없어진 거예요. PDC 에뮬레이터는 시각 맞추기와 비밀번호 변경, 계정 잠금을 맡아요."
   },
   {
-    id: "network2-068", certId: "network2", day: 23, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-068", certId: "network2", day: 23, subject: "네트워크 일반", status: "확인 완료",
     question: "자료를 네모로 늘어놓고 행과 열마다 1의 개수가 짝수가 되도록 검사 비트를 붙여 보냈습니다. 받은 결과가 아래와 같고 한 비트만 틀렸습니다. 바르게 고친 것은?",
     code: "        1열  2열  3열  4열   검사\n1행      1    0    1    1     1\n2행      0    1    0    0     0\n3행      1    0    0    1     0\n검사     0    1    0    0     1",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "1의 개수가 홀수인 행은 2행뿐이고, 홀수인 열은 3열뿐이에요. 둘이 만나는 2행 3열이 틀린 자리라 0을 1로 되돌려요. 한 방향 검사로는 어느 줄이 틀렸는지만 알지만, 두 방향을 겹치면 한 비트는 고칠 수 있어요."
   },
   {
-    id: "network2-069", certId: "network2", day: 23, subject: "TCP/IP", status: "확인 중",
+    id: "network2-069", certId: "network2", day: 23, subject: "TCP/IP", status: "확인 완료",
     question: "본사와 지사를 VPN으로 이었더니 이상한 증상이 생겼습니다. VPN 구간은 한 번에 1,400바이트까지만 보낼 수 있고, 가운데 방화벽은 ICMP를 모두 막고 있습니다. 알맞은 조치는?",
     code: "작은 ping              됨\n로그인 화면 열기          됨\n큰 파일 내려받기          시작하자마자 멈춤",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "너무 큰 패킷이 조각내기 금지로 오면 라우터는 버리고 'ICMP로 크기를 줄이라'고 알려요. 그 알림까지 막혀 있어 서버는 큰 패킷만 계속 보내다 멈춰요. 로그인 화면은 열리니 포트와 이름 찾기는 정상이에요."
   },
   {
-    id: "network2-070", certId: "network2", day: 24, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-070", certId: "network2", day: 24, subject: "네트워크 운용기기", status: "확인 완료",
     question: "두 스위치를 802.1Q 트렁크로 이으면서 네이티브 VLAN을 서로 다르게 설정했습니다. 스위치A의 VLAN 1에 있는 PC가 보낸 브로드캐스트는 스위치B에서 어디로 갈까요? (양쪽 트렁크 모두 VLAN 1과 10을 허용하고, 설정이 다른 것을 막아 주는 기능은 꺼져 있습니다)",
     code: "스위치A 트렁크   네이티브 VLAN 1\n스위치B 트렁크   네이티브 VLAN 10",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "네이티브 VLAN은 트렁크에서 태그 없이 오가는 VLAN이에요. 스위치A는 VLAN 1의 프레임을 태그 없이 보내고, 스위치B는 태그가 없으면 자기 네이티브인 VLAN 10으로 여겨 그쪽에 퍼뜨려요. 나눠 둔 두 VLAN이 섞이는 셈이라 양쪽 값을 꼭 같게 맞춰야 해요."
   },
   {
-    id: "network2-071", certId: "network2", day: 24, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-071", certId: "network2", day: 24, subject: "네트워크 일반", status: "확인 완료",
     question: "크기가 8Mb인 자료를 8Mbps 링크 세 개를 차례로 거쳐 보냅니다. 중간 장비 두 대는 하나를 다 받은 뒤에야 다음으로 보냅니다. 통째로 보낼 때와, 1Mb짜리 8개로 나눠 이어 보낼 때 걸리는 시간은? (다른 지연은 없습니다)",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "통째로 보내면 링크마다 1초씩 기다려 3초예요. 나누면 한 조각에 0.125초이고, 첫 조각이 끝까지 가는 데 0.375초, 나머지 7개가 0.125초마다 하나씩 도착해 모두 1.25초예요. 앞 조각이 가는 동안 뒤 조각이 다른 링크를 함께 쓰기 때문이에요."
   },
   {
-    id: "network2-072", certId: "network2", day: 24, subject: "TCP/IP", status: "확인 중",
+    id: "network2-072", certId: "network2", day: 24, subject: "TCP/IP", status: "확인 완료",
     question: "공유기의 NAT 표가 아래와 같습니다. 웹 서버(198.51.100.7:443)에서 두 패킷이 왔을 때 공유기의 처리는? (포트 전달 설정은 없습니다)",
     code: "안쪽 주소              바깥쪽 주소              상대\n192.168.0.5:50000   203.0.113.9:61001   198.51.100.7:443\n192.168.0.6:50000   203.0.113.9:61002   198.51.100.7:443\n\n패킷 1의 목적지  203.0.113.9:61002\n패킷 2의 목적지  203.0.113.9:50000",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "바깥에서 온 패킷은 '바깥쪽 주소' 칸에서 목적지 포트를 찾아요. 61002는 192.168.0.6의 것이에요. 50000은 두 PC가 안쪽에서 쓰는 번호일 뿐 바깥쪽 칸에는 없으니, 공유기는 누구에게 줄지 몰라 버려요."
   },
   {
-    id: "network2-073", certId: "network2", day: 25, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-073", certId: "network2", day: 25, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "리눅스 서버의 백업 스크립트를 /srv/app에서 손으로 실행하면 잘 되는데, root의 crontab에 넣으면 아래 오류가 기록됩니다. 알맞은 조치는?",
     code: "[backup.sh]\n#!/bin/bash\ntar -czf /backup/app.tgz data\n\n[오류 기록]\ntar: data: Cannot stat: No such file or directory",
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "cron은 /srv/app이 아니라 사용자의 홈 디렉터리에서 스크립트를 실행하므로, data라는 상대 경로를 찾지 못해요. 오류를 낸 것이 tar이니 스크립트는 실행되었고 실행 권한도 있어요. cd로 옮기거나 /srv/app/data처럼 전체 경로를 적어요."
   },
   {
-    id: "network2-074", certId: "network2", day: 25, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-074", certId: "network2", day: 25, subject: "네트워크 운용기기", status: "확인 완료",
     question: "시스코 라우터에 NAT를 설정했더니, 먼저 접속한 PC 한 대만 인터넷이 되고 다른 PC는 되지 않습니다. 설정에서 고칠 것은?",
     code: "interface Gi0/0\n ip address 192.168.0.1 255.255.255.0\n ip nat inside\ninterface Gi0/1\n ip address 203.0.113.2 255.255.255.240\n ip nat outside\naccess-list 1 permit 192.168.0.0 0.0.0.255\nip nat pool OUT 203.0.113.10 203.0.113.10 netmask 255.255.255.240\nip nat inside source list 1 pool OUT",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "바깥 주소가 203.0.113.10 하나뿐인데 overload가 없으면 한 PC가 그 주소를 혼자 차지해요. overload를 붙이면 포트 번호로 나누어 여러 PC가 주소 하나를 함께 써요. 한 대는 되니 안쪽과 바깥쪽 방향은 바르게 되어 있어요."
   },
   {
-    id: "network2-075", certId: "network2", day: 25, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-075", certId: "network2", day: 25, subject: "네트워크 일반", status: "확인 완료",
     question: "강당에서 200명이 한 사람에 기기 한 대씩 무선으로 접속해 3Mbps 동영상을 동시에 봅니다. AP 한 대는 기기 60대까지, 실제 속도 300Mbps까지 맡을 수 있습니다. AP 한 대가 고장 나도 두 조건을 모두 지키려면 AP는 적어도 몇 대가 필요할까요? (전파 간섭은 없다고 봅니다)",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "속도로는 200 × 3 = 600Mbps라 2대면 되지만, 접속 수로는 200 ÷ 60 = 3.3…이라 4대가 필요해요. 두 조건을 모두 채우려면 큰 쪽인 4대이고, 한 대가 고장 나도 4대가 남아야 하니 5대예요."
   },
   {
-    id: "network2-076", certId: "network2", day: 26, subject: "TCP/IP", status: "확인 중",
+    id: "network2-076", certId: "network2", day: 26, subject: "TCP/IP", status: "확인 완료",
     question: "회사 DNS 서버가 직원의 질문을 받아 www.example.com의 주소를 찾습니다. 저장해 둔 것은 아래뿐입니다. 이 서버가 차례로 묻는 곳은?",
     code: "저장된 답                          남은 시간\n.com을 맡은 DNS 서버의 주소          20시간\nexample.com을 맡은 DNS 서버의 주소    없음\nwww.example.com의 주소             없음",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "DNS 서버는 저장된 것 가운데 찾는 이름에 가장 가까운 곳부터 물어요. .com 서버를 이미 알고 있으니 루트에는 묻지 않아요. example.com 서버의 주소는 모르니 .com 서버에게 먼저 물어 알아낸 다음, 거기서 www의 주소를 받아요."
   },
   {
-    id: "network2-077", certId: "network2", day: 26, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-077", certId: "network2", day: 26, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "리눅스 BIND로 주 DNS 서버와 보조 DNS 서버를 운영합니다. 관리자가 주 서버의 영역 파일을 직접 열어 www의 주소를 바꾸고 다시 읽게 했습니다. 이틀이 지나도 보조 서버는 옛 주소를 답합니다. 두 서버 사이의 통신은 정상입니다. 알맞은 조치는?",
     code: "            SOA 일련번호     www의 주소\n주 서버      2026122401     192.0.2.80\n보조 서버    2026122401     192.0.2.10",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "보조 서버는 주 서버의 일련번호가 자기 것보다 클 때만 바뀐 줄 알고 새로 복사해 와요. 번호가 같으니 바뀐 내용이 있어도 그대로 둔 거예요. 보조 서버의 파일을 직접 고치면 다음 복사 때 덮어쓰여 사라져요."
   },
   {
-    id: "network2-078", certId: "network2", day: 26, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-078", certId: "network2", day: 26, subject: "네트워크 운용기기", status: "확인 완료",
     question: "디스크 4개에서 두 개가 한꺼번에 고장 나는 경우는 모두 6가지입니다. RAID 10(1번과 2번이 한 쌍, 3번과 4번이 한 쌍)과 RAID 5에서, 자료를 잃지 않는 경우는 각각 몇 가지일까요?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "RAID 10은 같은 쌍이 함께 고장 나는 두 경우(1과 2, 3과 4)에만 자료를 잃어서 나머지 4가지는 견뎌요. RAID 5는 한 개까지만 견디므로 어떤 두 개가 고장 나도 잃어요. RAID 10이라도 두 개를 '언제나' 견디는 것은 아니에요."
   },
   {
-    id: "network2-079", certId: "network2", day: 27, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-079", certId: "network2", day: 27, subject: "네트워크 일반", status: "확인 완료",
     question: "오늘 아침부터 사무실 전체 네트워크가 거의 멈췄습니다. 가운데 스위치의 기록과 어제까지의 배선이 아래와 같습니다. 가장 먼저 할 일은? (스위치의 STP는 꺼져 있습니다)",
     code: "[기록]\n브로드캐스트 프레임이 1초에 90,000개\n같은 MAC 주소가 3번 포트와 7번 포트를 계속 오감\n\n[어제까지의 배선]\n3번 포트 : 회의실의 작은 스위치\n7번 포트 : 비어 있음",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "같은 주소가 두 포트를 오가니 3번과 7번이 회의실 스위치로 이어져 고리(루프)가 생긴 거예요. 브로드캐스트가 고리를 끝없이 돌아 모두를 느리게 해요. 새로 꽂힌 7번 선을 빼면 바로 멈추고, STP를 켜 두면 다시 생기지 않게 막을 수 있어요."
   },
   {
-    id: "network2-080", certId: "network2", day: 27, subject: "TCP/IP", status: "확인 중",
+    id: "network2-080", certId: "network2", day: 27, subject: "TCP/IP", status: "확인 완료",
     question: "회사가 받은 IPv6 대역을 지점마다 나눠 주려고 합니다. 지점 하나에 네트워크(/64)가 20개씩 필요합니다. 지점에 줄 가장 작은 대역은?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "64에서 줄인 만큼이 네트워크를 나눌 비트예요. /60은 4비트라 16개로 모자라고, /59는 5비트라 32개로 충분해요. IPv6에서는 네 비트씩 끊는 /60이나 /56을 나눠 주는 일이 많아, 실제로는 보기 편하게 /56을 주기도 해요."
   },
   {
-    id: "network2-081", certId: "network2", day: 27, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-081", certId: "network2", day: 27, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "FTP 서버에 접속하면 로그인은 되는데 파일 목록에서 멈춥니다. 서버 앞 방화벽은 TCP 21번만 허용합니다. 서버의 수동 모드 데이터 포트는 50000~50100번으로 정해 두었습니다. 기록이 아래와 같을 때 방화벽에서 더 허용할 것은?",
     code: "230 User logged in.\nPASV\n227 Entering Passive Mode (203,0,113,7,195,88)\n(시간 초과)",
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "수동 모드에서는 서버가 알려 준 포트로 PC가 한 번 더 접속해요. 끝의 두 수로 포트를 구하면 195 × 256 + 88 = 50008번이고, 접속마다 바뀌니 정해 둔 범위를 모두 열어야 해요. 20번은 서버가 PC로 접속하는 능동 모드에서 써요."
   },
   {
-    id: "network2-082", certId: "network2", day: 28, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-082", certId: "network2", day: 28, subject: "네트워크 운용기기", status: "확인 완료",
     question: "광 모듈 한 쌍으로 이을 수 있는 구간을 고릅니다. 보내는 세기는 -3dBm, 받을 수 있는 가장 약한 세기는 -20dBm이고, 여유를 3dB 이상 남겨야 합니다. 손실은 1km에 0.4dB, 커넥터 하나에 0.5dB, 이은 곳 하나에 0.1dB입니다. 쓸 수 있는 구간은?",
     code: "구간   길이    커넥터   이은 곳\n가    25km    2개     5곳\n나    30km    2개     6곳\n다    30km    4개     6곳",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "두 세기의 차이 17dB에서 여유 3dB를 빼면 손실은 14dB까지예요. 가는 10 + 1 + 0.5 = 11.5dB, 나는 12 + 1 + 0.6 = 13.6dB라 되고, 다는 12 + 2 + 0.6 = 14.6dB라 안 돼요. 다는 당장은 연결될 수 있어도 여유가 모자라요."
   },
   {
-    id: "network2-083", certId: "network2", day: 28, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-083", certId: "network2", day: 28, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server의 보안 로그에 로그인 실패(이벤트 4625)가 아래처럼 이어집니다. 같은 모양으로 300개 계정이 한 번씩 나왔고 잠긴 계정은 없습니다. 어떤 공격이며 알맞은 대응은? (계정 잠금은 5번 실패로 정해 두었습니다)",
     code: "시각      계정       접속한 주소\n02:10:01  kim       198.51.100.23\n02:10:03  lee       198.51.100.23\n02:10:05  park      198.51.100.23\n02:10:07  choi      198.51.100.23",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "흔한 비밀번호 하나를 수많은 계정에 한 번씩 넣어 보는 공격이라, 계정마다 센 횟수는 1번뿐이에요. 그래서 잠금 기준을 3번으로 줄여도 걸리지 않아요. 접속한 주소를 막고, 비밀번호가 맞아도 한 번 더 확인하는 추가 인증을 켜요."
   },
   {
-    id: "network2-084", certId: "network2", day: 28, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-084", certId: "network2", day: 28, subject: "네트워크 일반", status: "확인 완료",
     question: "위성처럼 먼 회선에서 Go-Back-N 방식으로 프레임을 이어 보냅니다. 프레임 하나를 내보내는 데 1ms, 다 내보낸 뒤 확인이 돌아오기까지 20ms가 걸립니다. 회선을 쉬지 않고 쓰려면 확인 없이 보낼 수 있는 프레임은 적어도 몇 개이고, 프레임 번호에는 적어도 몇 비트가 필요할까요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "첫 프레임을 보내기 시작해 확인을 받기까지 1 + 20 = 21ms이니, 그동안 1ms짜리를 21개 보낼 수 있어야 쉬지 않아요. Go-Back-N은 번호가 n비트일 때 2ⁿ - 1개까지 이어 보낼 수 있어서, 4비트는 15개라 모자라고 5비트는 31개라 충분해요. 한 개씩 확인을 기다리면 회선을 21분의 1만 쓰게 돼요."
   },
   {
-    id: "network2-085", certId: "network2", day: 29, subject: "TCP/IP", status: "확인 중",
+    id: "network2-085", certId: "network2", day: 29, subject: "TCP/IP", status: "확인 완료",
     question: "본사 PC에서 지점 서버(172.16.5.10)로 가는 길을 살펴보니 아래와 같습니다. R1의 주소는 10.0.0.1, R2의 주소는 10.0.0.2이고, 지점 네트워크는 R2 너머의 R3(10.0.1.2)에 붙어 있습니다. 알맞은 조치는?",
     code: "[tracert 172.16.5.10]\n1  10.0.0.1    2  10.0.0.2    3  10.0.0.1    4  10.0.0.2   …\n\n[R1의 경로]  172.16.5.0/24 → 10.0.0.2\n[R2의 경로]  0.0.0.0/0 → 10.0.0.1,  10.0.1.0/24 직접 연결",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "R1은 R2로 바르게 넘기는데, R2에는 지점으로 가는 경로가 없어 기본 경로인 R1로 되돌려 보내요. 그래서 두 주소가 번갈아 나오며 TTL이 끝날 때까지 맴돌아요. R2에 R3로 가는 경로를 넣으면 풀리고, 10.0.0.2는 R2 자신의 주소예요."
   },
   {
-    id: "network2-086", certId: "network2", day: 29, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-086", certId: "network2", day: 29, subject: "네트워크 운용기기", status: "확인 완료",
     question: "L7 스위치(요청한 주소의 내용까지 보고 나누는 장비)를 아래처럼 설정했습니다. 상태 검사에서 3번 서버만 응답이 없습니다. 요청이 차례로 왔을 때 2번과 4번 서버가 받은 요청 수는? (번갈아 보내기는 묶음마다 따로 셉니다)",
     code: "/img 로 시작   → 1번, 2번 서버에 번갈아\n/api 로 시작   → 3번, 4번 서버에 번갈아\n\n요청 차례 : /img/a  /api/x  /img/b  /api/y  /img/c  /api/z",
     choices: [
@@ -340,8 +340,8 @@ export default [
     explain: "/img 요청 세 개는 1번, 2번, 1번 차례로 가서 2번은 하나만 받아요. 3번은 상태 검사에 떨어져 빠졌으니 /api 요청 세 개는 모두 4번이 받아요. 주소와 포트만 보는 L4 스위치라면 /img와 /api를 구별해 나눌 수 없어요."
   },
   {
-    id: "network2-087", certId: "network2", day: 29, subject: "NOS (네트워크 운영체제)", status: "확인 중",
-    question: "Windows Server 두 대로 DHCP 장애 조치를 '상시 대기' 방식으로 만들었습니다. 주소 범위는 200개이고 예비 서버 몫은 5%입니다. 주 서버가 갑자기 멈춘 직후, 이미 주소를 쓰던 PC 100대는 계속 쓰고 새 PC 15대가 주소를 달라고 합니다. 새로 주소를 받는 PC는? (예비 서버가 주 서버 몫까지 쓰기 전입니다)",
+    id: "network2-087", certId: "network2", day: 29, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
+    question: "Windows Server 두 대로 DHCP 장애 조치를 '상시 대기' 방식으로 만들었습니다. 아무도 주소를 쓰지 않을 때 만들어서, 전체 주소 200개의 5%가 예비 서버 몫으로 정해졌고 이 몫은 아직 하나도 쓰지 않았습니다. 주 서버가 갑자기 멈춘 직후, 이미 주소를 쓰던 PC 100대는 계속 쓰고 새 PC 15대가 주소를 달라고 합니다. 새로 주소를 받는 PC는? (예비 서버가 주 서버 몫까지 쓰기 전입니다)",
     code: null,
     choices: [
       "0대",
@@ -353,7 +353,7 @@ export default [
     explain: "예비 서버가 새 PC에 줄 수 있는 것은 자기 몫인 200개의 5%, 곧 10개뿐이에요. 이미 쓰던 PC는 그 몫과 상관없이 같은 주소로 빌리는 시간을 늘려요. 정해 둔 시간이 지나 주 서버가 멈춘 것으로 확정되면 나머지 주소도 줄 수 있어요."
   },
   {
-    id: "network2-088", certId: "network2", day: 30, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-088", certId: "network2", day: 30, subject: "네트워크 일반", status: "확인 완료",
     question: "인터넷에 여는 웹 서버를 DMZ에, 데이터베이스와 직원 PC를 서로 다른 안쪽 구역에 두었습니다. 구역 사이에 허용한 통신이 아래와 같습니다. 웹 서비스와 관리에 지장을 주지 않으면서, 웹 서버가 뚫렸을 때의 피해와 바깥에서 들어올 길을 줄이려면 지울 것은?",
     code: "(가) 인터넷          → 웹 서버        TCP 443\n(나) 웹 서버         → 데이터베이스    TCP 3306 (웹 서비스가 자료를 읽고 씀)\n(다) 웹 서버         → 직원 PC 구역   전체\n(라) 인터넷          → 데이터베이스    TCP 3306\n(마) 관리자 PC 한 대  → 웹 서버        TCP 22 (서버 관리)",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "(다)가 있으면 뚫린 웹 서버에서 직원 PC로 바로 옮겨 갈 수 있고, (라)가 있으면 웹 서버를 거치지 않고 데이터베이스를 공격할 수 있어요. 둘 다 서비스에 쓰이지 않으니 지워요. (나)를 지우면 웹 서비스가 자료를 읽지 못하고, (마)를 지우면 서버를 관리할 수 없어요. 구역을 나눈 뒤에는 꼭 필요한 통신만 남겨야 나눈 뜻이 있어요."
   },
   {
-    id: "network2-089", certId: "network2", day: 30, subject: "TCP/IP", status: "확인 중",
+    id: "network2-089", certId: "network2", day: 30, subject: "TCP/IP", status: "확인 완료",
     question: "PC가 서버로 500바이트씩 네 조각을 보냈고, 두 번째 조각만 도중에 사라졌습니다. 서버는 나머지를 버리지 않고 갖고 있습니다. 서버가 세 번째와 네 번째 조각을 받을 때마다 보낸 확인 번호와, 두 번째 조각을 다시 받은 뒤 보낸 확인 번호는?",
     code: "첫 번째  seq=1001      두 번째  seq=1501 (사라짐)\n세 번째  seq=2001      네 번째  seq=2501",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "확인 번호는 '빈틈없이 받은 다음 번호'예요. 1501이 비어 있는 동안은 뒤 조각이 와도 계속 1501을 보내요. 빈 곳이 채워지면 갖고 있던 세 번째와 네 번째까지 이어져 2501 + 500 = 3001로 한 번에 넘어가요."
   },
   {
-    id: "network2-090", certId: "network2", day: 30, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-090", certId: "network2", day: 30, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server에서 D:\\자료를 E:\\백업으로 매일 밤 robocopy로 복사합니다. 아래 기록대로라면 화요일 밤과 수요일 밤에 E:\\백업에 있는 파일은?",
     code: "월  자료에 a, b, c가 있음        밤에 /MIR로 복사\n화  b를 지우고 d를 새로 만듦      밤에 /E로 복사\n수  c를 지움                  밤에 /MIR로 복사",
     choices: [

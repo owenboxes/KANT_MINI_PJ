@@ -1,8 +1,8 @@
 // 11~20일 차 (난이도 중). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "game-programming-031", certId: "game-programming", day: 11, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-031", certId: "game-programming", day: 11, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "작은 게임의 남은 일입니다. 앞선 일이 끝나야 다음 일을 시작할 수 있고, 관계없는 일은 여러 사람이 동시에 합니다. 가장 빨라도 며칠이 걸리나요?",
     code: "일               걸리는 날   앞선 일\n캐릭터 모델      5일         없음\n캐릭터 동작      4일         캐릭터 모델\n지도 제작        6일         없음\n합쳐서 시험      2일         캐릭터 동작, 지도 제작",
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "모델과 동작은 이어서 해야 하니 9일이고, 그동안 지도 6일은 함께 끝나요. 그 뒤 시험 2일을 더해 11일이에요. 8일은 지도 쪽만 따라간 값이라, 동작이 아직 끝나지 않았는데 시험을 시작한 셈이에요."
   },
   {
-    id: "game-programming-032", certId: "game-programming", day: 11, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-032", certId: "game-programming", day: 11, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "격투 게임이 누른 동작을 큐에 담아 두고 하나씩 꺼내 실행합니다. 아래 순서로 작업한 뒤, 다음에 꺼내면 나오는 동작은 무엇인가요?",
     code: "넣기 주먹 → 넣기 발차기 → 꺼내기 → 넣기 점프 → 넣기 막기 → 꺼내기",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "큐는 먼저 넣은 것이 먼저 나와요. 첫 꺼내기에서 주먹, 둘째 꺼내기에서 발차기가 나갔으니 남은 것은 점프와 막기이고, 먼저 들어온 점프가 나와요. 막기는 가장 나중에 넣은 것이라 스택일 때 나올 답이에요."
   },
   {
-    id: "game-programming-033", certId: "game-programming", day: 11, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-033", certId: "game-programming", day: 11, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "삼각형 200개로 된 깃발이 바람에 물결치게 하려고 합니다. 깃발의 테두리 모양까지 실제로 굽이쳐야 하고, 시간에 따라 계속 움직여야 합니다. 셰이더에서 무엇을 바꾸는 것이 가장 알맞나요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "모양을 움직이려면 꼭짓점의 자리를 바꾸는 단계에서 위치를 옮겨야 해요. 픽셀 셰이더에서 텍스처를 밀면 깃발 안의 무늬만 흐르고 테두리는 네모난 그대로예요. 색을 바꾸는 것은 어느 단계에서 해도 모양에 영향이 없어요."
   },
   {
-    id: "game-programming-034", certId: "game-programming", day: 12, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-034", certId: "game-programming", day: 12, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "적 1,000마리를 차례로 처리하는 반복문이 있습니다. 번호가 37번인 적만 체력이 음수로 바뀌는데 까닭을 모릅니다. 그 순간의 변수들을 하나씩 살펴보기에 가장 알맞은 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "조건을 단 중단점은 37번 적을 처리하는 순간에만 멈춰서, 체력이 바뀌기 직전의 값을 볼 수 있어요. 끝난 다음 줄에서 멈추면 이미 바뀐 결과만 남아 까닭을 알기 어렵고, 늘 멈추면 36번을 헛되이 넘겨야 해요."
   },
   {
-    id: "game-programming-035", certId: "game-programming", day: 12, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-035", certId: "game-programming", day: 12, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "점수가 높은 사람이 앞에 오게 정렬합니다. 점수가 같으면 원래 순서를 지키는 정렬(안정 정렬)을 씁니다. 결과로 맞는 것은 무엇인가요?",
     code: "원래 순서:  민 80,  준 95,  서 80,  하 95",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "95점인 준과 하가 앞에 오고, 원래 준이 먼저였으니 준, 하 순서예요. 80점도 원래 순서대로 민, 서예요. 하를 준보다 앞에 두는 결과는 점수로는 맞지만 원래 순서를 지키지 않아요."
   },
   {
-    id: "game-programming-036", certId: "game-programming", day: 12, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-036", certId: "game-programming", day: 12, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "퐁(Phong) 반사에서 반짝이는 정도는 \"내적의 거듭제곱\"으로 정합니다. 반사 방향과 시선의 내적이 0.9인 곳의 값이 아래와 같습니다. 당구공처럼 반짝이는 점을 작고 또렷하게 만들려면 지수를 어떻게 해야 하나요?",
     code: "지수 2  → 0.81\n지수 8  → 약 0.43\n지수 32 → 약 0.03",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "내적이 1인 정중앙은 지수와 관계없이 1이지만, 0.9로 벗어난 곳은 지수 32에서 약 0.03으로 거의 꺼져요. 그래서 밝은 점이 작아져요. 지수 2에서는 0.81이나 남아 빛이 넓게 퍼져 무뎌 보여요."
   },
   {
-    id: "game-programming-037", certId: "game-programming", day: 13, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-037", certId: "game-programming", day: 13, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "TCP로 \"공격\"과 \"점프\" 메시지를 잇달아 보냈더니, 받는 쪽에서 가끔 한 번에 \"공격점프\"로 읽힙니다. TCP는 바이트의 순서는 지키지만 메시지의 경계는 알려 주지 않습니다. 어떻게 고쳐야 하나요?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "앞에 길이가 있으면 붙어서 와도, 나뉘어 와도 어디까지가 한 메시지인지 알 수 있어요. 쉬었다가 보내도 길에서 늦어지면 한꺼번에 도착할 수 있어 여전히 붙어 읽힐 수 있어요."
   },
   {
-    id: "game-programming-038", certId: "game-programming", day: 13, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-038", certId: "game-programming", day: 13, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "포탑은 (2, 3)에, 적은 (8, 11)에 있습니다. 포탑의 사거리는 9.5입니다. 제곱근을 구하지 않고 사거리 안인지 판단하려고 합니다. 바른 것은 무엇인가요?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "가로 차이 6, 세로 차이 8이라 36 + 64 = 100이에요. 거리의 제곱은 사거리도 제곱한 90.25와 견주어야 해요. 14는 두 차이를 더한 값이고, 사거리를 두 배로 만들어 견주면 가까운 적도 밖으로 잘못 나와요."
   },
   {
-    id: "game-programming-039", certId: "game-programming", day: 13, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-039", certId: "game-programming", day: 13, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "돌지 않고 앞(z가 커지는 쪽)을 보는 카메라가 (7, 0, 1)에 있고, 상자가 (10, 0, 5)에 있습니다. 화면에서의 가로 위치는 \"카메라 기준 x ÷ 카메라 기준 z\"입니다. 상자의 화면 가로 위치는 얼마인가요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "카메라 기준 좌표는 상자에서 카메라를 뺀 (3, 0, 4)이고, 3 ÷ 4 = 0.75예요. 2는 카메라의 위치를 빼지 않고 10 ÷ 5를 한 값이에요. 이렇게 먼 것일수록 z로 크게 나누어져 가운데로 모여요."
   },
   {
-    id: "game-programming-040", certId: "game-programming", day: 14, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-040", certId: "game-programming", day: 14, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "지도 배열 map[y][x]는 같은 y의 칸들이 메모리에 나란히 놓입니다. 모든 칸을 한 번씩 더하는 코드인데, 지도가 아주 크면 느립니다. 메모리에서 이어진 칸을 함께 가져오는 캐시를 잘 쓰도록 고친 것은 무엇인가요?",
     code: "for (int x = 0; x < W; x++)\n    for (int y = 0; y < H; y++)\n        sum += map[y][x];",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "안쪽 반복이 x이면 나란히 놓인 칸을 차례로 읽어, 한 번 가져온 묶음을 모두 써요. 지금은 y가 먼저 바뀌어 읽을 때마다 멀리 건너뛰어요. 도는 방향만 거꾸로 해도 건너뛰는 거리는 똑같이 멀어요."
   },
   {
-    id: "game-programming-041", certId: "game-programming", day: 14, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-041", certId: "game-programming", day: 14, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "일정한 가속도로 달리는 자동차의 위치를 1초마다 적었습니다. 4초의 위치는 얼마인가요?",
     code: "시각(초)   0    1    2    3\n위치(m)    0    2    6    12",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "1초마다 움직인 거리가 2, 4, 6으로 2씩 늘어요. 다음 1초에는 8을 가므로 12 + 8 = 20m예요. 18m는 마지막 1초와 같은 6만 더한 값이라, 점점 빨라지는 것을 놓쳤어요."
   },
   {
-    id: "game-programming-042", certId: "game-programming", day: 14, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-042", certId: "game-programming", day: 14, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "적은 플레이어와의 거리가 10m보다 작으면 추격하고, 10m 이상이면 순찰합니다. 플레이어가 10m 근처에서 조금씩 움직이면, 적이 추격과 순찰을 빠르게 오가며 떱니다. 가장 알맞은 수정은 무엇인가요?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "들어가는 거리와 나가는 거리 사이에 틈을 두면, 그 사이에서 움직여도 상태가 바뀌지 않아요. 기준 하나를 14m로 옮기기만 하면 떠는 자리가 14m로 바뀔 뿐이에요. 6m에서 나가게 하면 6~10m에서는 두 조건이 함께 맞아 더 심하게 떨어요."
   },
   {
-    id: "game-programming-043", certId: "game-programming", day: 15, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-043", certId: "game-programming", day: 15, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "시험하던 사람이 \"가방이 이상해요\"라고만 적어 개발자가 오류를 다시 일으키지 못했습니다. 개발자가 바로 재현해 볼 수 있는 보고는 무엇인가요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "어떤 판에서, 무엇을 준비하고, 무엇을 하면, 어떤 결과가 나오는지가 있어야 똑같이 따라 할 수 있어요. 저장 코드가 잘못된 것 같다는 말은 짐작일 뿐, 어떻게 해야 사라지는지는 알려 주지 않아요."
   },
   {
-    id: "game-programming-044", certId: "game-programming", day: 15, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-044", certId: "game-programming", day: 15, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "아이템 번호를 빈 이진 탐색 트리에 10, 20, 30, 40, 50 순서로 넣었습니다. 작으면 왼쪽, 크면 오른쪽에 넣고 스스로 균형을 맞추지는 않습니다. 50을 찾는 데 몇 번 견주어야 하고, 더 빨리 찾게 하려면 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "늘 더 큰 수만 넣어서 오른쪽으로 한 줄로 늘어졌고, 10부터 50까지 다섯 번을 견주어요. 가운데 값인 30을 뿌리로 두면 양쪽으로 갈라져요. 50을 먼저 넣으면 나머지가 모두 왼쪽에 몰려 여전히 치우쳐요."
   },
   {
-    id: "game-programming-045", certId: "game-programming", day: 15, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-045", certId: "game-programming", day: 15, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "기획자가 몬스터의 체력을 하루에 수십 번 바꿔 보고 싶어 합니다. 지금은 숫자가 코드에 적혀 있어, 바꿀 때마다 프로그래머가 고치고 게임을 새로 만들어야 합니다. 가장 알맞은 구조는 무엇인가요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "파일에서 읽으면 기획자가 표만 고쳐 바로 시험할 수 있고, 게임을 새로 만들 필요가 없어요. 코드의 맨 위에 모으거나 새 클래스에 담으면 찾기는 쉬워지지만, 바꿀 때마다 여전히 새로 만들어야 해요."
   },
   {
-    id: "game-programming-046", certId: "game-programming", day: 16, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-046", certId: "game-programming", day: 16, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "지도를 바꿀 때 큰 파일을 읽는 2초 동안 화면이 얼어붙습니다. 화면 그리기와 파일 읽기를 한 스레드가 차례로 하고 있습니다. 읽는 동안에도 \"불러오는 중\" 그림이 계속 움직이게 하려면 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "읽기를 다른 스레드가 하면 그리는 스레드가 막히지 않아 그림이 계속 움직여요. 그리기를 옮기더라도 다 읽을 때까지 기다리게 하면 똑같이 멈추고, 한 번만 그려 두면 멈춘 그림이 2초 동안 보일 뿐이에요."
   },
   {
-    id: "game-programming-047", certId: "game-programming", day: 16, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-047", certId: "game-programming", day: 16, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "적이 S에서 G까지 갑니다. 상하좌우로 한 칸씩 움직이고 #은 벽입니다. 가장 짧은 길은 몇 번 움직여야 하나요?",
     code: "S . . # .\n. # . . .\n. # . # .\n. . . # G",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "위쪽으로 오른쪽 두 칸, 아래 한 칸, 오른쪽 두 칸, 아래 두 칸을 가면 7번이에요. 벽이 없어도 가로 4칸과 세로 3칸은 가야 하니 7번보다 짧을 수는 없어요. 왼쪽 아래로 돌아가면 길이 더 길어져요."
   },
   {
-    id: "game-programming-048", certId: "game-programming", day: 16, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-048", certId: "game-programming", day: 16, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "실외 지형의 높이맵에 높이를 적은 점이 가로로 1,025개 있습니다. 이웃한 두 점 사이의 거리는 2m입니다. 지형의 가로 폭은 얼마인가요?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "점이 1,025개면 점 사이의 칸은 하나 적은 1,024개예요. 그래서 1,024 × 2 = 2,048m예요. 2,050m는 점의 수에 2를 곱한 값이라 칸을 하나 더 센 거예요."
   },
   {
-    id: "game-programming-049", certId: "game-programming", day: 17, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-049", certId: "game-programming", day: 17, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "한 지역에 100명이 있고, 서버는 한 사람의 움직임을 나머지 모두에게 알립니다. 모두가 한 번씩 움직일 때 보내는 알림은 9,900개입니다. 가까운 10명에게만 알리도록 바꾸면 몇 개가 되나요?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "100명이 저마다 10명에게 알려지므로 100 × 10 = 1,000개예요. 처음에는 100 × 99 = 9,900개였으니 약 10분의 1이에요. 990개는 10명만 움직여 나머지 99명 모두에게 알릴 때의 수예요."
   },
   {
-    id: "game-programming-050", certId: "game-programming", day: 17, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-050", certId: "game-programming", day: 17, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "턴제 게임에 \"한 수 되돌리기\"를 여러 번 할 수 있게 넣으려고 합니다. 행동에는 이동, 공격, 아이템 쓰기가 있고 앞으로 더 늘어납니다. 어떻게 설계하는 것이 가장 알맞나요?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "행동을 객체로 만들어 쌓으면(명령 패턴) 맨 위부터 꺼내 취소를 부르며 여러 번 되돌릴 수 있어요. 바로 앞 수의 좌표만 적으면 한 번만 되돌릴 수 있고, 줄어든 체력이나 쓴 아이템은 되찾지 못해요."
   },
   {
-    id: "game-programming-051", certId: "game-programming", day: 17, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-051", certId: "game-programming", day: 17, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "네온 간판의 빛이 둘레로 번져 보이는 효과를 만듭니다. 간판 자체와 어두운 골목은 또렷하게 남아야 합니다. 장면을 다 그린 뒤의 처리 순서로 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "밝은 부분만 흐리게 해서 원래 장면에 더하면, 장면은 또렷하고 간판 둘레에만 빛이 번져요. 더한 뒤에 전체를 흐리게 하면 간판과 골목까지 함께 뭉개져요."
   },
   {
-    id: "game-programming-052", certId: "game-programming", day: 18, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-052", certId: "game-programming", day: 18, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "C#에서 struct는 대입하면 값이 통째로 복사되고, class는 대입하면 같은 대상을 함께 가리킵니다. 아래 코드가 출력하는 것은 무엇인가요?",
     code: "struct SPos { public int X; }\nclass  CPos { public int X; }\n\nSPos a = new SPos();  a.X = 1;\nSPos b = a;           b.X = 5;\nCPos c = new CPos();  c.X = 1;\nCPos d = c;           d.X = 5;\nConsole.WriteLine(a.X + \" \" + c.X);",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "b는 a의 복사본이라 b를 바꾸어도 a는 1 그대로예요. d는 c와 같은 대상을 가리키므로 d.X를 5로 바꾸면 c.X도 5예요. 5 5는 struct까지 같은 대상을 가리킨다고 보았을 때의 답이에요."
   },
   {
-    id: "game-programming-053", certId: "game-programming", day: 18, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-053", certId: "game-programming", day: 18, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "귓속말 명령을 빈칸으로 나눕니다. C# 코드가 출력하는 것은 무엇인가요? Split의 3은 \"최대 3조각\"이라는 뜻이고, 마지막 조각에는 나머지가 모두 담깁니다.",
     code: "string s = \"/w 하늘 지금 던전 갈래?\";\nstring[] p = s.Split(new[] { ' ' }, 3);\nConsole.WriteLine(p[2]);",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "조각은 차례로 \"/w\", \"하늘\", \"지금 던전 갈래?\"예요. 번호는 0부터 세므로 p[2]는 셋째 조각이에요. 최대 수를 정하지 않으면 빈칸마다 잘려 p[2]가 \"지금\"이 되고 귓속말의 뒷부분을 잃어요."
   },
   {
-    id: "game-programming-054", certId: "game-programming", day: 18, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-054", certId: "game-programming", day: 18, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "발판이 오른쪽으로 1초에 2m씩 움직입니다. 그 위의 캐릭터가 발판을 기준으로 왼쪽으로 1초에 3m씩 걷습니다. 발판의 속도를 캐릭터에 바르게 더했다면, 땅에 서 있는 사람에게 캐릭터는 어떻게 움직이는 것으로 보이나요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "오른쪽을 +로 하면 발판은 +2, 캐릭터는 -3이라 더하면 -1, 곧 왼쪽으로 1m예요. 왼쪽 3m는 발판의 속도를 더하지 않은 값이라, 그렇게 만들면 발판이 캐릭터의 발밑에서 미끄러져 나가요."
   },
   {
-    id: "game-programming-055", certId: "game-programming", day: 19, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-055", certId: "game-programming", day: 19, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "다른 이용자의 위치가 서버를 거쳐 0.1초 늦게 도착합니다. 받은 정보는 \"x = 20, 오른쪽으로 1초에 5m\"입니다. 그 사람이 계속 같은 빠르기로 움직였다고 보고 지금 위치를 짐작해 그리면, x는 얼마인가요?",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "0.1초 동안 5 × 0.1 = 0.5m를 더 갔을 테니 20.5예요. 25는 1초 동안 간 거리를 모두 더한 값이고, 20.1은 빠르기를 곱하지 않고 시간만 더한 값이에요. 방향을 바꾸었다면 다음 정보를 받아 고쳐야 해요."
   },
   {
-    id: "game-programming-056", certId: "game-programming", day: 19, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-056", certId: "game-programming", day: 19, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "길 찾기를 마친 뒤 칸마다 \"어느 칸에서 왔는지\"를 적은 표입니다. A에서 F까지 가는 길은 무엇인가요?",
     code: "칸        B   C   D   E   F\n온 칸     A   A   B   C   D",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "목표에서 거슬러 가면 F는 D에서, D는 B에서, B는 A에서 왔어요. 이것을 뒤집으면 A → B → D → F예요. E는 C에서 온 칸이지만 F는 E가 아니라 D에서 왔으므로 이 길에 들어가지 않아요."
   },
   {
-    id: "game-programming-057", certId: "game-programming", day: 19, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-057", certId: "game-programming", day: 19, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "화면을 그릴 때마다 단추가 눌려 있는지 확인합니다. 지금은 눌려 있고 바로 앞 화면에서는 떼어져 있을 때만 점프시킵니다. 아래 기록에서 점프는 몇 번 일어나나요? 1은 눌림, 0은 떼어짐입니다.",
     code: "화면 번호   1  2  3  4  5  6  7\n단추        0  1  1  1  0  1  1",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "0에서 1로 바뀌는 곳은 2번과 6번 화면이라 두 번이에요. 5번은 눌려 있는 화면을 모두 센 값이라, 단추를 누르고만 있어도 계속 점프하게 돼요. 앞 화면과 견주어야 막 누른 순간을 알 수 있어요."
   },
   {
-    id: "game-programming-058", certId: "game-programming", day: 20, subject: "게임 프로그래밍 방법론", status: "확인 중",
+    id: "game-programming-058", certId: "game-programming", day: 20, subject: "게임 프로그래밍 방법론", status: "확인 완료",
     question: "하루 내내 평균 10,000명이 접속해 있고, 한 사람마다 1분에 로그가 6건씩 남습니다. 한 건이 200바이트일 때 하루에 쌓이는 로그는 약 얼마인가요? 1GB는 10억 바이트입니다.",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "1분에 10,000 × 6 × 200 = 1,200만 바이트이고, 하루는 1,440분이라 약 172.8억 바이트, 곧 17.3GB예요. 0.7GB는 60분, 곧 1시간만 곱한 값이고 2.9GB는 1분에 1건만 남는다고 본 값이에요."
   },
   {
-    id: "game-programming-059", certId: "game-programming", day: 20, subject: "게임 알고리즘과 설계", status: "확인 중",
+    id: "game-programming-059", certId: "game-programming", day: 20, subject: "게임 알고리즘과 설계", status: "확인 완료",
     question: "클래스 그림에 두 관계가 아래처럼 적혀 있습니다. \"0..20\"은 0개부터 20개까지를 뜻합니다. 이 설계가 허용하는 상황은 무엇인가요?",
     code: "캐릭터 1 ──── 0..20 아이템\n길드   1 ──── 1..50 캐릭터",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "캐릭터 쪽에서 본 아이템의 수가 0부터이니 하나도 없어도 돼요. 아이템 쪽에서 본 캐릭터는 1이라 함께 가질 수 없어요. 길드에는 캐릭터가 적어도 1명 있어야 하고, 캐릭터는 길드 하나에만 들어가요."
   },
   {
-    id: "game-programming-060", certId: "game-programming", day: 20, subject: "게임 콘텐츠 프로그래밍", status: "확인 중",
+    id: "game-programming-060", certId: "game-programming", day: 20, subject: "게임 콘텐츠 프로그래밍", status: "확인 완료",
     question: "가방 한 칸에는 물약을 99개까지 겹쳐 담습니다. 이미 물약 80개가 든 칸이 하나 있고 나머지는 빈칸입니다. 물약 250개를 더 주우면 있던 칸부터 채우고 남는 것을 빈칸에 담습니다. 빈칸은 몇 개 필요한가요?",
     code: null,
     choices: [

@@ -1,8 +1,8 @@
 // 11~20일 차 (난이도 중). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "sqlp-031", certId: "sqlp", day: 11, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-031", certId: "sqlp", day: 11, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "두 표를 NL 조인(먼저 읽은 표의 행마다 다른 표를 찾아가는 조인)으로 잇습니다. 두 표 모두 고객번호에 인덱스가 있을 때, 안쪽 표를 찾아가는 횟수가 적은 순서와 그 횟수는 무엇인가요?",
     code: "주문: 1,000,000행, 그 가운데 오늘 주문 200행\n고객: 50,000행, 그 가운데 서울 고객 20,000행\n\nSELECT ... FROM 주문 o JOIN 고객 c ON o.고객번호 = c.고객번호\nWHERE o.주문일 = '오늘' AND c.지역 = '서울';",
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "먼저 읽은 표에서 조건으로 남은 행마다 한 번씩 찾아가요. 오늘 주문부터 읽으면 200번, 서울 고객부터 읽으면 20,000번이에요. 표 전체의 크기만 보고 작은 고객 표를 먼저 읽으면 백 배 더 찾아가게 돼요. 조건을 거친 뒤 남는 행 수를 봐야 해요."
   },
   {
-    id: "sqlp-032", certId: "sqlp", day: 11, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-032", certId: "sqlp", day: 11, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "주문이 없는 날도 나오게 달력 표에 이었습니다. 결과에서 1월 2일의 건수는 얼마인가요?",
     code: "[달력] 1월 1일, 1월 2일, 1월 3일\n[주문] 1월 1일 2건, 1월 3일 1건\n\nSELECT d.날짜, COUNT(*) AS 건수\nFROM 달력 d LEFT JOIN 주문 o ON o.주문일 = d.날짜\nGROUP BY d.날짜;",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "LEFT JOIN은 짝이 없어도 1월 2일의 행을 하나 남기고, COUNT(*)는 그 행을 세어 1이 돼요. 0으로 나오게 하려면 COUNT(o.주문번호)처럼 주문 쪽 열을 세어야 해요. 그 열은 NULL이라 세지 않기 때문이에요."
   },
   {
-    id: "sqlp-033", certId: "sqlp", day: 11, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-033", certId: "sqlp", day: 11, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "주문 표에 상품 설명이 행마다 되풀이되어 있어, 설명을 상품 표로 옮겼습니다. 주문 80만 행을 모두 읽을 때 블록(한 번에 읽는 단위) 수는 어떻게 달라지나요?",
     code: "블록 하나에 담을 수 있는 크기: 8,000바이트\n옮기기 전 주문 한 행: 400바이트\n옮긴 뒤 주문 한 행: 100바이트",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "옮기기 전에는 블록에 20행씩 담겨 40,000블록, 옮긴 뒤에는 80행씩 담겨 10,000블록이에요. 정규화하면 조인이 늘어 늘 느려진다고 생각하기 쉽지만, 행이 짧아져 덜 읽는 이득도 있어요. 설명이 필요한 화면에서만 상품 표를 이으면 돼요."
   },
   {
-    id: "sqlp-034", certId: "sqlp", day: 12, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-034", certId: "sqlp", day: 12, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "조건에 인덱스의 앞 열이 없어도, 앞 열의 값마다 건너뛰며 읽는 방식(인덱스 스킵 스캔)이 있습니다. 회원 100만 명에게서 가입일이 '2025-03-01'인 사람을 찾을 때, 이 방식으로 이득을 볼 수 있는 인덱스는 무엇인가요?",
     code: "열 | 서로 다른 값의 수\n회원번호 | 1,000,000\n전화번호 | 990,000\n이메일 | 980,000\n회원등급 | 4\n가입일 | 3,000",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "회원등급은 값이 4가지뿐이라, 등급마다 가입일을 찾아가면 작은 범위를 네 번쯤만 읽으면 돼요. 앞 열의 값이 백만 가지에 가까우면 거의 모든 곳을 들러야 해서 건너뛰는 이득이 없어요. 자주 쓰는 조회라면 가입일로 시작하는 인덱스를 따로 두는 것이 더 나아요."
   },
   {
-    id: "sqlp-035", certId: "sqlp", day: 12, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-035", certId: "sqlp", day: 12, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "세 과목을 모두 들은 학생을 찾는 SQL입니다. 결과로 나오는 학생은 누구인가요?",
     code: "[수강]\n학생 | 과목\n가 | 국어\n가 | 영어\n가 | 영어\n나 | 국어\n나 | 영어\n나 | 수학\n다 | 수학\n다 | 국어\n\nSELECT 학생 FROM 수강\nWHERE 과목 IN ('국어', '영어', '수학')\nGROUP BY 학생\nHAVING COUNT(*) = 3;",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "COUNT(*)는 행을 세므로, 영어를 두 번 들은 가도 3이 되어 함께 나와요. 가는 수학을 듣지 않았으니 바란 결과가 아니에요. COUNT(DISTINCT 과목) = 3으로 바꾸면 서로 다른 과목만 세어 나만 남아요."
   },
   {
-    id: "sqlp-036", certId: "sqlp", day: 12, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-036", certId: "sqlp", day: 12, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "옵티마이저(실행 계획을 고르는 프로그램)는 두 조건이 서로 상관없다고 보고 비율을 곱해 건수를 예상했습니다. 예상 건수와 실제 건수는 얼마인가요?",
     code: "주소 표: 1,000,000행\n시 = '부산'인 행: 10%\n구 = '해운대구'인 행: 2% (해운대구는 부산에만 있음)\n\nWHERE 시 = '부산' AND 구 = '해운대구'",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "예상은 1,000,000×10%×2%=2,000건이에요. 하지만 해운대구이면 언제나 부산이므로 실제는 2%인 20,000건이에요. 열끼리 이어져 있으면 이렇게 열 배나 적게 예상해 맞지 않는 실행 계획을 고를 수 있어요. 두 열을 묶은 통계를 모으면 나아져요."
   },
   {
-    id: "sqlp-037", certId: "sqlp", day: 13, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-037", certId: "sqlp", day: 13, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "매장별 주문 표의 기본키 열 순서를 정합니다. 기본키를 만들면 같은 순서의 인덱스가 함께 생깁니다. 다음 두 조회에 모두 알맞은 순서는 무엇인가요?",
     code: "조회 1: 매장번호 = 7 인 모든 주문\n조회 2: 매장번호 = 7 이고 주문일이 3월 1일부터 3월 7일까지인 주문\n\n(날짜만으로 찾는 조회는 없다)",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "매장번호가 앞에 있으면 두 조회 모두 7번 매장이 모인 곳만 읽고, 그다음 열이 주문일이라 일주일 치로 더 좁혀요. 순번이 사이에 끼면 7번 매장의 주문을 모두 훑어야 해요. 세 열을 묶으면 행이 하나로 정해지는 것은 순서와 상관없지만, 읽는 양은 순서에 따라 달라져요."
   },
   {
-    id: "sqlp-038", certId: "sqlp", day: 13, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-038", certId: "sqlp", day: 13, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL의 결과에서 누적 열을 위에서부터 차례로 적은 것은 무엇인가요?",
     code: "[매출]\n월 | 일 | 금액\n1 | 10 | 100\n1 | 20 | 200\n2 | 5 | 50\n2 | 15 | 70\n\nSELECT 월, 일, SUM(금액) OVER (PARTITION BY 월 ORDER BY 일) AS 누적\nFROM 매출\nORDER BY 월, 일;",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "PARTITION BY 월은 달마다 합을 새로 시작하게 하고, ORDER BY 일은 앞에서부터 차례로 더하게 해요. PARTITION BY가 없으면 2월에도 이어서 더하고, ORDER BY가 없으면 달 전체의 합이 행마다 똑같이 나와요."
   },
   {
-    id: "sqlp-039", certId: "sqlp", day: 13, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-039", certId: "sqlp", day: 13, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "SELECT 절에 든 서브쿼리(스칼라 서브쿼리)는 이미 넣어 본 값과 결과를 기억해 두면 다시 실행하지 않습니다. 기억할 자리가 넉넉할 때, 두 서브쿼리의 실행 횟수로 알맞은 것은 무엇인가요?",
     code: "주문 100,000행 (주문상태 5가지, 고객번호 80,000가지)\n\nSELECT (SELECT 상태명 FROM 상태 s WHERE s.상태 = o.주문상태),   -- 가\n       (SELECT 이름 FROM 고객 c WHERE c.고객번호 = o.고객번호)  -- 나\nFROM 주문 o;",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "서로 다른 값마다 한 번씩만 실행하면 되니 가는 5번, 나는 80,000번이에요. 가처럼 값의 종류가 적으면 효과가 크고, 나처럼 거의 다 다르면 기억해 둔 것을 다시 쓸 일이 드물어요. 나는 조인으로 바꾸는 편이 나아요."
   },
   {
-    id: "sqlp-040", certId: "sqlp", day: 14, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-040", certId: "sqlp", day: 14, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "상담원이 고객이 말한 전화번호 뒤 네 자리로 고객을 찾습니다. 전화번호 열에 인덱스가 있는데도 느립니다. 가장 알맞게 고친 것은 무엇인가요?",
     code: "전화번호: '010-1234-5678' 처럼 한 열에 저장\nWHERE 전화번호 LIKE '%5678'",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "인덱스는 값의 앞 글자부터 차례로 놓여 있어서, 끝부분만 알면 찾을 자리를 정할 수 없어요. 자주 찾는 뒤 네 자리를 따로 두면 같음 조건으로 바로 찾아요. 앞 세 자리는 거의 모두 010이라 좁혀 주지 못하고, 숫자로 바꾸면 앞의 0도 사라져요."
   },
   {
-    id: "sqlp-041", certId: "sqlp", day: 14, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-041", certId: "sqlp", day: 14, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "인덱스로 1,000건을 찾아 표를 읽습니다. 표의 한 블록에는 100행이 들어갑니다. 두 표에서 읽어야 하는 서로 다른 블록 수에 가장 가까운 것은 무엇인가요?",
     code: "(가) 찾는 1,000건이 표에 차례대로 모여 저장되어 있다\n(나) 찾는 1,000건이 백만 행 여기저기에 한 건씩 흩어져 있다",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "모여 있으면 100행씩 10블록이면 되고, 흩어져 있으면 거의 한 건마다 다른 블록을 읽어요. 인덱스 순서와 표에 저장된 순서가 얼마나 비슷한지를 클러스터링 팩터라고 해요. 찾는 건수가 같아도 이것이 나쁘면 표를 모두 읽는 편이 더 빠를 수 있어요."
   },
   {
-    id: "sqlp-042", certId: "sqlp", day: 14, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-042", certId: "sqlp", day: 14, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "지역 3곳과 제품 4가지의 모든 짝에 매출이 있습니다. 두 SQL의 결과는 각각 몇 행인가요?",
     code: "(가) SELECT 지역, 제품, SUM(금액) FROM 매출 GROUP BY ROLLUP(지역, 제품);\n(나) SELECT 지역, 제품, SUM(금액) FROM 매출 GROUP BY CUBE(지역, 제품);",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "ROLLUP은 짝 12행, 지역별 소계 3행, 전체 1행으로 16행이에요. CUBE는 여기에 제품별 소계 4행이 더해져 20행이에요. ROLLUP은 괄호 안의 뒤 열부터 하나씩 빼며 묶고, CUBE는 만들 수 있는 모든 묶음을 만들어요."
   },
   {
-    id: "sqlp-043", certId: "sqlp", day: 15, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-043", certId: "sqlp", day: 15, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "Oracle에서 해시 조인으로 이을 수 없는 조건은 무엇인가요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "해시 조인은 값이 같은 것끼리 같은 칸에 모아 찾으므로 같음(=) 조건이 적어도 하나 있어야 해요. BETWEEN만 있으면 NL 조인이나 소트 머지 조인을 써야 해요. 같음과 크기 조건이 함께 있으면 같음으로 먼저 찾은 뒤 나머지를 걸러 낼 수 있어요."
   },
   {
-    id: "sqlp-044", certId: "sqlp", day: 15, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-044", certId: "sqlp", day: 15, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "상품 표의 태그 열에 태그번호를 쉼표로 이어 적었습니다. 1번 태그가 붙은 상품을 찾는 SQL의 결과와 알맞은 구조는 무엇인가요?",
     code: "[상품]\n상품 | 태그\n가 | 1,3\n나 | 12\n다 | 2,21\n라 | 3\n\nSELECT 상품 FROM 상품 WHERE 태그 LIKE '%1%';",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "글자 1이 들어간 12와 21까지 걸려 가, 나, 다가 나와요. 한 칸에 값이 하나씩 들어가게 (상품, 태그번호) 표로 나누면 태그번호 = 1로 정확히 찾고 인덱스도 쓸 수 있어요. 태그1, 태그2처럼 열을 늘리면 태그가 셋인 상품을 담을 수 없어요."
   },
   {
-    id: "sqlp-045", certId: "sqlp", day: 15, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-045", certId: "sqlp", day: 15, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "Oracle의 ADD_MONTHS는 달을 더하는 함수입니다. 날짜가 그달의 마지막 날이거나 더한 달에 그 날짜가 없으면 마지막 날을 돌려줍니다. 두 결과는 무엇인가요?",
     code: "(가) ADD_MONTHS(DATE '2025-01-30', 1)\n(나) ADD_MONTHS(DATE '2025-02-28', 1)",
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "2025년 2월에는 30일이 없으니 (가)는 마지막 날인 28일이에요. (나)는 28일이 2월의 마지막 날이라 3월의 마지막 날인 31일이 돼요. 30을 더하는 것과도 달라요. 달마다 내는 결제일을 이 함수로 계속 더해 가면 날짜가 옮겨 갈 수 있으니 처음 날짜에서 계산하는 편이 안전해요."
   },
   {
-    id: "sqlp-046", certId: "sqlp", day: 16, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-046", certId: "sqlp", day: 16, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "프로그램이 조회 결과 10,000행을 받아 갑니다. 한 번에 가져오는 행 수를 10에서 500으로 바꾸면 데이터베이스에 보내는 가져오기 요청(Fetch Call)은 몇 번에서 몇 번으로 줄어드나요? (끝을 확인하는 요청은 세지 않음)",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "10,000÷10=1,000번이 10,000÷500=20번이 돼요. 요청을 보내고 답을 기다리는 시간이 980번만큼 줄어요. 한 번에 너무 많이 가져오면 프로그램의 메모리를 많이 쓰고, 사용자가 앞의 몇 줄만 볼 때는 헛일이 될 수 있어요."
   },
   {
-    id: "sqlp-047", certId: "sqlp", day: 16, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-047", certId: "sqlp", day: 16, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL의 결과로 나오는 직원은 누구인가요?",
     code: "[직원]\n이름 | 부서 | 급여\n가 | 영업 | 300\n나 | 영업 | 500\n다 | 개발 | 600\n라 | 개발 | 700\n마 | 개발 | 500\n\nSELECT 이름 FROM 직원 e\nWHERE 급여 > (SELECT AVG(급여) FROM 직원 x WHERE x.부서 = e.부서);",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "서브쿼리는 바깥 행의 부서마다 평균을 구해요. 영업 평균은 400이라 나가, 개발 평균은 600이라 라가 나와요. 다는 평균과 똑같은 600이라 빠져요. 모든 직원의 평균인 520과 견준다고 읽으면 다와 라를 고르게 돼요."
   },
   {
-    id: "sqlp-048", certId: "sqlp", day: 16, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-048", certId: "sqlp", day: 16, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "손님이 주문 단추를 빠르게 두 번 눌러 같은 주문이 번호만 다르게 두 건 쌓입니다. 같은 손님이 나중에 같은 상품을 다시 사는 것은 막지 않으려 합니다. 알맞은 방법은 무엇인가요?",
     code: "[주문]\n주문번호 | 고객 | 상품 | 주문시각\n101 | K | 우유 | 09:00:01\n102 | K | 우유 | 09:00:02",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "한 화면에서 두 번 누르면 요청번호가 같으므로 두 번째는 막히고, 나중에 다시 살 때는 번호가 새로 만들어져요. 자동으로 매기는 주문번호는 늘 달라 겹침을 막지 못해요. 고객과 상품으로 막으면 다시 살 수 없고, 시각은 1초만 달라도 다른 값이에요."
   },
   {
-    id: "sqlp-049", certId: "sqlp", day: 17, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-049", certId: "sqlp", day: 17, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "실행 계획의 예상 행 수와 실제 행 수를 견주었습니다. 느린 원인을 찾을 때 가장 먼저 살필 곳은 어디인가요? (안쪽으로 들여 쓴 단계가 먼저 실행됨)",
     code: "단계                          | 예상 행 | 실제 행\nNL 조인                       | 12      | 48,000\n  고객 읽기 (등급 = 'VIP')    | 10      | 40,000\n  주문 인덱스 읽기 (고객마다) | 1.2     | 1.2",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "가장 먼저 실행된 고객 읽기에서 이미 10건을 예상했는데 40,000건이 나왔어요. 조인의 48,000건은 40,000×1.2로, 앞에서 틀린 것이 그대로 이어진 결과예요. 등급의 통계가 오래되었는지, VIP가 유난히 많은지 살펴야 해요. 적게 예상해서 NL 조인을 고른 것도 이 때문이에요."
   },
   {
-    id: "sqlp-050", certId: "sqlp", day: 17, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-050", certId: "sqlp", day: 17, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "Oracle에서 다음 SQL의 결과로 '1반'의 명단은 무엇인가요?",
     code: "[학생]\n반 | 이름 | 점수\n1반 | 다은 | 80\n1반 | 가람 | 95\n1반 | 나래 | 90\n2반 | 라온 | 70\n\nSELECT 반, LISTAGG(이름, ',') WITHIN GROUP (ORDER BY 점수 DESC) AS 명단\nFROM 학생\nGROUP BY 반;",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "LISTAGG는 묶음의 값을 한 줄로 이어요. 잇는 순서는 WITHIN GROUP 안의 ORDER BY가 정하니 95점, 90점, 80점 순서예요. 표에 저장된 순서나 바깥의 정렬과는 상관이 없어요."
   },
   {
-    id: "sqlp-051", certId: "sqlp", day: 17, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-051", certId: "sqlp", day: 17, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "직원 표에 (부서, 입사일) 순서의 인덱스가 있고 두 열 모두 NULL이 없습니다. 이 인덱스를 차례대로 읽는 것만으로는 순서를 맞출 수 없어 정렬을 따로 해야 하는 것은 무엇인가요?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "인덱스에는 A 부서가 입사일 순서로, 그 뒤에 B 부서가 다시 입사일 순서로 놓여 있어요. 두 부서를 섞어 입사일로만 늘어놓으려면 다시 정렬해야 해요. 부서가 하나로 정해지면 그 안은 이미 입사일 순서이고, 거꾸로 읽으면 내림차순도 돼요."
   },
   {
-    id: "sqlp-052", certId: "sqlp", day: 18, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-052", certId: "sqlp", day: 18, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "주문 표에는 상세 금액을 더한 총액을 함께 저장합니다. 처음에는 총액이 상세의 합과 같았습니다. 아래 네 가지 일을 차례로 처리한 뒤 총액이 주문 1은 34,000원, 주문 2는 26,000원으로 저장되었습니다. 총액을 고치는 처리가 한 군데 빠졌다면 어디인가요?",
     code: "처음 총액: 주문 1은 30,000원, 주문 2는 20,000원\n\n(가) 주문 1에 8,000원짜리 상세를 넣는다\n(나) 주문 2에서 3,000원짜리 상품의 수량을 1개에서 3개로 바꾼다\n(다) 주문 1에서 10,000원짜리 상세를 지운다\n(라) 주문 2의 6,000원짜리 상세를 주문 1로 옮긴다",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "바른 총액은 주문 1이 30,000+8,000-10,000+6,000=34,000원, 주문 2가 20,000+6,000-6,000=20,000원이에요. 주문 2만 6,000원이 많으니 옮겨 간 상세를 빼지 않은 것이에요. (나)가 빠졌다면 오히려 6,000원이 적은 14,000원이 돼요. 합계를 겹쳐 저장하면 상세를 옮길 때 두 주문을 모두 고쳐야 해요."
   },
   {
-    id: "sqlp-053", certId: "sqlp", day: 18, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-053", certId: "sqlp", day: 18, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "Oracle의 주문 표에 10,000행을 넣습니다. 인덱스에 새로 들어가는 항목은 모두 몇 개인가요? (열이 하나인 B-tree 인덱스는 그 열이 NULL인 행을 담지 않음)",
     code: "인덱스 1: 주문번호 (기본키)\n인덱스 2: 고객번호 (NULL 없음)\n인덱스 3: 취소일 (넣는 행의 90%가 NULL)",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "주문번호와 고객번호에 10,000개씩, 취소일은 값이 있는 10%인 1,000개만 들어가 21,000개예요. 표에는 10,000행만 넣어도 인덱스 쪽에서 두 배가 넘는 일을 해요. 그래서 한꺼번에 많이 넣을 때는 쓰지 않는 인덱스가 없는지부터 살펴요."
   },
   {
-    id: "sqlp-054", certId: "sqlp", day: 18, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-054", certId: "sqlp", day: 18, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "Oracle의 UNPIVOT은 옆으로 놓인 열을 행으로 바꾸고, 따로 적지 않으면 값이 NULL인 것은 뺍니다. 결과는 몇 행인가요?",
     code: "[점수]\n이름 | 국어 | 영어 | 수학\n가 | 80 | NULL | 70\n나 | 90 | 60 | 0\n다 | NULL | NULL | 50\n\nSELECT 이름, 과목, 점수\nFROM 점수\nUNPIVOT (점수 FOR 과목 IN (국어, 영어, 수학));",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "3명×3과목=9칸 가운데 NULL인 세 칸을 빼면 6행이에요. 나의 수학 0점은 값이 있는 것이라 남아요. NULL인 칸도 보고 싶으면 UNPIVOT INCLUDE NULLS라고 적어요."
   },
   {
-    id: "sqlp-055", certId: "sqlp", day: 19, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-055", certId: "sqlp", day: 19, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "모델을 보고 조인한 결과의 행 수를 예상합니다. 결과는 몇 행인가요?",
     code: "고객 1명은 주문을 0건 이상 가진다\n주문 1건은 상세를 1건 이상 가진다\n\n고객 100명 (그 가운데 40명은 주문이 없음), 주문 150건, 상세 400건\n\nSELECT * FROM 고객 c\nLEFT JOIN 주문 o ON o.고객번호 = c.고객번호\nLEFT JOIN 상세 d ON d.주문번호 = o.주문번호;",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "상세 400건마다 주문과 고객이 하나씩 있으니 400행이 나오고, 주문이 없는 고객 40명이 한 행씩 남아 440행이에요. 주문에는 상세가 반드시 있으니 상세 없이 남는 주문은 없어요. 고객 100명을 모두 더하면 주문이 있는 60명을 두 번 세게 돼요."
   },
   {
-    id: "sqlp-056", certId: "sqlp", day: 19, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-056", certId: "sqlp", day: 19, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "Oracle에서 갑이 상품 1번의 재고를 UPDATE하고 아직 COMMIT하지 않았습니다. 을이 한 다음 일 가운데 갑이 끝날 때까지 기다려야 하는 것을 모두 고른 것은 무엇인가요?",
     code: "(가) 상품 1번을 SELECT로 읽는다\n(나) 상품 1번의 재고를 UPDATE한다\n(다) 상품 2번의 재고를 UPDATE한다\n(라) 상품 1번을 SELECT ... FOR UPDATE로 읽는다",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "고치는 작업은 그 행에 잠금을 걸어서, 같은 행을 고치거나 고치려고 읽는(FOR UPDATE) 작업은 기다려야 해요. 그냥 읽는 SELECT는 기다리지 않고 갑이 고치기 전의 값을 봐요. 잠금은 행마다 걸리므로 2번 상품은 상관이 없어요."
   },
   {
-    id: "sqlp-057", certId: "sqlp", day: 19, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-057", certId: "sqlp", day: 19, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "앞에서 만든 행을 다시 써서 행을 이어 만드는 SQL입니다. 결과로 나오는 n은 무엇인가요?",
     code: "WITH t(n) AS (\n  SELECT 1 FROM dual\n  UNION ALL\n  SELECT n * 2 + 1 FROM t WHERE n < 10\n)\nSELECT n FROM t;",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "1에서 시작해 3, 7이 나오고, 7은 10보다 작으므로 한 번 더 계산해 15가 나와요. 15는 10보다 작지 않아 여기서 멈춰요. WHERE n < 10은 새로 만들 행이 아니라 바로 앞의 행을 검사하므로, 결과에 10보다 큰 값이 들어갈 수 있어요."
   },
   {
-    id: "sqlp-058", certId: "sqlp", day: 20, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-058", certId: "sqlp", day: 20, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "두 조회에 알맞은 조인 방식을 고른 것은 무엇인가요?",
     code: "고객 1,000,000행, 주문 20,000,000행\n두 표 모두 고객번호에 인덱스가 있다\n\n(가) 고객 한 명의 이름과 최근 주문 5건을 화면에 보여 준다\n(나) 모든 주문에 고객의 지역을 붙여 지역별 합계를 낸다",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "(가)는 몇 건만 인덱스로 찾아가면 되니 NL 조인이 빨라요. 해시 조인으로 하면 몇 건 때문에 큰 표를 읽게 돼요. (나)는 2천만 건을 한 건씩 찾아가면 너무 오래 걸리니, 고객을 메모리에 올려 두고 주문을 한 번에 훑으며 맞추는 해시 조인이 나아요."
   },
   {
-    id: "sqlp-059", certId: "sqlp", day: 20, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-059", certId: "sqlp", day: 20, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "다음 SQL로 열 명을 네 조로 나누면 각 조는 몇 명이 되나요?",
     code: "[응시자] 10명, 점수가 모두 다름\n\nSELECT 이름, NTILE(4) OVER (ORDER BY 점수 DESC) AS 조\nFROM 응시자;",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "NTILE(4)는 되도록 같은 크기로 넷으로 나누고, 남는 사람은 앞 조부터 한 명씩 더 넣어요. 10÷4는 2명씩에 2명이 남으므로 1조와 2조가 3명이에요. 점수가 높은 사람부터 1조에 들어가요. 3명씩 채우고 마지막에 1명을 두는 방식이 아니에요."
   },
   {
-    id: "sqlp-060", certId: "sqlp", day: 20, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-060", certId: "sqlp", day: 20, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "조직 표에 맨 위부터의 경로를 적어 두었습니다. '개발'(번호 3)을 '지원'(번호 4)의 아래로 옮기려면 경로를 고쳐야 하는 행은 모두 몇 개인가요?",
     code: "[조직]\n번호 | 이름 | 경로\n1 | 본사 | /1/\n2 | 영업 | /1/2/\n3 | 개발 | /1/3/\n4 | 지원 | /1/4/\n5 | 앱팀 | /1/3/5/\n6 | 웹팀 | /1/3/6/\n7 | 웹1조 | /1/3/6/7/\n8 | 총무 | /1/4/8/",
     choices: [

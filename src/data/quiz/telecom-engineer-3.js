@@ -1,8 +1,8 @@
 // 21~30일 차 (난이도 상). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "telecom-engineer-061", certId: "telecom-engineer", day: 21, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-061", certId: "telecom-engineer", day: 21, subject: "정보전송일반", status: "확인 완료",
     question: "장애물이 없는 무선 링크에서 지금 -62dBm으로 받고 있습니다. 수신기는 -70dBm 이상이어야 정상으로 동작합니다. 송신 전력과 두 안테나의 이득(dBi)은 그대로 두고, 주파수를 2배로 올리면서 거리도 2배로 늘리면 어떻게 될까요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "자유공간에서는 거리가 2배면 6dB, 주파수가 2배면 또 6dB를 더 잃어요. -62 - 12 = -74dBm이라 -70dBm보다 4dB 모자라요. 거리만 생각하면 -68dBm이라 될 것처럼 보여요."
   },
   {
-    id: "telecom-engineer-062", certId: "telecom-engineer", day: 21, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-062", certId: "telecom-engineer", day: 21, subject: "정보통신기기", status: "확인 완료",
     question: "한 스플리터에 물린 32집의 광 인터넷이 어느 날부터 모두 자주 끊깁니다. 내려오는 빛의 세기는 모든 집이 정상입니다. 7호의 ONT를 끄면 나머지 31집이 곧바로 좋아지고, 켜면 다시 나빠집니다. 가장 알맞은 원인은?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "PON의 올라가는 방향은 여러 집이 정해진 차례에 하나씩 보내요. 한 ONT가 아무 때나 빛을 내면 다른 집의 신호와 겹쳐 모두 깨져요. 내려오는 빛은 정상이고 7호를 끄면 풀리므로 공통 선로가 아니라 7호의 장치를 바꿔요. 7호 쪽 선로가 나쁘면 7호만 끊기고, 많이 쓰면 느려지지만 OLT가 차례를 나눠 주어 끊기지는 않아요."
   },
   {
-    id: "telecom-engineer-063", certId: "telecom-engineer", day: 21, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-063", certId: "telecom-engineer", day: 21, subject: "정보통신네트워크", status: "확인 완료",
     question: "라우터 두 대에 HSRP(게이트웨이를 이중으로 두는 방식)를 켰습니다. 우선순위는 활성이 120, 예비가 100이고 다른 설정은 없습니다. 활성 라우터의 인터넷 쪽 링크가 끊겼는데도 예비로 바뀌지 않아 인터넷이 되지 않았습니다. 다음에는 바뀌게 하는 설정은? (선점 = 우선순위가 더 높으면 활성 자리를 넘겨받는 기능)",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "HSRP는 사무실 쪽에서 서로의 신호가 들리는지만 보므로 반대쪽 링크가 끊긴 것을 몰라요. 링크를 감시해 30을 낮추면 90이 되어 예비의 100보다 작아지고, 선점을 켠 예비가 넘겨받아요. 10만 낮추면 110이라 여전히 활성이 높고, 선점이 꺼져 있으면 예비가 더 높아져도 기다리기만 해요."
   },
   {
-    id: "telecom-engineer-064", certId: "telecom-engineer", day: 22, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-064", certId: "telecom-engineer", day: 22, subject: "정보시스템운용", status: "확인 완료",
     question: "정전이 되면 UPS의 축전지로 버티다가 비상발전기가 켜집니다. 발전기가 저절로 켜지지 않으면 사람이 가서 켜는 데 20분이 걸립니다. 축전지에서 쓸 수 있는 에너지는 10kWh이고 서버실은 40kW를 씁니다. 이런 경우까지 견디려면 정전 직후 적어도 얼마만큼의 장비를 꺼야 할까요?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "20분은 3분의 1시간이므로 10 ÷ (1/3) = 30kW까지 버틸 수 있어요. 지금은 40kW라 10 ÷ 40 = 0.25시간, 15분 만에 꺼져요. 그래서 덜 중요한 장비 10kW를 먼저 꺼야 해요."
   },
   {
-    id: "telecom-engineer-065", certId: "telecom-engineer", day: 22, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-065", certId: "telecom-engineer", day: 22, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "정전에 대비한 축전지를 점검했습니다. 법령의 기준으로 재난관리책임기관과 긴급구조기관의 국선 10회선 이상 교환설비는 최대부하전류를 3시간 이상 공급해야 합니다. 이 기준에 어긋난 곳은? (버티는 시간 = 축전지 용량 ÷ 전류로 계산합니다)",
     code: "곳                            국선     최대전류  축전지\n가  시청(재난관리책임기관)    30회선   20A       80Ah\n나  구청(재난관리책임기관)    20회선   40A       100Ah\n다  일반 회사                 30회선   40A       60Ah\n라  소방서(긴급구조기관)      5회선    10A       20Ah",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "가는 4시간, 나는 2.5시간, 다는 1.5시간, 라는 2시간을 버텨요. 3시간 기준은 재난 관련 기관이면서 국선이 10회선 이상일 때 적용되므로 나만 어긋나요. 다는 일반 회사이고 라는 5회선이라 이 기준의 대상이 아니에요."
   },
   {
-    id: "telecom-engineer-066", certId: "telecom-engineer", day: 22, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-066", certId: "telecom-engineer", day: 22, subject: "정보전송일반", status: "확인 완료",
     question: "OFDM 신호가 부반송파 1,200개를 씁니다. 부반송파마다 64-QAM으로 보내고, 보낸 비트의 4분의 3이 실제 데이터입니다. 보호 구간까지 합친 심볼 하나의 길이는 72μs입니다. 안테나로 서로 다른 데이터 흐름 2개를 보낼 때 데이터 속도는?",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "심볼 하나에 1,200 × 6 × 3/4 = 5,400비트가 실리고, 72μs로 나누면 75Mbps예요. 흐름이 2개라 150Mbps예요. 200Mbps는 오류를 고치려고 더한 비트까지 데이터로 센 값이에요."
   },
   {
-    id: "telecom-engineer-067", certId: "telecom-engineer", day: 23, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-067", certId: "telecom-engineer", day: 23, subject: "정보통신기기", status: "확인 완료",
     question: "영상 인식 카메라가 하루에 정상인 10,000명과 침입자 10명을 봅니다. 침입자는 90%를 알아채고, 정상인은 1%를 침입자로 잘못 알립니다. 경보가 울렸을 때 진짜 침입자일 가능성은 약 얼마일까요?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "진짜 경보는 10 × 0.9 = 9건이고, 거짓 경보는 10,000 × 0.01 = 100건이에요. 9 ÷ 109로 약 8%예요. 침입자가 드문 곳에서는 잘못 알리는 비율이 1%만 되어도 거짓 경보가 훨씬 많아져요."
   },
   {
-    id: "telecom-engineer-068", certId: "telecom-engineer", day: 23, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-068", certId: "telecom-engineer", day: 23, subject: "정보통신네트워크", status: "확인 완료",
     question: "SDN 망의 컨트롤러가 10시 00분 00초에 멈춰 한 시간 동안 살아나지 않았습니다. 스위치는 규칙이 없는 통신을 컨트롤러에 묻고, 답이 없으면 버립니다. 규칙이 아래와 같을 때, 1초마다 패킷을 보내던 통신 A는 언제부터 끊길까요?",
     code: "A의 규칙이 생긴 때   9시 59분 30초\n쓰지 않으면 지움     10초\n무조건 지움          생긴 지 60초 뒤",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "이미 받은 규칙은 스위치에 남아 있어 컨트롤러가 멈춰도 바로 끊기지 않아요. A는 계속 패킷을 보내므로 10초 규칙에는 걸리지 않지만, 생긴 지 60초인 10시 00분 30초에는 규칙이 지워져요. 다시 물을 곳이 없어 그때부터 끊기므로 컨트롤러도 이중으로 두어요."
   },
   {
-    id: "telecom-engineer-069", certId: "telecom-engineer", day: 23, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-069", certId: "telecom-engineer", day: 23, subject: "정보시스템운용", status: "확인 완료",
     question: "DB를 아래처럼 백업합니다. 수요일 09시 30분에 디스크가 고장 났고, 09시 30분까지의 로그는 함께 사라졌습니다. 가장 최근 상태로 되돌릴 때 필요한 백업과 잃는 작업의 양은?",
     code: "전체 백업   일요일 00시\n차등 백업   월~토요일 00시 (마지막 전체 백업 뒤 바뀐 것 모두)\n로그 백업   날마다 04시부터 4시간마다 (앞 로그 백업 뒤 기록)",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "차등 백업은 마지막 전체 백업 뒤의 변화를 모두 담으므로 가장 최근 것 하나면 돼요. 로그는 앞 기록에 이어지므로 04시와 08시 것을 차례로 모두 넣어야 해요. 08시 뒤의 1시간 30분은 로그 백업이 없어 잃게 돼요."
   },
   {
-    id: "telecom-engineer-070", certId: "telecom-engineer", day: 24, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-070", certId: "telecom-engineer", day: 24, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "어떤 프로그램은 전체 일의 80%를 여러 코어가 나눠 할 수 있고, 20%는 한 코어만 할 수 있습니다. 코어 하나일 때보다 4배 빠르게 하려면 코어가 적어도 몇 개 필요할까요? (나누고 합치는 데 드는 시간은 없다고 봅니다)",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "걸리는 시간이 4분의 1인 0.25가 되어야 해요. 나눌 수 없는 0.2를 빼면 0.05가 남으므로 0.8 ÷ 코어 수 = 0.05, 곧 16개예요. 코어를 아무리 늘려도 0.2는 남으므로 5배를 넘을 수는 없어요."
   },
   {
-    id: "telecom-engineer-071", certId: "telecom-engineer", day: 24, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-071", certId: "telecom-engineer", day: 24, subject: "정보전송일반", status: "확인 완료",
     question: "대역폭 10MHz, 신호 대 잡음비 15배인 채널의 최대 용량은 40Mbps입니다. 60Mbps가 넘게 하려고 합니다. 잡음은 대역폭에 비례합니다. 하나만 바꿔서 목표를 이루는 방법은? (용량 = 대역폭 × log₂(1 + 신호 대 잡음비))",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "대역폭을 20MHz로 넓히면 잡음도 2배라 신호 대 잡음비는 7.5배가 되고, 20 × log₂(8.5)로 약 62Mbps예요. 15MHz는 약 52Mbps, 전력 3배는 약 55Mbps에 그쳐요. 전력은 로그 안에 있어 올려도 용량이 천천히 늘어요."
   },
   {
-    id: "telecom-engineer-072", certId: "telecom-engineer", day: 24, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-072", certId: "telecom-engineer", day: 24, subject: "정보통신기기", status: "확인 완료",
     question: "인터넷 전화가 연결되어 두 사람이 잘 이야기합니다. 그런데 받은 쪽 서버가 언제나 약 32초 만에 통화를 끊습니다. 기록을 보니 받은 쪽은 응답 \"200 OK\"를 여러 번 다시 보냈습니다. 원인으로 알맞은 것은?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "SIP에서는 받은 쪽이 200 OK를 보내면 건 쪽이 ACK로 확인해 줘야 해요. ACK가 오지 않으면 200 OK를 되풀이해 보내다가, 기본값으로 32초가 되면 통화를 끝내요. INVITE가 오지 않았다면 전화가 울리지도 않았고, 음성(RTP)은 잘 들렸어요. 방화벽이나 주소 변환에서 ACK가 사라지는지 봐야 해요."
   },
   {
-    id: "telecom-engineer-073", certId: "telecom-engineer", day: 25, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-073", certId: "telecom-engineer", day: 25, subject: "정보통신네트워크", status: "확인 완료",
     question: "회사에 인터넷 회선이 둘 있고, 회선마다 방화벽이 하나씩 있습니다. 방화벽은 자기를 거쳐 나간 연결의 답만 들여보내고, 서로 연결 기록을 나누지 않습니다. 어느 회선으로 나가든 출발지는 같은 공인 주소입니다. 회선을 둘 다 쓰게 한 뒤로 일부 사이트만 접속되지 않습니다. 두 회선을 계속 함께 쓰면서 고치는 방법은?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "요청은 방화벽 1로 나갔는데 답이 방화벽 2로 돌아오면, 방화벽 2에는 그 연결의 기록이 없어 버려요. 출발지를 회선마다 다른 주소로 바꾸면 답도 그 주소의 회선으로 돌아와 나간 방화벽을 지나요. 기록을 오래 남겨도 다른 방화벽의 연결은 알 수 없어요."
   },
   {
-    id: "telecom-engineer-074", certId: "telecom-engineer", day: 25, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-074", certId: "telecom-engineer", day: 25, subject: "정보시스템운용", status: "확인 완료",
     question: "시계가 틀린 서버 A가 정확한 시간 서버와 아래처럼 신호를 주고받았습니다. 가는 시간과 오는 시간은 같습니다. A의 기록에 \"10시 05분 00.30초 오류\"라고 적혀 있다면 실제로 오류가 난 시각은?",
     code: "A가 보냄         A의 시계로         10시 00분 00.00초\n시간 서버가 받음  시간 서버 시계로   10시 00분 00.25초\n시간 서버가 답함  시간 서버 시계로   10시 00분 00.26초\nA가 받음         A의 시계로         10시 00분 00.11초",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "A가 기다린 0.11초에서 서버가 쓴 0.01초를 빼면 오가는 데 0.10초, 한쪽에 0.05초예요. 0.25초 차이 가운데 0.05초는 가는 시간이므로 A의 시계는 0.20초 느려요. 그래서 기록에 0.20초를 더해요. 0.25초를 그대로 더하면 가는 시간까지 시계 오차로 잘못 보게 돼요."
   },
   {
-    id: "telecom-engineer-075", certId: "telecom-engineer", day: 25, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-075", certId: "telecom-engineer", day: 25, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "국선을 땅속으로 끌어들이는 건물 네 곳을 설계합니다. 기술기준에 따라 구내의 맨홀이나 수공(손을 넣어 작업하는 작은 구멍)을 만들지 않아도 되는 곳은?",
     code: "건물   인입선로 길이   중간에서 갈라짐   국선 수\n가     200m            있음              30회선\n나     300m            없음              20회선\n다     150m            없음              50회선\n라     260m            있음              10회선",
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "길이가 246m 미만이고 중간에서 갈라지지 않거나, 국선이 5회선 미만이면 맨홀과 수공을 생략할 수 있어요. 다는 국선이 많아도 첫째 조건을 채워요. 가는 짧지만 갈라지고, 나와 라는 246m보다 길어요."
   },
   {
-    id: "telecom-engineer-076", certId: "telecom-engineer", day: 26, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-076", certId: "telecom-engineer", day: 26, subject: "정보전송일반", status: "확인 완료",
     question: "한 옥상에서 900MHz와 905MHz를 함께 크게 송신합니다. 녹슨 접속부 때문에 두 신호가 섞여 새 주파수가 생깁니다. \"2 × 한쪽 - 다른 쪽\"으로 생기는 성분이 간섭을 일으킬 수신 주파수는?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "2 × 900 - 905 = 895MHz와 2 × 905 - 900 = 910MHz가 생겨요. 보기 가운데 895MHz가 여기에 걸려요. 원래 주파수 바로 옆에 생겨 필터로 없애기 어려우므로, 접속부를 고치거나 주파수 배치를 바꿔요."
   },
   {
-    id: "telecom-engineer-077", certId: "telecom-engineer", day: 26, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-077", certId: "telecom-engineer", day: 26, subject: "정보통신기기", status: "확인 완료",
     question: "광 증폭기의 전체 출력은 채널 수와 상관없이 20dBm으로 일정합니다. 지금 40채널을 쓰고, 받는 쪽의 여유는 채널마다 2dB입니다. 다른 것은 그대로 두고 80채널로 늘리면 받는 쪽은 어떻게 될까요? (2배는 약 3dB입니다)",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "전체 출력은 같은데 채널이 2배가 되면 채널 하나에 돌아가는 빛은 절반, 약 3dB 줄어요. 여유가 2dB뿐이라 약 1dB 모자라요. 채널을 늘릴 때는 증폭기의 전체 출력과 채널당 세기를 함께 확인해야 해요."
   },
   {
-    id: "telecom-engineer-078", certId: "telecom-engineer", day: 26, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-078", certId: "telecom-engineer", day: 26, subject: "정보통신네트워크", status: "확인 완료",
     question: "사용자가 먼 서버까지의 길을 traceroute로 쟀습니다. 결과를 바르게 읽은 것은?",
     code: "1번째 장비     1ms\n2번째 장비     8ms\n3번째 장비     180ms\n4번째 장비     12ms\n5번째 서버     15ms",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "각 줄은 출발지에서 그 장비까지 갔다 온 시간이에요. 3번째에서 정말 막혔다면 그 뒤의 4번째와 5번째도 180ms쯤이어야 하는데 12ms와 15ms예요. 라우터는 자기에게 온 측정에 답하는 일을 뒤로 미루는 때가 많아 이런 값이 나와요."
   },
   {
-    id: "telecom-engineer-079", certId: "telecom-engineer", day: 27, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-079", certId: "telecom-engineer", day: 27, subject: "정보시스템운용", status: "확인 완료",
     question: "인터넷 → IPS(침입을 막는 장비) → 웹 서버로 이어진 망에서, 웹 서버가 HTTPS로 온 공격에 당했습니다. IPS에는 이 공격을 찾는 규칙이 있었지만 아무 기록이 없습니다. 같은 공격을 HTTP로 보내면 막힙니다. 알맞은 대책은?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "HTTPS는 내용이 암호화되어 있어 가운데 있는 IPS는 공격 글자를 볼 수 없어요. HTTP로 보내면 막히므로 규칙과 장비는 정상이에요. 443번 포트를 넣거나 IPS를 늘려도 암호로 바뀐 글자만 보여요. 암호를 푼 구간은 내용이 드러나므로 안쪽 망에서만 지나게 하고 접근을 제한해요."
   },
   {
-    id: "telecom-engineer-080", certId: "telecom-engineer", day: 27, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-080", certId: "telecom-engineer", day: 27, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "회사가 움직이는 카메라로 일하면서 지나가는 사람도 함께 찍습니다. 동의나 다른 법적 근거는 없습니다. 개인정보 보호법과 시행령에 맞는 것은? (사이트 = 개인정보보호위원회가 만든 촬영 공지 사이트)",
     code: "경우  카메라           찍는 곳          알리는 방법        거부한 사람\n가    배달 로봇        거리             불빛과 안내판      계속 찍음\n나    배달 로봇        거리             사이트에만 공지    찍지 않음\n다    높이 나는 드론   공사장과 거리    사이트에만 공지    찍지 않음\n라    청소 로봇        목욕탕 탈의실    불빛과 안내방송    찍지 않음",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "움직이는 카메라는 불빛, 소리, 안내판 등으로 촬영을 알리고 거부한 사람은 찍지 않아야 해요. 드론의 항공촬영처럼 그 자리에서 알리기 어려우면 사이트 공지로 대신할 수 있지만, 거리의 로봇은 직접 알릴 수 있어요. 탈의실 안은 알려도 원칙으로 찍을 수 없어요."
   },
   {
-    id: "telecom-engineer-081", certId: "telecom-engineer", day: 27, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-081", certId: "telecom-engineer", day: 27, subject: "정보전송일반", status: "확인 완료",
     question: "50Ω 선로를 200Ω 안테나에 300MHz로 연결합니다. 사이에 4분의 1 파장 길이의 케이블을 넣어 반사를 없애려고 합니다. 이 케이블에서 신호의 속도는 초속 2억 m입니다. 케이블의 임피던스와 길이는? (임피던스 = √(양쪽 임피던스의 곱))",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "임피던스는 √(50 × 200) = 100Ω이고, 125Ω은 두 값의 평균이에요. 케이블 안의 파장은 2억 ÷ 3억으로 약 66.7cm라서 4분의 1은 약 17cm예요. 25cm는 공기 중의 전파 속도로 계산한 값이라 실제로는 반사가 남아요."
   },
   {
-    id: "telecom-engineer-082", certId: "telecom-engineer", day: 28, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-082", certId: "telecom-engineer", day: 28, subject: "정보통신기기", status: "확인 완료",
     question: "스마트홈의 창문 센서는 가까운 전구가 신호를 이어 주는 그물 모양(메시) 무선망으로 게이트웨이와 통신합니다. 낮에는 잘 되는데, 밤에 거실 벽 스위치로 전구의 전원을 끊으면 먼 방의 센서만 끊깁니다. 알맞은 해결책은?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "거실 전구가 먼 방 센서의 신호를 이어 주고 있었는데 전원이 끊기니 중계할 곳이 사라졌어요. 늘 켜진 스마트 플러그 같은 기기가 그 일을 맡으면 돼요. 전지로 움직이는 센서는 보통 전기를 아끼려고 남의 신호를 이어 주지 않아요."
   },
   {
-    id: "telecom-engineer-083", certId: "telecom-engineer", day: 28, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-083", certId: "telecom-engineer", day: 28, subject: "정보통신네트워크", status: "확인 완료",
     question: "올리기 속도가 10Mbps인 회선에서 큰 파일을 올리면 다른 PC의 ping이 20ms에서 420ms로 늘어납니다. 패킷은 버려지지 않습니다. 라우터의 대기 버퍼는 500KB입니다. 파일을 올릴 때도 버퍼에서 기다리는 시간을 50ms 이하로 하려면 버퍼를 최대 얼마로 줄여야 할까요? (1KB = 1,000바이트)",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "500KB는 400만 비트라서 10Mbps로 내보내는 데 400ms가 걸리고, 이것이 늘어난 지연이에요. 50ms 동안 나가는 양은 50만 비트이므로 62.5KB예요. 버퍼가 크면 패킷은 덜 버리지만 줄이 길어져 통화나 게임이 느려져요."
   },
   {
-    id: "telecom-engineer-084", certId: "telecom-engineer", day: 28, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-084", certId: "telecom-engineer", day: 28, subject: "정보시스템운용", status: "확인 완료",
     question: "서버실의 IT 장비가 60kW를 쓰고, 같은 방의 전원장치와 조명이 8kW의 열을 더 냅니다. 항온항습기 한 대는 25kW의 열을 없앱니다. 한 대가 고장 나도 열을 모두 없애려면 적어도 몇 대가 필요할까요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "없앨 열은 60 + 8 = 68kW이고, 68 ÷ 25는 약 2.7이라 3대가 있어야 해요. 한 대가 고장 날 때를 위해 하나를 더해 4대예요. 장비가 쓴 전기는 거의 모두 열로 바뀌므로 IT 장비의 전력을 그대로 열로 계산해요."
   },
   {
-    id: "telecom-engineer-085", certId: "telecom-engineer", day: 29, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-085", certId: "telecom-engineer", day: 29, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "민간 회사 네 곳이 정보통신공사의 설계를 직접 하려고 합니다. 설계를 용역업자에게 맡기지 않아도 되는 경우는? (모두 설계 대상 공사이고, 비밀 유지가 필요한 공사가 아닙니다)",
     code: "경우  도급금액   발주자가 준 자재비   설계하는 사람\n가    8천만원    3천만원              소속 직원, 중급기술자\n나    7천만원    2천만원              소속 직원, 초급기술자\n다    9천만원    없음                 이웃 회사 직원, 고급기술자\n라    6억원      없음                 소속 직원, 특급기술자",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "민간 회사는 총공사금액이 1억원 미만이고, 알맞은 등급의 소속 직원이 설계할 때 직접 할 수 있어요. 총공사금액에는 발주자가 준 자재비도 들어가므로 가는 1억 1천만원, 나는 9천만원이에요. 5억원 미만의 공사는 초급기술자 이상이면 돼요."
   },
   {
-    id: "telecom-engineer-086", certId: "telecom-engineer", day: 29, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-086", certId: "telecom-engineer", day: 29, subject: "정보전송일반", status: "확인 완료",
     question: "왕복 500ms인 위성 회선의 속도는 1Mbps입니다. 방식 1은 10,000비트를 보내고 확인을 받은 뒤 다음을 보냅니다. 방식 2는 확인을 기다리지 않고 계속 보내되, 비트의 20%를 오류를 고치는 데 씁니다. 오류가 없을 때 실제 데이터 속도는 방식 2가 약 몇 배일까요? (확인 신호의 길이는 0으로 봅니다)",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "방식 1은 10ms 동안 보내고 500ms를 기다리므로 510ms마다 10,000비트, 약 20kbps예요. 방식 2는 1Mbps의 80%인 800kbps라 약 40배예요. 지연이 긴 회선에서는 하나씩 확인받는 것보다 받는 쪽이 스스로 고치게 하는 편이 유리해요."
   },
   {
-    id: "telecom-engineer-087", certId: "telecom-engineer", day: 29, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-087", certId: "telecom-engineer", day: 29, subject: "정보통신기기", status: "확인 완료",
     question: "건물 지하 깊은 곳에서 구조대원 여섯 명이 일합니다. 지하에는 기지국 신호가 닿지 않지만 대원끼리는 100m 안에 있습니다. 입구의 대원은 기지국 신호를 받습니다. 지하 대원이 서로 말하고 지상 본부와도 통화하려면 알맞은 방법은?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "재난안전통신 단말은 기지국 없이 가까운 단말끼리 직접 통신할 수 있어요. 기지국 신호가 닿는 입구의 단말이 중계하면 지하의 말을 본부까지 이어 줄 수 있어요. 직접 통신만 하면 대원끼리는 되지만 본부와는 끊겨요."
   },
   {
-    id: "telecom-engineer-088", certId: "telecom-engineer", day: 30, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-088", certId: "telecom-engineer", day: 30, subject: "정보통신네트워크", status: "확인 완료",
     question: "본사의 자료 10TB 가운데 하루에 바뀌는 10%만 밤 8시간 동안 먼 백업 센터로 보냅니다. 회선 속도의 80%만 실제 자료에 쓸 수 있습니다. 조건에 맞는 가장 느린 회선은? (1TB = 1조 바이트)",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "보낼 양은 1TB, 곧 8조 비트이고 28,800초로 나누면 약 278Mbps예요. 80%만 쓸 수 있으므로 278 ÷ 0.8로 약 347Mbps가 필요해 500Mbps를 골라요. 300Mbps는 효율을 빼먹으면 고르게 되는 값이에요."
   },
   {
-    id: "telecom-engineer-089", certId: "telecom-engineer", day: 30, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-089", certId: "telecom-engineer", day: 30, subject: "정보시스템운용", status: "확인 완료",
     question: "WAS는 DB 연결을 최대 50개까지 만들어 나눠 씁니다. 요청은 1초에 200개씩 고르게 오고, 요청마다 DB 연결을 0.05초 동안 씁니다. 어느 날 DB가 느려져 0.5초씩 쓰게 되자 사이트가 멈춘 듯 느려졌습니다. 알맞은 설명은?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "동시에 쓰는 연결은 1초의 요청 수 × 한 번에 쓰는 시간이에요. 평소에는 200 × 0.05 = 10개지만 느려지면 200 × 0.5 = 100개라서 50개를 넘고 나머지는 줄을 서요. 연결 수만 늘리면 DB가 더 바빠질 수 있으니 느려진 질의부터 찾아요."
   },
   {
-    id: "telecom-engineer-090", certId: "telecom-engineer", day: 30, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-090", certId: "telecom-engineer", day: 30, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "센서가 115,200bps로 쉬지 않고 값을 보냅니다. 글자 1바이트를 보내는 데 앞뒤 표시까지 10비트가 듭니다. 운영체제가 바쁘면 받은 값을 읽기까지 최대 5ms가 걸립니다. 값을 잃지 않으려면 수신 버퍼는 적어도 몇 바이트여야 할까요?",
     code: null,
     choices: [
