@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import StudyRecord from "./StudyRecord.jsx";
 import UpcomingSchedule from "./UpcomingSchedule.jsx";
-import LoginPrompt, { LOGIN_NOTE } from "../common/LoginPrompt.jsx";
+import { LOGIN_NOTE } from "../common/LoginPrompt.jsx";
 import useUser from "../../lib/useUser.js";
 import useQuizToday from "../../lib/useQuizToday.js";
 import { completeTask, setTaskDone, startToday, today } from "../../lib/userStore.js";
@@ -160,7 +160,8 @@ function MyCards({ first }) {
   );
 }
 
-// ───── 로그인하지 않았을 때: 흐린 예시 + 로그인 안내 ─────
+// ───── 로그인하지 않았을 때: 흐린 예시 + 로그인 안내 문구 ─────
+// 로그인 버튼은 헤더에 있어서 카드에는 넣지 않아요.
 // "예시 보기"를 누르면 두 카드의 예시가 선명해지고, 체크도 눌러 볼 수 있어요. 저장하지 않습니다.
 // status가 "loading"(확인 중)일 때도 가려서 예시가 내 기록처럼 보이지 않게 합니다.
 function SampleCards({ status, opened, setOpened }) {
@@ -192,9 +193,8 @@ function SampleCards({ status, opened, setOpened }) {
         {/* 예시를 볼 때도 지우지 않고 투명하게만 해서, 안내가 서서히 사라지고 다시 나타나게 함 */}
         {status === "out" && (
           <div className="sample-cover" inert={!locked} aria-hidden={!locked || undefined}>
-            <LoginPrompt text="로그인 시, 기능이 제공됩니다" note={false}>
-              <button type="button" className="sample-more" onClick={() => setOpened(title)}>예시 보기</button>
-            </LoginPrompt>
+            <p>로그인 시, 기능이 제공됩니다</p>
+            <button type="button" className="sample-more" onClick={() => setOpened(title)}>예시 보기</button>
           </div>
         )}
       </div>
