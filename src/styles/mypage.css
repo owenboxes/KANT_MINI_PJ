@@ -153,3 +153,7 @@
   .mypage-account-buttons { width: 100%; }
   .mypage-account-buttons button { flex: 1; }
 }
+
+/* 주 버튼은 검정 대신 "추천에 추가"와 같은 보라 (12/24 영성) */
+.mypage-profile .btn, .mypage-dialog .btn { background: var(--primary-strong); box-shadow: 0 6px 16px rgba(31, 29, 43, .08); }
+.mypage-profile .btn:hover, .mypage-dialog .btn:hover { background: #4b3aa6; }
