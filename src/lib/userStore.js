@@ -6,6 +6,7 @@
 // - 로그인하지 않았을 때 부르면 아무 일도 하지 않아요.
 
 import { forgetOnDevice, keepOnDevice } from "./lastFilters.js";
+import { readMyCerts, saveMyCerts } from "./myCerts.js";
 
 // 로그인하지 않았을 때의 모양
 const SIGNED_OUT = {
@@ -90,9 +91,18 @@ function enter(user) {
       ...SIGNED_OUT, status: "in", user: { name, email },
       ownedCerts: saved.ownedCerts || [], addedCerts: saved.addedCerts || []
     });
+    moveAddedCerts();
   })().finally(() => { if (entering === job) entering = null; });
   entering = job;
   return job.done;
+}
+
+// 로그인 전에 이 탭에서 직접 추가한 자격증을 계정으로 옮김. 이미 계정에 있는 것은 한 번만 남김
+// 저장에 실패하면 이 탭에 남겨 두고, 다음에 로그인을 확인할 때 다시 옮김
+async function moveAddedCerts() {
+  const { added } = readMyCerts();
+  if (added.length === 0) return;
+  if (await saveAddedCerts([...state.addedCerts, ...added])) saveMyCerts({ ...readMyCerts(), added: [] });
 }
 
 // 화면을 먼저 바꾸고 저장. 실패하면 되돌림
