@@ -4,7 +4,7 @@ import ddajagoWord from "../../assets/ddajago-font.svg"; // 태호 12/23 글자 
 // 화면 아무 곳이나 누르면 바로 질문으로 넘어가요.
 export default function LogoIntro({ stage, onSkip }) {
   return (
-    <button type="button" className={`logo-intro is-${stage}`} onClick={onSkip} aria-label="ddajago, 비전공자를 위한 IT 자격증 가이드. 누르면 바로 시작해요">
+    <button type="button" className={`logo-intro is-${stage}`} onClick={onSkip} aria-label="따자go, 비전공자를 위한 IT 자격증 가이드. 누르면 바로 시작해요">
       {stage === "logo" && (
         <span className="logo-intro-text">
           <img className="logo-intro-word" src={ddajagoWord} width="2544" height="1077" alt="" />
