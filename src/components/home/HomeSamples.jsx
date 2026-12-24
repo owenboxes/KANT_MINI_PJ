@@ -1,64 +1,176 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import StudyRecord from "./StudyRecord.jsx";
 import UpcomingSchedule from "./UpcomingSchedule.jsx";
 import LoginPrompt, { LOGIN_NOTE } from "../common/LoginPrompt.jsx";
 import useUser from "../../lib/useUser.js";
+import { setTaskDone, startToday, today } from "../../lib/userStore.js";
+import { dailyTasks } from "../../lib/dailyTasks.js";
 import { STUDY_MONTH, TODAY_TASKS } from "../../data/homeSample.js";
 import { examEvents, checkGuide } from "../../lib/upcoming.js";
 import "../../styles/homeSamples.css";
 
-// status: 로그인 상태. 로그인하지 않았으면 내용을 흐리게 가리고 카드 안에 로그인 안내를 보여 줍니다.
-// 확인하는 동안("loading")에도 가려서 예시가 내 기록처럼 보이지 않게 합니다.
-function Card({ title, status, children }) {
-  const locked = status !== "in";
+const doneNames = (tasks) => tasks.filter((t) => t.done).map((t) => t.text);
+
+// 할 일 목록. 예시와 내 기록이 같이 씁니다.
+function TaskList({ tasks, onToggle }) {
   return (
-    <article className={`soon sample${locked ? " is-locked" : ""}`}>
-      <div className="soon-head"><h2>{title}</h2>{!locked && <span className="soon-badge">예시</span>}</div>
-      <div className="sample-body">
-        <div className="sample-content" inert={locked} aria-hidden={locked || undefined}>{children}</div>
-        {status === "out" && <LoginPrompt text="로그인 시, 기능이 제공됩니다" note={false} />}
-      </div>
-    </article>
+    <>
+      <ul className="sample-list">
+        {tasks.map((t) => (
+          <li key={t.id ?? t.text} className={t.done ? "is-done" : ""}>
+            <label className="sample-task">
+              <input type="checkbox" checked={t.done} onChange={() => onToggle(t)} />
+              <span className="sample-check" aria-hidden="true">{t.done ? "✓" : ""}</span>
+              <span className="sample-text">{t.text}</span>
+              <small>{t.done ? "완료" : "남음"}</small>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <p className="sample-sum">{tasks.length}개 중 {doneNames(tasks).length}개 완료</p>
+    </>
   );
 }
 
-// 홈 카드 3장: 이번 달 공부 기록·오늘 할 일은 로그인해야 쓸 수 있어요. 로그인 전에는 예시를 흐리게 가리고 로그인 버튼을 보여 줍니다.
-// 로그인한 뒤에도 아직은 예시 데이터입니다. (C1·C3에서 내 기록으로 바꿈)
+// ───── 로그인했을 때: 내 기록 ─────
+// first: 가장 먼저 준비할 자격증 { id, name }. 이 자격증으로 오늘 할 일을 고릅니다. 없으면 null
+function MyCards({ first }) {
+  const { months } = useUser();
+  const [now, setNow] = useState(() => new Date());
+  const [state, setState] = useState("loading"); // "loading" / "ready" / "error"(기록을 읽지 못함)
+  const [retry, setRetry] = useState(0);
+  const [message, setMessage] = useState("");
+  const { month, day } = today(now);
+  const certId = first?.id;
+
+  // 화면을 켜 둔 채 날이 바뀌면 새 할 일을 보여 줌
+  useEffect(() => {
+    const check = () => setNow((old) => (today().day === today(old).day && today().month === today(old).month ? old : new Date()));
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    return () => {
+      document.removeEventListener("visibilitychange", check);
+      window.removeEventListener("focus", check);
+    };
+  }, []);
+
+  // 이번 달 기록을 읽고, 오늘 할 일이 아직 없으면 새로 만들어 저장
+  useEffect(() => {
+    let alive = true;
+    startToday(certId ? dailyTasks(certId) : []).then((ok) => alive && setState(ok ? "ready" : "error"));
+    return () => { alive = false; };
+  }, [certId, month, day, retry]);
+
+  async function toggle(task) {
+    setMessage("");
+    if (!(await setTaskDone(task.id, !task.done))) setMessage("저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
+  }
+
+  const days = months[month];
+  const tasks = days?.[day] || [];
+  const title = `${now.getMonth() + 1}월 공부 기록`;
+
+  if (!days || (state === "error" && tasks.length === 0)) {
+    const wait = state !== "error";
+    return [title, "오늘 할 일"].map((name) => (
+      <article className="soon sample" key={name}>
+        <div className="soon-head"><h2>{name}</h2></div>
+        <div className="sample-body">
+          <div className="sample-empty">
+            <p role="status">{wait ? "기록을 불러오는 중이에요" : "기록을 불러오지 못했어요"}</p>
+            {!wait && <button type="button" className="sample-more" onClick={() => { setState("loading"); setRetry(retry + 1); }}>다시 시도</button>}
+          </div>
+        </div>
+      </article>
+    ));
+  }
+
+  // 1일부터 오늘까지 날짜마다 끝낸 할 일
+  const names = {};
+  const done = Array.from({ length: now.getDate() }, (_, i) => {
+    names[i + 1] = doneNames(days[String(i + 1).padStart(2, "0")] || []);
+    return names[i + 1].length;
+  });
+
+  return (
+    <>
+      <article className="soon sample">
+        <div className="soon-head"><h2>{title}</h2></div>
+        <div className="sample-body">
+          <StudyRecord record={{ year: now.getFullYear(), month: now.getMonth() + 1, today: now.getDate(), done, names }} />
+        </div>
+      </article>
+      <article className="soon sample">
+        <div className="soon-head"><h2>오늘 할 일</h2></div>
+        <div className="sample-body">
+          {tasks.length > 0 ? <TaskList tasks={tasks} onToggle={toggle} /> : (
+            <div className="sample-empty">
+              <p>자격증을 담으면 할 일을 제안해 드려요</p>
+              <Link className="btn" to="/certs" state={{ openFilter: true }}>추천 자격증 보기</Link>
+            </div>
+          )}
+          <p className="sample-error" role="status">{message}</p>
+        </div>
+      </article>
+    </>
+  );
+}
+
+// ───── 로그인하지 않았을 때: 흐린 예시 + 로그인 안내 ─────
+// "예시 보기"를 누르면 두 카드의 예시가 선명해지고, 체크도 눌러 볼 수 있어요. 저장하지 않습니다.
+// status가 "loading"(확인 중)일 때도 가려서 예시가 내 기록처럼 보이지 않게 합니다.
+function SampleCards({ status, opened, setOpened }) {
+  const [tasks, setTasks] = useState(TODAY_TASKS);
+  const names = doneNames(tasks);
+  // 달력의 마지막 값(오늘)을 지금 체크한 개수로 바꿔서 넘깁니다.
+  const record = { ...STUDY_MONTH, done: [...STUDY_MONTH.done.slice(0, -1), names.length], names: { [STUDY_MONTH.today]: names } };
+  const toggle = (task) => setTasks(tasks.map((t) => (t.text === task.text ? { ...t, done: !t.done } : t)));
+  const locked = !opened;
+
+  const cards = [
+    [`${STUDY_MONTH.month}월 공부 기록`, <StudyRecord record={record} />],
+    ["오늘 할 일", <TaskList tasks={tasks} onToggle={toggle} />]
+  ];
+  return cards.map(([title, content]) => (
+    <article key={title} className={`soon sample${locked ? " is-locked" : ""}`}>
+      <div className="soon-head">
+        <h2>{title}</h2>
+        {!locked && (
+          <span className="sample-tools">
+            <span className="soon-badge">예시</span>
+            {/* 누른 카드의 버튼이 사라지므로 키보드 초점을 "예시 닫기"로 옮김 */}
+            <button type="button" className="sample-more" autoFocus={opened === title} onClick={() => setOpened("")}>예시 닫기</button>
+          </span>
+        )}
+      </div>
+      <div className="sample-body">
+        <div className="sample-content" inert={locked} aria-hidden={locked || undefined}>{content}</div>
+        {/* 예시를 볼 때도 지우지 않고 투명하게만 해서, 안내가 서서히 사라지고 다시 나타나게 함 */}
+        {status === "out" && (
+          <div className="sample-cover" inert={!locked} aria-hidden={!locked || undefined}>
+            <LoginPrompt text="로그인 시, 기능이 제공됩니다" note={false}>
+              <button type="button" className="sample-more" onClick={() => setOpened(title)}>예시 보기</button>
+            </LoginPrompt>
+          </div>
+        )}
+      </div>
+    </article>
+  ));
+}
+
+// 홈 카드 3장. 이번 달 공부 기록·오늘 할 일은 로그인하면 내 기록, 로그인하지 않으면 흐린 예시입니다.
 // 다가오는 일정은 가장 먼저 준비할 자격증(first: { id, name })의 실제 시험 일정이고, 추천 자격증이 없으면 안내만 나옵니다.
-// 오늘 할 일을 체크하면 달력의 오늘 칸 색과 공부한 날 수가 함께 바뀝니다. 저장하지 않아서 새로고침하면 처음으로 돌아갑니다.
 export default function HomeSamples({ first }) {
   const { status } = useUser();
-  const [tasks, setTasks] = useState(TODAY_TASKS);
-  const doneCount = tasks.filter((t) => t.done).length;
-  // 달력의 마지막 값(오늘)을 지금 체크한 개수로 바꿔서 넘깁니다.
-  const record = { ...STUDY_MONTH, done: [...STUDY_MONTH.done.slice(0, -1), doneCount] };
-
-  function toggle(text) {
-    setTasks(tasks.map((t) => (t.text === text ? { ...t, done: !t.done } : t)));
-  }
+  const [opened, setOpened] = useState(""); // "예시 보기"를 누른 카드 제목. 비어 있으면 닫힘
+  if (status === "in" && opened) setOpened(""); // 로그아웃했을 때 다시 흐린 화면부터 시작
 
   return (
     <section className="home-samples" aria-label="공부 기록과 일정">
-      {status !== "loading" && <p className="sample-note">{status === "in" ? "공부 기록과 할 일은 예시예요." : `로그인하면 ${LOGIN_NOTE}`}</p>}
+      {status === "out" && <p className="sample-note">로그인하면 {LOGIN_NOTE}</p>}
       <div className="home-cards">
-        <Card title={`${STUDY_MONTH.month}월 공부 기록`} status={status}>
-          <StudyRecord record={record} />
-        </Card>
-        <Card title="오늘 할 일" status={status}>
-          <ul className="sample-list">
-            {tasks.map((t) => (
-              <li key={t.text} className={t.done ? "is-done" : ""}>
-                <label className="sample-task">
-                  <input type="checkbox" checked={t.done} onChange={() => toggle(t.text)} />
-                  <span className="sample-check" aria-hidden="true">{t.done ? "✓" : ""}</span>
-                  <span className="sample-text">{t.text}</span>
-                  <small>{t.done ? "완료" : "남음"}</small>
-                </label>
-              </li>
-            ))}
-          </ul>
-          <p className="sample-sum">{tasks.length}개 중 {doneCount}개 완료</p>
-        </Card>
+        {status === "in" ? <MyCards first={first} /> : <SampleCards status={status} opened={opened} setOpened={setOpened} />}
         <UpcomingSchedule events={first ? examEvents(first.id, first.name) : undefined} name={first?.name} guide={first ? checkGuide(first.id) : null} />
       </div>
     </section>
