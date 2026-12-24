@@ -63,7 +63,7 @@
 }
 .mypage-sticker img { width: 5rem; height: 5rem; object-fit: contain; filter: grayscale(1); opacity: .45; transition: filter .25s ease, opacity .25s ease; }
 .mypage-sticker strong { flex: 1; min-height: 2.7em; display: flex; align-items: center; text-align: center; line-height: 1.35; font-weight: 700; letter-spacing: -0.03em; overflow-wrap: anywhere; }   /* 이름이 한 줄이어도 두 줄 자리를 비움 */
-.mypage-sticker span { padding: 0.1875rem 0.75rem; border-radius: 999px; background: rgba(31, 29, 43, .06); color: #5f5c6e; font-size: 0.8125rem; font-weight: 600; }
+.mypage-sticker span { padding: 0.1875rem 0.75rem; border-radius: 999px; background: rgba(31, 29, 43, .06); color: #5f5c6e; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
 .mypage-sticker.is-own { border: 2px solid #3a9d80; background: #fff; box-shadow: 0 6px 16px rgba(31, 29, 43, .08); }
 .mypage-sticker.is-own span { background: #e5f6ee; color: #0b6b49; }
 .mypage-sticker.is-next { border: 2px solid #ecc04a; background: #fff; box-shadow: 0 6px 16px rgba(31, 29, 43, .06); }
@@ -80,11 +80,25 @@
 .mypage-account p { color: #4f4b60; font-size: 0.9375rem; overflow-wrap: anywhere; }
 .mypage-account-buttons, .mypage-dialog-buttons { display: flex; gap: 0.625rem; }
 .mypage-account .btn-sub { font-size: 0.9375rem; }
-.mypage-dialog { width: min(26rem, calc(100% - 2rem)); margin: auto; padding: 1.75rem; border: 0; border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-3); }
+.mypage-dialog { width: min(26rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem; border: 0; border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-3); }
 .mypage-dialog::backdrop { background: rgba(31, 29, 43, .4); }
 .mypage-dialog h2 { margin-bottom: 0.5rem; font-size: 1.25rem; }
 .mypage-dialog p + p { margin-top: 0.5rem; }
 .mypage-dialog-buttons { margin-top: 1rem; }
+.mypage-dialog-cert { display: flex; align-items: center; gap: 0.875rem; padding-right: 2rem; }
+.mypage-dialog-cert img { flex: none; width: 4rem; height: 4rem; object-fit: contain; }
+.mypage-dialog-cert h2 { margin-bottom: 0.125rem; overflow-wrap: anywhere; }
+.mypage-dialog-cert p { color: #5f5c6e; font-size: 0.9375rem; }
+.mypage-date { display: grid; gap: 0.375rem; margin-top: 1.25rem; font-size: 0.9375rem; font-weight: 600; }
+.mypage-date input {   /* 글자 16px: 더 작으면 아이폰에서 화면이 저절로 커짐 */
+  width: 100%; min-width: 0; min-height: 3rem; padding: 0 0.875rem; border: 1px solid var(--line-control); border-radius: var(--radius-sm);
+  background: #fff; font-size: 1rem; font-weight: 500; -webkit-appearance: none; appearance: none;
+}
+.mypage-date input:disabled { background: #f3f1f6; color: #8b8798; }
+.mypage-unknown { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 0.9375rem; cursor: pointer; }
+.mypage-unknown input { width: 1.25rem; height: 1.25rem; accent-color: var(--primary-strong); }
+.mypage-dialog form .mypage-error { min-height: 1.4rem; margin: 0; }
+.mypage-dialog form .mypage-dialog-buttons { margin-top: 0.25rem; }
 .mypage-dialog-buttons button { flex: 1; }
 
 @media (hover: hover) {   /* 다른 화면처럼 마우스를 올리면 연보라 */
@@ -125,7 +139,7 @@
   .mypage-sticker { gap: 0.3125rem; padding: 0.75rem 0.25rem 0.6875rem; border-radius: 1.125rem; }
   .mypage-sticker img { width: 3.375rem; height: 3.375rem; }
   .mypage-sticker strong { font-size: 0.8125rem; }
-  .mypage-sticker span { padding: 0.125rem 0.5rem; font-size: 0.75rem; }
+  .mypage-sticker span { padding: 0.125rem 0.375rem; font-size: 0.75rem; letter-spacing: -0.03em; }
   .mypage-account-buttons { width: 100%; }
   .mypage-account-buttons button { flex: 1; }
 }

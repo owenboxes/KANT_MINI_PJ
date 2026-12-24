@@ -10,7 +10,10 @@ export const shortName = (cert) => cert.name.replace(/\s*\(.*\)$/, "").replace("
 export function stickerState(id, owned) {
   if (owned.includes(id)) return { kind: "own", label: "땄어요" };
   const upper = owned.find((own) => LOWER_CERTS[own]?.includes(id));
-  if (upper) return { kind: "part", label: `${shortName(findCert(upper))}에 포함` };
+  if (upper) {
+    const name = shortName(findCert(upper));
+    return { kind: "part", label: name.length > 5 ? "위 급수에 포함" : `${name}에 포함` }; // 긴 이름은 두 줄이 되어 카드가 커지므로
+  }
   if (owned.some((own) => OPENED_CERTS[own]?.includes(id))) return { kind: "next", label: "다음 단계" };
   return { kind: "none", label: "아직" };
 }
@@ -35,4 +38,28 @@ export function introText({ identity, field }) {
 export function daysTogether(joinedAt, now = new Date()) {
   const day = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
   return Math.max(1, day(now) - day(joinedAt) + 1);
+}
+
+// ───── 취득한 날짜 ───── "2026-11-20"처럼 적어요. 글자끼리 비교해도 날짜 순서와 같음
+export const FIRST_DAY = "1980-01-01";
+export function todayText(now = new Date()) {
+  const two = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
+export function dateError(date) {
+  if (!date) return "";
+  if (date > todayText()) return "오늘까지의 날짜만 고를 수 있어요";
+  return date < FIRST_DAY ? "연도를 다시 확인해 주세요" : "";
+}
+// "2026-11-20" → "2026년 11월 20일"
+export function dateText(date) {
+  const [y, m, d] = date.split("-").map(Number);
+  return `${y}년 ${m}월 ${d}일`;
+}
+
+// 언제를 취득한 날짜로 볼지 안내. 시험이 두 단계인 자격증은 모두 합격했을 때만 받을 수 있음
+export function stageNote({ examFormat }) {
+  if (/^1차/.test(examFormat)) return "1차와 2차를 모두 합격했다면, 최종 합격한 날짜를 알려 주세요";
+  if (/^필기(?!만)/.test(examFormat) && !examFormat.includes("함께 시행")) return "필기와 실기를 모두 합격했다면, 최종 합격한 날짜를 알려 주세요";
+  return "합격한 날짜를 알려 주세요";
 }

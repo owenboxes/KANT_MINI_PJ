@@ -14,6 +14,7 @@ const SIGNED_OUT = {
   user: null,      // { name, email }
   joinedAt: null,  // 가입한 날(Date). 마이페이지의 "함께한 지 N일째"에 씀
   ownedCerts: [],  // 취득한 자격증 id
+  ownedDates: {},  // { adsp: "2026-11-20" } 취득한 날짜. 날짜를 모르면 ""
   addedCerts: [],  // 추천 목록에 직접 추가한 자격증 id
   months: {},      // { "2026-12": { "24": [{ id, text, done }] } } 날짜별 할 일. loadMonth()를 부르기 전에는 비어 있음
   answers: {}      // { programming: { "p-001": 2 } } 문제마다 고른 보기(1~4). loadAnswers()를 부르기 전에는 비어 있음
@@ -91,7 +92,7 @@ function enter(user) {
     keepOnDevice(); // 고른 조건을 브라우저를 닫아도 남게
     update({
       ...SIGNED_OUT, status: "in", user: { name, email }, joinedAt,
-      ownedCerts: saved.ownedCerts || [], addedCerts: saved.addedCerts || []
+      ownedCerts: saved.ownedCerts || [], ownedDates: saved.ownedDates || {}, addedCerts: saved.addedCerts || []
     });
     moveAddedCerts();
   })().finally(() => { if (entering === job) entering = null; });
@@ -173,11 +174,16 @@ export async function deleteAccount() {
 
 // ───── 자격증 ─────
 const saveCerts = (key, ids) => save({ [key]: ids }, [], { [key]: ids });
-export async function addOwnedCert(id) {
-  if (state.ownedCerts.includes(id)) return true;
-  return saveCerts("ownedCerts", [...state.ownedCerts, id]);
+// 취득한 자격증 등록. 이미 있으면 날짜만 바꿈. date: "2026-11-20", 날짜를 모르면 ""
+export async function addOwnedCert(id, date = "") {
+  return saveOwned(state.ownedCerts.includes(id) ? state.ownedCerts : [...state.ownedCerts, id], id, date);
 }
-export const removeOwnedCert = async (id) => saveCerts("ownedCerts", state.ownedCerts.filter((x) => x !== id));
+export const removeOwnedCert = async (id) => saveOwned(state.ownedCerts.filter((x) => x !== id), id, "");
+// 목록과 날짜를 한 번에 저장해서, 하나만 저장되는 일이 없게 함
+function saveOwned(ownedCerts, id, date) {
+  const ownedDates = { ...state.ownedDates, [id]: date };
+  return save({ ownedCerts, ownedDates }, [], { ownedCerts, ownedDates });
+}
 export const saveAddedCerts = async (ids) => saveCerts("addedCerts", [...new Set(ids)]);
 
 // ───── 오늘 할 일·공부 기록 ─────

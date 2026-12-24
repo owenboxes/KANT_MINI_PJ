@@ -4,6 +4,7 @@ import { addOwnedCert, removeOwnedCert } from "../../lib/userStore.js";
 import { findCert } from "../../data/certs.js";
 import { certImage } from "../../lib/certImages.js";
 import { shortName, stickerOrder, stickerState } from "../../lib/stickers.js";
+import StickerDialog from "./StickerDialog.jsx";
 
 const PHONE = "(max-width: 48rem)"; // mypage.css와 같게
 const TOAST_MS = 5000; // "되돌리기" 안내가 보이는 시간
@@ -23,13 +24,14 @@ function usePhone() {
   return phone;
 }
 
-// 자격증 스티커 30종. 누르면 취득한 자격증으로 등록하거나 뺍니다.
+// 자격증 스티커 30종. 누르면 창이 열리고, 취득한 날짜를 적으면 등록됩니다.
 // 모든 쪽을 옆으로 이어 붙인 띠를 밀어서 넘겨요. 휴대폰에서는 손가락으로도 넘길 수 있어요.
 export default function StickerBook() {
-  const { ownedCerts } = useUser();
+  const { ownedCerts, ownedDates } = useUser();
   const [order] = useState(() => stickerOrder(ownedCerts)); // 누를 때마다 자리가 바뀌면 헷갈려서, 순서는 들어올 때 한 번만 정함
   const [page, setPage] = useState(0);
-  const [last, setLast] = useState(null); // 방금 바꾼 스티커 { id, text, added }
+  const [last, setLast] = useState(null); // 방금 바꾼 스티커 { text, before: { id, owned, date } }
+  const [openId, setOpenId] = useState(null); // 창을 연 스티커
   const [message, setMessage] = useState("");
   const timer = useRef(0);
 
@@ -79,17 +81,27 @@ export default function StickerBook() {
   }
   const letGo = () => { target.current = null; }; // 손이나 휠로 직접 넘기기 시작함
 
-  async function change(id, add) {
+  const dateOf = (id) => ownedDates[id] || "";
+  const store = (id, owned, date) => (owned ? addOwnedCert(id, date) : removeOwnedCert(id));
+
+  async function change(id, owned, date, text) {
+    const before = { id, owned: ownedCerts.includes(id), date: dateOf(id) };
     setMessage("");
-    setLast({ id, added: add, text: add ? "자격증 취득을 축하드립니다!" : `${shortName(findCert(id))} 스티커를 뺐어요` });
-    if (await (add ? addOwnedCert(id) : removeOwnedCert(id))) return;
+    setLast({ text, before });
+    if (!(await store(id, owned, date))) fail();
+  }
+  async function undo() {
+    const { id, owned, date } = last.before;
+    setLast(null);
+    if (!(await store(id, owned, date))) fail();
+  }
+  function fail() {
     setLast(null);
     setMessage("저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
   }
-  async function undo() {
-    const { id, added } = last;
-    await change(id, !added);
-    setLast((now) => (now?.id === id ? null : now));
+  function onSave(date) {
+    if (!ownedCerts.includes(openId)) change(openId, true, date, "자격증 취득을 축하드립니다!");
+    else if (date !== dateOf(openId)) change(openId, true, date, "취득한 날짜를 바꿨어요");
   }
 
   const arrow = (step, name, path) => (
@@ -102,7 +114,7 @@ export default function StickerBook() {
     <section className="mypage-book" aria-labelledby="mypage-stickers">
       <div className="mypage-book-head">
         <h2 id="mypage-stickers">자격증 스티커</h2>
-        <p>스티커를 누르면 등록하거나 뺄 수 있어요</p>
+        <p>스티커를 누르면 등록하거나 고칠 수 있어요</p>
         <p className="mypage-rule">여기에 추가한 자격증은 추천 조건에 자동으로 적용돼요. 조건 칸에는 따로 표시되지 않아요.</p>
       </div>
       <div className="mypage-where">
@@ -117,10 +129,10 @@ export default function StickerBook() {
               const cert = findCert(id);
               const { kind, label } = stickerState(id, ownedCerts);
               return (
-                <button key={id} type="button" className={`mypage-sticker is-${kind}`} aria-pressed={kind === "own"} onClick={() => change(id, kind !== "own")}>
+                <button key={id} type="button" className={`mypage-sticker is-${kind}`} aria-haspopup="dialog" onClick={() => setOpenId(id)}>
                   <img src={certImage(cert)} width="256" height="256" alt="" />
                   <strong>{foldName(shortName(cert))}</strong>
-                  <span>{label}</span>
+                  <span>{kind === "own" && dateOf(id) ? `${dateOf(id).slice(2).replaceAll("-", ".")} 취득` : label}</span>
                 </button>
               );
             })}
@@ -132,6 +144,13 @@ export default function StickerBook() {
         {last && <div className="undo-bar" onPointerEnter={stopTimer} onPointerLeave={startTimer} onFocus={stopTimer} onBlur={startTimer}><span>{last.text}</span><button type="button" onClick={undo}>되돌리기</button></div>}
         {message && <p className="mypage-error">{message}</p>}
       </div>
+      {openId && (
+        <StickerDialog
+          key={openId} id={openId} owned={ownedCerts.includes(openId)} date={dateOf(openId)} onSave={onSave}
+          onRemove={() => change(openId, false, "", `${shortName(findCert(openId))} 스티커를 뺐어요`)}
+          onClose={() => setOpenId(null)}
+        />
+      )}
     </section>
   );
 }
