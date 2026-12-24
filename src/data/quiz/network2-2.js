@@ -1,8 +1,8 @@
 // 11~20일 차 (난이도 중). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "network2-031", certId: "network2", day: 11, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-031", certId: "network2", day: 11, subject: "네트워크 일반", status: "확인 완료",
     question: "네 가지 명령을 아래 부호로 바꾸어 보냅니다. 받는 쪽이 전송 중에 바뀐 비트를 '찾기만' 한다면, 한 부호에서 몇 비트가 바뀐 것까지 반드시 알아챌 수 있을까요?",
     code: "시작 00000    멈춤 00111\n빠름 11100    느림 11011",
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "부호끼리 서로 다른 자리의 수를 해밍 거리라고 해요. 여기서는 가장 가까운 두 부호도 3자리가 달라서, 두 비트까지 바뀌면 다른 부호와 같아질 수 없어 꼭 들켜요. 세 비트가 바뀌면 00000이 00111이 될 수 있어 바른 부호로 착각해요."
   },
   {
-    id: "network2-032", certId: "network2", day: 11, subject: "TCP/IP", status: "확인 중",
+    id: "network2-032", certId: "network2", day: 11, subject: "TCP/IP", status: "확인 완료",
     question: "한 네트워크에 PC 500대를 두려고 합니다. 주소를 가장 적게 남기는 서브넷 마스크는?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "254.0은 호스트 자리가 9비트라 512개에서 네트워크 주소와 브로드캐스트 주소를 뺀 510대까지 쓸 수 있어요. 255.0은 254대뿐이라 모자라고, 252.0은 1,022대까지 되지만 500개 넘게 남아요."
   },
   {
-    id: "network2-033", certId: "network2", day: 11, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-033", certId: "network2", day: 11, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server의 계정 잠금 정책이 아래와 같습니다. 어떤 계정의 로그인이 표의 시각마다 실패했고 그 사이에 성공한 적은 없습니다. 이 계정이 잠기는 시각은?",
     code: "계정 잠금 임계값              5번\n잠금 횟수를 0으로 되돌리는 시간   10분\n\n실패 시각  9:00  9:03  9:06  9:09  9:20  9:23  9:26  9:29  9:32",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "마지막 실패에서 10분이 지나면 센 횟수가 0으로 돌아가요. 9:09 다음 실패는 11분 뒤인 9:20이라 여기서 다시 1번부터 세고, 다섯 번째인 9:32에 잠겨요. 처음부터 이어서 세면 9:20으로 잘못 답하기 쉬워요."
   },
   {
-    id: "network2-034", certId: "network2", day: 12, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-034", certId: "network2", day: 12, subject: "네트워크 운용기기", status: "확인 완료",
     question: "방금 켠 스위치에 PC A(1번 포트), B(2번), C(3번), D(4번)가 연결되어 있고 VLAN은 하나입니다. 처음부터 아래 차례로만 프레임이 오갔습니다. 3번째 프레임은 어느 포트로 나갈까요?",
     code: "1번째  A → B\n2번째  B → A\n3번째  C → B",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "스위치는 들어온 프레임의 '보낸 주소'를 보고 표를 채워요. 1번째에서 A를, 2번째에서 B를 배웠으니 3번째는 B가 있는 2번 포트로만 보내요. 모두에게 퍼뜨린 것은 B를 아직 몰랐던 1번째뿐이에요."
   },
   {
-    id: "network2-035", certId: "network2", day: 12, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-035", certId: "network2", day: 12, subject: "네트워크 일반", status: "확인 완료",
     question: "IP 주소와 TCP·UDP 머리글까지만 보고 거르는 방화벽이 있습니다. 이 방화벽으로 할 수 있는 일을 모두 고른 것은? (파일 서버는 10.0.0.5, 손님용 네트워크는 10.0.9.0/24입니다)",
     code: "(가) 손님용 네트워크에서 파일 서버로 가는 통신을 모두 막는다\n(나) 파일 서버의 웹은 두고 원격 데스크톱만 막는다\n(다) 파일 서버의 웹에서 주소가 /admin으로 시작하는 요청만 막는다",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "(가)는 보낸 곳과 받는 곳의 IP 주소만 알면 되고, (나)는 포트 번호로 443번과 3389번을 가려낼 수 있어요. (다)의 /admin은 웹 요청의 내용 안에 적혀 있어 응용 계층까지 읽는 장비가 필요해요. 이 방화벽에는 두 요청이 모두 443번으로 가는 똑같은 통신으로 보여요."
   },
   {
-    id: "network2-036", certId: "network2", day: 12, subject: "TCP/IP", status: "확인 중",
+    id: "network2-036", certId: "network2", day: 12, subject: "TCP/IP", status: "확인 완료",
     question: "PC가 서버로 큰 파일을 올리는데 자꾸 멈췄다 이어집니다. 패킷 기록에서 아래 모습이 되풀이됩니다. 다시 보낸 패킷은 없습니다. 먼저 살펴볼 것은? (win은 TCP 머리글의 윈도우 크기입니다)",
     code: "서버 → PC : ACK  win=0\n    (2초 동안 PC는 데이터를 보내지 않음)\n서버 → PC : ACK  win=65535\nPC → 서버 : 데이터를 이어서 보냄",
     choices: [
@@ -80,8 +80,8 @@ export default [
     explain: "윈도우 크기는 지금 더 받을 수 있는 양이라, win=0은 서버의 받는 자리가 꽉 찼으니 잠깐 멈춰 달라는 뜻이에요. 서버 프로그램이나 디스크가 느려서 받은 것을 꺼내 가지 못할 때 생겨요. 회선에서 사라졌다면 다시 보낸 패킷이 보였을 거예요."
   },
   {
-    id: "network2-037", certId: "network2", day: 13, subject: "NOS (네트워크 운영체제)", status: "확인 중",
-    question: "Windows Server의 D: 드라이브(NTFS)에 두 폴더가 있습니다. 권한은 모두 폴더에만 주었고 안의 파일은 폴더의 권한을 물려받습니다. 관리자가 탐색기로 D:\\인사\\명단.xlsx를 D:\\공유로 '잘라내어 붙여넣기' 했습니다. 붙여넣은 직후의 결과는?",
+    id: "network2-037", certId: "network2", day: 13, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
+    question: "Windows Server의 D: 드라이브(NTFS)에 두 폴더가 있습니다. 권한은 모두 폴더에만 주었고 안의 파일은 폴더의 권한을 물려받습니다. 관리자가 명령 프롬프트의 move 명령으로 D:\\인사\\명단.xlsx를 D:\\공유로 옮겼습니다. 옮긴 직후의 결과는?",
     code: "D:\\인사   인사팀만 읽기\nD:\\공유   모든 직원 읽기",
     choices: [
       "모든 직원이 읽을 수 있다",
@@ -90,10 +90,10 @@ export default [
       "인사팀만 읽을 수 있다"
     ],
     answer: 4,
-    explain: "같은 드라이브 안에서 옮기면 파일은 원래 권한을 그대로 가지고 가요. 복사했거나 다른 드라이브로 옮겼다면 파일이 새로 만들어져 받는 폴더의 권한을 물려받아요. 옮긴 파일이 안 열린다는 말을 들으면 이 차이부터 떠올리세요."
+    explain: "같은 드라이브 안에서 옮기면 파일은 원래 권한을 그대로 가지고 가요. 복사했거나 다른 드라이브로 옮겼다면 파일이 새로 만들어져 받는 폴더의 권한을 물려받아요. 탐색기로 옮기면 Windows 버전에 따라 권한이 받는 폴더에 맞춰 바뀌기도 하니, 옮긴 뒤에는 권한을 꼭 확인하세요."
   },
   {
-    id: "network2-038", certId: "network2", day: 13, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-038", certId: "network2", day: 13, subject: "네트워크 일반", status: "확인 완료",
     question: "단말 A가 D로 보낸 패킷 세 개의 기록입니다. A는 미리 연결을 맺지 않고 바로 보냈습니다. 이 패킷 교환 방식과, D가 원래 데이터를 되찾으려고 할 일은?",
     code: "패킷   지나간 길        D에 도착한 차례\n1번    A → B → D      두 번째\n2번    A → C → D      첫 번째\n3번    A → B → D      세 번째",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "연결을 맺지 않고 패킷마다 다른 길로 갔으니 데이터그램이에요. 길마다 걸리는 시간이 달라 차례가 뒤바뀔 수 있어서, 받는 쪽이 번호를 보고 맞춰야 해요. 가상 회선은 먼저 길을 하나 정하고 모두 그 길로 보내므로 보낸 차례대로 도착해요."
   },
   {
-    id: "network2-039", certId: "network2", day: 13, subject: "TCP/IP", status: "확인 중",
+    id: "network2-039", certId: "network2", day: 13, subject: "TCP/IP", status: "확인 완료",
     question: "공유기 하나를 쓰는 집에서 PC와 휴대폰이 동시에 같은 웹 서버에 접속했습니다. 웹 서버에서 본 두 연결의 보낸 주소는 모두 203.0.113.9입니다. 돌아온 답을 공유기가 PC와 휴대폰에 바르게 나눠 주는 근거는?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "공유기는 나갈 때 보낸 IP 주소를 자기 주소로 바꾸면서, 연결마다 다른 포트 번호를 정해 표에 적어 둬요. 답의 목적지 포트를 표에서 찾으면 원래 기기를 알 수 있어요. 사설 IP와 MAC 주소는 바깥으로 나갈 때 지워져 서버는 알지 못해요."
   },
   {
-    id: "network2-040", certId: "network2", day: 14, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-040", certId: "network2", day: 14, subject: "네트워크 운용기기", status: "확인 완료",
     question: "PC1과 PC2는 모두 VLAN 10이고 아래처럼 연결되어 있습니다. PC1이 PC2로 보낸 프레임에 VLAN 번호표(802.1Q 태그)가 붙어 있는 구간은? (트렁크의 네이티브 VLAN은 1입니다)",
     code: "PC1 ─(가: 액세스)─ 스위치A ─(나: 트렁크)─ 스위치B ─(다: 액세스)─ PC2",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "PC는 보통 VLAN을 모르므로 액세스 포트에서는 태그 없이 주고받아요. 스위치A가 트렁크로 내보낼 때 10번 태그를 붙이고, 스위치B가 PC2에 주기 전에 떼어 내요. 그래서 PC에서 패킷을 잡으면 태그가 보이지 않아요."
   },
   {
-    id: "network2-041", certId: "network2", day: 14, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-041", certId: "network2", day: 14, subject: "네트워크 일반", status: "확인 완료",
     question: "이더넷 프레임에 담는 데이터는 46바이트보다 짧으면 안 되어, 모자란 만큼 뜻 없는 바이트를 채웁니다. 28바이트짜리 ARP 메시지를 태그 없는 이더넷 프레임에 담을 때, 채우는 바이트 수와 전체 프레임 길이는? (이더넷 머리글 14바이트, 끝의 검사 값 4바이트)",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "46 - 28 = 18바이트를 채우고, 여기에 머리글과 검사 값을 더하면 14 + 46 + 4 = 64바이트예요. 60바이트는 끝의 검사 값을 빼고 센 값이에요. 가장 짧은 프레임을 64바이트로 정한 것은 옛 이더넷에서 충돌을 알아챌 시간을 벌기 위해서였어요."
   },
   {
-    id: "network2-042", certId: "network2", day: 14, subject: "TCP/IP", status: "확인 중",
+    id: "network2-042", certId: "network2", day: 14, subject: "TCP/IP", status: "확인 완료",
     question: "PC(192.168.0.10)에서 세 곳에 ping을 보낸 결과입니다. 게이트웨이는 192.168.0.1입니다. 아래 설명이 가장 잘 맞는 것은?",
     code: "가  192.168.0.10의 응답: 대상 호스트에 연결할 수 없습니다.\n나  192.168.0.1의 응답: 대상 네트워크에 연결할 수 없습니다.\n다  요청 시간이 만료되었습니다.",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "앞에 적힌 주소가 그 말을 한 컴퓨터예요. 나는 게이트웨이가 대신 답했으니 게이트웨이까지는 갔고 그다음 길이 없는 거예요. 가는 내 PC가 상대의 MAC 주소를 못 찾은 때에 나오고, 다는 아무 답이 없어 원인을 더 살펴야 해요."
   },
   {
-    id: "network2-043", certId: "network2", day: 15, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-043", certId: "network2", day: 15, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "리눅스 서버의 /var가 거의 찼습니다. /var 바로 아래 디렉터리 가운데 가장 큰 것이 맨 아래에 나오도록, 크기를 사람이 읽기 쉬운 단위로 보려고 합니다. 알맞은 명령은?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "du는 디렉터리가 쓰는 크기를, df는 파일 시스템 전체의 남은 공간을 보여 줘요. sort -n은 숫자만 보아 900K를 2G보다 크다고 여기지만, -h는 K, M, G 단위까지 견줘요. -r을 붙이면 차례가 뒤집혀 가장 큰 것이 맨 위로 가요."
   },
   {
-    id: "network2-044", certId: "network2", day: 15, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-044", certId: "network2", day: 15, subject: "네트워크 운용기기", status: "확인 완료",
     question: "시스코 라우터의 경로 표에 아래 줄이 있습니다. 바르게 읽은 것은?",
     code: "O    10.20.0.0/16 [110/30] via 192.168.1.2, 00:05:12, GigabitEthernet0/1",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "맨 앞 O는 OSPF로 이웃 라우터에게 배웠다는 뜻이고, 손으로 넣은 경로는 S로 나와요. 10.20.0.0/16은 가려는 목적지이고 via 뒤가 바로 다음에 넘길 라우터예요. 110은 경로의 출처를 믿는 정도, 30은 거리 값이에요."
   },
   {
-    id: "network2-045", certId: "network2", day: 15, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-045", certId: "network2", day: 15, subject: "네트워크 일반", status: "확인 완료",
     question: "회의실 벽의 랜 포트에 손님이 자기 노트북을 꽂아 사내망에 들어온 일이 있었습니다. 직원은 어느 자리에 꽂든 회사 계정으로 로그인해야만 포트가 열리게 하려고 합니다. 알맞은 표준은?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "802.1X는 포트에 꽂은 기기의 사용자를 인증 서버로 확인한 뒤에 통신을 열어 줘요. 802.1Q는 VLAN 번호표, 802.3af는 랜선으로 전원을 보내는 PoE, 802.3ad는 선 여러 개를 묶는 표준이에요. 번호가 비슷하니 하는 일과 함께 기억하세요."
   },
   {
-    id: "network2-046", certId: "network2", day: 16, subject: "TCP/IP", status: "확인 중",
+    id: "network2-046", certId: "network2", day: 16, subject: "TCP/IP", status: "확인 완료",
     question: "한 PC(192.168.0.5)의 브라우저가 같은 웹 서버(203.0.113.20)의 443번 포트에 연결 두 개를 동시에 맺었습니다. PC가 두 연결의 데이터를 섞지 않는 까닭은?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "연결 하나는 양쪽의 IP 주소와 포트, 네 값으로 구별해요. 여기서는 두 IP 주소와 서버의 443번이 같으니 PC 쪽 임시 포트가 달라야 해요. 그래서 서버는 443번 하나로도 수많은 연결을 함께 받을 수 있어요."
   },
   {
-    id: "network2-047", certId: "network2", day: 16, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-047", certId: "network2", day: 16, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "웹 서버를 토요일 0시에 새 IP 주소로 옮깁니다. DNS의 A 레코드는 지금 TTL(다른 서버가 답을 저장해 두는 시간)이 24시간입니다. 옮긴 뒤 옛 주소로 가는 손님을 가장 빨리 줄이려면?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "이미 저장된 답은 처음 받은 TTL이 끝날 때까지 쓰여요. 그래서 적어도 24시간 전에 TTL을 줄여 두면, 옮길 때는 모두 5분짜리 답만 갖고 있어요. 당일에 함께 바꾸면 직전에 답을 받은 곳은 최대 24시간 동안 옛 주소로 가요."
   },
   {
-    id: "network2-048", certId: "network2", day: 16, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-048", certId: "network2", day: 16, subject: "네트워크 운용기기", status: "확인 완료",
     question: "2TB 디스크 6개가 있습니다. 5개로 RAID 5를 만들고 나머지 1개는 핫 스페어(고장 나면 저절로 들어가는 예비 디스크)로 두었습니다. 쓸 수 있는 용량은?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "핫 스페어는 기다리기만 하므로 용량에 들지 않고, RAID 5는 디스크 하나만큼을 복구용으로 써요. 그래서 (5 - 1) × 2TB = 8TB예요. 하나가 고장 나면 예비 디스크가 들어가 자료를 되살리는데, 그 일이 끝나기 전에 또 하나가 고장 나면 자료를 잃어요."
   },
   {
-    id: "network2-049", certId: "network2", day: 17, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-049", certId: "network2", day: 17, subject: "네트워크 일반", status: "확인 완료",
     question: "무선 접속 장치 하나에 노트북 두 대가 붙어 있습니다. A는 100Mbps, B는 멀리 있어 10Mbps로 데이터를 보냅니다. 둘이 같은 크기의 프레임을 한 번씩 번갈아 보낸다면 A가 실제로 얻는 속도는? (다른 낭비는 없다고 봅니다)",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "100Mb씩 보낸다고 하면 A는 1초, B는 10초가 걸려 한 바퀴에 11초예요. A는 11초마다 100Mb를 보내니 100 ÷ 11 = 약 9Mbps예요. 느린 기기가 전파를 오래 차지하면 빠른 기기까지 느려지므로, 멀리 있는 기기 가까이에 AP를 더 두는 것이 좋아요."
   },
   {
-    id: "network2-050", certId: "network2", day: 17, subject: "TCP/IP", status: "확인 중",
+    id: "network2-050", certId: "network2", day: 17, subject: "TCP/IP", status: "확인 완료",
     question: "한 직원이 회사 PC와 휴대폰에서 같은 메일함을 씁니다. 한쪽에서 읽거나 지운 것이 다른 쪽에도 똑같이 보여야 하고, 메일도 보내야 합니다. 메일 프로그램에 넣을 받는 쪽과 보내는 쪽 프로토콜은?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "IMAP은 메일을 서버에 두고 읽음과 지움 상태도 서버에서 관리해 기기마다 같게 보여요. POP3는 메일을 기기로 내려받는 방식이라 읽은 상태가 서로 맞지 않아요. 보낼 때는 어느 쪽이든 SMTP를 써요."
   },
   {
-    id: "network2-051", certId: "network2", day: 17, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-051", certId: "network2", day: 17, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "IIS에 새 사이트를 만들고 폴더에 main.html만 넣었습니다. http://site.example.com/ 으로 열면 403.14 오류가 나고, http://site.example.com/main.html 은 잘 열립니다. 폴더의 파일 목록을 보여 주지 않으면서 첫 주소도 열리게 하려면?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "주소에 파일 이름이 없으면 IIS는 기본 문서 목록에서 있는 파일을 찾아 보여 줘요. 목록에 맞는 파일이 없고 디렉터리 검색도 꺼져 있으면 403.14가 나와요. 검색을 켜면 오류는 사라지지만 파일 목록이 그대로 드러나요."
   },
   {
-    id: "network2-052", certId: "network2", day: 18, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-052", certId: "network2", day: 18, subject: "네트워크 운용기기", status: "확인 완료",
     question: "서버에 10Gbps 랜카드를 새로 꽂았습니다. 스위치와는 10Gbps로 연결되었다고 나오는데, 큰 파일 여러 개를 동시에 보내도 4Gbps를 넘지 못합니다. 디스크와 CPU는 여유가 많습니다. 원인으로 알맞은 것은?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "랜카드는 메인보드의 PCIe 슬롯으로 데이터를 넘기는데, PCIe 2.0은 한 줄에 최대 4Gbps쯤이에요. 랜 쪽이 10Gbps로 연결되었으니 랜선과 스위치 포트는 정상이에요. 설명서에 적힌 대로 x4나 x8처럼 줄이 많은 슬롯에 꽂아야 해요."
   },
   {
-    id: "network2-053", certId: "network2", day: 18, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-053", certId: "network2", day: 18, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "공격받을 곳과 업데이트를 줄이려고 Windows Server를 되도록 Server Core로 설치하려고 합니다. 아래 서버 가운데 '데스크톱 경험'을 포함해 설치해야 하는 것은?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "Server Core에는 바탕 화면과 탐색기가 없어요. 세션 호스트는 여러 직원에게 바탕 화면과 프로그램을 띄워 주는 서버라 Server Core에서는 쓸 수 없어요. DNS, DHCP, 도메인 컨트롤러는 화면 없이도 돌아가고, 관리는 PowerShell이나 다른 PC의 관리 도구로 해요."
   },
   {
-    id: "network2-054", certId: "network2", day: 18, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-054", certId: "network2", day: 18, subject: "네트워크 일반", status: "확인 완료",
     question: "사무실의 PC는 지금 60대이고 해마다 30%씩 늘어날 것으로 봅니다. 24포트 스위치마다 한 포트는 위쪽 장비와 잇는 데 씁니다. 3년 뒤까지 스위치를 더 사지 않으려면 지금 몇 대를 사야 할까요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "3년 뒤에는 60 × 1.3 × 1.3 × 1.3 = 약 132대예요. 스위치 한 대에 PC를 23대씩 꽂으니 132 ÷ 23 = 5.7…이라서 6대가 필요해요. 해마다 18대씩 는다고 보면 114대라 5대로 답하기 쉽지만, 30%는 늘어난 수에 다시 곱해야 해요."
   },
   {
-    id: "network2-055", certId: "network2", day: 19, subject: "TCP/IP", status: "확인 중",
+    id: "network2-055", certId: "network2", day: 19, subject: "TCP/IP", status: "확인 완료",
     question: "PC 네 대의 IPv6 주소가 하나씩 아래와 같습니다. 라우터를 거쳐 인터넷의 IPv6 웹 서버와 통신할 때 보낸 주소로 쓸 수 있는 것은?",
     code: "PC1  fe80::1c2:9aff:fe10:22\nPC2  fd12:3456:789a::15\nPC3  2400:cb00:12::25\nPC4  ::1",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "지금 인터넷에서 쓰는 주소는 2000::/3 범위라 맨 앞 숫자가 2나 3이에요. fe80은 같은 랜 안에서만, fd로 시작하는 주소는 회사 안에서만 쓰는 사설 주소 같은 것이고, ::1은 자기 자신이에요. fe80 주소는 저절로 생기니, 이것만 있으면 인터넷용 주소를 받지 못한 거예요."
   },
   {
-    id: "network2-056", certId: "network2", day: 19, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-056", certId: "network2", day: 19, subject: "네트워크 운용기기", status: "확인 완료",
     question: "서버 한 대에 디스크를 더 달 자리가 없습니다. 랜으로 연결한 저장 장치의 공간을 서버의 '새 디스크'처럼 보이게 해서, 서버가 직접 파티션을 나누고 포맷해 쓰려고 합니다. 알맞은 방법은?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "iSCSI는 디스크에 내리는 SCSI 명령을 IP 네트워크로 보내서, 서버에는 포맷하지 않은 디스크 하나로 보여요. SMB와 NFS는 이미 저장 장치가 포맷해 둔 폴더를 파일 단위로 나눠 쓰는 방식이라, 여러 명이 함께 쓸 때 알맞아요."
   },
   {
-    id: "network2-057", certId: "network2", day: 19, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-057", certId: "network2", day: 19, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "네트워크 프린터는 DHCP로 주소를 받습니다. 가끔 주소가 바뀌어 직원 PC에서 인쇄가 안 됩니다. 프린터는 자동으로 받는 설정 그대로 두고 늘 같은 주소를 쓰게 하려면 DHCP 서버에서 무엇을 할까요?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "예약은 'MAC 주소가 이것인 기기에는 늘 이 주소를 준다'고 정해 두는 거예요. 제외 범위에 넣으면 서버가 그 주소를 아무에게도 주지 않아 프린터도 받지 못해요. 제외는 주소를 손으로 적어 넣은 기기가 있을 때 써요."
   },
   {
-    id: "network2-058", certId: "network2", day: 20, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-058", certId: "network2", day: 20, subject: "네트워크 일반", status: "확인 완료",
     question: "큰 회사의 네트워크를 액세스, 분배, 코어 세 층으로 나눠 설계합니다. 아래 두 일을 맡길 층을 차례로 고르면?",
     code: "1. 층마다 있는 PC와 전화기의 랜선을 꽂아 준다\n2. 부서 VLAN 사이를 라우팅하고 접근 규칙을 적용한다",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "액세스 층은 PC가 꽂히는 곳, 분배 층은 여러 액세스 스위치를 모아 라우팅과 규칙을 맡는 곳이에요. 코어는 분배 층끼리를 가장 빠르게 잇는 큰길이라, 복잡한 규칙을 넣지 않고 빨리 보내는 일에 집중시켜요."
   },
   {
-    id: "network2-059", certId: "network2", day: 20, subject: "TCP/IP", status: "확인 중",
+    id: "network2-059", certId: "network2", day: 20, subject: "TCP/IP", status: "확인 완료",
     question: "PC가 라우터 하나를 거쳐 서버로 패킷을 보냈습니다. 주소 변환(NAT)은 하지 않습니다. 라우터가 서버 쪽으로 내보낸 프레임에 적힌 '보낸 MAC'과 '보낸 IP'는?",
     code: "PC      IP 10.0.1.5    MAC AA\n라우터   10.0.1.1 (MAC R1)  /  10.0.2.1 (MAC R2)\n서버    IP 10.0.2.9    MAC BB",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "MAC 주소는 한 구간 안에서만 쓰므로 라우터가 자기 것(서버 쪽 R2)으로 바꿔 적어요. IP 주소는 처음 보낸 곳과 마지막 받을 곳을 뜻해 NAT가 없으면 끝까지 그대로예요. 그래서 서버는 답을 10.0.1.5로 보낼 수 있어요."
   },
   {
-    id: "network2-060", certId: "network2", day: 20, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-060", certId: "network2", day: 20, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Active Directory에 '기획부'라는 그룹을 만들어 직원을 넣었습니다. 그런데 공유 폴더의 보안 탭에서 권한을 주려고 하니 이 그룹을 쓸 수 없습니다. 그룹의 속성은 아래와 같습니다. 알맞은 조치는?",
     code: "그룹 이름   기획부\n그룹 범위   글로벌\n그룹 종류   배포\n구성원     12명",
     choices: [

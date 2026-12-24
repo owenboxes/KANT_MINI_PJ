@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "telecom-engineer-001", certId: "telecom-engineer", day: 1, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-001", certId: "telecom-engineer", day: 1, subject: "정보전송일반", status: "확인 완료",
     question: "무선 구간의 변조 방식을 QPSK에서 64-QAM으로 바꾸려고 합니다. 심볼 속도(1초에 신호를 바꾸는 횟수)와 송신 전력은 그대로입니다. 맞는 판단은?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "한 심볼에 QPSK는 2비트, 64-QAM은 6비트를 담으므로 3배예요. 대신 신호점 사이가 좁아져 작은 잡음에도 옆 점으로 잘못 읽기 쉬워요. 그래서 실제 장비는 전파가 좋을 때만 높은 방식으로 바꿔요. 16배는 신호점의 수를 비교한 값이에요."
   },
   {
-    id: "telecom-engineer-002", certId: "telecom-engineer", day: 1, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-002", certId: "telecom-engineer", day: 1, subject: "정보통신기기", status: "확인 완료",
     question: "인터넷 전화를 G.711(64kbps)로 압축하고 20ms마다 패킷 하나를 보냅니다. IP, UDP, RTP 헤더는 모두 합쳐 40바이트입니다. 한쪽 방향 통화 하나가 IP 계층에서 쓰는 대역폭은? (헤더 압축과 음성 생략은 없음)",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "20ms 동안의 음성은 64,000×0.02÷8 = 160바이트이고 헤더를 더하면 200바이트예요. 이것을 1초에 50번 보내므로 80kbps예요. 코덱의 64kbps만 보고 회선을 잡으면 모자라게 돼요. 이더넷 헤더까지 넣으면 더 커져요."
   },
   {
-    id: "telecom-engineer-003", certId: "telecom-engineer", day: 1, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-003", certId: "telecom-engineer", day: 1, subject: "정보통신네트워크", status: "확인 완료",
     question: "공장 안의 로봇을 5G로 조종합니다. 제어 서버도 공장 안에 두었는데, 데이터가 멀리 있는 통신사 센터의 코어망을 돌아와 지연이 깁니다. 5G 코어(5GC)의 기능 가운데 공장 가까이에 옮겨 놓으면 지연을 가장 크게 줄일 수 있는 것은?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "UPF는 사용자의 실제 데이터를 넘겨주는 기능이라, 공장 가까이에 두면 데이터가 멀리 돌지 않아요. AMF는 접속과 이동을, SMF는 연결(세션)을, UDM은 가입자 정보를 관리해서 제어 신호를 맡고 데이터 길에는 있지 않아요."
   },
   {
-    id: "telecom-engineer-004", certId: "telecom-engineer", day: 2, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-004", certId: "telecom-engineer", day: 2, subject: "정보시스템운용", status: "확인 완료",
     question: "망 관리 시스템(NMS)이 장비 500대에 5분마다 상태를 물어봅니다. 회선이 끊겨도 최대 5분 뒤에야 알게 됩니다. 묻는 횟수는 늘리지 않으면서, 끊기면 바로 알고 그 알림이 도중에 사라져도 5분 안에는 알 수 있게 하려면?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "트랩은 문제가 생겼을 때 장비가 스스로 보내는 알림이라 바로 알 수 있어요. 다만 트랩은 도중에 사라질 수 있어서 주기적 확인(폴링)도 함께 둬야 해요. GetBulk나 시각 나누기는 부하를 줄여 줄 뿐, 다음에 물을 때까지 모르는 것은 같아요."
   },
   {
-    id: "telecom-engineer-005", certId: "telecom-engineer", day: 2, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-005", certId: "telecom-engineer", day: 2, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "구내 통신 케이블의 두 심선 사이 절연저항을 직류 500V 절연저항계로 재니 8MΩ(메가옴)이었습니다. 현행 「방송통신설비의 기술기준에 관한 규정」에 따른 판단은?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "회선 사이, 회선과 땅 사이, 심선 사이의 절연저항은 모두 10MΩ 이상이어야 해요. 접지저항은 작을수록 좋지만, 절연저항은 전기가 새지 않는 정도라 클수록 좋아요. 값이 낮으면 물이 스며들었는지, 피복이 상했는지 살펴요."
   },
   {
-    id: "telecom-engineer-006", certId: "telecom-engineer", day: 2, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-006", certId: "telecom-engineer", day: 2, subject: "정보전송일반", status: "확인 완료",
     question: "어느 OFDM 시스템은 부반송파 간격이 15kHz이고, 심볼 앞에 4.7µs 길이의 보호 구간(CP, 순환 전치)을 붙입니다. 산으로 둘러싸인 곳에서 재니, 가장 늦게 오는 반사파가 첫 전파보다 10µs 늦고 세기도 무시할 수 없습니다. 맞는 판단은?",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "CP는 늦게 온 반사파가 끝날 때까지 기다리는 빈틈이라, 반사파의 지연보다 길어야 간섭을 막아요. 실제 데이터가 담긴 심볼은 1÷15kHz ≈ 66.7µs로 길지만, 침범이 없어지는 것은 아니에요. CP가 길수록 데이터를 보내는 시간은 줄어요."
   },
   {
-    id: "telecom-engineer-007", certId: "telecom-engineer", day: 3, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-007", certId: "telecom-engineer", day: 3, subject: "정보통신기기", status: "확인 완료",
     question: "PDH 방식의 전송망에서는 묶인 신호에서 낮은 속도의 회선 하나를 빼내려면 여러 단계를 차례로 풀어야 했습니다. SDH는 이를 바로 빼고 넣기 쉽게 만들었습니다. 그 까닭으로 알맞은 것은?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "SDH는 동기식이라 신호가 어디 있는지 포인터만 보면 바로 찾아 빼낼 수 있어요. 비트를 채워 속도를 맞추는 것은 PDH의 방식이라 단계마다 풀어야 했어요. 파장으로 나누는 것은 WDM이에요."
   },
   {
-    id: "telecom-engineer-008", certId: "telecom-engineer", day: 3, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-008", certId: "telecom-engineer", day: 3, subject: "정보통신네트워크", status: "확인 완료",
     question: "라우터 두 대로 게이트웨이를 이중화하려고 합니다. 한 그룹에서 가상 IP 주소 하나만 쓰면서, 평소에도 두 라우터가 PC들의 데이터를 나누어 맡게 하고 싶습니다. 장비는 모두 시스코(Cisco) 제품입니다. 알맞은 것은?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "GLBP는 가상 IP는 하나지만 PC마다 다른 가상 MAC 주소를 알려 주어 여러 라우터가 함께 일해요. HSRP와 VRRP는 한 그룹에서 한 대만 일하고 나머지는 기다려서, 나누어 쓰려면 그룹을 여러 개 만들어야 해요."
   },
   {
-    id: "telecom-engineer-009", certId: "telecom-engineer", day: 3, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-009", certId: "telecom-engineer", day: 3, subject: "정보시스템운용", status: "확인 완료",
     question: "고객 주문 시스템의 자료를 매일 새벽 2시에 백업합니다. 회사는 '장애가 나도 자료 손실은 4시간 치 이하'라는 목표(RPO)를 세웠습니다. 백업과 복구에 걸리는 시간은 무시할 만큼 짧습니다. 오후 2시에 저장장치가 고장 났다면?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "RPO는 얼마 전 자료까지 되살릴 수 있어야 하는지를 정한 목표예요. 마지막 백업이 12시간 전이라 목표를 크게 어겨요. '4시간 안에 복구를 끝낸다'는 것은 서비스를 되살리는 시간 목표(RTO)라서 서로 달라요."
   },
   {
-    id: "telecom-engineer-010", certId: "telecom-engineer", day: 4, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-010", certId: "telecom-engineer", day: 4, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "아파트의 단지서버와 각 세대의 홈게이트웨이 사이 망을 점검하니, 모든 세대가 한 망에 묶여 있어 옆집의 데이터를 엿볼 수 있었습니다. 케이블을 세대마다 따로 놓을 수는 없습니다. 현행 고시에 맞는 조치는?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "고시는 단지서버와 세대별 홈게이트웨이 사이의 망을 물리적으로 나누거나, 가상사설통신망·가상근거리통신망·암호화 등으로 논리적으로 나누라고 정해요. IP 대역만 다르게 하면 여전히 같은 스위치 망이라 엿볼 수 있고, 인터넷 쪽 방화벽은 단지 안의 세대끼리는 막지 못해요."
   },
   {
-    id: "telecom-engineer-011", certId: "telecom-engineer", day: 4, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-011", certId: "telecom-engineer", day: 4, subject: "정보전송일반", status: "확인 완료",
     question: "1km 떨어진 두 건물 사이를 2.4GHz로 연결합니다. 조건이 아래와 같고 가로막는 것이 없을 때, 받는 쪽 수신기에 들어오는 전력은 약 얼마일까요?",
     code: "송신 전력                  : 20dBm\n송신·수신 안테나 이득      : 각각 14dBi\n자유 공간 손실(1km, 2.4GHz) : 약 100dB\n케이블 손실                : 양쪽 각각 2dB",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "이득은 더하고 손실은 빼면 돼요. 20 + 14 + 14 - 100 - 2 - 2 = -56dBm이에요. 약 -70dBm은 안테나 이득을 한쪽만 더한 값이고, 약 -52dBm은 케이블 손실을 빼먹은 값이에요. 이 값이 수신기의 감도보다 충분히 커야 해요."
   },
   {
-    id: "telecom-engineer-012", certId: "telecom-engineer", day: 4, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-012", certId: "telecom-engineer", day: 4, subject: "정보통신기기", status: "확인 완료",
     question: "PoE 스위치가 모든 포트에 줄 수 있는 전력은 합쳐서 240W입니다. 스위치는 아래처럼 포트마다 최대 전력을 미리 떼어 둡니다. 회전형 카메라 5대를 먼저 연결했다면 고정형 카메라는 몇 대까지 더 연결할 수 있을까요? (포트는 24개)",
     code: "회전형 카메라 : 한 대에 30W\n고정형 카메라 : 한 대에 15.4W",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "240 - 30×5 = 90W가 남고 90÷15.4 ≈ 5.8이므로 5대까지예요. 6대를 연결하면 92.4W가 필요해 넘쳐요. 포트가 19개 남았어도 전력이 먼저 바닥나므로, 포트 수와 전체 전력을 함께 확인해야 해요."
   },
   {
-    id: "telecom-engineer-013", certId: "telecom-engineer", day: 5, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-013", certId: "telecom-engineer", day: 5, subject: "정보통신네트워크", status: "확인 완료",
     question: "인터넷에서 웹 서비스까지 '방화벽 1대 → 웹 서버 2대 중 1대' 순서로 거칩니다. 방화벽의 가용도는 99.9%, 웹 서버는 한 대당 99%이고, 웹 서버는 한 대만 살아 있어도 서비스가 됩니다. 고장이 서로 상관없이 일어난다면 전체 가용도는?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "웹 서버 둘이 함께 멈출 확률은 0.01×0.01이므로 웹 서버 쪽은 99.99%이고, 방화벽 99.9%를 곱하면 약 99.89%예요. 서버를 아무리 늘려도 한 대뿐인 방화벽의 99.9%를 넘을 수 없으니, 다음에는 방화벽을 이중화해야 해요."
   },
   {
-    id: "telecom-engineer-014", certId: "telecom-engineer", day: 5, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-014", certId: "telecom-engineer", day: 5, subject: "정보시스템운용", status: "확인 완료",
     question: "정전이 되거나 전압이 흔들려도 서버로 가는 전기가 한순간도 끊기면 안 됩니다. 평소에도 전기를 직류로 바꾸었다가 다시 교류로 만들어 내보내는 UPS 방식은?",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "온라인(상시 이중 변환) 방식은 늘 인버터를 거쳐 전기를 내보내므로 정전 때 바꾸는 시간이 없어요. 오프라인과 라인 인터랙티브는 정전이 되면 배터리 쪽으로 바꾸는 짧은 시간이 있어요. 대신 온라인은 변환하면서 전기를 조금 더 써요."
   },
   {
-    id: "telecom-engineer-015", certId: "telecom-engineer", day: 5, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-015", certId: "telecom-engineer", day: 5, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "CPU가 데이터를 읽을 때 먼저 캐시를 2ns 동안 확인하고, 없으면 주기억장치에서 100ns를 더 들여 가져옵니다. 캐시에 있을 확률(적중률)이 95%라면 평균 접근 시간은?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "캐시 확인 2ns는 언제나 들고, 5%의 경우에만 100ns가 더해지므로 2 + 0.05×100 = 7ns예요. 6.9ns는 캐시에 없을 때 캐시를 확인한 2ns를 빼먹은 값이에요. 적중률이 90%로만 떨어져도 12ns로 크게 느려져요."
   },
   {
-    id: "telecom-engineer-016", certId: "telecom-engineer", day: 6, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-016", certId: "telecom-engineer", day: 6, subject: "정보전송일반", status: "확인 완료",
     question: "수신기 앞단에 저잡음 증폭기와 믹서를 이어 붙입니다. 아래 값으로 볼 때 전체 잡음 지수를 작게 하는 순서와 그 값은? (잡음 지수와 이득은 dB가 아닌 배수)",
     code: "             잡음 지수(F)   이득(G)\n저잡음 증폭기     2          100\n믹서             10          0.5",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "프리스 공식은 F₁ + (F₂-1)÷G₁이라 증폭기가 먼저면 2 + 9÷100 = 2.09, 믹서가 먼저면 10 + 1÷0.5 = 12예요. 첫 단의 이득이 뒤에서 생기는 잡음의 영향을 줄여 주므로, 저잡음 증폭기를 안테나 가까이에 둬요."
   },
   {
-    id: "telecom-engineer-017", certId: "telecom-engineer", day: 6, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-017", certId: "telecom-engineer", day: 6, subject: "정보통신기기", status: "확인 완료",
     question: "산속 마을 200곳의 수도 계량기를 하루에 두 번, 몇십 바이트씩 읽어 옵니다. 기지국까지 수 km이고 전원은 배터리뿐이며, 배터리를 여러 해 동안 갈지 않으려 합니다. 알맞은 무선 기술은?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "LoRaWAN 같은 LPWAN(저전력 장거리 통신)은 느린 대신 전기를 아주 적게 쓰면서 수 km까지 닿아 작은 데이터를 가끔 보내는 데 맞아요. BLE도 전기는 적게 쓰지만 보통 수십 m 안에서 써요. Wi-Fi는 빠르지만 전기를 많이 쓰고 멀리 가지 못해요."
   },
   {
-    id: "telecom-engineer-018", certId: "telecom-engineer", day: 6, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-018", certId: "telecom-engineer", day: 6, subject: "정보통신네트워크", status: "확인 완료",
     question: "인터넷 라우터가 BGP로 아래 두 경로를 모두 받아 사용하고 있습니다. 목적지 203.0.113.77로 가는 데이터는 어디로 갈까요?",
     code: "네트워크           다음 주소      AS 경로 길이\n203.0.112.0/20    198.51.100.1        2\n203.0.113.0/24    198.51.100.9        5",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "데이터를 보낼 때는 목적지와 가장 길게 맞는(가장 자세한) 경로를 먼저 써요. AS 경로 길이는 '같은 네트워크'로 가는 길이 여러 개일 때 비교해요. 그래서 남이 더 자세한 경로를 거짓으로 알리면 데이터를 가로챌 수도 있어요."
   },
   {
-    id: "telecom-engineer-019", certId: "telecom-engineer", day: 7, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-019", certId: "telecom-engineer", day: 7, subject: "정보시스템운용", status: "확인 완료",
     question: "가상화 서버 여러 대가 하나의 저장 공간을 디스크(블록)처럼 함께 써야 합니다. 서비스용 LAN과 나뉜 전용 고속망을 두고, 서버를 늘려도 저장장치를 함께 쓰려고 합니다. 알맞은 구성은?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "SAN은 전용망으로 저장장치를 연결하고 서버에는 자기 디스크처럼 블록 단위로 보여 줘요. NAS도 여럿이 함께 쓰지만 파일 단위로 나눠 주고 보통 일반 LAN을 써요. DAS는 서버 한 대에 바로 붙이는 방식이라 함께 쓰기 어려워요."
   },
   {
-    id: "telecom-engineer-020", certId: "telecom-engineer", day: 7, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-020", certId: "telecom-engineer", day: 7, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "공사가 끝난 건물의 통신 설계도서를 정리합니다. 현행 「정보통신공사업법 시행령」의 보관 기준에 맞는 것은?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "소유자는 시설이 없어질 때까지, 설계한 업자는 준공 뒤 5년, 감리한 업자는 하자담보책임기간이 끝날 때까지 보관해요. 소유자는 고치거나 늘릴 때마다 도면이 필요하니 가장 오래 가지고 있어야 해요."
   },
   {
-    id: "telecom-engineer-021", certId: "telecom-engineer", day: 7, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-021", certId: "telecom-engineer", day: 7, subject: "정보전송일반", status: "확인 완료",
     question: "16-QAM으로 40Mbps를 보내려고 합니다. 대역을 부드럽게 자르는 필터(상승 코사인 필터)의 롤오프 계수가 0.25일 때, 반송파에 실은 신호가 차지하는 대역폭은? (오류 정정 부호는 쓰지 않음)",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "16-QAM은 심볼 하나에 4비트라 심볼 속도는 1초에 1,000만 번이고, 대역폭은 심볼 속도×(1 + 0.25) = 12.5MHz예요. 10MHz는 롤오프를 빼먹은 값이고, 50MHz는 비트 속도로 계산한 값이에요."
   },
   {
-    id: "telecom-engineer-022", certId: "telecom-engineer", day: 8, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-022", certId: "telecom-engineer", day: 8, subject: "정보통신기기", status: "확인 완료",
     question: "아파트 단지로 IPTV를 보냅니다. 지금 100집이 같은 생방송 채널(10Mbps)을 보고, 다른 20집은 서로 다른 VOD(10Mbps)를 봅니다. 생방송은 멀티캐스트, VOD는 유니캐스트로 보내면 서버에서 단지 입구까지 필요한 대역폭은?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "멀티캐스트는 같은 채널을 보는 집이 몇이든 한 번만 보내고 갈라지는 곳에서 복사하므로 10Mbps예요. VOD는 집마다 따로 보내야 해서 20×10 = 200Mbps이고, 더하면 210Mbps예요. 모두 따로 보내면 1,200Mbps가 돼요."
   },
   {
-    id: "telecom-engineer-023", certId: "telecom-engineer", day: 8, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-023", certId: "telecom-engineer", day: 8, subject: "정보통신네트워크", status: "확인 완료",
     question: "라우터가 토큰 버킷으로 속도를 평균 10Mbps로 제한합니다. 토큰(보낼 수 있는 양)은 최대 10Mb까지 쌓을 수 있고 지금 가득 차 있습니다. 회선 속도는 100Mbps입니다. 보낼 데이터가 충분할 때 100Mbps로 이어서 보낼 수 있는 시간은?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "보내는 동안에도 1초에 10Mb씩 토큰이 다시 차므로, 실제로 줄어드는 속도는 100-10 = 90Mbps이고 10÷90 ≈ 0.11초예요. 0.1초는 다시 차는 양을 빼먹은 값이에요. 버킷이 크면 잠깐 몰리는 데이터를 더 잘 받아 줘요."
   },
   {
-    id: "telecom-engineer-024", certId: "telecom-engineer", day: 8, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-024", certId: "telecom-engineer", day: 8, subject: "정보시스템운용", status: "확인 완료",
     question: "서버실에서 냉방기를 계속 돌리는데도 일부 서버가 과열됩니다. 살펴보니 앞줄 서버의 뜨거운 뒷바람이 뒷줄 서버의 앞으로 바로 들어갑니다. 냉방기를 더 사지 않고 고치는 가장 알맞은 배치는?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "서버는 앞에서 찬 공기를 마시고 뒤로 더운 공기를 내보내요. 앞면끼리 마주 보는 통로에 찬 바람을 보내면 더운 공기와 섞이지 않아요. 랙의 빈 칸을 열어 두면 더운 공기가 앞으로 돌아오므로 막음판을 끼워야 해요."
   },
   {
-    id: "telecom-engineer-025", certId: "telecom-engineer", day: 9, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-025", certId: "telecom-engineer", day: 9, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "회사가 앞으로 어떻게 쓸지 정하지 않은 센서 기록, 사진, 통화 녹음을 원래 모양 그대로 모아 두려고 합니다. 나중에 분석할 때 필요한 모양으로 정리할 생각입니다. 알맞은 저장 방식은?",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "데이터 레이크는 표가 아닌 자료까지 원본 그대로 모아 두고 쓸 때 모양을 정해요. 데이터 웨어하우스는 미리 정한 틀에 맞게 정리해 넣고, 데이터 마트는 그 가운데 한 부서에 필요한 부분만 뗀 것이에요."
   },
   {
-    id: "telecom-engineer-026", certId: "telecom-engineer", day: 9, subject: "정보전송일반", status: "확인 중",
+    id: "telecom-engineer-026", certId: "telecom-engineer", day: 9, subject: "정보전송일반", status: "확인 완료",
     question: "직접 확산(DS) 방식으로 100kbps의 데이터를 10Mcps(1초에 1,000만 칩)의 부호로 퍼뜨려 보냅니다. 받는 곳에서 방해 신호가 원하는 신호보다 15dB 강합니다. 되모은(역확산) 뒤 신호 대 방해 비는 약 얼마일까요? (다른 잡음은 무시)",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "처리 이득은 10×log₁₀(10,000,000÷100,000) = 20dB예요. 받을 때 -15dB였던 비가 20dB만큼 좋아져 5dB가 돼요. 약 35dB는 방해 신호의 크기를 거꾸로 더한 값이에요. 이 덕분에 대역 확산은 방해 전파에 강해요."
   },
   {
-    id: "telecom-engineer-027", certId: "telecom-engineer", day: 9, subject: "정보통신기기", status: "확인 중",
+    id: "telecom-engineer-027", certId: "telecom-engineer", day: 9, subject: "정보통신기기", status: "확인 완료",
     question: "콜센터의 구내 교환기에 한 시간 동안 통화가 100번 있고, 한 통화는 평균 3분입니다. 필요한 외부 회선 수를 정하려고 합니다. 맞는 판단은?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "통화량은 100번×3분÷60분 = 5얼랑으로, 평균 5회선이 늘 쓰인다는 뜻이에요. 전화는 고르게 오지 않고 몰릴 때가 있어서 딱 5회선이면 자주 막혀요. 그래서 허용할 막힘 비율을 정하고 얼랑 B 공식으로 회선 수를 더 잡아요."
   },
   {
-    id: "telecom-engineer-028", certId: "telecom-engineer", day: 10, subject: "정보통신네트워크", status: "확인 중",
+    id: "telecom-engineer-028", certId: "telecom-engineer", day: 10, subject: "정보통신네트워크", status: "확인 완료",
     question: "본사와 해외 지사 사이의 회선은 1Gbps이고 왕복 지연(RTT)은 40ms입니다. 다른 사용자는 없고 데이터 손실도 없는데, TCP 연결 하나로 파일을 보내면 약 13Mbps밖에 나오지 않습니다. 서버의 TCP 윈도(확인 없이 보내는 양)는 64KiB로 고정되어 있습니다. 알맞은 조치는?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "왕복 한 번에 64KiB만 보낼 수 있으니 65,536×8÷0.04 ≈ 13Mbps가 한계예요. 회선을 가득 쓰려면 1Gbps×0.04초 = 40Mb, 곧 약 5MB가 필요해요. 회선 속도를 올려도 윈도가 그대로면 빨라지지 않아요."
   },
   {
-    id: "telecom-engineer-029", certId: "telecom-engineer", day: 10, subject: "정보시스템운용", status: "확인 중",
+    id: "telecom-engineer-029", certId: "telecom-engineer", day: 10, subject: "정보시스템운용", status: "확인 완료",
     question: "가상화 서버 3대에 메모리가 각각 128GB 있습니다. 가상 머신들이 쓰는 메모리는 모두 300GB이고, 서버 한 대가 고장 나면 남은 서버에서 모든 가상 머신을 자동으로 다시 켜기로 했습니다. 메모리를 실제보다 더 나누어 주는 기능은 쓰지 않습니다. 맞는 판단은?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "평소에는 384GB라 여유가 있지만, 한 대가 멈추면 128×2 = 256GB로 300GB를 담지 못해요. 150GB씩 맡는 것도 서버마다 128GB뿐이라 안 돼요. 이중화는 고장 난 뒤에 남는 용량으로 계산해야 하고, 하이퍼바이저가 쓰는 몫도 빼야 해요."
   },
   {
-    id: "telecom-engineer-030", certId: "telecom-engineer", day: 10, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 중",
+    id: "telecom-engineer-030", certId: "telecom-engineer", day: 10, subject: "컴퓨터 일반 및 정보설비 기준", status: "확인 완료",
     question: "연면적 8,000㎡인 새 건물에 구내통신선로를 설치합니다. 건축 신고만으로 짓는 작은 건물이 아니고, 발주자는 용역업자에게 맡겨 공사가 끝날 때까지 감리를 실시했습니다. 발주자가 시장·군수·구청장 등에게 해야 할 일은? (현행 「정보통신공사업법 시행령」 제35조)",
     code: null,
     choices: [

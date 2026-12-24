@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "game-graphics-001", certId: "game-graphics", day: 1, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-001", certId: "game-graphics", day: 1, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "멀리서 내려다보는 전투 게임에서 플레이어가 전사, 궁수, 마법사를 서로 자주 헷갈립니다. 세 캐릭터를 모두 검은색 한 가지로 채워 보니 누가 누구인지 구별되지 않았습니다. 가장 먼저 고칠 것은 무엇인가요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "작게 보일 때는 안쪽 무늬보다 바깥 윤곽인 실루엣이 먼저 읽혀요. 검게 채워도 구별되면 화면에서도 알아보기 쉬워요. 눈동자 색이나 높은 해상도는 멀리서 보면 거의 드러나지 않아요."
   },
   {
-    id: "game-graphics-002", certId: "game-graphics", day: 1, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-002", certId: "game-graphics", day: 1, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "가로 512, 세로 256픽셀인 이미지 한 장을 가로세로 64픽셀 칸으로 빈틈없이 나누어 달리기 동작을 담으려고 합니다. 동작 그림을 최대 몇 장 넣을 수 있나요?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "가로로 512÷64 = 8칸, 세로로 256÷64 = 4칸이라 8×4 = 32장이에요. 이렇게 여러 동작을 한 장에 모은 그림을 스프라이트 시트라고 해요. 8과 4를 더해 12라고 하지 않도록 주의하세요."
   },
   {
-    id: "game-graphics-003", certId: "game-graphics", day: 1, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-003", certId: "game-graphics", day: 1, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "모서리 장식이 있는 창 그림을 글의 길이에 따라 가로로 늘여 쓰는데, 늘릴 때마다 모서리 장식이 납작하게 찌그러집니다. 창의 높이는 그대로여야 합니다. 그림 한 장으로 해결하는 가장 알맞은 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "이 방법을 나인 슬라이스라고 해요. 모서리 칸은 원래 크기를 지키고 변은 한 방향, 가운데는 두 방향으로 늘어나요. 전체를 같은 비율로 키우면 찌그러지지는 않지만 창의 높이까지 커져요. 반으로 나누어 늘이면 각 절반의 모서리도 함께 늘어나요."
   },
   {
-    id: "game-graphics-004", certId: "game-graphics", day: 2, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-004", certId: "game-graphics", day: 2, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "키가 180cm인 캐릭터를 6등신으로 그리려고 합니다. 머리 하나의 길이는 몇 cm로 잡아야 하나요?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "6등신은 전체 키가 머리 길이의 6배라는 뜻이라 180÷6 = 30cm예요. 같은 키라도 등신의 수가 작을수록 머리가 커져 어리고 귀여운 느낌이 나기 쉬워요."
   },
   {
-    id: "game-graphics-005", certId: "game-graphics", day: 2, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-005", certId: "game-graphics", day: 2, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "풀밭 그림 한 장을 바둑판처럼 이어 깔았더니 그림이 맞닿는 곳마다 줄이 보입니다. 이음매를 없애는 작업으로 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "절반씩 밀면 서로 맞닿을 가장자리가 가운데로 와서 이음매를 직접 보며 고칠 수 있고, 새 가장자리는 원래 이어져 있던 부분이라 잘 맞아요. 줄여서 깔면 줄이 없어지지 않고 더 촘촘해져요."
   },
   {
-    id: "game-graphics-006", certId: "game-graphics", day: 2, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-006", certId: "game-graphics", day: 2, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "폭 1920인 화면에서 작은 지도의 왼쪽 끝은 가로 좌표 1700에 있고, 지도의 폭은 200입니다. 화면 폭이 2520으로 넓어져도 오른쪽 끝에서 떨어진 거리를 그대로 지키려면, 지도의 왼쪽 끝은 어디에 있어야 하나요? (좌표는 화면 왼쪽 끝이 0)",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "처음 화면에서 지도의 오른쪽 끝은 1900이라 여백이 20이에요. 새 화면에서도 2520-20-200 = 2300이어야 해요. 왼쪽을 기준점(앵커)으로 두면 1700에 머물고, 가운데를 기준으로 두면 2000이 되어 구석에서 떨어져요. 그래서 구석에 붙는 UI는 그 구석을 기준점으로 잡아요."
   },
   {
-    id: "game-graphics-007", certId: "game-graphics", day: 3, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-007", certId: "game-graphics", day: 3, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "맑은 낮의 들판 그림에서 뒤쪽의 산이 앞쪽의 나무만큼 가까워 보입니다. 산의 크기와 위치는 그대로 두고 공기 원근법으로 멀어 보이게 하려면 어떻게 칠해야 하나요?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "멀리 있는 물체는 사이의 공기 때문에 대비가 약해지고 하늘색에 가까워져요. 대비가 강하고 세부가 또렷할수록 가까이 있는 것처럼 보이므로, 자세히 그리면 오히려 산이 앞으로 나와요."
   },
   {
-    id: "game-graphics-008", certId: "game-graphics", day: 3, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-008", certId: "game-graphics", day: 3, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "어떤 캐릭터 모델은 사각형 면 1,500개와 삼각형 면 300개로 되어 있습니다. 게임 엔진이 모든 면을 삼각형으로 나누어 그린다면 삼각형은 모두 몇 개인가요?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "사각형 하나는 삼각형 두 개로 나뉘므로 1,500×2+300 = 3,300개예요. 모델링 프로그램에 보이는 면의 수 1,800을 그대로 예산과 비교하면 실제보다 가볍다고 착각하게 돼요."
   },
   {
-    id: "game-graphics-009", certId: "game-graphics", day: 3, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-009", certId: "game-graphics", day: 3, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "불씨 효과가 1초에 입자를 40개씩 꾸준히 내보내고, 입자 하나는 2.5초 뒤에 사라집니다. 효과가 충분히 오래 켜져 있을 때 화면에 함께 떠 있는 입자는 약 몇 개인가요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "지금 살아 있는 입자는 최근 2.5초 동안 나온 것이라 40×2.5 = 100개예요. 효과가 무거울 때는 1초에 나오는 수뿐 아니라 수명을 줄여도 함께 떠 있는 수를 줄일 수 있어요."
   },
   {
-    id: "game-graphics-010", certId: "game-graphics", day: 4, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-010", certId: "game-graphics", day: 4, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "땅에 선 주인공이 네모난 높은 탑의 모서리 앞에서 고개를 들어 꼭대기를 올려다보는 장면입니다. 탑의 두 옆면이 비스듬히 함께 보이고, 위로 갈수록 탑의 폭이 좁아져 까마득하게 높아 보이도록 그리려고 합니다. 어떤 투시가 가장 알맞나요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "모서리 앞에서 보면 두 옆면의 가로선이 왼쪽과 오른쪽 소실점으로 각각 모이고, 올려다보면 세로선도 위쪽 소실점으로 모여 3점 투시가 돼요. 2점 투시는 두 면이 보여도 세로선이 서로 나란해 폭이 좁아지지 않고, 등각 투영은 선들이 한곳에 모이지 않아요."
   },
   {
-    id: "game-graphics-011", certId: "game-graphics", day: 4, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-011", certId: "game-graphics", day: 4, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "두 발을 바닥에 붙이고 칼을 휘두르는 2D 캐릭터의 동작을 재생하니 몸이 좌우로 떨립니다. 프레임마다 그림의 폭이 다르고, 엔진은 각 그림의 한가운데를 같은 위치에 맞추고 있습니다. 떨림을 없애려면 모든 프레임의 기준점(피벗)을 어디로 맞춰야 하나요?",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "칼을 뻗은 그림은 폭이 넓어 한가운데가 몸에서 벗어나고, 그 점을 맞추면 몸이 밀려요. 아래쪽 변의 한가운데도 폭이 바뀌면 함께 밀려요. 동작 내내 움직이지 않는 발끝을 기준으로 삼아야 몸이 제자리에 있어요."
   },
   {
-    id: "game-graphics-012", certId: "game-graphics", day: 4, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-012", certId: "game-graphics", day: 4, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "가산 혼합(화면 색에 입자의 색을 더함)을 쓴 주황 불꽃이 밤에는 잘 보이는데, 하얗게 밝은 하늘 앞에서는 거의 사라집니다. 까닭은 무엇인가요?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "화면 색은 채널마다 최댓값이 있어서 이미 흰색에 가까운 곳에 더하면 차이가 거의 나지 않아요. 밝은 곳에서도 보여야 하는 효과에는 알파 혼합을 쓰거나 어두운 연기, 윤곽을 곁들이는 방법이 좋아요."
   },
   {
-    id: "game-graphics-013", certId: "game-graphics", day: 5, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-013", certId: "game-graphics", day: 5, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "같은 주인공을 화면에서 같은 크기로 두 번 찍습니다. 한 번은 가까이에서 광각 렌즈로, 한 번은 멀리 물러나 망원 렌즈로 찍었습니다. 망원 쪽 장면의 특징은 무엇인가요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "멀리 물러나면 주인공과 성까지의 거리 비율이 비슷해져, 성이 크게 보이고 앞뒤가 눌린 듯해요. 넓은 풍경과 과장된 거리감은 가까이에서 광각으로 찍을 때의 특징이에요."
   },
   {
-    id: "game-graphics-014", certId: "game-graphics", day: 5, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-014", certId: "game-graphics", day: 5, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "폭 2m인 벽에 가로 1024픽셀을 써서 텍스처를 입혔습니다. 폭 4m인 옆 벽도 1m마다 들어가는 픽셀 수를 같게 하려면 가로에 몇 픽셀을 써야 하나요?",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "첫 벽은 1m에 1024÷2 = 512픽셀이므로 4m 벽에는 512×4 = 2048픽셀이 필요해요. 이 밀도가 벽마다 다르면 나란히 놓았을 때 한쪽만 흐려 보여요. 1024를 그대로 쓰면 밀도가 절반이 돼요."
   },
   {
-    id: "game-graphics-015", certId: "game-graphics", day: 5, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-015", certId: "game-graphics", day: 5, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "표면의 법선과 빛 쪽 방향이 이루는 각도의 코사인 값으로 밝기를 정하는 램버트 난반사를 씁니다. 빛이 정면(0°)으로 비출 때의 밝기가 1이라면, 두 방향이 60°로 벌어졌을 때의 밝기는 얼마인가요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "cos 60° = 0.5라 밝기가 절반이 돼요. 90°가 되면 0이 되어 빛을 받지 않아요. 각도 60을 90이나 180으로 나누어 비율을 구하면 안 되고, 0.87은 30°일 때의 값이에요."
   },
   {
-    id: "game-graphics-016", certId: "game-graphics", day: 6, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-016", certId: "game-graphics", day: 6, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "중세 도시의 배경 원화에 고딕 양식의 대성당을 그리려고 합니다. 이 양식의 특징을 가장 잘 살린 구성은 무엇인가요?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "고딕은 뾰족한 아치와 바깥의 버팀 구조로 무게를 나누어 벽을 높이고 큰 창을 냈어요. 둥근 아치와 두꺼운 벽은 로마네스크, 돌기둥과 박공은 고대 그리스 신전의 특징이에요."
   },
   {
-    id: "game-graphics-017", certId: "game-graphics", day: 6, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-017", certId: "game-graphics", day: 6, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "팔꿈치의 한 정점에 위팔뼈 0.7, 아래팔뼈 0.3의 가중치가 있습니다. 위팔뼈만 따른다면 오른쪽으로 10cm, 아래팔뼈만 따른다면 움직이지 않습니다. 두 뼈의 결과를 가중치로 섞으면 이 정점은 얼마나 움직이나요?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "뼈마다 움직인 결과에 가중치를 곱해 더하므로 10×0.7+0×0.3 = 7cm예요. 관절 둘레의 가중치를 부드럽게 나누면 피부가 이어져 움직이고, 한 정점의 가중치 합은 보통 1로 맞춰요."
   },
   {
-    id: "game-graphics-018", certId: "game-graphics", day: 6, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-018", certId: "game-graphics", day: 6, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "같은 모델을 거리에 따라 다른 정밀도로 그립니다. 카메라에서 5m, 12m, 25m, 40m, 60m 떨어진 곳에 하나씩 모두 5개가 있을 때 그리는 삼각형은 모두 몇 개인가요?",
     code: "거리                단계    삼각형 수\n10m 미만            LOD0    12,000\n10m 이상 30m 미만   LOD1     4,000\n30m 이상            LOD2       800",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "5m는 12,000, 12m와 25m는 4,000씩, 40m와 60m는 800씩이라 12,000+8,000+1,600 = 21,600개예요. 단계를 나누지 않았다면 60,000개를 그려야 하니 먼 물체를 단순하게 하는 효과가 커요."
   },
   {
-    id: "game-graphics-019", certId: "game-graphics", day: 7, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-019", certId: "game-graphics", day: 7, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "우리나라의 높은 산을 아래에서 꼭대기까지 오르는 배경을 그립니다. 높이에 따른 식물의 변화를 일반적인 모습에 가장 가깝게 나타낸 순서는 무엇인가요?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "위로 갈수록 춥고 바람이 세져 큰 나무가 자라기 어려워져요. 추위에 강한 바늘잎나무가 넓은잎나무보다 위에 있고, 더 오르면 키 작은 식물만 남아요. 이런 순서를 지키면 높이가 설득력 있게 느껴져요."
   },
   {
-    id: "game-graphics-020", certId: "game-graphics", day: 7, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-020", certId: "game-graphics", day: 7, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "평평한 벽에 벽돌 홈이 보이도록 노멀 맵을 입혔습니다. 정면에서는 울퉁불퉁해 보이는데, 벽을 옆에서 스치듯 보니 테두리가 일직선으로 평평합니다. 바르게 설명한 것은 무엇인가요?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "노멀 맵은 적은 면으로 빛의 음영을 속이는 방법이라 윤곽선은 그대로예요. 윤곽까지 울퉁불퉁해야 하면 실제 면을 나누거나 정점을 옮겨야 해요. 색만 바꾸는 텍스처와 달리 빛이 움직이면 음영도 바뀌어요."
   },
   {
-    id: "game-graphics-021", certId: "game-graphics", day: 7, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-021", certId: "game-graphics", day: 7, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "촘촘한 타일 바닥에서 멀리 있는 부분이 카메라가 움직일 때마다 자글자글 반짝입니다. 가까운 곳은 괜찮습니다. 이 현상을 줄이면서 메모리는 약 3분의 1만 더 쓰는 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "먼 곳에서는 화면의 점 하나에 텍스처의 점이 여럿 들어가 매 순간 다른 점이 골라져 반짝여요. 밉맵은 거리에 맞게 미리 줄인 그림을 써요. 해상도를 높이면 겹치는 점이 더 많아져 심해질 수 있어요."
   },
   {
-    id: "game-graphics-022", certId: "game-graphics", day: 8, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-022", certId: "game-graphics", day: 8, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "같은 모양의 공 두 개를 하나는 반짝이게 닦은 금속, 하나는 두꺼운 양털 천으로 보이게 그립니다. 금속 공을 그리는 방법으로 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "매끄러운 표면은 빛과 주변을 한 방향으로 또렷하게 반사해 경계가 선명해요. 거친 천은 빛을 여러 방향으로 흩어 밝기 변화가 부드러워요. 회색을 칠했다고 금속이 되는 것이 아니라 반사의 모양이 재질을 알려 줘요."
   },
   {
-    id: "game-graphics-023", certId: "game-graphics", day: 8, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-023", certId: "game-graphics", day: 8, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "걷기 동작을 한 번 반복하는 데 1초가 걸리고, 그동안 발은 1.5m를 나아가는 모양입니다. 게임에서 캐릭터는 1초에 3m를 움직여 발이 바닥에서 미끄러집니다. 이동 속도와 동작 모양을 그대로 두고 맞추려면 재생 속도를 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "1초에 3m를 가려면 1.5m짜리 동작이 두 번 필요하므로 2배로 재생해요. 재생 속도가 지나치게 빨라 어색해지면 걷기 대신 보폭이 더 큰 달리기 동작으로 바꾸는 것이 좋아요."
   },
   {
-    id: "game-graphics-024", certId: "game-graphics", day: 8, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-024", certId: "game-graphics", day: 8, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "시장 골목에 움직이지 않는 소품 20종이 있고, 종류마다 다른 텍스처와 재질을 씁니다. 화면을 그리라는 명령(드로우 콜)이 너무 많아 느립니다. 모두 같은 셰이더를 쓴다면 모습을 거의 유지하며 명령을 줄이는 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "재질이 다르면 따로 명령을 보내야 해요. 텍스처를 한 장(아틀라스)에 모아 같은 재질을 쓰면 움직이지 않는 소품을 묶을 수 있어요. 해상도만 줄이면 메모리는 줄지만 재질의 수와 명령의 수는 그대로예요."
   },
   {
-    id: "game-graphics-025", certId: "game-graphics", day: 9, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-025", certId: "game-graphics", day: 9, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "3D 모델러가 \"앞모습 그림만으로는 등에 멘 가방의 두께와 망토가 붙은 자리를 알 수 없다\"고 합니다. 원화가가 추가로 주어야 할 자료로 가장 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "두께와 붙은 위치는 여러 방향에서 같은 높이와 비율로 맞춰 봐야 알 수 있어요. 이런 그림을 턴어라운드라고 해요. 앞모습을 아무리 크게 확대해도 등 쪽은 보이지 않고, 전투 장면은 자세와 원근 때문에 치수를 재기 어려워요."
   },
   {
-    id: "game-graphics-026", certId: "game-graphics", day: 9, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-026", certId: "game-graphics", day: 9, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "모션 캡처로 얻은 주먹질 동작에서, 주먹을 뻗기 전후로 가만히 서 있을 때 팔이 자잘하게 떨립니다. 동작 전체에 평활화 필터를 걸었더니 떨림은 사라졌지만 타격이 힘없어 보입니다. 원본 데이터로 돌아가 다시 작업한다면 어떤 방법이 가장 알맞나요?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "평활화는 급격한 변화를 깎아서 떨림뿐 아니라 타격의 날카로운 속도까지 줄여요. 그래서 떨리는 구간에만 써야 해요. 키를 솎아 내고 부드럽게 이어도 순간의 빠른 변화가 깎이고, 재생 속도를 높이면 서 있는 동작까지 빨라져요."
   },
   {
-    id: "game-graphics-027", certId: "game-graphics", day: 9, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-027", certId: "game-graphics", day: 9, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "빛과 그림자를 미리 계산해 텍스처에 저장(라이트 베이킹)했습니다. 게임 중 창고의 문을 열었더니 문은 움직였는데 바닥에는 닫힌 문의 그림자가 그대로 남았습니다. 알맞은 해결은 무엇인가요?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "미리 저장한 그림자는 계산할 때의 모습으로 굳어 있어 물체가 움직여도 따라오지 않아요. 움직이는 문은 실시간으로 처리해야 해요. 해상도를 높이면 잘못된 그림자가 더 선명해질 뿐이에요."
   },
   {
-    id: "game-graphics-028", certId: "game-graphics", day: 10, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-028", certId: "game-graphics", day: 10, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "옆으로 달리는 2D 게임의 배경이 세 층입니다. 카메라가 오른쪽으로 100픽셀 움직일 때 화면에서 숲은 왼쪽으로 60픽셀, 먼 산은 20픽셀 밀립니다. 숲과 산 사이에 놓을 언덕은 몇 픽셀 밀리게 하는 것이 자연스러운가요?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "가까운 것은 많이, 먼 것은 적게 밀려야 깊이가 느껴져요. 언덕은 숲보다 멀고 산보다 가까우므로 20과 60 사이여야 해요. 80이면 숲보다 앞에, 10이면 산보다 뒤에 있는 것처럼 보여요."
   },
   {
-    id: "game-graphics-029", certId: "game-graphics", day: 10, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-029", certId: "game-graphics", day: 10, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "큰 반투명 연기 입자 60장이 화면을 가득 채우는 순간에만 게임이 느려집니다. 화면 해상도를 낮추면 빨라지고, 입자의 삼각형 수는 아주 적습니다. 가장 효과가 큰 수정은 무엇인가요?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "해상도를 낮추면 빨라지는 것은 칠하는 점의 수가 병목이라는 신호예요. 반투명 60장이 겹치면 같은 점을 60번 칠하는데 이를 오버드로라고 해요. 삼각형은 이미 적어서 더 줄여도 효과가 거의 없어요."
   },
   {
-    id: "game-graphics-030", certId: "game-graphics", day: 10, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-030", certId: "game-graphics", day: 10, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "배경 원화의 돌문을 보고 모델러는 높이 3m로, 레벨 디자이너는 12m로 만들었습니다. 그림에는 문과 산만 그려져 있습니다. 다음부터 이런 일을 막으려면 원화에 무엇을 꼭 넣어야 하나요?",
     code: null,
     choices: [

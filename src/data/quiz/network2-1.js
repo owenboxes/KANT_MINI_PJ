@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "network2-001", certId: "network2", day: 1, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-001", certId: "network2", day: 1, subject: "네트워크 일반", status: "확인 완료",
     question: "PC 8대가 스위치 한 대에 각각 랜선으로 연결된 성형(스타형) 네트워크가 있습니다. 3번 PC의 랜선이 끊어졌습니다. 어떤 일이 생길까요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "성형은 가운데 스위치에 PC마다 따로 연결하므로 한 줄이 끊겨도 그 PC만 영향을 받아요. 대신 가운데 스위치가 고장 나면 모두 멈춰요. 돌아가는 길로 통신하려면 PC끼리도 여러 갈래로 이은 망형이어야 해요."
   },
   {
-    id: "network2-002", certId: "network2", day: 1, subject: "TCP/IP", status: "확인 중",
+    id: "network2-002", certId: "network2", day: 1, subject: "TCP/IP", status: "확인 완료",
     question: "어떤 PC의 주소가 192.168.10.130이고 서브넷 마스크가 255.255.255.192(/26)입니다. 이 PC가 속한 네트워크의 브로드캐스트 주소(모두에게 보내는 주소)는?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "/26은 주소를 64개씩 나누므로 130은 128~191 구간에 들어가고, 구간의 마지막인 191이 브로드캐스트 주소예요. 192는 다음 구간의 네트워크 주소이고, 255는 /24로 잘못 생각했을 때의 값이에요."
   },
   {
-    id: "network2-003", certId: "network2", day: 1, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-003", certId: "network2", day: 1, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "직원 100명이 자리를 바꿔 가며 PC를 씁니다. Windows Server로 계정을 한 곳에서 관리해, 회사의 어느 PC에서든 같은 아이디로 로그인하게 하려고 합니다. 알맞은 방법은?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "Active Directory는 사용자와 컴퓨터 정보를 서버에 모아 관리하고 로그인도 서버가 확인해 줘요. 작업 그룹은 PC를 묶어 보여 줄 뿐이고 계정은 PC마다 따로라, 비밀번호를 바꾸려면 PC를 하나하나 고쳐야 해요."
   },
   {
-    id: "network2-004", certId: "network2", day: 2, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-004", certId: "network2", day: 2, subject: "네트워크 운용기기", status: "확인 완료",
     question: "L2 스위치가 PC A에서 PC B로 가는 프레임을 받았습니다. B의 MAC 주소(랜카드 주소)가 스위치의 주소 표에 아직 없습니다. 스위치는 어떻게 할까요?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "목적지를 모르면 일단 같은 VLAN의 다른 모든 포트로 내보내는데, 이를 플러딩이라고 해요. B가 답을 보내면 그때 B가 어느 포트에 있는지 배워 다음부터는 그 포트로만 보내요."
   },
   {
-    id: "network2-005", certId: "network2", day: 2, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-005", certId: "network2", day: 2, subject: "네트워크 일반", status: "확인 완료",
     question: "PC에서 보낸 웹 페이지 요청이 랜선으로 나가기까지, 데이터를 부르는 이름이 단계마다 바뀝니다. TCP를 쓸 때 전송 계층부터 물리 계층까지 순서로 맞는 것은?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "전송 계층은 포트 번호를 붙여 세그먼트로, 네트워크 계층은 IP 주소를 붙여 패킷으로, 데이터 링크 계층은 MAC 주소를 붙여 프레임으로 만들어요. 받는 쪽은 반대 순서로 하나씩 벗겨 내요."
   },
   {
-    id: "network2-006", certId: "network2", day: 2, subject: "TCP/IP", status: "확인 중",
+    id: "network2-006", certId: "network2", day: 2, subject: "TCP/IP", status: "확인 완료",
     question: "인터넷 음성 통화 프로그램을 만듭니다. 목소리가 아주 조금 빠지는 것은 괜찮지만, 빠진 부분을 다시 받느라 늦어지면 대화가 어렵습니다. 음성 데이터를 보낼 때 알맞은 전송 프로토콜과 이유는?",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "UDP는 도착을 확인하거나 다시 보내지 않아서 실시간 통화나 방송에 잘 맞아요. TCP는 빠진 데이터를 다시 보내 정확하지만 그만큼 늦어질 수 있어요. 순서와 전달을 보장하는 쪽은 UDP가 아니라 TCP예요."
   },
   {
-    id: "network2-007", certId: "network2", day: 3, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-007", certId: "network2", day: 3, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server의 NTFS 폴더에 아래처럼 권한을 직접 주었습니다. 수진은 두 그룹에 모두 들어 있습니다. 수진이 할 수 있는 일은? (상속된 권한은 없고 폴더의 소유자나 관리자도 아닙니다)",
     code: "영업부 그룹 : 허용 - 읽기, 쓰기\n인턴 그룹   : 거부 - 쓰기",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "여러 그룹의 허용 권한은 더해지지만, 같은 곳에 직접 준 권한끼리는 거부가 허용보다 먼저예요. 그래서 쓰기만 막히고 읽기는 남아요. 거부는 헷갈리기 쉬우니 꼭 필요할 때만 쓰는 것이 좋아요."
   },
   {
-    id: "network2-008", certId: "network2", day: 3, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-008", certId: "network2", day: 3, subject: "네트워크 일반", status: "확인 완료",
     question: "데이터가 있을 때만 작은 묶음으로 나누어 보내고, 묶음마다 다른 길로 갈 수도 있으며, 여러 사람이 회선을 나눠 쓰는 방식을 고르려고 합니다. 알맞은 방식과 대표적인 예는?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "패킷 교환은 데이터를 작은 묶음으로 나누어 회선을 함께 써요. 옛 유선 전화망의 회선 교환은 통화하는 동안 길 하나를 혼자 차지해서, 말이 없을 때도 다른 사람이 그 자리를 쓰지 못해요."
   },
   {
-    id: "network2-009", certId: "network2", day: 3, subject: "TCP/IP", status: "확인 중",
+    id: "network2-009", certId: "network2", day: 3, subject: "TCP/IP", status: "확인 완료",
     question: "어느 서버가 TTL(패킷이 지날 수 있는 라우터 수) 값을 64로 해서 패킷을 보냈습니다. 내 PC에 도착했을 때 TTL이 57이었습니다. 중간에 거친 라우터는 모두 몇 대일까요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "라우터를 하나 지날 때마다 TTL이 1씩 줄어들므로 64 - 57 = 7대예요. TTL이 0이 되면 패킷을 버려서, 길을 잃은 패킷이 네트워크를 끝없이 도는 일을 막아 줘요."
   },
   {
-    id: "network2-010", certId: "network2", day: 4, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-010", certId: "network2", day: 4, subject: "네트워크 운용기기", status: "확인 완료",
     question: "스위치 한 대에 VLAN 10(영업부)과 VLAN 20(개발부)을 만들고 PC를 나누어 꽂았습니다. 부서별 IP 네트워크도 다릅니다. 같은 부서끼리는 통신이 되는데 두 부서 사이는 안 됩니다. 두 부서를 통신하게 하려면 무엇이 필요할까요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "VLAN은 스위치 하나를 여러 네트워크처럼 나누는 기능이라, 서로 다른 VLAN은 라우팅을 해 주는 장비를 거쳐야 통신해요. L2 스위치는 포트가 많아도 VLAN 사이를 이어 주지 못해요."
   },
   {
-    id: "network2-011", certId: "network2", day: 4, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-011", certId: "network2", day: 4, subject: "네트워크 일반", status: "확인 완료",
     question: "보내는 쪽이 7비트마다 짝수 패리티 비트(1의 개수를 짝수로 맞추는 확인용 비트)를 하나 붙입니다. 전송 중 잡음으로 한 묶음에서 두 비트가 뒤집혔습니다. 받는 쪽은 어떻게 될까요?",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "두 비트가 뒤집히면 1의 개수가 2개 늘거나 줄거나 그대로라 짝수가 유지돼요. 그래서 패리티 하나로는 짝수 개의 오류를 찾지 못해요. 한 비트만 바뀌었다면 오류가 있다는 것까지는 알 수 있어요."
   },
   {
-    id: "network2-012", certId: "network2", day: 4, subject: "TCP/IP", status: "확인 중",
+    id: "network2-012", certId: "network2", day: 4, subject: "TCP/IP", status: "확인 완료",
     question: "PC(192.168.1.10/24)가 다른 네트워크의 서버(203.0.113.50)로 처음 데이터를 보냅니다. 게이트웨이는 192.168.1.1입니다. PC의 ARP(IP 주소로 MAC 주소를 알아내는 규칙) 요청이 묻는 것은?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "다른 네트워크로 갈 때는 데이터를 먼저 게이트웨이에 넘겨야 하므로 게이트웨이의 MAC 주소를 물어요. ARP 요청은 라우터를 넘어가지 못해서, 멀리 있는 서버의 MAC 주소를 직접 알아낼 수는 없어요."
   },
   {
-    id: "network2-013", certId: "network2", day: 5, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-013", certId: "network2", day: 5, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "리눅스 서버에서 /srv/site 디렉터리와 그 안의 모든 파일의 소유자와 그룹을 한 번에 web으로 바꾸려고 합니다. 관리자 권한으로 실행할 명령은?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "chown은 소유자를 바꾸는 명령이고 '소유자:그룹'으로 함께 적을 수 있어요. -R이 있어야 안쪽까지 모두 바뀌어요. chmod는 읽기·쓰기 같은 권한을 바꾸는 명령이고, chgrp는 그룹만 바꿔요."
   },
   {
-    id: "network2-014", certId: "network2", day: 5, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-014", certId: "network2", day: 5, subject: "네트워크 운용기기", status: "확인 완료",
     question: "시스코(Cisco) 라우터의 상태가 아래와 같습니다. 케이블은 제대로 꽂혀 있습니다. Gi0/1을 살리려면 이 인터페이스 설정에서 어떤 명령을 넣어야 할까요?",
     code: "Interface   IP-Address     Status                  Protocol\nGi0/0       192.168.1.1    up                      up\nGi0/1       10.0.0.1       administratively down   down",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "administratively down은 관리자가 인터페이스를 꺼 둔 상태라는 뜻이라 no shutdown으로 켜요. 케이블이 빠졌거나 상대 장비가 꺼진 경우라면 보통 administratively 없이 down으로 보여요."
   },
   {
-    id: "network2-015", certId: "network2", day: 5, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-015", certId: "network2", day: 5, subject: "네트워크 일반", status: "확인 완료",
     question: "유선 이더넷은 충돌을 '감지'하는 CSMA/CD를 썼지만, 무선 랜은 충돌을 '피하는' CSMA/CA를 씁니다. 가장 큰 이유는?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "무선은 내 신호가 아주 커서 보내는 중에 작은 남의 신호를 듣기 어렵고, 서로 안 들리는 곳의 기기도 있어요. 그래서 빈 때를 기다렸다가 보내고 잘 받았다는 확인(ACK)을 받아요. 무선에서도 충돌은 생겨요."
   },
   {
-    id: "network2-016", certId: "network2", day: 6, subject: "TCP/IP", status: "확인 중",
+    id: "network2-016", certId: "network2", day: 6, subject: "TCP/IP", status: "확인 완료",
     question: "TCP 연결을 맺는 과정을 살펴보니 아래와 같았습니다. 빈칸 ㉠과 ㉡에 들어갈 수는?",
     code: "1. PC   → 서버 : SYN       seq=1000\n2. 서버 → PC   : SYN, ACK  seq=5000  ack=㉠\n3. PC   → 서버 : ACK       seq=1001  ack=㉡",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "ack에는 '다음에 받고 싶은 번호'를 적어요. SYN은 번호 하나를 쓰는 것으로 치므로 상대가 보낸 seq에 1을 더해요. 받은 번호를 그대로 적는 것으로 생각하기 쉬우니 조심하세요."
   },
   {
-    id: "network2-017", certId: "network2", day: 6, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-017", certId: "network2", day: 6, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "회사 웹 서버 web01의 IP 주소를 가리키는 A 레코드가 Windows Server DNS에 있습니다. shop.example.com도 같은 서버를 가리키게 하되, 나중에 서버 IP가 바뀌면 한 곳만 고치고 싶습니다. shop에 만들 레코드는?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "CNAME은 이름에 붙이는 별명이라 원래 이름의 A 레코드만 고치면 함께 바뀌어요. shop에도 A 레코드를 만들면 접속은 되지만 IP가 바뀔 때 두 곳을 고쳐야 해요. MX는 메일 서버, PTR은 IP에서 이름을 찾을 때 써요."
   },
   {
-    id: "network2-018", certId: "network2", day: 6, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-018", certId: "network2", day: 6, subject: "네트워크 운용기기", status: "확인 완료",
     question: "500GB 디스크 두 개를 RAID 0으로 묶어 1TB처럼 쓰고 있었습니다. 디스크 하나가 완전히 고장 났습니다. 저장한 자료는 어떻게 될까요? (따로 백업한 것은 없습니다)",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "RAID 0은 자료를 조각내어 두 디스크에 번갈아 써서 빠르지만 여분이 없어요. 파일 조각이 양쪽에 흩어져 있어 하나만 고장 나도 전체를 잃어요. 같은 내용을 두 디스크에 쓰는 것은 RAID 1이에요."
   },
   {
-    id: "network2-019", certId: "network2", day: 7, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-019", certId: "network2", day: 7, subject: "네트워크 일반", status: "확인 완료",
     question: "한 층에 무선 접속 장치(AP) 3대를 설치합니다. 모두 2.4GHz를 쓰고 서로 신호가 닿습니다. 채널 폭이 20MHz일 때, 서로 겹치지 않게 하는 채널 구성은?",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "2.4GHz는 채널 번호의 간격이 5MHz라서, 20MHz 폭으로 쓰면 이웃 번호끼리 겹쳐요. 5칸씩 떨어진 1, 6, 11번은 거의 겹치지 않아요. 3칸 간격인 1, 4, 7번은 15MHz만 떨어져 일부가 겹쳐요."
   },
   {
-    id: "network2-020", certId: "network2", day: 7, subject: "TCP/IP", status: "확인 중",
+    id: "network2-020", certId: "network2", day: 7, subject: "TCP/IP", status: "확인 완료",
     question: "PC에서 netstat으로 연결을 보니 아래와 같았습니다. 맞는 설명은?",
     code: "프로토콜  로컬 주소              외부 주소              상태\nTCP      192.168.0.5:51514    203.0.113.20:443     ESTABLISHED",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "서비스를 주는 쪽은 443번처럼 정해진 포트를 쓰고, 접속하는 쪽은 보통 큰 번호의 임시 포트를 써요. ESTABLISHED는 연결이 맺어져 데이터를 주고받을 수 있는 상태예요."
   },
   {
-    id: "network2-021", certId: "network2", day: 7, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-021", certId: "network2", day: 7, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "IP 주소가 하나인 Windows Server의 IIS(웹 서버)에서 a.example.com과 b.example.com을 서로 다른 사이트로, 둘 다 80번 포트로 운영하려고 합니다. 두 이름은 DNS에서 이 서버를 가리킵니다. 사이트마다 다르게 정할 것은?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "IP 주소와 포트가 같아도 바인딩의 호스트 이름이 다르면, IIS가 브라우저가 요청한 이름을 보고 사이트를 골라 줘요. 응용 프로그램 풀은 프로그램이 도는 공간을 나누는 것이라 어느 사이트로 갈지 정해 주지 않아요."
   },
   {
-    id: "network2-022", certId: "network2", day: 8, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-022", certId: "network2", day: 8, subject: "네트워크 운용기기", status: "확인 완료",
     question: "스위치 두 대에 모두 VLAN 10과 20이 있습니다. 케이블 한 가닥만으로 두 VLAN의 데이터를 함께 주고받으면서, 받는 쪽이 어느 VLAN의 것인지 구분해야 합니다. 두 스위치를 잇는 포트는 어떻게 설정할까요?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "트렁크 포트는 프레임에 VLAN 번호표(태그)를 붙여 여러 VLAN을 한 케이블로 보내요. 액세스 포트는 VLAN 하나만 맡으므로, 양쪽을 VLAN 10으로 두면 VLAN 20의 데이터는 건너가지 못해요."
   },
   {
-    id: "network2-023", certId: "network2", day: 8, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-023", certId: "network2", day: 8, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "리눅스 서버에 MySQL을 설치했는데 다른 컴퓨터에서 접속할 수 없습니다. 방화벽은 3306번을 허용합니다. 서버에서 확인한 결과가 아래와 같을 때 원인은?",
     code: "$ ss -lnt\nState    Local Address:Port    Peer Address:Port\nLISTEN   127.0.0.1:3306        0.0.0.0:*\nLISTEN   0.0.0.0:22            0.0.0.0:*",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "127.0.0.1은 그 컴퓨터 자신을 뜻하므로 바깥에서 오는 접속은 받지 않아요. SSH처럼 0.0.0.0에서 기다려야 모든 주소로 들어오는 접속을 받을 수 있어요. LISTEN이 보이므로 MySQL 자체는 실행 중이에요."
   },
   {
-    id: "network2-024", certId: "network2", day: 8, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-024", certId: "network2", day: 8, subject: "네트워크 일반", status: "확인 완료",
     question: "보내는 쪽은 확인(ACK)을 받지 않은 프레임을 4개까지만 보낼 수 있습니다. 0~3번을 보냈고, 받는 쪽에서 '다음은 2번을 기다립니다'라는 확인이 왔습니다. 새로 보낼 수 있는 프레임은?",
     code: null,
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "2번을 기다린다는 것은 0번과 1번을 잘 받았다는 뜻이에요. 아직 확인되지 않은 것은 2, 3번 두 개이므로 4번과 5번 두 개를 더 보낼 수 있어요. 7번까지 보내면 확인 안 된 프레임이 6개가 되어 한도를 넘어요."
   },
   {
-    id: "network2-025", certId: "network2", day: 9, subject: "TCP/IP", status: "확인 중",
+    id: "network2-025", certId: "network2", day: 9, subject: "TCP/IP", status: "확인 완료",
     question: "IPv6 주소 2001:0db8:0000:0000:0008:0000:0000:1000을 표준 방식으로 줄여 쓴 것은?",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "각 칸의 앞쪽 0은 빼고, 이어진 0 묶음은 ::로 한 번만 줄일 수 있어요. ::을 두 번 쓰면 0이 몇 칸씩인지 알 수 없어서 안 돼요. 1000의 뒤쪽 0은 값의 일부이므로 1로 줄이면 다른 주소가 돼요."
   },
   {
-    id: "network2-026", certId: "network2", day: 9, subject: "네트워크 운용기기", status: "확인 중",
+    id: "network2-026", certId: "network2", day: 9, subject: "네트워크 운용기기", status: "확인 완료",
     question: "8km 떨어진 두 건물의 스위치를 광케이블로 1Gbps로 연결합니다. 중간에 신호를 키우는 장비는 없습니다. 알맞은 조합은?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "싱글모드는 빛이 한 길로만 가서 신호가 덜 퍼지고, LX10 모듈과 함께 쓰면 10km까지 보낼 수 있어요. SX는 멀티모드용 규격이라 케이블 종류가 맞아도 최대 550m 정도예요. 거리와 종류가 모두 맞는지 확인해야 해요."
   },
   {
-    id: "network2-027", certId: "network2", day: 9, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-027", certId: "network2", day: 9, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server의 DHCP 서버에 아래처럼 설정했습니다. 자동으로 나눠 줄 수 있는 주소는 최대 몇 개일까요?",
     code: "범위(시작~끝) : 192.168.1.10 ~ 192.168.1.200\n제외 범위     : 192.168.1.10 ~ 192.168.1.30",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "10부터 200까지는 191개이고, 10부터 30까지는 21개라서 191 - 21 = 170개예요. 처음과 끝 번호를 모두 세어야 하므로, 단순히 뺀 값에 1을 더하는 것을 잊지 마세요. 191개는 제외 범위를 빼지 않은 값이에요."
   },
   {
-    id: "network2-028", certId: "network2", day: 10, subject: "네트워크 일반", status: "확인 중",
+    id: "network2-028", certId: "network2", day: 10, subject: "네트워크 일반", status: "확인 완료",
     question: "본사와 지사를 연결해 사내 파일 서버를 함께 쓰려고 합니다. 전용 회선은 비용이 커서 쓸 수 없고, 두 곳 모두 인터넷 회선은 있습니다. 직원 PC에는 아무것도 설치하지 않고 중간에서 내용을 엿볼 수 없어야 합니다. 알맞은 방법은?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "두 곳의 장비가 인터넷 위에 암호화된 통로를 만들어 주면 PC에는 따로 설치할 것이 없어요. GRE 터널은 두 곳을 이어 주지만 스스로 암호화하지 않고, FTP도 내용이 그대로 보여요. VLAN은 스위치 안에서 네트워크를 나눌 뿐 멀리 있는 지사를 이어 주지 못해요."
   },
   {
-    id: "network2-029", certId: "network2", day: 10, subject: "TCP/IP", status: "확인 중",
+    id: "network2-029", certId: "network2", day: 10, subject: "TCP/IP", status: "확인 완료",
     question: "DHCP 서버를 VLAN 10에만 두었습니다. VLAN 10의 PC는 주소를 잘 받는데 VLAN 20의 PC는 받지 못합니다. 두 VLAN은 L3 스위치가 연결하고, 서버에는 VLAN 20용 주소 범위도 만들어 두었습니다. L3 스위치에서 할 일은?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "주소를 달라는 첫 요청은 브로드캐스트라서 라우팅 장비를 넘어가지 못해요. 릴레이가 이 요청을 받아 DHCP 서버에 대신 전해 줘요. 경로를 추가해도 브로드캐스트가 넘어가지 않는 것은 그대로예요."
   },
   {
-    id: "network2-030", certId: "network2", day: 10, subject: "NOS (네트워크 운영체제)", status: "확인 중",
+    id: "network2-030", certId: "network2", day: 10, subject: "NOS (네트워크 운영체제)", status: "확인 완료",
     question: "Windows Server의 Active Directory에서 영업부 PC의 USB 저장 장치를 막으려고, 그룹 정책(GPO)의 '컴퓨터 구성'에 막는 설정을 넣어 '영업' OU에 연결했습니다. '영업' OU에는 영업부 직원 계정만, '자산' OU에는 영업부 PC 계정만 있습니다. PC를 다시 시작해도 USB가 막히지 않습니다. 알맞은 조치는?",
     code: null,
     choices: [

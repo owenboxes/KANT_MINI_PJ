@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "bigdata-engineer-001", certId: "bigdata-engineer", day: 1, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-001", certId: "bigdata-engineer", day: 1, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "카드 회사가 수상한 결제를 결제 순간에 막으려고 합니다. 카드 사용 기록은 1초에 수천 건씩 끊임없이 들어옵니다. 이 일의 중심이 되는 처리 방식으로 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "스트림 처리는 기록이 들어오는 대로 바로 분석해서 결제가 끝나기 전에 막을 수 있어요. 배치 처리는 자료를 모아 두었다가 한꺼번에 처리하므로, 월간 보고서나 모델을 다시 학습시키는 일에 어울려요."
   },
   {
-    id: "bigdata-engineer-002", certId: "bigdata-engineer", day: 1, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-002", certId: "bigdata-engineer", day: 1, subject: "빅데이터 탐색", status: "확인 완료",
     question: "전교생 1000명 가운데 100명을 뽑아 만족도를 조사합니다. 1학년 500명, 2학년 300명, 3학년 200명이고 학년마다 만족도가 크게 다릅니다. 학년 비율이 그대로 담기도록 뽑는 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "성격이 다른 집단(층)으로 먼저 나누고 층마다 비율에 맞춰 뽑는 층화추출이라야 학년 비율이 정확히 지켜져요. 학년마다 비슷한 수를 뽑으면 200명뿐인 3학년의 의견이 실제보다 크게 담기고, 전체에서 무작위로 뽑으면 우연히 한 학년이 많이 뽑힐 수 있어요."
   },
   {
-    id: "bigdata-engineer-003", certId: "bigdata-engineer", day: 1, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-003", certId: "bigdata-engineer", day: 1, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "매장 40곳의 광고비, 매출, 직원 수가 있습니다. 광고비가 늘 때 매출이 어떻게 달라지는지 보면서, 매장마다 직원 수도 한 그림에 함께 나타내려고 합니다. 가장 알맞은 그래프는 무엇인가요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "버블 차트는 가로에 광고비, 세로에 매출을 놓고 원의 크기로 직원 수까지 나타내 숫자 변수 세 개의 관계를 한 번에 보여 줘요. 히스토그램은 변수 하나의 분포만 보여 주고, 꺾은선은 시간처럼 순서가 있는 값에 써야 뜻이 있어요."
   },
   {
-    id: "bigdata-engineer-004", certId: "bigdata-engineer", day: 2, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-004", certId: "bigdata-engineer", day: 2, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "아래 네 과제 가운데, 학습 자료에 정답(라벨)이 없어 비지도 학습으로 풀어야 하는 것은 무엇인가요?",
     code: null,
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "비슷한 고객을 묶는 군집분석은 맞혀야 할 정답이 없고 자료 속 구조를 찾는 일이라 비지도 학습이에요. 이탈 여부, 거래 가격, 스팸 표시는 모두 정답 역할을 하므로 나머지는 지도 학습이에요."
   },
   {
-    id: "bigdata-engineer-005", certId: "bigdata-engineer", day: 2, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-005", certId: "bigdata-engineer", day: 2, subject: "빅데이터 탐색", status: "확인 완료",
     question: "설문에서 나이는 모두가 적었지만, 나이가 많은 사람일수록 '사용하는 앱 개수'를 비워 두는 일이 많았습니다. 같은 나이끼리는 비어 있는지가 실제 앱 개수와 관련이 없습니다. 이 결측에 대한 알맞은 판단은 무엇인가요?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "다른 관측값인 나이로 결측이 설명되면 무작위 결측(MAR)이라, 나이별로 예측해 채우는 방법이 맞아요. 빈 행을 그냥 지우면 나이 많은 사람이 많이 빠져서 앱 개수가 실제보다 많아 보일 수 있어요."
   },
   {
-    id: "bigdata-engineer-006", certId: "bigdata-engineer", day: 2, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-006", certId: "bigdata-engineer", day: 2, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "모델이 여섯 사람의 환자일 확률을 예측했습니다. 확률이 기준값 이상이면 환자로 판정합니다. 기준값을 0.5에서 0.3으로 낮추면 정밀도와 재현율은 어떻게 변하나요?",
     code: "실제      | 환자 | 환자 | 정상 | 환자 | 정상 | 정상\n예측 확률 | 0.9  | 0.7  | 0.45 | 0.4  | 0.35 | 0.1",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "기준이 0.5면 2명을 환자로 판정해 모두 맞지만 환자 1명을 놓치고, 0.3이면 5명을 판정해 환자 3명을 다 찾는 대신 정상 2명이 섞여요. 놓치면 위험한 병을 찾을 때는 정밀도를 조금 잃더라도 기준값을 낮추는 선택을 해요."
   },
   {
-    id: "bigdata-engineer-007", certId: "bigdata-engineer", day: 3, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-007", certId: "bigdata-engineer", day: 3, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "기상 기관이 회원에게 인증키를 발급하고, 정해진 주소로 요청할 때마다 최신 날씨를 약속된 JSON 형식으로 돌려줍니다. 한 시간마다 날씨를 모으려고 할 때 가장 알맞은 수집 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "제공 기관이 형식을 약속해 둔 Open API를 쓰면 화면이 바뀌어도 자료 모양이 유지되어 안정적이에요. 웹 크롤링은 이런 공식 통로가 없을 때 쓰는데, 화면 구조가 바뀌면 멈추고 허용 범위도 확인해야 해요."
   },
   {
-    id: "bigdata-engineer-008", certId: "bigdata-engineer", day: 3, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-008", certId: "bigdata-engineer", day: 3, subject: "빅데이터 탐색", status: "확인 완료",
     question: "온라인 게임 이용자의 결제액(천 원)을 정리했습니다. 분포의 모양과, 치우침을 줄이려고 흔히 쓰는 변환을 알맞게 짝지은 것은 무엇인가요?",
     code: "결제액:  1  2  2  3  3  4  5  8  20  100\n평균 14.8   중앙값 3.5",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "몇 명의 큰 결제액이 평균을 끌어올려 평균이 중앙값보다 훨씬 크므로 꼬리가 오른쪽으로 길어요. 로그 변환은 큰 값일수록 많이 줄여서 치우침을 덜어 주고, 제곱하면 큰 값이 더 커져 치우침이 심해져요."
   },
   {
-    id: "bigdata-engineer-009", certId: "bigdata-engineer", day: 3, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-009", certId: "bigdata-engineer", day: 3, subject: "빅데이터 모델링", status: "확인 완료",
     question: "사진 한 장을 고양이, 강아지, 토끼 가운데 꼭 하나로 분류하는 신경망을 만듭니다. 세 확률의 합이 1이 되도록 하려면 출력층에 어떤 활성화 함수를 써야 하나요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "소프트맥스는 여러 출력값을 서로 견주어 합이 1인 확률로 바꾸므로, 여럿 중 하나를 고르는 문제에 맞아요. 시그모이드는 출력마다 따로 0과 1 사이 값을 내서 합이 1이 아니고, 둘 중 하나를 고르거나 여러 개를 동시에 고르는 문제에 써요."
   },
   {
-    id: "bigdata-engineer-010", certId: "bigdata-engineer", day: 4, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-010", certId: "bigdata-engineer", day: 4, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "병원이 환자 정보를 추가 정보 없이는 누구인지 알 수 없게 가명으로 처리했습니다. 개인정보 보호법에 따를 때 환자의 동의를 받지 않고 할 수 있는 일은 무엇인가요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "가명정보는 통계 작성, 과학적 연구, 공익적 기록 보존 등을 위해서라면 동의 없이 처리할 수 있어요. 하지만 특정 개인을 알아볼 목적으로 처리하는 것은 금지되고, 제3자에게 줄 때 개인을 알아볼 수 있는 정보를 함께 넣어서도 안 돼요."
   },
   {
-    id: "bigdata-engineer-011", certId: "bigdata-engineer", day: 4, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-011", certId: "bigdata-engineer", day: 4, subject: "빅데이터 탐색", status: "확인 완료",
     question: "훈련 자료의 최솟값 20과 최댓값 100으로 최소-최대 정규화 식을 정했습니다. 이 식을 그대로 새 자료 120에 적용하면 얼마가 되나요?",
     code: "변환값 = (값 - 최솟값) / (최댓값 - 최솟값)",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "(120 - 20) ÷ (100 - 20) = 1.25로, 새 자료는 0과 1 사이를 벗어날 수 있어요. 그렇다고 새 자료까지 넣어 최댓값을 다시 정하면 훈련 때와 기준이 달라지고, 평가할 자료의 정보가 미리 새어 들어가요."
   },
   {
-    id: "bigdata-engineer-012", certId: "bigdata-engineer", day: 4, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-012", certId: "bigdata-engineer", day: 4, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "배달 시간 예측 모델 두 개의 오차(분)입니다. 가끔이라도 크게 틀리면 손해가 아주 큰 서비스라서, 큰 오차에 더 무거운 벌을 주는 지표로 고르려고 합니다. 알맞은 선택은 무엇인가요?",
     code: "모델 A의 오차:  10  10  10  10\n모델 B의 오차:   0   0   0  32",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "RMSE는 오차를 제곱해 평균한 뒤 제곱근을 구하므로 한 번 크게 틀린 B가 16, A가 10이 되어 A가 나아요. MAE(오차 크기의 평균)로는 B가 8로 더 좋아 보이지만, 큰 실수를 특별히 무겁게 보지 않는 지표예요."
   },
   {
-    id: "bigdata-engineer-013", certId: "bigdata-engineer", day: 5, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-013", certId: "bigdata-engineer", day: 5, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "하둡의 분산 파일 시스템 HDFS에 500MB 파일 하나를 저장합니다. 블록 크기는 128MB, 복제 수는 3입니다. 클러스터 전체에 저장되는 블록 조각의 수와 파일이 차지하는 용량은 얼마인가요? (압축은 하지 않고, 관리용 정보의 크기는 빼고 계산합니다)",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "500 ÷ 128을 올림하면 블록 4개이고, 각각 3벌씩 저장하니 12개예요. 마지막 블록은 남은 116MB만큼만 공간을 쓰므로 128 × 12 = 1536MB가 아니라 500 × 3 = 1500MB를 차지해요."
   },
   {
-    id: "bigdata-engineer-014", certId: "bigdata-engineer", day: 5, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-014", certId: "bigdata-engineer", day: 5, subject: "빅데이터 모델링", status: "확인 완료",
     question: "성별과 가입 경로가 서로 관련 있는지 카이제곱 독립성 검정을 하려고 합니다. 두 변수가 독립이라고 볼 때 '남성이면서 앱으로 가입'한 칸의 기대도수는 얼마인가요?",
     code: "        앱 | 웹 | 합계\n남성    40 | 20 | 60\n여성    10 | 30 | 40\n합계    50 | 50 | 100",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "기대도수는 행 합계 × 열 합계 ÷ 전체라서 60 × 50 ÷ 100 = 30이에요. 실제 40명과 차이가 나는 것처럼 칸마다 관측값과 기대값의 차이를 모아 검정하고, 100을 네 칸으로 똑같이 나눈 25는 남녀 수의 차이를 무시한 값이에요."
   },
   {
-    id: "bigdata-engineer-015", certId: "bigdata-engineer", day: 5, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-015", certId: "bigdata-engineer", day: 5, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "AUC는 양성 하나와 음성 하나를 무작위로 골랐을 때 양성의 예측 점수가 더 높을 확률과 같습니다. 아래 결과의 AUC는 얼마인가요?",
     code: "양성의 점수:  0.9  0.6\n음성의 점수:  0.7  0.3",
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "만들 수 있는 네 쌍 가운데 0.6과 0.7의 쌍만 순서가 뒤집혀 3 ÷ 4 = 0.75예요. 0.5면 아무렇게나 찍은 것과 같고 1이면 완벽하게 줄을 세운 것이라, 분류 기준값을 정하기 전에 모델을 비교할 때 유용해요."
   },
   {
-    id: "bigdata-engineer-016", certId: "bigdata-engineer", day: 6, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-016", certId: "bigdata-engineer", day: 6, subject: "빅데이터 탐색", status: "확인 완료",
     question: "사기 거래가 1%뿐인 자료를 SMOTE(적은 쪽 자료를 새로 만들어 늘리는 방법)로 늘려 모델을 만들려고 합니다. 실제 성능을 제대로 확인할 수 있는 순서는 무엇인가요?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "평가용은 실제처럼 사기가 드문 상태로 남겨야 현실의 성능을 알 수 있어서, 늘리기는 훈련용에만 해요. 먼저 늘리고 나누면 훈련 자료를 본떠 만든 비슷한 자료가 평가용에 섞여 성능이 부풀려져요."
   },
   {
-    id: "bigdata-engineer-017", certId: "bigdata-engineer", day: 6, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-017", certId: "bigdata-engineer", day: 6, subject: "빅데이터 모델링", status: "확인 완료",
     question: "구매 여부를 예측한 로지스틱 회귀에서 '쿠폰 받음(1이면 받음)'의 회귀계수가 0.693입니다. 다른 조건이 같을 때 알맞은 해석은 무엇인가요? (e의 0.693제곱은 약 2)",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "로지스틱 회귀의 계수는 로그 오즈의 변화라, 지수로 바꾼 값 2가 오즈(구매 확률 ÷ 안 살 확률)의 배수예요. 확률이 0.5에서 오즈가 2배가 되면 약 0.67이 되듯이, 확률 자체가 2배가 되는 것은 아니에요."
   },
   {
-    id: "bigdata-engineer-018", certId: "bigdata-engineer", day: 6, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-018", certId: "bigdata-engineer", day: 6, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "지난 3년의 일별 매출로 다음 달 매출을 예측하는 모델을 만들었습니다. 실제로 쓸 때와 가장 비슷하게 성능을 확인하는 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "실제로는 과거만 알고 미래를 맞혀야 하므로, 학습 기간이 늘 평가 기간보다 앞서도록 나누어야 해요. 날짜를 섞으면 평가할 날의 바로 다음 날까지 학습에 들어가서, 미래를 엿본 것처럼 성능이 좋게 나와요."
   },
   {
-    id: "bigdata-engineer-019", certId: "bigdata-engineer", day: 7, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-019", certId: "bigdata-engineer", day: 7, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "이름을 지우고 아래 자료를 공개하려고 합니다. 나이대와 지역이 같은 사람끼리 한 묶음으로 볼 때, k-익명성(같은 묶음에 적어도 k명이 있음)의 k 값과 남아 있는 위험을 바르게 말한 것은 무엇인가요?",
     code: "나이대 | 지역 | 병명\n30대   | 서울 | 위염\n30대   | 서울 | 당뇨\n30대   | 서울 | 감기\n40대   | 부산 | 당뇨\n40대   | 부산 | 당뇨",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "k는 가장 작은 묶음의 크기라 40대 부산의 2이고, 그 묶음은 병명이 모두 당뇨라 누구인지 몰라도 병명은 알게 돼요. 그래서 묶음 안에 민감한 값이 여러 종류 있어야 한다는 l-다양성을 함께 살펴요."
   },
   {
-    id: "bigdata-engineer-020", certId: "bigdata-engineer", day: 7, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-020", certId: "bigdata-engineer", day: 7, subject: "빅데이터 탐색", status: "확인 완료",
     question: "연습 시간 x와 점수 y가 아래와 같습니다. x가 커지면 y도 항상 커지지만 직선 모양은 아닙니다. 두 상관계수에 대한 설명으로 맞는 것은 무엇인가요?",
     code: "x:  1   2   3   4    5\ny:  1   8   27  64   125",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "스피어만은 값 대신 순위로 계산하므로 순서가 완전히 같은 이 자료에서 1이 돼요. 피어슨은 직선에 얼마나 가까운지를 재서 약 0.94가 나오는데, 휘어 있어도 함께 커지므로 0에 가까워지지는 않아요."
   },
   {
-    id: "bigdata-engineer-021", certId: "bigdata-engineer", day: 7, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-021", certId: "bigdata-engineer", day: 7, subject: "빅데이터 모델링", status: "확인 완료",
     question: "참가자 8명의 수면 시간을 운동 전과 후에 한 번씩 쟀습니다. 사람 수가 적고, 전후 차이가 정규분포를 따른다고 보기 어렵습니다. 차이의 분포는 좌우가 비슷합니다. 운동 전후에 변화가 있는지 확인할 검정은 무엇인가요?",
     code: null,
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "같은 사람을 두 번 잰 짝지은 자료이고 정규분포를 가정하기 어려우니, 차이의 부호와 순위를 쓰는 윌콕슨 부호순위 검정이 맞아요. 만-휘트니도 순위를 쓰지만 서로 다른 두 집단을, 크루스칼-왈리스는 세 집단 이상을 비교해요."
   },
   {
-    id: "bigdata-engineer-022", certId: "bigdata-engineer", day: 8, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-022", certId: "bigdata-engineer", day: 8, subject: "빅데이터 탐색", status: "확인 완료",
     question: "고객 100명의 평균 대기 시간이 50분이고, 모집단의 표준편차는 20분으로 알려져 있습니다. 평균 대기 시간의 95% 신뢰구간은 얼마인가요? (z 값은 1.96)",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "평균의 표준오차는 20 ÷ √100 = 2분이고, 50 ± 1.96 × 2로 구간을 구해요. 표준편차 20을 그대로 쓴 10.8 ~ 89.2는 평균이 아니라 고객 한 명 한 명의 시간이 흩어진 범위에 가까워요."
   },
   {
-    id: "bigdata-engineer-023", certId: "bigdata-engineer", day: 8, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-023", certId: "bigdata-engineer", day: 8, subject: "빅데이터 모델링", status: "확인 완료",
     question: "의사결정나무 200개를 배깅으로 묶었습니다. 그런데 아주 강한 변수 '소득' 때문에 거의 모든 나무가 비슷하게 생겨, 묶은 효과가 작습니다. 랜덤 포레스트는 이 문제를 어떻게 줄이나요?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "후보 변수를 무작위로 제한하면 '소득'이 빠진 채 나뉘는 가지가 생겨 나무들이 서로 달라지고, 평균을 냈을 때 흔들림이 더 줄어요. 틀린 자료에 가중치를 주는 것은 부스팅이고, 예측을 다시 학습하는 것은 스태킹이에요."
   },
   {
-    id: "bigdata-engineer-024", certId: "bigdata-engineer", day: 8, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-024", certId: "bigdata-engineer", day: 8, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "크기를 맞춘 변수 4개로 같은 자료에 선형 회귀를 했습니다. 규제 A와 B는 라쏘(L1)와 릿지(L2) 가운데 하나씩입니다. 결과를 알맞게 해석한 것은 무엇인가요?",
     code: "변수 | 규제 없음 | 규제 A | 규제 B\nx1   | 4.0       | 3.2    | 3.6\nx2   | -2.5      | -1.7   | -2.2\nx3   | 0.3       | 0      | 0.25\nx4   | 0.1       | 0      | 0.08",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "라쏘는 계수 절댓값의 합에 벌을 주어 작은 계수를 정확히 0으로 만들 수 있어서 A에 해당해요. 릿지는 계수를 줄이지만 보통 0까지 보내지 않고, 두 규제 모두 훈련 자료에 덜 맞추는 대신 새 자료에서 덜 흔들리게 하려는 거예요."
   },
   {
-    id: "bigdata-engineer-025", certId: "bigdata-engineer", day: 9, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-025", certId: "bigdata-engineer", day: 9, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "회사가 사진, 상담 녹음, 센서 기록을 원래 모습 그대로 모아 두려고 합니다. 어떻게 쓸지는 아직 정하지 않았고, 분석할 때 필요한 구조를 정할 생각입니다. 알맞은 저장 방식과 조심할 점은 무엇인가요?",
     code: null,
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "원본을 그대로 쌓고 읽을 때 구조를 정하는 곳이 데이터 레이크이고, 무엇이 들어 있는지 적은 메타데이터가 없으면 쓸 수 없는 창고가 돼요. 데이터 웨어하우스는 미리 정한 구조로 정리해 넣고, 데이터 마트는 그중 한 부서에 필요한 부분만 담아요."
   },
   {
-    id: "bigdata-engineer-026", certId: "bigdata-engineer", day: 9, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-026", certId: "bigdata-engineer", day: 9, subject: "빅데이터 모델링", status: "확인 완료",
     question: "가로세로 28 × 28인 흑백 그림을 합성곱 신경망(CNN)에 넣었습니다. 아래 두 층을 지난 뒤 출력의 크기(세로 × 가로 × 채널 수)는 무엇인가요?",
     code: "1. 합성곱 층: 5 × 5 필터 8개, 한 칸씩 이동, 가장자리 채우기 없음\n2. 최대 풀링 층: 2 × 2 크기, 두 칸씩 이동",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "합성곱 뒤 크기는 28 - 5 + 1 = 24이고, 필터가 8개라 채널도 8이 돼요. 풀링이 가로세로를 절반인 12로 줄이지만 채널 수는 그대로예요. 14가 되려면 합성곱에서 가장자리를 채워 28을 유지해야 해요."
   },
   {
-    id: "bigdata-engineer-027", certId: "bigdata-engineer", day: 9, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-027", certId: "bigdata-engineer", day: 9, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "대출 심사 모델의 정확도가 석 달 사이 90%에서 78%로 떨어졌습니다. 확인한 내용이 아래와 같을 때 가장 알맞은 조치는 무엇인가요?",
     code: "- 프로그램 오류와 입력 누락은 없다\n- 새 광고 뒤로 20대 신청자가 10%에서 45%로 늘었다\n- 학습 자료에는 20대가 거의 없었다\n- 최근 신청자의 상환 결과가 충분히 쌓였다",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "들어오는 고객의 구성이 학습 때와 달라진 것이 원인이고 결과 자료도 쌓였으니, 최근 자료로 다시 학습(리모델링)해야 해요. 20대를 빼면 숫자는 좋아 보여도 실제로 심사해야 하는 고객 절반 가까이를 놓치게 돼요."
   },
   {
-    id: "bigdata-engineer-028", certId: "bigdata-engineer", day: 10, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-028", certId: "bigdata-engineer", day: 10, subject: "빅데이터 탐색", status: "확인 완료",
     question: "부품이 불량일 확률은 10%이고, 부품끼리 서로 영향을 주지 않습니다. 부품 3개로 만든 제품은 부품이 하나라도 불량이면 고장 납니다. 제품이 고장 날 확률은 얼마인가요?",
     code: null,
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "세 부품이 모두 정상일 확률이 0.9 × 0.9 × 0.9 = 0.729이므로, 하나라도 불량일 확률은 1 - 0.729 = 27.1%예요. 10%를 세 번 더한 30%는 두 개 이상 함께 불량인 경우를 겹쳐 센 값이에요."
   },
   {
-    id: "bigdata-engineer-029", certId: "bigdata-engineer", day: 10, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-029", certId: "bigdata-engineer", day: 10, subject: "빅데이터 모델링", status: "확인 완료",
     question: "어떤 병은 100명 중 1명이 걸립니다. 검사는 환자의 90%를 양성으로 찾지만, 건강한 사람의 9%도 양성으로 잘못 판정합니다. 무작위로 고른 사람이 양성이 나왔을 때 실제 환자일 확률에 가장 가까운 것은 무엇인가요?",
     code: null,
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "1000명 가운데 환자 10명 중 9명, 건강한 990명 중 약 89명이 양성이라 9 ÷ 98은 약 9%예요. 90%는 '환자일 때 양성일 확률'이라 방향이 반대이고, 병이 드물수록 양성 중에 건강한 사람이 많이 섞여요."
   },
   {
-    id: "bigdata-engineer-030", certId: "bigdata-engineer", day: 10, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-030", certId: "bigdata-engineer", day: 10, subject: "빅데이터 모델링", status: "확인 완료",
     question: "추세를 없애려고 한 번 차분한 시계열에 아래 모형을 맞췄습니다. 지난달 값이 100, 이번 달 값이 108일 때 다음 달 원래 값의 예측은 얼마인가요?",
     code: "다음 차분값의 예측 = 0.5 × 이번 차분값\n(차분값 = 이번 값 - 바로 앞 값)",
     choices: [

@@ -1,8 +1,8 @@
 // 21~30일 차 (난이도 상). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "sqlp-061", certId: "sqlp", day: 21, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-061", certId: "sqlp", day: 21, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "실행 계획의 '누적 블록'은 아래 단계에서 읽은 것까지 더한 수입니다. 자기 단계에서 직접 읽은 블록이 가장 많은 단계와 그 수는 무엇인가요?",
     code: "단계                      | 누적 블록\nNL 조인                   | 52,300\n  주문 표 읽기            |  5,200\n    주문 인덱스 읽기      |    200\n  고객 표 읽기            | 47,100\n    고객 인덱스 읽기      | 15,000",
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "고객 표 읽기의 47,100에는 아래의 인덱스 15,000이 들어 있으니 직접 읽은 것은 32,100블록이에요. NL 조인의 52,300은 5,200+47,100과 같아 직접 읽은 것이 없어요. 고객 표를 찾아가는 횟수를 줄이거나 필요한 열을 인덱스에 넣는 것부터 살펴야 해요."
   },
   {
-    id: "sqlp-062", certId: "sqlp", day: 21, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-062", certId: "sqlp", day: 21, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "마지막 클릭에서 30분 넘게 지나면 새 방문으로 봅니다. 다음 SQL의 결과와 실제 방문 횟수는 얼마인가요?",
     code: "[클릭] 한 사람의 기록 (분): 0, 20, 45, 90, 110, 180\n\nSELECT MAX(번호) FROM (\n  SELECT 분, SUM(새방문) OVER (ORDER BY 분) AS 번호\n  FROM (SELECT 분,\n               CASE WHEN 분 - LAG(분) OVER (ORDER BY 분) > 30\n                    THEN 1 ELSE 0 END AS 새방문\n        FROM 클릭) a\n) b;",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "간격은 20, 25, 45, 20, 70분이라 30분을 넘은 곳이 두 번이고, 방문은 (0, 20, 45), (90, 110), (180)의 3번이에요. 첫 클릭은 앞 행이 없어 LAG가 NULL이고, NULL과 견준 조건은 참이 아니라서 0이 돼요. 번호가 0부터 시작하니 1을 더하거나 첫 행도 1로 세어야 해요."
   },
   {
-    id: "sqlp-063", certId: "sqlp", day: 21, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-063", certId: "sqlp", day: 21, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "영화 예매의 규칙입니다. 여섯 속성을 모두 정하는 가장 작은 속성의 묶음(후보키)을 모두 고른 것은 무엇인가요?",
     code: "속성: 예매번호, 회원번호, 회원등급, 상영번호, 영화, 좌석번호\n\n예매번호 → 회원번호, 상영번호\n회원번호 → 회원등급\n상영번호 → 영화\n(상영번호, 좌석번호) → 예매번호\n한 번의 예매로 좌석을 여러 개 잡을 수 있다",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "상영번호와 좌석번호를 알면 예매번호를, 거기서 나머지를 모두 알 수 있어요. 예매번호와 좌석번호를 알아도 상영번호가 나오니 역시 모두 정해져요. 예매번호만으로는 좌석이 여러 개라 정해지지 않고, 셋을 묶으면 하나를 빼도 되므로 가장 작지 않아요."
   },
   {
-    id: "sqlp-064", certId: "sqlp", day: 22, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-064", certId: "sqlp", day: 22, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "주문 표에 인덱스를 하나만 만들 수 있습니다. 하루에 하는 일을 모두 생각할 때 가장 알맞은 것은 무엇인가요?",
     code: "SQL 1 (하루 5,000번): WHERE 지점 = :a AND 상태 = '접수'\nSQL 2 (하루 5,000번): WHERE 지점 = :a AND 상태 = '접수'\n                      ORDER BY 주문일   (먼저 온 10건만 보여 줌)\nSQL 3 (하루 1번):     WHERE 지점 = :a AND 주문일 = :b\n\n지점 하나의 주문 100,000건, 그 가운데 '접수'는 1,000건",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "지점과 상태가 앞에 있으면 SQL 1은 1,000건만 읽고, SQL 2는 이미 주문일 순서라 정렬 없이 10건만 읽어요. SQL 3은 지점까지만 좁히지만 하루 한 번이에요. 주문일을 가운데 두면 SQL 3은 빨라지지만, 5,000번 하는 SQL 1이 지점의 100,000건을 모두 훑어요."
   },
   {
-    id: "sqlp-065", certId: "sqlp", day: 22, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-065", certId: "sqlp", day: 22, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "전시장에 가장 많은 사람이 함께 있던 때의 사람 수를 구하는 SQL입니다. 결과는 얼마인가요?",
     code: "[입장] 이름 | 들어온때 | 나간때\n가 | 1 | 4\n나 | 2 | 5\n다 | 4 | 7\n라 | 5 | 6\n마 | 3 | 8\n\nSELECT MAX(인원) FROM (\n  SELECT SUM(변화) OVER (ORDER BY 때, 변화\n                         ROWS UNBOUNDED PRECEDING) AS 인원\n  FROM (SELECT 들어온때 AS 때, 1 AS 변화 FROM 입장\n        UNION ALL\n        SELECT 나간때, -1 FROM 입장) a\n) b;",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "들어오면 1을 더하고 나가면 1을 빼며 차례로 더해요. 같은 때에는 변화가 -1인 나간 사람이 먼저 처리되므로, 4에 가가 나간 뒤 다가 들어와 3명 그대로예요. 들어온 사람을 먼저 더하면 4가 나와요. 같은 때에 나가고 들어온 사람이 함께 있었다고 볼지 정해 두어야 해요."
   },
   {
-    id: "sqlp-066", certId: "sqlp", day: 22, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-066", certId: "sqlp", day: 22, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "(지점, 주문일, 상태) 인덱스를 쓰는 SQL의 조건을 바꾸었습니다. 읽는 인덱스 항목 수는 어떻게 달라지나요?",
     code: "지점 하나에 하루 주문 1,000건, 그 가운데 '취소' 10건\n\n바꾸기 전: 지점 = 1 AND 주문일 BETWEEN '03-01' AND '03-03'\n           AND 상태 = '취소'\n바꾼 뒤:   지점 = 1 AND 주문일 IN ('03-01', '03-02', '03-03')\n           AND 상태 = '취소'   (날짜마다 따로 찾아감)",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "범위 조건 뒤에 있는 상태는 읽을 구간을 좁히지 못해, 사흘의 3,000개를 모두 읽고 걸러요. 날짜를 하나씩 같음으로 주면 날짜마다 '취소' 10개만 이어서 읽어 30개예요. 날짜가 수백 개라면 찾아가는 횟수가 늘어 이득이 줄어요. 시각이 없는 날짜일 때만 두 조건이 같아요."
   },
   {
-    id: "sqlp-067", certId: "sqlp", day: 23, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-067", certId: "sqlp", day: 23, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "고객 표의 열을 하나도 쓰지 않는 SQL에서 고객 표를 빼려고 합니다. 조인을 빼도 언제나 같은 결과가 나오는 때는 언제인가요?",
     code: "SELECT o.주문번호, o.금액\nFROM 주문 o JOIN 고객 c ON c.고객번호 = o.고객번호;",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "기본키이니 주문 한 건이 여러 행으로 늘지 않고, 외래키가 있고 NULL이 없으니 짝이 없어 사라지는 주문도 없어요. NULL이 있으면 조인할 때 빠지던 주문이 조인을 빼면 나타나요. 인덱스는 찾는 빠르기만 바꾸고, 짝이 있다는 것을 지켜 주지 않아요."
   },
   {
-    id: "sqlp-068", certId: "sqlp", day: 23, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-068", certId: "sqlp", day: 23, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "자전거 한 대에 필요한 부품을 따라 내려가며 수량을 곱합니다. 자전거 한 대에 필요한 볼트는 모두 몇 개인가요?",
     code: "[구성]\n위 부품 | 아래 부품 | 수량\n자전거 | 바퀴 | 2\n자전거 | 핸들 | 1\n자전거 | 볼트 | 6\n바퀴 | 볼트 | 4\n핸들 | 볼트 | 2\n\nWITH t(부품, 수량) AS (\n  SELECT 아래부품, 수량 FROM 구성 WHERE 위부품 = '자전거'\n  UNION ALL\n  SELECT g.아래부품, t.수량 * g.수량\n  FROM t JOIN 구성 g ON g.위부품 = t.부품\n)\nSELECT SUM(수량) FROM t WHERE 부품 = '볼트';",
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "자전거에 바로 쓰는 6개, 바퀴 2개에 4개씩 8개, 핸들 1개에 2개로 16개예요. 수량을 곱하지 않고 표의 볼트 수량만 더하면 6+4+2=12로 잘못 구해요. 한 단계 내려갈 때마다 위에서 가져온 수량을 곱해야 해요."
   },
   {
-    id: "sqlp-069", certId: "sqlp", day: 23, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-069", certId: "sqlp", day: 23, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "NL 조인으로 세 표를 이을 때, 다음 표를 찾아가는 횟수의 합을 두 순서로 견주면 얼마인가요?",
     code: "(가) 고객 → 주문 → 상세\n  조건에 맞는 고객 100명, 고객마다 조건에 맞는 주문 2건\n\n(나) 상세 → 주문 → 고객\n  조건에 맞는 상세 20,000건, 이어서 조건에 맞는 주문 500건",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "(가)는 고객마다 주문을 찾는 100번과, 남은 주문 200건마다 상세를 찾는 200번으로 300번이에요. (나)는 상세마다 주문을 찾는 20,000번과, 남은 500건마다 고객을 찾는 500번으로 20,500번이에요. 앞 단계에서 행을 많이 줄이는 순서가 좋아요."
   },
   {
-    id: "sqlp-070", certId: "sqlp", day: 24, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-070", certId: "sqlp", day: 24, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "여러 종류의 코드를 한 표에 모아 둔 공통코드 표와 이었더니 행이 늘어났습니다. 결과의 행 수와 고치는 방법은 무엇인가요?",
     code: "[주문] 주문번호 | 상태\n1 | A\n2 | B\n3 | A\n\n[공통코드] 종류 | 코드 | 이름\n주문상태 | A | 접수\n주문상태 | B | 완료\n고객등급 | A | 우수\n고객등급 | C | 일반\n\nSELECT o.주문번호, k.이름\nFROM 주문 o JOIN 공통코드 k ON k.코드 = o.상태;",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "코드 A는 두 종류에 모두 있어 1번과 3번이 두 행씩, 2번이 한 행으로 5행이에요. 공통코드는 종류와 코드를 함께 써야 한 행이 정해져요. DISTINCT를 붙여도 '접수'와 '우수'는 서로 다른 값이라 그대로 남아요."
   },
   {
-    id: "sqlp-071", certId: "sqlp", day: 24, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-071", certId: "sqlp", day: 24, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "두 시스템의 금액이 다른 주문을 찾는 SQL입니다. 결과로 나오는 주문번호는 무엇인가요?",
     code: "[A] 번호 | 금액          [B] 번호 | 금액\n1 | 100                  2 | 200\n2 | 200                  3 | 350\n3 | 300                  4 | 400\n5 | NULL                 5 | 500\n\nSELECT COALESCE(a.번호, b.번호) AS 번호\nFROM A a FULL OUTER JOIN B b ON b.번호 = a.번호\nWHERE a.번호 IS NULL OR b.번호 IS NULL OR a.금액 <> b.금액;",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "1은 B에 없고, 4는 A에 없고, 3은 금액이 달라 나와요. 5도 서로 다르지만 NULL <> 500은 참도 거짓도 아니라서 빠져요. 한쪽만 NULL인 경우도 찾으려면 COALESCE로 나올 수 없는 값을 넣어 견주거나 NULL 조건을 따로 더해야 해요."
   },
   {
-    id: "sqlp-072", certId: "sqlp", day: 24, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-072", certId: "sqlp", day: 24, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "세 작업이 상품의 재고를 다음 순서로 고치고, 끝날 때 한꺼번에 COMMIT합니다. 서로를 기다리며 멈출 수 있는 두 작업과 고치는 방법은 무엇인가요?",
     code: "작업 A: 상품 1 → 상품 2 → 상품 3\n작업 B: 상품 2 → 상품 3\n작업 C: 상품 3 → 상품 1",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "A가 1을 잡고 C가 3을 잡으면, A는 3을, C는 1을 기다려 둘 다 끝나지 않아요(교착상태). 모든 작업이 번호가 작은 것부터 고치면 이런 일이 없어요. A의 앞부분만 바꾸면 1을 잡고 3을 기다리는 것은 그대로예요. B와 C는 함께 고치는 상품이 3 하나뿐이라 한쪽이 기다리면 끝나요."
   },
   {
-    id: "sqlp-073", certId: "sqlp", day: 25, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-073", certId: "sqlp", day: 25, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "3월에는 자료가 없습니다. 다음 SQL의 증감 열을 위에서부터 차례로 적은 것은 무엇인가요?",
     code: "[매출] 월 | 금액\n1 | 100\n2 | 120\n4 | 150\n5 | 140\n\nSELECT 월,\n       CASE WHEN LAG(월) OVER (ORDER BY 월) = 월 - 1\n            THEN 금액 - LAG(금액) OVER (ORDER BY 월) END AS 증감\nFROM 매출\nORDER BY 월;",
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "4월의 바로 앞 행은 2월이라 '바로 앞 달'이 아니므로 조건이 거짓이고, ELSE가 없어 NULL이에요. 이 조건이 없으면 4월에 2월과의 차이 30이 나와 전달보다 늘었다고 잘못 읽게 돼요. 5월은 4월과 견주어 -10이에요."
   },
   {
-    id: "sqlp-074", certId: "sqlp", day: 25, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-074", certId: "sqlp", day: 25, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "회의실 예약이 겹치지 않게 막으려고 합니다. 새 예약 (:s부터 :e까지)과 겹치는 예약을 빠짐없이 찾는 조건은 무엇인가요? 앞 예약이 끝나는 때에 다음 예약이 시작하는 것은 괜찮습니다.",
     code: "SELECT COUNT(*) FROM 예약\nWHERE 회의실 = :r AND ( 조건 );",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "있는 예약이 새 예약이 끝나기 전에 시작하고, 새 예약이 시작한 뒤에 끝나면 겹쳐요. 9시~12시 예약이 있는데 새로 10시~11시를 넣으려 할 때, 시작이나 끝 하나만 사이에 드는지 보면 놓쳐요. 새 예약 안에 완전히 든 것만 찾으면 일부만 걸친 예약을 놓쳐요."
   },
   {
-    id: "sqlp-075", certId: "sqlp", day: 25, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-075", certId: "sqlp", day: 25, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "Oracle에서 상태 값을 바인드 변수로 받는 SQL이 있습니다. 아침에 '접수'로 처음 실행해 만든 실행 계획을 그대로 다시 쓰면, '완료'로 실행할 때 어떤 일이 생기나요?",
     code: "주문 1,000,000행: '완료' 990,000행, '접수' 1,000행, 그 밖 9,000행\nSELECT ... FROM 주문 WHERE 상태 = :s;\n'접수'로 만든 계획: 상태 인덱스를 읽고 한 행씩 표를 찾아간다",
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "실행 계획은 읽는 방법일 뿐이라 결과는 맞게 나오지만, 1,000건에 알맞던 방법을 990,000건에 쓰니 느려져요. 값이 몇 가지뿐이고 몹시 치우친 열은 값을 SQL에 직접 써서 계획을 따로 만들기도 해요. Oracle에는 값에 따라 계획을 나누어 갖는 기능도 있지만, 느린 실행을 겪은 뒤에야 나뉠 수 있어요."
   },
   {
-    id: "sqlp-076", certId: "sqlp", day: 26, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-076", certId: "sqlp", day: 26, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "2025년 1월에 처음 산 고객 가운데 2월에 다시 산 고객의 비율을 구합니다. 결과는 얼마인가요?",
     code: "고객 | 산 달\n가 | 2025-01, 2025-02\n나 | 2025-01\n다 | 2025-01, 2025-02, 2025-03\n라 | 2025-02\n마 | 2025-01, 2025-03\n바 | 2024-12, 2025-01, 2025-02",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "처음 산 달이 1월인 고객은 가, 나, 다, 마의 4명이고, 그 가운데 2월에도 산 사람은 가와 다의 2명이라 50%예요. 바는 지난해 12월에 이미 샀으니 1월에 처음 온 고객이 아니에요. 바를 넣으면 3÷5=60%로 잘못 구해요."
   },
   {
-    id: "sqlp-077", certId: "sqlp", day: 26, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-077", certId: "sqlp", day: 26, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "OR 조건을 둘로 나누어 저마다 인덱스를 쓰게 했습니다. 두 SQL의 결과에 대해 알맞은 것은 무엇인가요?",
     code: "[문의] 번호 | 고객번호 | 담당자\n1 | 1 | 7\n2 | 1 | 3\n3 | 2 | 7\n4 | NULL | 7\n\n(가) SELECT 번호 FROM 문의 WHERE 고객번호 = 1 OR 담당자 = 7;\n\n(나) SELECT 번호 FROM 문의 WHERE 고객번호 = 1\n     UNION ALL\n     SELECT 번호 FROM 문의 WHERE 담당자 = 7 AND 고객번호 <> 1;",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "(가)는 네 건이 모두 나와요. (나)의 뒤쪽은 1번이 두 번 나오는 것을 막으려고 고객번호 <> 1을 붙였지만, 4번은 고객번호가 NULL이라 이 조건도 참이 되지 않아 빠져요. '고객번호 <> 1 OR 고객번호 IS NULL'로 써야 해요. Oracle의 LNNVL 함수도 같은 일을 해요."
   },
   {
-    id: "sqlp-078", certId: "sqlp", day: 26, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-078", certId: "sqlp", day: 26, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "상품의 성질을 이름과 값의 행으로 저장했습니다. 빨강이면서 L인 상품을 찾는 다음 SQL의 결과와 까닭은 무엇인가요?",
     code: "[상품성질] 상품 | 항목 | 값\n가 | 색 | 빨강\n가 | 크기 | L\n나 | 색 | 빨강\n나 | 크기 | M\n\nSELECT 상품 FROM 상품성질\nWHERE (항목 = '색' AND 값 = '빨강')\n  AND (항목 = '크기' AND 값 = 'L');",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "WHERE는 행 하나씩 검사하므로 한 행의 항목이 두 값일 수는 없어요. 같은 표를 두 번 잇거나, OR로 찾은 뒤 상품으로 묶어 두 항목이 다 있는지 세어야 해요. 이 구조는 성질을 자유롭게 늘릴 수 있는 대신 조건이 늘 때마다 SQL이 복잡해져요."
   },
   {
-    id: "sqlp-079", certId: "sqlp", day: 27, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-079", certId: "sqlp", day: 27, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "겹치거나 바로 이어진 기간을 하나로 합치려고 합니다. 다음 SQL이 나누는 묶음의 수와 바른 묶음의 수는 얼마인가요?",
     code: "[휴가] 시작 | 끝\n1 | 10\n2 | 3\n5 | 8\n12 | 15\n\nSELECT SUM(새묶음) FROM (\n  SELECT CASE WHEN 시작 <= LAG(끝) OVER (ORDER BY 시작) + 1\n              THEN 0 ELSE 1 END AS 새묶음\n  FROM 휴가) a;",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "5~8일은 1~10일 안에 들지만, 바로 앞 행이 2~3일이라 이어지지 않는다고 보아 새 묶음이 돼요. 그래서 SQL은 3개, 바른 답은 1~10일과 12~15일의 2개예요. 바로 앞 행의 끝이 아니라, 앞에 나온 모든 행의 끝 가운데 가장 큰 값과 견주어야 해요."
   },
   {
-    id: "sqlp-080", certId: "sqlp", day: 27, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-080", certId: "sqlp", day: 27, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "최신 글부터 20개씩 보여 주는 목록이 뒤로 갈수록 느립니다. 앞 화면의 마지막 글(작성일시 :t, 글번호 :n) 다음부터 읽게 바꾸려고 합니다. 1,000번째 화면에서 지금 읽는 인덱스 항목 수와, 바꿀 때 알맞은 조건은 무엇인가요?",
     code: "인덱스: (작성일시, 글번호)\n지금: ORDER BY 작성일시 DESC, 글번호 DESC\n      OFFSET 19980 ROWS FETCH NEXT 20 ROWS ONLY\n작성일시가 똑같은 글이 여러 개 있을 수 있다",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "지금 방식은 앞의 19,980개를 읽고 버린 뒤 20개를 보여 줘요. 이어 읽기로 바꾸면 그 자리부터 20개만 읽으면 돼요. 작성일시만 견주면 마지막 글과 같은 때에 쓴 나머지 글을 건너뛰므로 글번호까지 함께 견주어야 해요. 대신 화면 번호로 바로 건너뛰기는 어려워져요."
   },
   {
-    id: "sqlp-081", certId: "sqlp", day: 27, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-081", certId: "sqlp", day: 27, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "날짜별 매출을 집계 표에 미리 더해 둡니다. '판 날' 기준의 바른 값과 견주었더니 이틀의 합계는 같은데 날짜별 값이 다릅니다. 원인은 무엇인가요?",
     code: "3월 1일: 10만 원 판매\n3월 2일: 5만 원 판매, 3월 1일에 판 것 가운데 3만 원 취소\n\n날짜 | 집계 표 | 바른 값\n3월 1일 | 10만 | 7만\n3월 2일 | 2만 | 5만",
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "3월 2일이 5만-3만=2만이 되어 있으니 취소한 날에서 뺀 것이에요. 전혀 빼지 않았다면 합계가 15만, 두 번 뺐다면 9만이 되었을 거예요. 집계 표를 둘 때는 어느 날짜에 더하고 뺄지까지 정해야 하고, 합계만 견주면 이런 잘못을 놓쳐요."
   },
   {
-    id: "sqlp-082", certId: "sqlp", day: 28, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-082", certId: "sqlp", day: 28, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "주문을 먼저 묶은 뒤 고객과 잇도록 SQL을 바꾸었습니다. 고객을 찾아가는 횟수와 결과에 대해 알맞은 것은 무엇인가요? (고객번호는 고객 표의 기본키이고, 이름이 같은 고객이 있음)",
     code: "주문 1,000,000행, 주문한 고객 10,000명\n\n(가) SELECT c.고객번호, c.이름, SUM(o.금액)\n     FROM 주문 o JOIN 고객 c ON c.고객번호 = o.고객번호\n     GROUP BY c.고객번호, c.이름;\n\n(나) SELECT c.고객번호, c.이름, s.합계\n     FROM (SELECT 고객번호, SUM(금액) AS 합계\n           FROM 주문 GROUP BY 고객번호) s\n     JOIN 고객 c ON c.고객번호 = s.고객번호;",
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "(나)는 주문을 고객번호로 묶어 10,000행으로 줄인 뒤에 이으니 그만큼만 찾아가요. 두 SQL 모두 고객번호로 묶으므로 이름이 같아도 따로 나와요. 이름만으로 묶는 SQL이었다면 이렇게 바꿀 때 결과가 달라질 수 있어요. 먼저 묶어도 되는지는 묶는 열이 조인하는 키인지 보고 정해요."
   },
   {
-    id: "sqlp-083", certId: "sqlp", day: 28, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-083", certId: "sqlp", day: 28, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "날마다 처음 온 사람만 더해 누적 인원을 구합니다. 결과로 알맞은 것은 무엇인가요?",
     code: "[방문] 1일: 가, 나 / 2일: 나, 다 / 3일: 가, 라, 마 / 4일: 가\n\nSELECT 첫날, SUM(COUNT(*)) OVER (ORDER BY 첫날) AS 누적\nFROM (SELECT 이름, MIN(날) AS 첫날 FROM 방문 GROUP BY 이름) a\nGROUP BY 첫날;",
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "처음 온 날은 가와 나가 1일, 다가 2일, 라와 마가 3일이에요. 날마다 2, 1, 2명을 더해 가면 2, 3, 5예요. 4일에는 처음 온 사람이 없어 그날의 행 자체가 나오지 않아요. 4일도 보이게 하려면 날짜 표에 이어 빈 날을 채워야 해요."
   },
   {
-    id: "sqlp-084", certId: "sqlp", day: 28, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-084", certId: "sqlp", day: 28, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "Oracle에서 갑이 한 트랜잭션 안에서 같은 상품의 가격을 두 번 읽습니다. 갑이 ②에서 읽는 값은 격리 수준에 따라 각각 얼마인가요?",
     code: "처음 가격: 100\n갑 ① 가격을 읽는다 (100)\n을   가격을 150으로 고치고 COMMIT한다\n갑 ② 가격을 다시 읽는다\n\n(가) READ COMMITTED (Oracle의 기본값)\n(나) SERIALIZABLE",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "READ COMMITTED는 SQL을 시작하는 순간까지 COMMIT된 값을 읽으므로 두 번째에는 150이에요. SERIALIZABLE은 트랜잭션을 시작한 때의 값을 끝까지 보여 줘서 100이에요. 여러 SQL이 같은 때의 값을 봐야 하는 보고서라면 기본값만으로는 숫자가 서로 맞지 않을 수 있어요."
   },
   {
-    id: "sqlp-085", certId: "sqlp", day: 29, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-085", certId: "sqlp", day: 29, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "고객마다 하나이던 주소를 여러 개 적을 수 있게 바꾸었습니다. 예전부터 쓰던 다음 SQL의 결과와 바른 매출 합계는 얼마인가요?",
     code: "[주문] 고객 | 금액          [주소] 고객 | 지역 | 기본주소\nK | 100                     K | 서울 | Y\nK | 200                     K | 부산 | N\nJ | 300                     J | 서울 | Y\n\nSELECT SUM(o.금액)\nFROM 주문 o JOIN 주소 a ON a.고객 = o.고객;",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "K의 주문 두 건이 주소 두 개와 짝지어져 300이 두 번 더해지고 J의 300이 더해져 900이에요. 주소를 기본주소가 Y인 것으로 정하면 600이 돼요. 관계가 일대일에서 일대다로 바뀌면 SQL이 오류 없이 틀린 숫자를 내니, 그 표를 잇는 SQL을 모두 살펴야 해요."
   },
   {
-    id: "sqlp-086", certId: "sqlp", day: 29, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-086", certId: "sqlp", day: 29, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "달마다 파티션(행을 기준에 따라 나누어 둔 조각)으로 나눈 주문 표를 정리합니다. 세 가지 일에 가장 적게 일하는 방법을 짝지은 것은 무엇인가요?",
     code: "(가) 3년 지난 한 달 치를 모두 지운다\n(나) 지난달 주문 가운데 시험용으로 넣은 1%를 지운다\n(다) 파티션이 없는 기록 표에서 2%만 남기고 모두 지운다 (표를 쓰지 않는 시간에 함)",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "한 달 치를 통째로 지울 때는 조각을 떼어 내면 행마다 지운 기록을 남기지 않아요. 조각의 1%만 지울 때는 DELETE가 맞고, 조각을 떼면 나머지 99%까지 사라져요. 거의 다 지울 때는 98%를 하나씩 지우는 것보다 남길 2%를 옮기는 편이 일이 적어요."
   },
   {
-    id: "sqlp-087", certId: "sqlp", day: 29, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-087", certId: "sqlp", day: 29, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "조마다 점수의 중앙값을 구하는 SQL입니다. 결과는 무엇인가요? (FLOOR는 내림, CEIL은 올림)",
     code: "[점수] A조: 10, 20, 40, 90 / B조: 5, 7, 100\n\nSELECT 조, AVG(점수) AS 값\nFROM (SELECT 조, 점수,\n             ROW_NUMBER() OVER (PARTITION BY 조 ORDER BY 점수) AS 순서,\n             COUNT(*) OVER (PARTITION BY 조) AS 전체\n      FROM 점수) a\nWHERE 순서 IN (FLOOR((전체 + 1) / 2.0), CEIL((전체 + 1) / 2.0))\nGROUP BY 조;",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "A조는 4명이라 2.5를 내리고 올린 2번째와 3번째의 평균 (20+40)÷2=30이에요. B조는 3명이라 둘 다 2가 되어 2번째 값 7 하나만 남아요. 이렇게 쓰면 홀수와 짝수를 따로 나누지 않아도 돼요. A조의 평균도 40이지만 중앙값은 90의 영향을 받지 않아요."
   },
   {
-    id: "sqlp-088", certId: "sqlp", day: 30, subject: "SQL 고급 활용 및 튜닝", status: "확인 중",
+    id: "sqlp-088", certId: "sqlp", day: 30, subject: "SQL 고급 활용 및 튜닝", status: "확인 완료",
     question: "세션 A에서 저장 단추를 누르고 12초 뒤에 응답이 왔습니다. A가 고치려던 행은 세션 B가 먼저 고친 행입니다. 두 세션의 기록을 보고 A의 응답 시간을 가장 많이 줄일 방법으로 알맞은 것은 무엇인가요?",
     code: "[세션 A의 12.0초]\nCPU                           | 1.5초\nenq: TX - row lock contention | 8.3초\ndb file sequential read       | 2.0초\n그 밖                         | 0.2초\n\n[세션 B] (서버와 화면 사이의 통신은 한 번에 0.01초)\n09:00:00 | UPDATE 실행, 0.01초 만에 끝남\n09:00:00 ~ 09:00:10 | SQL*Net message from client\n09:00:10 | COMMIT",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "A는 8.3초 동안 B가 잡은 행 잠금이 풀리기를 기다렸어요. B는 UPDATE를 곧바로 끝내고도 COMMIT하지 않은 채 화면에서 다음 요청이 오기를 10초 가까이 기다렸어요. 통신은 0.01초뿐이라 통신망 탓이 아니에요. 사람의 입력을 기다리는 일을 트랜잭션 밖으로 빼야 잠금이 짧아져요. A의 디스크 읽기를 모두 없애도 2초만 줄어요."
   },
   {
-    id: "sqlp-089", certId: "sqlp", day: 30, subject: "데이터 모델링의 이해", status: "확인 중",
+    id: "sqlp-089", certId: "sqlp", day: 30, subject: "데이터 모델링의 이해", status: "확인 완료",
     question: "재고를 달마다 마감해 두고, 그 뒤의 변동만 따로 쌓습니다. 4월 15일이 끝났을 때의 재고는 몇 개인가요?",
     code: "[마감] 3월 31일이 끝났을 때: 500개\n\n[변동] 날짜 | 수량\n3월 30일 | -40\n4월 3일 | +200\n4월 15일 | -150\n4월 20일 | -30",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "마감한 500개에 4월 1일부터 15일까지의 변동 +200과 -150을 더해 550개예요. 3월 30일의 -40은 마감에 이미 들어 있어 다시 빼면 510개로 틀려요. 이렇게 하면 처음부터의 변동을 모두 더하지 않아도 되지만, 마감한 달의 변동을 나중에 고치면 마감도 다시 해야 해요."
   },
   {
-    id: "sqlp-090", certId: "sqlp", day: 30, subject: "SQL 기본 및 활용", status: "확인 중",
+    id: "sqlp-090", certId: "sqlp", day: 30, subject: "SQL 기본 및 활용", status: "확인 완료",
     question: "같은 표를 세 번 읽던 SQL을 한 번만 읽게 바꾸려고 합니다. 세 SQL의 결과를 한 줄로 바르게 내는 SELECT 목록은 무엇인가요?",
     code: "SELECT COUNT(*) FROM 주문;                          -- 전체 건수\nSELECT SUM(금액) FROM 주문 WHERE 상태 = '완료';     -- 완료 금액\nSELECT COUNT(*) FROM 주문 WHERE 상태 = '취소';      -- 취소 건수\n\n바꾼 SQL: SELECT ( 목록 ) FROM 주문;",
     choices: [

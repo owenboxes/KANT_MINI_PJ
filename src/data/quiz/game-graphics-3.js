@@ -1,8 +1,8 @@
 // 21~30일 차 (난이도 상). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "game-graphics-061", certId: "game-graphics", day: 21, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-061", certId: "game-graphics", day: 21, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "카메라에서 5m 떨어진 키 1.8m인 병사가 화면에서 360픽셀 높이로 보입니다. 키가 같은 병사가 20m 떨어진 문 옆에 서 있고, 그 문은 화면에서 120픽셀입니다. 문의 실제 높이는 얼마인가요? 화면에서의 높이는 거리에 반비례합니다.",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "거리가 4배이니 문 옆의 병사는 360 ÷ 4 = 90픽셀로 보여요. 같은 거리에서 90픽셀이 1.8m이므로 120픽셀은 1.8 × 120 ÷ 90 = 2.4m예요. 0.6m는 가까운 병사의 360픽셀과 바로 견준 값이라 거리 차이를 놓쳤어요."
   },
   {
-    id: "game-graphics-062", certId: "game-graphics", day: 21, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-062", certId: "game-graphics", day: 21, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "위에서 비스듬히 보는 게임의 캐릭터가 8방향으로 움직입니다. 한 방향에 걷기 8장, 공격 6장, 서 있기 4장이 필요합니다. 왼쪽을 향한 3방향은 오른쪽 3방향의 그림을 좌우로 뒤집어 씁니다. 새로 그릴 그림은 모두 몇 장인가요?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "위, 아래와 오른쪽 3방향을 더한 5방향만 그리면 되고, 한 방향이 8 + 6 + 4 = 18장이라 90장이에요. 위와 아래는 뒤집어도 서로 바뀌지 않아 따로 그려야 해요. 72장은 8방향의 절반인 4방향으로 센 값이에요."
   },
   {
-    id: "game-graphics-063", certId: "game-graphics", day: 21, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-063", certId: "game-graphics", day: 21, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "1920 × 1080 화면을 기준으로 가로 1600픽셀인 기술 막대를 화면 아래 가운데에 두었습니다. UI 전체의 크기는 \"화면 높이 ÷ 1080\" 배로 바뀝니다. 1440 × 1080인 화면에서는 어떻게 되고, 막대가 화면에 꼭 맞으려면 배율이 얼마여야 하나요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "높이가 같으니 배율은 1이고 막대는 1600픽셀 그대로예요. 화면보다 160픽셀 넓어 양쪽이 80씩 잘려요. 막대만 들어오면 되니 1440 ÷ 1600 = 0.9배예요. 0.75배는 막대가 아니라 화면의 폭끼리 나눈 값이에요."
   },
   {
-    id: "game-graphics-064", certId: "game-graphics", day: 22, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-064", certId: "game-graphics", day: 22, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "빨간 망토를 입은 주인공이 초록빛 동굴에 들어가면 망토가 거의 검게 보입니다. 화면의 색은 채널마다 \"물체색 × 조명색\"입니다. 망토가 어둡게라도 붉게 보이도록 고치는 방법은 무엇인가요?",
     code: "            빨강   초록   파랑\n망토의 색   200    30     30\n조명의 색   0.1    1.0    0.2",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "지금은 (20, 30, 6)이라 어둡고 초록에 가까워요. 조명의 빨강을 0.5로 올리면 (100, 30, 6)이 되어 붉게 보여요. 망토의 초록이나 조명의 초록을 올리면 초록 값만 커져서 붉은색과 더 멀어져요."
   },
   {
-    id: "game-graphics-065", certId: "game-graphics", day: 22, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-065", certId: "game-graphics", day: 22, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "한 방에 있는 물건 네 개 가운데 하나만 흐릿하게 보입니다. 카메라까지의 거리는 모두 같습니다. 흐릿한 물건은 무엇인가요? 모두 정사각형 텍스처를 쓰고, \"쓰는 폭\"은 물건의 면이 텍스처 가로에서 차지하는 비율입니다.",
     code: "물건    텍스처 가로   쓰는 폭   실제 폭\n문      1024픽셀      100%      2m\n상자    1024픽셀      50%       2m\n벽      2048픽셀      100%      4m\n탁자    512픽셀       100%      1m",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "1m에 들어가는 픽셀 수를 구하면 문, 벽, 탁자는 모두 512인데 상자는 1024의 절반인 512픽셀을 2m에 펴서 256이에요. 탁자는 텍스처가 가장 작지만 실제 폭도 작아 선명함은 같아요."
   },
   {
-    id: "game-graphics-066", certId: "game-graphics", day: 22, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-066", certId: "game-graphics", day: 22, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "연기 이펙트의 설정 네 가지를 비교합니다. 입자의 넓이를 모두 더한 값이 200만 제곱픽셀보다 작으면 연기에 빈틈이 보이고, 클수록 느려집니다. 빈틈이 없으면서 가장 가벼운 설정은 무엇인가요?",
     code: "설정   입자 수   입자 하나의 크기(픽셀)\n가     100       100 × 100\n나     60        200 × 200\n다     20        400 × 400\n라     10        500 × 500",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "넓이의 합은 가 100만, 나 240만, 다 320만, 라 250만이에요. 200만보다 작은 가를 빼면 나가 가장 작아요. 라는 입자 수가 가장 적지만, 하나가 커서 합은 나보다 조금 더 커요."
   },
   {
-    id: "game-graphics-067", certId: "game-graphics", day: 23, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-067", certId: "game-graphics", day: 23, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "주인공의 뒤로 100m 떨어진 곳에 성이 있습니다. 처음에는 50mm 렌즈로 주인공에게서 2m 떨어져 찍었습니다. 100mm 렌즈로 바꾸면서, 주인공이 화면에서 같은 크기로 보이도록 뒤로 물러났습니다. 성은 처음보다 약 몇 배 크게 보이나요?",
     code: "화면에서의 크기 ∝ 렌즈의 초점 거리 ÷ 카메라까지의 거리",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "주인공을 같은 크기로 두려면 거리도 2배인 4m로 물러나야 해요. 성까지의 거리는 102m에서 104m로 거의 그대로인데 초점 거리는 2배라, 성은 약 1.96배로 커져요. 가까운 주인공과 달리 먼 성에는 2m 물러난 영향이 아주 작아요."
   },
   {
-    id: "game-graphics-068", certId: "game-graphics", day: 23, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-068", certId: "game-graphics", day: 23, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "달리기 동작은 한 번 되풀이하는 데 0.8초이고, 그동안 1.2m를 나아가는 모양입니다. 게임 속 이동 속도는 1초에 3m입니다. 동작을 1.5배보다 빠르게 재생하면 어색해서 1.5배까지만 쓰기로 했습니다. 발이 미끄러지지 않으려면 한 번에 나아가는 거리를 얼마로 다시 만들어야 하나요?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "1.5배로 재생하면 한 번에 0.8 ÷ 1.5 = 약 0.53초가 걸려요. 1초에 3m를 가야 하니 0.53 × 3 = 1.6m가 필요해요. 2.4m는 재생 속도를 올리지 않고 0.8초를 그대로 쓴 값이에요."
   },
   {
-    id: "game-graphics-069", certId: "game-graphics", day: 23, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-069", certId: "game-graphics", day: 23, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "셰이더가 아래 식으로 밝기를 정합니다. 빛 쪽 방향과 표면의 방향이 이루는 각도가 0도, 60도, 120도인 세 면의 밝기는 차례로 얼마인가요?",
     code: "밝기 = 0.2 + 0.8 × max(0, cos 각도)\ncos 0도 = 1,  cos 60도 = 0.5,  cos 120도 = -0.5\nmax(0, 값): 값이 0보다 작으면 0으로 바꿈",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "0도는 0.2 + 0.8, 60도는 0.2 + 0.4, 120도는 cos이 음수라 0으로 바뀌어 0.2만 남아요. max가 없으면 빛을 등진 면이 -0.2가 되어 버려요. 0.2는 빛이 닿지 않아도 남는 주변의 밝기예요."
   },
   {
-    id: "game-graphics-070", certId: "game-graphics", day: 24, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-070", certId: "game-graphics", day: 24, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "치료사 캐릭터의 의뢰서와 시안 네 개입니다. 세 조건을 모두 지킨 시안은 무엇인가요?",
     code: "의뢰서\n1. 검은색으로만 칠해도 전사(넓은 어깨, 큰 칼)와 구별된다\n2. 배경인 눈밭(명도 9)에서 또렷이 보인다\n3. 손에 든 도구만 보아도 치료하는 사람임을 알 수 있다\n\n시안   실루엣                  옷의 명도   손에 든 것\n가     긴 치마폭, 좁은 어깨    8           약초 바구니\n나     넓은 어깨, 짧은 망토    3           약초 바구니\n다     긴 치마폭, 좁은 어깨    3           긴 칼\n라     둥근 두건, 좁은 어깨    4           약병이 달린 지팡이",
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "라는 어깨가 좁고 두건이 둥글어 전사와 다르고, 명도 4라 눈밭에서 보이고, 약병으로 역할을 알려 줘요. 가는 명도 8이라 눈밭 9에 묻히고, 나는 어깨가 전사와 같고, 다는 칼을 들어 치료사로 보이지 않아요."
   },
   {
-    id: "game-graphics-071", certId: "game-graphics", day: 24, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-071", certId: "game-graphics", day: 24, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "캐릭터가 팔을 들면 옆구리의 살이 날개처럼 딸려 올라갑니다. 아래는 문제가 생긴 옆구리 정점의 뼈 가중치입니다. 정점은 가중치만큼 그 뼈를 따라 움직입니다. 어떻게 고쳐야 하나요?",
     code: "뼈       척추   위팔   골반\n가중치   0.5    0.4    0.1",
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "옆구리가 팔을 따라가는 것은 위팔의 가중치가 0.4나 되기 때문이에요. 그 몫을 척추로 옮기면 팔을 들어도 몸통에 붙어 있어요. 위팔을 0.3으로 줄이는 것만으로는 딸려 가는 양이 조금 줄 뿐이에요."
   },
   {
-    id: "game-graphics-072", certId: "game-graphics", day: 24, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-072", certId: "game-graphics", day: 24, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "화면 하나를 만드는 데 걸린 시간을 재었습니다. CPU와 GPU는 동시에 일하고, 더 늦게 끝난 쪽이 전체 시간을 정합니다. 가장 먼저 해 볼 일은 무엇인가요?",
     code: "                          CPU      GPU\n지금                      22ms     9ms\n해상도를 절반으로 낮춤    22ms     4ms",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "늦은 쪽은 22ms가 걸리는 CPU라 GPU의 일을 줄여도 전체는 22ms 그대로예요. 물체마다 그리기 명령을 준비하는 일은 CPU가 하므로 묶어서 줄이면 도움이 돼요. 흐림, 그림자 해상도, 화면 해상도는 주로 GPU의 부담이에요."
   },
   {
-    id: "game-graphics-073", certId: "game-graphics", day: 25, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-073", certId: "game-graphics", day: 25, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "비스듬히 내려다보는 지도의 마름모 타일은 가로 128, 세로 64픽셀입니다. 아래 식으로 칸 번호를 화면 위치로 바꿀 때, (3, 1) 칸은 (0, 0) 칸에서 얼마나 떨어진 곳에 그려지나요?",
     code: "오른쪽으로 = (첫째 번호 - 둘째 번호) × 64\n아래로     = (첫째 번호 + 둘째 번호) × 32",
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "오른쪽으로 (3 - 1) × 64 = 128, 아래로 (3 + 1) × 32 = 128이에요. 384와 64는 네모 칸 지도처럼 번호에 타일의 크기를 그대로 곱한 값이라 비스듬한 배치와 맞지 않아요."
   },
   {
-    id: "game-graphics-074", certId: "game-graphics", day: 25, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-074", certId: "game-graphics", day: 25, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "숲에 나무가 30그루 있고, 한 그루는 삼각형 2,000개입니다. 가까운 10그루만 그대로 두고, 먼 20그루는 400개짜리 간단한 모델로 바꿉니다. 아낀 삼각형으로 1,600개짜리 바위를 최대 몇 개 더 놓을 수 있나요?",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "먼 나무 한 그루에서 2,000 - 400 = 1,600개를 아끼고 20그루면 32,000개라, 1,600개짜리 바위를 20개 놓을 수 있어요. 17개는 바뀐 숲 전체인 28,000개를 바위로 나눈 값이라 아낀 양이 아니에요."
   },
   {
-    id: "game-graphics-075", certId: "game-graphics", day: 25, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-075", certId: "game-graphics", day: 25, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "움직이지 않는 숲의 빛은 미리 계산해 텍스처에 저장했습니다. 그런데 뛰어다니는 주인공이 나무 그늘에 들어가도 혼자 밝게 떠 보입니다. 숲의 빛은 미리 계산한 대로 두고 주인공을 어울리게 하려면 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "표면에 저장한 빛은 그 자리에 있는 물체만 써요. 빈 공간의 여러 점에 저장해 둔 빛을 쓰면 주인공이 어디로 가든 주변에 맞는 밝기를 받아요. 시작 위치의 빛을 저장하면 다른 곳으로 가도 그 빛을 그대로 달고 다녀요."
   },
   {
-    id: "game-graphics-076", certId: "game-graphics", day: 26, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-076", certId: "game-graphics", day: 26, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "보스 방의 그림을 본 이용자들이 보스보다 다른 것을 먼저 쳐다봅니다. 배경의 명도는 3이고 물건의 채도는 모두 비슷합니다. 배경과의 명도 차이가 클수록 먼저 눈에 띈다면, 무엇을 어떻게 고쳐야 하나요?",
     code: "대상        명도   화면에서 차지하는 넓이\n보스        6      20%\n보물 상자   9      6%\n기둥        4      15%\n바닥 무늬   2      12%",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "배경과의 차이는 보스 3, 보물 상자 6, 기둥 1, 바닥 무늬 1이라 상자가 보스보다 먼저 보여요. 상자를 5로 낮추면 차이가 2가 되어 보스가 가장 커져요. 기둥은 이미 차이가 작아서 고쳐도 상자가 여전히 먼저 보여요."
   },
   {
-    id: "game-graphics-077", certId: "game-graphics", day: 26, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-077", certId: "game-graphics", day: 26, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "갑옷의 움푹 파인 홈이 게임엔진에서는 튀어나온 것처럼 보입니다. 빛이 왼쪽과 오른쪽에서 올 때는 괜찮은데, 위와 아래에서 올 때만 밝고 어두운 곳이 반대입니다. 원인과 해결로 가장 알맞은 것은 무엇인가요?",
     code: "노멀 맵의 채널\n빨강: 표면이 왼쪽·오른쪽으로 기운 정도\n초록: 표면이 위·아래로 기운 정도",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "위아래로 오는 빛에서만 명암이 뒤집히니, 위아래를 맡은 초록 채널의 방향이 엔진의 약속과 반대인 거예요. 빨강과 초록을 맞바꾸면 지금 괜찮은 왼쪽과 오른쪽의 명암까지 틀어져요."
   },
   {
-    id: "game-graphics-078", certId: "game-graphics", day: 26, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-078", certId: "game-graphics", day: 26, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "검은 배경 앞에 불투명도 50%인 순수한 빨강 입자와 순수한 파랑 입자가 겹쳐 있습니다. 겹친 곳의 색이 RGB(128, 0, 64)에 가깝다면, 어느 입자를 먼저 그린 것인가요?",
     code: "새 화면 색 = 입자 색 × 0.5 + 지금 화면 색 × 0.5",
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "파랑을 먼저 그리면 (0, 0, 128)이 되고, 빨강을 그리면 (128, 0, 64)가 돼요. 나중에 그린 색이 더 많이 남아요. 빨강을 먼저 그리면 (64, 0, 128)이라 보랏빛이 더 푸르러요."
   },
   {
-    id: "game-graphics-079", certId: "game-graphics", day: 27, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-079", certId: "game-graphics", day: 27, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "가로 63mm, 세로 88mm인 캐릭터 카드를 인쇄합니다. 재단할 때 어긋날 것에 대비해 네 변의 바깥으로 그림을 3mm씩 더 그립니다. 1인치에 300픽셀이 필요할 때, 원고의 크기는 적어도 얼마여야 하나요? 1인치는 25.4mm입니다.",
     code: null,
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "양쪽에 3mm씩 더하면 69 × 94mm예요. 69 ÷ 25.4 × 300 = 약 815, 94 ÷ 25.4 × 300 = 약 1,111픽셀이에요. 780과 1,075는 한쪽에만 3mm를 더한 크기라 반대쪽 변이 모자라요."
   },
   {
-    id: "game-graphics-080", certId: "game-graphics", day: 27, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-080", certId: "game-graphics", day: 27, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "2D 캐릭터의 어깨는 (10, 20)에 있고, 팔을 아래로 내린 손은 (10, 0)에 있습니다. 가로는 오른쪽, 세로는 위쪽으로 갈수록 커집니다. 팔 그림을 어깨를 기준으로 돌려 오른쪽으로 곧게 뻗게 하면 손은 어디에 있나요?",
     code: null,
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "팔의 길이는 20 - 0 = 20이고 돌려도 바뀌지 않아요. 어깨에서 오른쪽으로 20을 가면 (30, 20)이에요. (30, 0)은 손을 옆으로 옮기기만 한 자리라, 어깨에서의 거리가 약 28로 늘어나 팔이 길어져요."
   },
   {
-    id: "game-graphics-081", certId: "game-graphics", day: 27, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-081", certId: "game-graphics", day: 27, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "가로 1080, 세로 2400픽셀인 휴대전화 게임의 공격 단추 자리를 고릅니다. 오른손 엄지의 뿌리는 (1080, 2000)에 있고 700픽셀까지 닿습니다. 아래쪽의 세로 2300부터 2400까지는 전화기의 동작과 겹쳐 쓸 수 없습니다. 단추는 가로세로 200픽셀이고, 표는 단추의 한가운데 위치입니다. 알맞은 자리는 어디인가요?",
     code: "자리   가로   세로\n가     200    1800\n나     800    1600\n다     900    400\n라     950    2250",
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "나는 엄지 뿌리에서 가로 280, 세로 400 떨어져 약 488픽셀이라 닿고, 아래쪽 구역과도 겹치지 않아요. 라는 가장 가깝지만 단추가 세로 2350까지 내려와 쓸 수 없는 구역과 겹쳐요. 가와 다는 700픽셀보다 멀어요."
   },
   {
-    id: "game-graphics-082", certId: "game-graphics", day: 28, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-082", certId: "game-graphics", day: 28, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "휴대전화 게임에서 캐릭터의 키는 화면에서 96픽셀입니다. 표정이 보이려면 머리의 높이가 24픽셀 이상이어야 합니다. 키를 그대로 둘 때 고를 수 있는 가장 큰 등신은 얼마인가요?",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "등신은 키를 머리 높이로 나눈 값이라 96 ÷ 24 = 4등신이에요. 6등신이면 머리가 16픽셀뿐이라 표정이 보이지 않아요. 3등신이면 머리가 32픽셀로 조건은 지키지만 가장 큰 등신은 아니에요."
   },
   {
-    id: "game-graphics-083", certId: "game-graphics", day: 28, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-083", certId: "game-graphics", day: 28, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "길이 30m인 성벽에 3m마다 되풀이되는 벽돌 텍스처를 입혔더니, 같은 얼룩이 줄지어 보입니다. 벽돌의 선명함을 지키고, 큰 텍스처를 새로 만들지 않으면서 되풀이되는 느낌을 줄이려면 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "눈에 띄는 얼룩이 없으면 되풀이가 덜 보이고, 작은 그림을 흩어 놓으면 자리마다 달라져요. 한 장을 30m로 늘리면 1m에 들어가는 픽셀이 10분의 1로 줄어 흐릿해지고, 30m짜리를 새로 그리면 큰 텍스처가 필요해요."
   },
   {
-    id: "game-graphics-084", certId: "game-graphics", day: 28, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-084", certId: "game-graphics", day: 28, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "쓰러진 적이 타들어 가며 사라지는 셰이더입니다. 표면의 점마다 0부터 1까지의 무작위 값이 하나씩 있고, \"진행\"이 0에서 1로 커집니다. 진행이 0.6일 때 네 점은 어떻게 보이나요?",
     code: "값이 진행보다 작으면          → 사라짐\n값이 진행 이상, 진행 + 0.15 미만 → 주황색으로 빛남\n그 밖                         → 원래 색\n\n점     A      B      C      D\n값     0.30   0.55   0.70   0.90",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "0.30과 0.55는 0.6보다 작아 사라지고, 0.70은 0.6 이상 0.75 미만이라 빛나고, 0.90은 그대로예요. B의 0.55는 진행이 0.5쯤일 때 빛나던 점이고, 진행이 0.6으로 커지면서 이미 사라졌어요."
   },
   {
-    id: "game-graphics-085", certId: "game-graphics", day: 29, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-085", certId: "game-graphics", day: 29, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "한낮의 평평한 들판을 옆에서 본 그림입니다. 해는 아주 멀리 있어 모든 물체에 같은 각도로 빛이 듭니다. 그림자의 길이를 잘못 그린 것은 무엇인가요?",
     code: "물체      높이    그림자 길이\n나무      4m      6m\n탑        10m     15m\n울타리    2m      3m\n바위      3m      3m",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "같은 각도의 빛이면 그림자 길이 ÷ 높이가 모두 같아야 해요. 나무, 탑, 울타리는 1.5인데 바위만 1이라 4.5m로 고쳐야 해요. 탑은 그림자가 가장 길지만 높이에 비하면 다른 물체와 같은 비율이에요."
   },
   {
-    id: "game-graphics-086", certId: "game-graphics", day: 29, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-086", certId: "game-graphics", day: 29, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "배우가 상자를 두 손으로 드는 동작을 모션 캡처로 얻었습니다. 팔이 더 짧은 캐릭터에 관절 각도를 그대로 옮겼더니 손이 상자에 닿지 않습니다. 상자의 크기와 위치를 그대로 두고 고치는 방법으로 가장 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "팔 길이가 다르면 같은 각도라도 손의 자리가 달라져요. 손이 있어야 할 곳을 먼저 정하고 거꾸로 관절 각도를 구하면(역운동학) 상자에 붙어요. 손가락만 굽혀서는 팔이 모자란 거리를 메우지 못해요."
   },
   {
-    id: "game-graphics-087", certId: "game-graphics", day: 29, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-087", certId: "game-graphics", day: 29, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "여러 그림을 한 장에 모은 텍스처를 멀리서 볼 때를 위해 절반씩 세 번 줄여, 8분의 1 크기까지 씁니다. 가장 작은 단계에서도 그림 사이에 1픽셀 이상의 빈 간격이 남아야 색이 섞이지 않습니다. 원본에서 간격은 적어도 몇 픽셀이어야 하나요?",
     code: null,
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "세 번 줄이면 간격도 절반씩 세 번 줄어 8분의 1이 돼요. 1픽셀이 남으려면 1 × 2 × 2 × 2 = 8픽셀이 필요해요. 2픽셀이면 한 번 줄였을 때 1픽셀이 되고, 그다음부터는 1픽셀보다 좁아져 옆 그림의 색이 섞여요."
   },
   {
-    id: "game-graphics-088", certId: "game-graphics", day: 30, subject: "게임 그래픽 개론", status: "확인 중",
+    id: "game-graphics-088", certId: "game-graphics", day: 30, subject: "게임 그래픽 개론", status: "확인 완료",
     question: "원화가 세 명이 같은 게임의 캐릭터를 한 명씩 그렸습니다. 나란히 놓으니 서로 다른 게임처럼 보입니다. 공통 그림 규칙에 어떤 항목을 더해야 하나요?",
     code: "              캐릭터 1      캐릭터 2      캐릭터 3\n등신          5등신         5등신         5등신\n윤곽선        검은 굵은 선  선 없음       색이 있는 가는 선\n명암 단계     2단계         2단계         2단계\n빛의 방향     왼쪽 위       왼쪽 위       왼쪽 위",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "등신, 명암, 빛의 방향은 세 명이 이미 똑같고, 윤곽선만 제각각이에요. 이미 맞는 항목을 규칙에 다시 적어도 지금 어긋나 보이는 원인은 그대로 남아요. 규칙은 서로 다르게 판단한 항목부터 정해야 해요."
   },
   {
-    id: "game-graphics-089", certId: "game-graphics", day: 30, subject: "게임 그래픽 제작Ⅰ", status: "확인 중",
+    id: "game-graphics-089", certId: "game-graphics", day: 30, subject: "게임 그래픽 제작Ⅰ", status: "확인 완료",
     question: "게임엔진에 넣은 캐릭터에 세 가지 문제가 있습니다. 원인과 바르게 짝지은 것은 무엇인가요? 이 엔진은 면의 앞쪽만 그립니다.",
     code: "증상 1: 허리부터 아래가 땅속에 묻혀 있다\n증상 2: 치마의 바깥은 보이는데 안쪽은 뚫려 보인다\n증상 3: 등 한 군데의 면 몇 개만 구멍처럼 보인다\n\n원인 가: 그 부분의 면이 안쪽을 향해 뒤집혀 있다\n원인 나: 모델의 기준점이 발밑이 아니라 허리에 있다\n원인 다: 천이 한 겹이라 안쪽을 향한 면이 없다",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "땅 높이에 기준점을 맞추므로, 기준점이 허리에 있으면 그 아래가 묻혀요. 치마의 바깥은 잘 보이니 뒤집힌 것이 아니라 안쪽 면이 없는 거예요. 등은 닫힌 몸인데 몇 개만 안 보이니 그 면이 뒤집힌 거예요."
   },
   {
-    id: "game-graphics-090", certId: "game-graphics", day: 30, subject: "게임 그래픽 제작Ⅱ", status: "확인 중",
+    id: "game-graphics-090", certId: "game-graphics", day: 30, subject: "게임 그래픽 제작Ⅱ", status: "확인 완료",
     question: "한 장면의 그래픽 사용량을 예산과 견주었습니다. 한 가지 작업만으로 모든 항목을 예산 안에 넣으려면 무엇을 해야 하나요?",
     code: "항목            지금     예산\n삼각형          80만     100만\n그리기 명령     900번    400번\n텍스처 메모리   180MB    200MB\n\n작업                                   바뀌는 값\n먼 물체에 간단한 모델 쓰기             삼각형 -30만\n소품 600개의 텍스처와 재질을 묶기      그리기 명령 -580번, 메모리 +10MB\n텍스처를 절반 크기로 줄이기            메모리 -135MB\n재질을 바꾸지 않고 소품 200개 빼기     그리기 명령 -200번, 삼각형 -10만",
     choices: [

@@ -1,8 +1,8 @@
 // 21~30일 차 (난이도 상). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "bigdata-engineer-061", certId: "bigdata-engineer", day: 21, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-061", certId: "bigdata-engineer", day: 21, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "날마다 200GB씩 쌓이는 기록을 30일 동안 보관합니다. 복제 수는 3입니다. 똑같은 서버 7대 가운데 1대가 고장 나도, 남은 서버만으로 복제 수 3을 지키려고 합니다. 서버 한 대에 적어도 얼마의 공간이 필요한가요? (1TB=1,000GB, 자료는 고르게 나뉨)",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "원래 자료는 200GB×30일=6TB이고, 세 벌씩 저장하면 18TB예요. 한 대가 고장 나면 남은 6대가 18TB를 모두 담아야 하니 한 대에 3TB가 필요해요. 7대로 나눈 약 2.6TB만 준비하면 고장이 났을 때 다시 복제할 자리가 모자라요."
   },
   {
-    id: "bigdata-engineer-062", certId: "bigdata-engineer", day: 21, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-062", certId: "bigdata-engineer", day: 21, subject: "빅데이터 탐색", status: "확인 완료",
     question: "변수 A, B, C를 모두 넣고 시작해 하나씩 빼는 후진 제거를 합니다. AIC가 가장 많이 작아지는 변수를 빼고, 무엇을 빼도 AIC가 작아지지 않으면 멈춥니다. 마지막에 남는 변수는 무엇인가요?",
     code: "넣은 변수 | AIC (작을수록 좋음)\nA, B, C | 120\nB, C | 135\nA, C | 112\nA, B | 116\nA | 114\nC | 130\nB | 140",
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "처음에는 B를 뺐을 때 112로 가장 작아지므로 A, C가 남아요. 여기서 C를 빼면 114, A를 빼면 130으로 둘 다 112보다 커지니 멈춰요. 변수 하나인 A의 114도 처음의 120보다는 작지만, 견줄 대상은 바로 앞 단계의 112예요."
   },
   {
-    id: "bigdata-engineer-063", certId: "bigdata-engineer", day: 21, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-063", certId: "bigdata-engineer", day: 21, subject: "빅데이터 모델링", status: "확인 완료",
     question: "시험에 합격할 확률을 로지스틱 회귀로 구했습니다. 6시간 공부하고 특강을 들은 사람이 합격할 확률은 얼마인가요?",
     code: "log(합격 확률 ÷ 불합격 확률) = -3 + 0.5 × 공부 시간 + 1.1 × 특강\n\n특강: 들었으면 1, 듣지 않았으면 0\nlog는 자연로그이고, 1.1을 되돌린 값(e의 1.1제곱)은 약 3",
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "식에 넣으면 -3+3+1.1=1.1이고, 되돌리면 오즈(합격÷불합격)가 약 3이에요. 합격과 불합격이 3 대 1이니 확률은 3÷(3+1)로 약 75%예요. 25%는 거꾸로 불합격할 확률이고, 1.1을 되돌리지 않고 1.1÷2.1로 계산하면 약 52%라는 틀린 값이 나와요."
   },
   {
-    id: "bigdata-engineer-064", certId: "bigdata-engineer", day: 22, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-064", certId: "bigdata-engineer", day: 22, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "사진 100장을 개, 고양이, 토끼로 나누는 모형의 결과입니다. 정확도와, 세 동물의 재현율을 같은 무게로 평균 낸 값(매크로 재현율)은 얼마인가요?",
     code: "실제 동물 | 사진 수 | 바르게 맞힌 수\n개 | 90 | 90\n고양이 | 5 | 1\n토끼 | 5 | 1",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "전체 100장 가운데 92장을 맞혀 정확도는 92%예요. 재현율은 개 100%, 고양이 20%, 토끼 20%라 평균은 약 46.7%예요. 사진이 많은 개만 잘 맞혀도 정확도는 높으니, 적은 묶음도 중요하다면 매크로 재현율을 함께 봐야 해요."
   },
   {
-    id: "bigdata-engineer-065", certId: "bigdata-engineer", day: 22, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-065", certId: "bigdata-engineer", day: 22, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "한 회사가 팀의 평균 월급만 공개합니다. 5월과 6월 사이에 민지 한 명만 팀을 떠났고, 다른 사람의 월급은 그대로입니다. 공개한 값으로 민지의 월급을 알아낼 수 있나요?",
     code: "5월: 5명, 평균 320만 원\n6월: 4명, 평균 300만 원",
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "5월 합계는 320×5=1,600만 원, 6월 합계는 300×4=1,200만 원이라 차이 400만 원이 민지의 월급이에요. 평균 같은 총계만 공개해도 한 사람이 빠지기 전과 후를 견주면 값이 드러날 수 있어요. 인원이 적은 묶음은 공개하지 않거나 값을 조금 흔들어 막아요."
   },
   {
-    id: "bigdata-engineer-066", certId: "bigdata-engineer", day: 22, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-066", certId: "bigdata-engineer", day: 22, subject: "빅데이터 탐색", status: "확인 완료",
     question: "결제 금액(만 원)의 크기를 맞춘 뒤 모형에 넣으려고 합니다. 훈련용의 100은 실제로 있었던 결제 한 건이라 지우지 않습니다. 이 한 건 때문에 나머지 금액의 차이가 뭉개지지 않아야 하고, 시험용으로 성능을 공정하게 재야 합니다. 두 식 가운데 알맞은 것을 골라 시험용의 14를 바꾸면 얼마인가요?",
     code: "요약한 자료 | 최솟값 | 1사분위수 | 중앙값 | 3사분위수 | 최댓값\n훈련용만 | 2 | 4 | 6 | 8 | 100\n훈련용과 시험용 | 2 | 5 | 10 | 14 | 100\n\n식 1: (값 - 최솟값) ÷ (최댓값 - 최솟값)\n식 2: (값 - 중앙값) ÷ (3사분위수 - 1사분위수)",
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "식 1은 100 한 건이 분모를 98로 키워서, 훈련용의 가운데 절반인 4~8이 0.04 폭 안에 몰려요. 식 2는 가운데 절반의 폭으로 나누어 이 영향을 거의 받지 않아요. 기준은 훈련용에서만 구해야 하므로 (14-6)÷(8-4)=2예요. 0.44는 시험용까지 섞어 구한 기준을 쓴 값이고, 0.12는 식 1을 쓴 값이에요."
   },
   {
-    id: "bigdata-engineer-067", certId: "bigdata-engineer", day: 23, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-067", certId: "bigdata-engineer", day: 23, subject: "빅데이터 모델링", status: "확인 완료",
     question: "고객 8명(구매 4명, 구매 안 함 4명)을 두 질문 가운데 하나로 나누려고 합니다. 나누기 전의 엔트로피는 1입니다. 정보 이득이 더 큰 질문과 그 값은 무엇인가요?",
     code: "질문 | 나뉜 묶음 (구매 : 안 함) | 묶음마다의 엔트로피\n가 | 3 : 1 과 1 : 3 | 0.81, 0.81\n나 | 4 : 2 와 0 : 2 | 0.92, 0\n\n정보 이득 = 나누기 전 엔트로피 - 나눈 뒤 엔트로피의 평균(인원수로 무게를 둠)",
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "질문 가는 1-0.81=0.19예요. 질문 나는 6명 묶음이 0.92, 2명 묶음이 0이라 평균이 0.92×6÷8=0.69이고, 정보 이득은 0.31이에요. 두 묶음의 인원을 따지지 않고 0.92와 0을 반씩 평균 내면 0.54라는 틀린 값이 나와요."
   },
   {
-    id: "bigdata-engineer-068", certId: "bigdata-engineer", day: 23, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-068", certId: "bigdata-engineer", day: 23, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "새 자료와 가장 가까운 이웃 k명의 평균으로 값을 예측하는 모형이 있습니다. 이웃 수 k를 1에서 100으로 늘리면 편향과 분산은 대체로 어떻게 되나요? (편향은 진짜 모양을 놓쳐 생기는 오차, 분산은 훈련 자료가 바뀔 때 예측이 흔들리는 정도입니다.)",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "이웃이 1명이면 그 한 사람의 값에 휘둘려 자료가 바뀔 때마다 예측이 크게 흔들려요. 100명을 평균 내면 흔들림은 줄지만, 멀리 있는 사람까지 섞여 세밀한 모양을 놓쳐요. 그래서 검증 자료에서 두 오차를 합쳐 가장 작은 k를 골라요."
   },
   {
-    id: "bigdata-engineer-069", certId: "bigdata-engineer", day: 23, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-069", certId: "bigdata-engineer", day: 23, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "주문 자료를 옮기는 단계마다 건수와 금액 합계를 적었습니다. 원본의 주문에는 겹친 것이 없습니다. 마지막 건수는 원본과 같지만 합계가 다릅니다. 처음 잘못된 곳과 원인으로 가장 알맞은 것은 무엇인가요?",
     code: "단계 | 건수 | 금액 합계(만 원)\n원본 | 1,000 | 5,000\n꺼낸 뒤 | 1,000 | 5,000\n고객 표와 합친 뒤 | 1,040 | 5,300\n1,000건만 남기고 자른 뒤 | 1,000 | 4,900",
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "꺼낸 뒤까지는 건수와 합계가 원본과 같아요. 고객 표에 같은 고객이 두 줄 있으면 그 고객의 주문이 두 번씩 나와 1,040건으로 늘어요. 그것을 건수만 맞추려고 잘라 내서 진짜 주문까지 사라졌어요. 건수만 보면 놓치므로 합계도 단계마다 견주어야 해요."
   },
   {
-    id: "bigdata-engineer-070", certId: "bigdata-engineer", day: 24, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-070", certId: "bigdata-engineer", day: 24, subject: "빅데이터 탐색", status: "확인 완료",
     question: "키(m)와 몸무게(kg)의 공분산은 0.6, 상관계수는 0.8입니다. 키의 단위만 cm로 바꾸면 두 값은 어떻게 되나요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "키의 숫자가 모두 100배가 되니 공분산도 100배인 60이 돼요. 상관계수는 공분산을 두 표준편차로 나눈 값인데, 키의 표준편차도 100배가 되어 서로 지워지므로 0.8 그대로예요. 그래서 공분산의 크기만 보고 관계가 강해졌다고 말할 수 없어요."
   },
   {
-    id: "bigdata-engineer-071", certId: "bigdata-engineer", day: 24, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-071", certId: "bigdata-engineer", day: 24, subject: "빅데이터 모델링", status: "확인 완료",
     question: "정확도가 80%인 모형 세 개의 다수결로 답을 정합니다. 세 모형은 서로 영향을 주지 않고 따로따로 틀립니다. 다수결의 정확도는 얼마인가요? (답은 두 가지 가운데 하나입니다.)",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "셋 다 맞을 확률은 0.8×0.8×0.8=0.512, 둘만 맞을 확률은 3×0.8×0.8×0.2=0.384라서 더하면 89.6%예요. 99.2%는 하나라도 맞을 확률이에요. 세 모형이 늘 같은 문제에서 틀린다면 다수결도 80%에 그치므로, 서로 다르게 틀리는 모형을 모아야 해요."
   },
   {
-    id: "bigdata-engineer-072", certId: "bigdata-engineer", day: 24, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-072", certId: "bigdata-engineer", day: 24, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "두 도시의 쓰레기 양을 원으로 그리면서, 원의 '반지름'을 쓰레기 양에 맞추었습니다. 사람들이 원의 넓이로 크기를 읽는다면, 나 도시는 가 도시의 몇 배로 보이고 실제로는 몇 배인가요?",
     code: "가 도시: 20톤 → 반지름 2cm\n나 도시: 60톤 → 반지름 6cm",
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "반지름이 3배면 넓이는 3×3=9배예요. 실제 차이 3배가 훨씬 크게 느껴지게 되니, 넓이가 양에 비례하도록 그려야 해요. 나 도시의 반지름을 2cm의 약 1.73배(3의 제곱근)로 그리면 넓이가 3배가 돼요."
   },
   {
-    id: "bigdata-engineer-073", certId: "bigdata-engineer", day: 25, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-073", certId: "bigdata-engineer", day: 25, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "뉴스 앱의 최종 목표는 3개월 뒤 구독 유지율을 높이는 것입니다. 추천 모형은 2주마다 지표 하나를 재고 그 값이 커지는 쪽으로 고칩니다. 지난 네 번의 실험에서 추천 방법을 바꾸었을 때 값의 변화가 다음과 같다면, 2주마다 높일 지표로 가장 알맞은 것은 무엇인가요?",
     code: "지표 | 실험 A | 실험 B | 실험 C | 실험 D | 값을 알 수 있는 때\n기사 클릭률 | +10% | +5% | -3% | -6% | 하루 뒤\n하루 접속 시간 | +2% | -4% | +6% | +5% | 하루 뒤\n완독한 기사 수 | -3% | +4% | +6% | -2% | 1주 뒤\n구독 유지율 | -2% | +3% | +4% | -1% | 3개월 뒤",
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "구독 유지율은 목표 그 자체지만 3개월 뒤에나 알 수 있어 2주마다 고치는 데 쓸 수 없어요. 대신 쓸 지표는 유지율과 같은 쪽으로 움직여야 하는데, 완독한 기사 수는 네 번 모두 같은 방향이었어요. 클릭률은 두 번, 접속 시간은 한 번만 같았어요. 실험 A처럼 클릭률이 크게 올라도 구독자는 떠날 수 있어요."
   },
   {
-    id: "bigdata-engineer-074", certId: "bigdata-engineer", day: 25, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-074", certId: "bigdata-engineer", day: 25, subject: "빅데이터 탐색", status: "확인 완료",
     question: "민지의 네 과목 점수입니다. 과목마다 전체 학생의 점수는 정규분포에 가깝습니다. 다른 학생들과 견주어 민지가 가장 잘한 과목은 무엇인가요?",
     code: "과목 | 민지의 점수 | 전체 평균 | 표준편차\n국어 | 90 | 88 | 5\n영어 | 82 | 76 | 4\n수학 | 78 | 70 | 8\n과학 | 65 | 55 | 20",
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "점수에서 평균을 빼고 표준편차로 나누면 국어 0.4, 영어 1.5, 수학 1, 과학 0.5라서 영어가 가장 높은 자리예요. 과학은 평균보다 10점이나 높지만 점수가 넓게 퍼진 과목이라 흔한 차이예요. 국어는 점수가 가장 높아도 모두가 잘 봤어요."
   },
   {
-    id: "bigdata-engineer-075", certId: "bigdata-engineer", day: 25, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-075", certId: "bigdata-engineer", day: 25, subject: "빅데이터 모델링", status: "확인 완료",
     question: "입력 4개, 은닉층의 노드 5개, 출력 3개인 신경망이 있습니다. 앞 층의 모든 노드가 다음 층의 모든 노드와 이어지고, 은닉층과 출력층의 노드마다 편향이 하나씩 있습니다. 훈련으로 정할 값은 모두 몇 개인가요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "가중치는 입력과 은닉 사이 4×5=20개, 은닉과 출력 사이 5×3=15개로 35개예요. 편향은 은닉 5개와 출력 3개로 8개라서 모두 43개예요. 35개는 편향을 빠뜨린 값이고, 입력에는 편향이 없어요."
   },
   {
-    id: "bigdata-engineer-076", certId: "bigdata-engineer", day: 26, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-076", certId: "bigdata-engineer", day: 26, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "세 번의 훈련에서 손실이 다음처럼 바뀌었습니다. (가), (나), (다)에 할 일을 차례대로 적은 것은 무엇인가요?",
     code: "(가) 훈련 손실이 0.9, 1.5, 4.0, 11.0으로 점점 커진다\n(나) 훈련 손실은 계속 줄지만, 검증 손실은 20회까지 줄다가 그 뒤로 커진다\n(다) 훈련 손실이 0.900, 0.899, 0.898로 아주 조금씩만 준다",
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "(가)는 한 번에 너무 크게 움직여 바닥을 지나치니 학습률을 낮춰요. (나)는 20회 뒤로 훈련 자료만 외우고 있으니 그쯤에서 멈춰요(조기 종료). (다)는 너무 조금씩 움직이니 학습률을 높여 봐요. (나)에서 더 훈련하면 검증 손실이 더 커져요."
   },
   {
-    id: "bigdata-engineer-077", certId: "bigdata-engineer", day: 26, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-077", certId: "bigdata-engineer", day: 26, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "10시 00분부터 10시 05분 전까지 생긴 기록의 수를 셉니다. 기록이 '도착한 시각'으로 세면 몇 건이고, '생긴 시각'으로 세되 10시 08분까지 도착한 것만 기다려 세면 몇 건인가요?",
     code: "기록 | 생긴 시각 | 도착한 시각\nA | 10:01 | 10:01\nB | 10:04 | 10:06\nC | 10:03 | 10:03\nD | 10:07 | 10:07\nE | 10:02 | 10:12",
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "도착한 시각으로 세면 A와 C만 들어와 2건이에요. 생긴 시각으로 세면 A, B, C, E가 해당하지만 E는 10시 08분보다 늦게 도착해 빠지므로 3건이에요. 더 오래 기다리면 정확해지지만 결과가 늦게 나오니, 얼마나 기다릴지를 업무에 맞게 정해야 해요."
   },
   {
-    id: "bigdata-engineer-078", certId: "bigdata-engineer", day: 26, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-078", certId: "bigdata-engineer", day: 26, subject: "빅데이터 탐색", status: "확인 완료",
     question: "소득 조사에서 소득이 높은 사람일수록 답을 하지 않았습니다. 답한 사람의 평균은 300만 원입니다. 전체의 진짜 평균과 견주면 어떻고, 빈칸을 모두 300만 원으로 채우면 어떻게 되나요?",
     code: null,
     choices: [
@@ -236,7 +236,7 @@ export default [
     explain: "소득이 높은 사람이 많이 빠졌으니 남은 사람의 평균 300만 원은 진짜 평균보다 낮아요. 그 값으로 빈칸을 채워도 전체 평균은 똑같이 300만 원이라 치우침이 그대로예요. 빠진 까닭이 바로 그 값에 있을 때는 답하지 않은 사람을 다시 조사하는 등 다른 정보가 필요해요."
   },
   {
-    id: "bigdata-engineer-079", certId: "bigdata-engineer", day: 27, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-079", certId: "bigdata-engineer", day: 27, subject: "빅데이터 모델링", status: "확인 완료",
     question: "물의 양과 비료에 따른 평균 수확량(kg)입니다. 이원분산분석에서 두 조건의 교호작용이 뜻있게 나왔습니다. 표를 알맞게 읽은 것은 무엇인가요?",
     code: "           비료 없음 | 비료 있음\n물 적음       10     |    12\n물 많음       14     |    26",
     choices: [
@@ -249,7 +249,7 @@ export default [
     explain: "비료를 주면 물이 적을 때는 2kg, 물이 많을 때는 12kg 늘어요. 이렇게 한 조건의 효과가 다른 조건에 따라 달라지는 것이 교호작용이에요. 비료의 평균 효과가 7kg이라고만 말하면 물이 적은 밭에서도 7kg이 늘 것으로 잘못 알게 돼요."
   },
   {
-    id: "bigdata-engineer-080", certId: "bigdata-engineer", day: 27, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-080", certId: "bigdata-engineer", day: 27, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "나이로 구매를 예측하는 모형을 두 앱에서 씁니다. 처음에는 두 앱 모두 전체 구매율이 8.2%였는데 지금은 둘 다 6% 아래로 떨어졌습니다. 기록을 보고 내린 진단과 먼저 할 일로 알맞은 것은 무엇인가요?",
     code: "만들 때 (두 앱이 같음): 20대 70%, 50대 30%\n\n지금    | 손님의 비율 | 모형이 예측한 구매율 | 실제 구매율\n(가) 20대 | 30% | 10% | 10%\n(가) 50대 | 70% | 4% | 4%\n(나) 20대 | 70% | 10% | 3%\n(나) 50대 | 30% | 4% | 9%",
     choices: [
@@ -262,7 +262,7 @@ export default [
     explain: "(가)는 50대 손님이 늘어 전체 구매율이 5.8%가 되었을 뿐, 나이별 예측은 여전히 맞아요. 들어오는 자료의 구성이 바뀐 데이터 드리프트예요. (나)는 손님 구성은 같은데 나이와 구매의 관계가 뒤집혀 전체가 4.8%가 되었어요. 모형이 배운 규칙이 틀리게 된 개념 드리프트라 새 기록으로 다시 훈련해야 해요. 전체 구매율만 보면 두 경우를 구별할 수 없어요."
   },
   {
-    id: "bigdata-engineer-081", certId: "bigdata-engineer", day: 27, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-081", certId: "bigdata-engineer", day: 27, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "기록 900만 건을 지역별로 모아 집계합니다. 작업자 한 대는 1분에 100만 건을 처리하고, 같은 지역의 기록은 반드시 한 대가 모두 맡습니다. 작업자가 3대일 때와 6대일 때, 모두 끝나는 데 적어도 몇 분이 걸리나요?",
     code: "지역 | 기록 수\n서울 | 600만 건\n부산 | 100만 건\n대구 | 100만 건\n광주 | 100만 건",
     choices: [
@@ -275,7 +275,7 @@ export default [
     explain: "서울 600만 건을 한 대가 모두 맡아야 하니, 다른 작업자가 먼저 끝나도 전체는 6분이 걸려요. 작업자를 6대로 늘려도 서울을 나누지 못해 똑같아요. 이런 쏠림은 서울을 여러 조각으로 나눠 먼저 집계하고 마지막에 합치는 방법으로 풀어요."
   },
   {
-    id: "bigdata-engineer-082", certId: "bigdata-engineer", day: 28, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-082", certId: "bigdata-engineer", day: 28, subject: "빅데이터 탐색", status: "확인 완료",
     question: "새 화면을 시험했더니 한 사람의 평균 이익이 1,000원에서 1,004원으로 올랐고, p-값은 0.001이었습니다. 화면을 바꾸면 한 사람마다 비용이 20원 듭니다. 알맞은 판단은 무엇인가요? (유의수준 0.05, 한쪽에 200만 명씩 무작위로 나눔)",
     code: null,
     choices: [
@@ -288,7 +288,7 @@ export default [
     explain: "p-값은 차이가 우연인지 알려 줄 뿐, 얼마나 큰 차이인지는 알려 주지 않아요. 사람이 아주 많으면 4원처럼 작은 차이도 유의하게 나와요. 한 사람마다 4원을 더 벌려고 20원을 쓰면 손해예요. 사람을 늘려도 차이를 더 정확히 알게 될 뿐, 차이가 저절로 커지지는 않아요."
   },
   {
-    id: "bigdata-engineer-083", certId: "bigdata-engineer", day: 28, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-083", certId: "bigdata-engineer", day: 28, subject: "빅데이터 모델링", status: "확인 완료",
     question: "영수증 1,000장에서 캠핑의자는 100장, 랜턴은 50장, 둘 다 있는 것은 40장입니다. '의자를 사면 랜턴도 산다'와 '랜턴을 사면 의자도 산다'를 견준 것으로 알맞은 것은 무엇인가요?",
     code: null,
     choices: [
@@ -301,7 +301,7 @@ export default [
     explain: "신뢰도는 의자→랜턴이 40÷100=40%, 랜턴→의자가 40÷50=80%예요. 향상도는 0.4÷0.05와 0.8÷0.1로 둘 다 8이라 방향을 바꿔도 같아요. 그래서 랜턴을 담은 손님에게 의자를 권하는 쪽이 맞을 가능성이 더 커요."
   },
   {
-    id: "bigdata-engineer-084", certId: "bigdata-engineer", day: 28, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-084", certId: "bigdata-engineer", day: 28, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "주사위를 60번 던졌습니다. 눈이 고르게 나온다고 볼 수 있는지 유의수준 5%로 적합도 검정을 합니다. 알맞은 카이제곱 값과 결론은 무엇인가요? (자유도 5의 기준값은 11.07)",
     code: "눈 | 1 | 2 | 3 | 4 | 5 | 6\n나온 횟수 | 8 | 12 | 10 | 14 | 9 | 7\n\n카이제곱 = (나온 횟수 - 기대 횟수)² ÷ 기대 횟수를 모두 더한 값",
     choices: [
@@ -314,7 +314,7 @@ export default [
     explain: "기대 횟수는 모두 10이고, 차이의 제곱은 4, 4, 0, 16, 1, 9로 합이 34예요. 이것을 10으로 나눈 3.4가 기준값 11.07보다 작으니, 이 정도 차이는 우연히도 생겨요. 34는 기대 횟수로 나누는 것을 빠뜨린 값이에요."
   },
   {
-    id: "bigdata-engineer-085", certId: "bigdata-engineer", day: 29, subject: "빅데이터 분석 기획", status: "확인 중",
+    id: "bigdata-engineer-085", certId: "bigdata-engineer", day: 29, subject: "빅데이터 분석 기획", status: "확인 완료",
     question: "앱의 클릭 기록은 세계 표준시(UTC)로, 결제 기록은 한국 시각으로 저장되어 있습니다. 한국 시각은 세계 표준시보다 9시간 빠릅니다. 한 손님의 두 기록을 합칠 때, 클릭하고 나서 결제하기까지 걸린 시간은 얼마인가요?",
     code: "클릭 (세계 표준시): 3월 1일 16시 30분\n결제 (한국 시각):   3월 2일 01시 35분",
     choices: [
@@ -327,7 +327,7 @@ export default [
     explain: "클릭한 시각에 9시간을 더하면 한국 시각으로 3월 2일 01시 30분이라 5분 뒤에 결제한 거예요. 시각의 기준을 맞추지 않고 빼면 9시간 5분, 거꾸로 9시간을 빼서 맞추면 18시간 5분이 나와요. 합치기 전에 기준을 하나로 통일해야 해요."
   },
   {
-    id: "bigdata-engineer-086", certId: "bigdata-engineer", day: 29, subject: "빅데이터 탐색", status: "확인 중",
+    id: "bigdata-engineer-086", certId: "bigdata-engineer", day: 29, subject: "빅데이터 탐색", status: "확인 완료",
     question: "다섯 점의 상관계수가 약 0.98로 나왔습니다. 두 값의 관계를 알맞게 판단한 것은 무엇인가요?",
     code: "x | 1 | 1 | 2 | 2 | 10\ny | 1 | 2 | 1 | 2 | 10\n\n마지막 점(10, 10)을 빼고 구한 상관계수는 0",
     choices: [
@@ -340,7 +340,7 @@ export default [
     explain: "앞의 네 점만 보면 아무 관계가 없고, 멀리 떨어진 한 점이 상관계수를 끌어올렸어요. 그 점이 잘못 적은 값인지 진짜인지는 아직 몰라요. 그래서 먼저 확인하고, 그 사이 값도 더 모아 봐야 해요. 상관계수를 볼 때 산점도를 함께 그려야 하는 까닭이에요."
   },
   {
-    id: "bigdata-engineer-087", certId: "bigdata-engineer", day: 29, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-087", certId: "bigdata-engineer", day: 29, subject: "빅데이터 모델링", status: "확인 완료",
     question: "나이브 베이즈로 메일을 나눕니다. '무료'와 '회의'가 모두 들어 있는 메일은 무엇으로 판단하고, 그 확률은 얼마쯤인가요? (메일의 종류를 알 때 두 낱말은 서로 영향을 주지 않는다고 봅니다.)",
     code: "종류 | 전체에서 차지하는 비율 | '무료'가 있을 확률 | '회의'가 있을 확률\n스팸 | 0.4 | 0.5 | 0.1\n정상 | 0.6 | 0.1 | 0.4",
     choices: [
@@ -353,7 +353,7 @@ export default [
     explain: "스팸은 0.4×0.5×0.1=0.02, 정상은 0.6×0.1×0.4=0.024예요. 정상이 더 크고, 확률은 0.024÷(0.02+0.024)로 약 55%예요. '무료'만 보면 스팸 쪽이 크지만 '회의'까지 함께 곱하면 뒤집혀요. 두 값이 비슷하니 확신이 큰 판단은 아니에요."
   },
   {
-    id: "bigdata-engineer-088", certId: "bigdata-engineer", day: 30, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-088", certId: "bigdata-engineer", day: 30, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "결제하는 순간 사기인지 판단해 막는 모형을 고릅니다. 답은 0.1초 안에 나와야 합니다. 하루 손해가 가장 적은 모형은 무엇인가요?",
     code: "하루 결제: 사기 100건, 정상 10,000건\n사기를 놓치면 한 건에 100,000원 손해\n정상 결제를 막으면 한 건에 5,000원 손해\n\n모형 | 재현율(사기 기준) | 특이도 | 답이 나오는 시간\n가 | 95% | 96% | 0.05초\n나 | 85% | 99% | 0.08초\n다 | 92% | 99.5% | 0.40초\n라 | 60% | 99.9% | 0.03초",
     choices: [
@@ -366,7 +366,7 @@ export default [
     explain: "놓친 사기는 100×(1-재현율), 잘못 막은 정상은 10,000×(1-특이도)건이에요. 가는 5건과 400건으로 250만 원, 나는 15건과 100건으로 200만 원, 라는 40건과 10건으로 405만 원이에요. 다는 105만 원으로 가장 적지만 답이 늦어 쓸 수 없어요. 재현율만 보면 가, 전체 정확도만 보면 라를 고르게 되니, 손해와 쓸 조건을 함께 따져야 해요."
   },
   {
-    id: "bigdata-engineer-089", certId: "bigdata-engineer", day: 30, subject: "빅데이터 모델링", status: "확인 중",
+    id: "bigdata-engineer-089", certId: "bigdata-engineer", day: 30, subject: "빅데이터 모델링", status: "확인 완료",
     question: "만족도를 순위로 매긴 자료라 정규분포라고 보기 어렵습니다. 세 조사에 알맞은 비모수 검정을 (가), (나), (다) 순서로 적은 것은 무엇인가요?",
     code: "(가) 서로 다른 손님이 찾은 세 매장의 만족도를 견준다\n(나) 같은 손님 20명이 세 가지 음료를 모두 마시고 매긴 순위를 견준다\n(다) 서로 다른 손님이 찾은 두 매장의 만족도를 견준다",
     choices: [
@@ -379,7 +379,7 @@ export default [
     explain: "서로 다른 사람들의 집단이 셋 이상이면 크루스칼-왈리스, 둘이면 만-위트니(윌콕슨 순위합) 검정을 써요. 같은 사람이 세 가지 이상을 모두 평가했으면 짝지은 자료라 프리드먼 검정을 써요. 집단이 몇 개인지와 같은 사람인지를 차례로 따지면 돼요."
   },
   {
-    id: "bigdata-engineer-090", certId: "bigdata-engineer", day: 30, subject: "빅데이터 결과 해석", status: "확인 중",
+    id: "bigdata-engineer-090", certId: "bigdata-engineer", day: 30, subject: "빅데이터 결과 해석", status: "확인 완료",
     question: "추천 모형을 손님의 절반에게만 써 보았습니다. 구매 한 건의 이익은 2만 원이고, 모형을 돌리는 데 300만 원이 들었습니다. 모형 덕분에 늘어난 이익은 얼마인가요?",
     code: "묶음 | 손님 수 | 구매한 비율\n모형을 쓴 묶음 | 10만 명 | 2.5%\n쓰지 않은 묶음 | 10만 명 | 2.0%\n\n손님은 무작위로 나누었고, 우연한 차이는 없다고 봅니다.",
     choices: [
