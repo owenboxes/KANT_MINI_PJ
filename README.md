@@ -3,7 +3,7 @@
 따자go: 비전공자가 자신의 조건과 관심 분야에 맞는 IT 자격증을 같은 형식으로 비교하고, 준비를 시작하도록 돕는 가이드 사이트예요. (팀 FLEX)
 
 - 문제 정의: 비전공자는 자격증 정보가 여러 곳에 흩어져 있고 난이도·준비 기간 기준도 불명확해서, 자신이 응시할 수 있는 자격증과 준비 순서를 판단하기 어려워요. (자세한 내용은 [PRD.md](PRD.md))
-- 화면 4개: 메인, 홈, 목록, 상세 (자세한 내용은 [PRD.md](PRD.md))
+- 화면 6개: 메인, 홈, 목록, 상세, 2차에 추가된 마이페이지, 연습 문제 (자세한 내용은 [PRD.md](PRD.md), 2차는 [PRD_2차.md](PRD_2차.md))
 
 ## 팀
 
@@ -31,7 +31,7 @@ npm run build    # 배포용 파일 만들기 (오류가 없는지 확인할 때
 npm run preview  # build 결과를 미리 보기
 ```
 
-사용 도구: React(Vite), React Router. 주소는 `/`(index), `/home`, `/certs`, `/detail?id=값`.
+사용 도구: React(Vite), React Router. 주소는 `/`(index), `/home`, `/certs`, `/detail?id=값`, `/mypage`, `/practice`(뒤의 두 개는 2차).
 `node_modules`와 `dist` 폴더는 GitHub에 올리지 않아요.
 
 ## 브랜치
@@ -58,5 +58,6 @@ git switch -c fe/이름-작업
 | `CLAUDE.md`, `.claude/settings.json` | Claude 설정 |
 | `.codex/config.toml` | Codex 설정 |
 | `PRD.md` | 무엇을 만드는지 |
+| `PRD_2차.md` | 2차에서 무엇을 만드는지, 업무 분담 |
 | `package.json`, `vite.config.js` | React·Vite 설정 |
 | `src/` | 화면 코드 (`pages` 화면, `components` 부품, `data` 자격증 데이터, `lib` 필터 계산, `styles` 스타일) |
