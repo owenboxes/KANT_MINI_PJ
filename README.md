@@ -10,8 +10,8 @@ DWAI(가안): 비전공자가 자신의 조건과 관심 분야에 맞는 IT 자
 | 이름 | 담당 | 브랜치 |
 |---|---|---|
 | 영성 | 팀 리더, QA, 문서, 발표 | `develop`, `main` 관리 |
-| 나래 | 기획, 요구사항 | `be/narae-작업` |
-| 태호 | 개발환경, 데이터 | `be/taeho-작업` |
+| 나래 | 기획, 요구사항 | `fe/narae-작업` (2차), `be/narae-작업` |
+| 태호 | 개발환경, 데이터 | `fe/taeho-작업` (2차), `be/taeho-작업` |
 | 민규 | 컴포넌트, 스타일링 | `fe/mingyu-작업` |
 | 진홍 | 라우팅 | `fe/jinhong-작업` |
 
@@ -39,10 +39,12 @@ npm run preview  # build 결과를 미리 보기
 개인 브랜치 → PR → `feature(FE)` / `feature(BE)` → `develop` → `main`
 
 ```
-git switch "feature(FE)"      # BE는 "feature(BE)"
+git switch "feature(FE)"
 git pull
-git switch -c fe/이름-작업     # BE는 be/이름-작업
+git switch -c fe/이름-작업
 ```
+
+2차 코드 작업은 나래, 태호를 포함해 모두 `feature(FE)`에서 시작하고 PR도 `feature(FE)`로 올려요. `feature(BE)`에는 2차 뼈대가 없어요.
 
 ## 커밋 규칙
 
