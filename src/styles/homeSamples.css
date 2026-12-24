@@ -6,7 +6,8 @@
 .home-one .home-samples .home-cards { margin: 0; }
 
 /* 로그인 전: 카드 제목은 보이고 내용만 흐리게, 그 위에 로그인 안내 */
-.sample-body { position: relative; }
+.soon.sample { display: flex; flex-direction: column; }
+.sample-body { position: relative; flex: 1; }  /* 카드 높이를 다 써서 두 카드의 로그인 안내가 같은 높이에 오게 */
 .sample.is-locked .sample-content { filter: blur(6px); opacity: .45; user-select: none; -webkit-user-select: none; }
 .sample-body .login-prompt {
   position: absolute; inset: 0; justify-content: center; padding: 0; border: 0; background: none; box-shadow: none;
