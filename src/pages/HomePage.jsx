@@ -89,7 +89,7 @@ export default function HomePage() {
         </section>
 
         {/* 여정의 첫 칸("먼저 준비해요")과 같은 자격증의 시험 일정을 보여 줌 */}
-        <HomeSamples first={hasPicks ? steps[0] : null} />
+        <HomeSamples first={hasPicks ? steps[0] : null} picks={picks} />
 
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">

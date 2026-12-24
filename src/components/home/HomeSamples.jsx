@@ -8,8 +8,10 @@ import useQuizToday from "../../lib/useQuizToday.js";
 import { completeTask, getState, saveTodayTasks, setTaskDone, startToday, today } from "../../lib/userStore.js";
 import { dailyTasks } from "../../lib/dailyTasks.js";
 import { STUDY_MONTH, TODAY_TASKS } from "../../data/homeSample.js";
-import { PER_DAY } from "../../lib/quiz.js";
+import { PER_DAY, isQuizOpen } from "../../lib/quiz.js";
 import { examEvents, checkGuide } from "../../lib/upcoming.js";
+import { shortName } from "../../lib/stickers.js";
+import { findCert } from "../../data/certs.js";
 import "../../styles/homeSamples.css";
 
 // 임시(개발할 때만): 오늘 할 일이 이미 "공식 공개문제"로 정해졌어도 연습 문제 버튼을 바로 확인할 수 있게 바꿈. 배포한 사이트에서는 다음 날부터 바뀌어요.
@@ -23,7 +25,8 @@ const doneNames = (tasks) => tasks.filter((t) => t.done).map((t) => t.text);
 
 // 연습 문제 줄: 직접 체크하지 않고, 3문제를 다 풀면 자동으로 체크돼요. 버튼을 누르면 연습 문제 화면으로 갑니다.
 // solved: 오늘 푼 문제 수. 모르면 null / certId: 풀 자격증. 없으면 연습 문제 화면이 알아서 고름
-function QuizTask({ done, solved, certId }) {
+// name: 첫 번째 추천이 아닌 자격증의 문제일 때 보여 줄 이름
+function QuizTask({ done, solved, certId, name }) {
   const started = !done && solved > 0;
   return (
     <div className="sample-task sample-quiz">
@@ -33,6 +36,7 @@ function QuizTask({ done, solved, certId }) {
       <span className="sample-quiz-name">
         <span className="sample-text">오늘의 연습 문제 3개</span>
         {started && <b>{solved} / 3</b>}
+        {name && <small>{name}</small>}
         {done && <span className="sample-sr">완료</span>}
       </span>
       <Link className={`sample-go${done ? " is-sub" : ""}`} to="/practice" state={{ certId }}>
@@ -42,7 +46,7 @@ function QuizTask({ done, solved, certId }) {
   );
 }
 
-// 할 일 목록. 예시와 내 기록이 같이 씁니다. quiz: 연습 문제 줄에 넘길 값 { solved, certId }
+// 할 일 목록. 예시와 내 기록이 같이 씁니다. quiz: 연습 문제 줄에 넘길 값 { solved, certId, name }
 function TaskList({ tasks, onToggle, quiz }) {
   return (
     <>
@@ -67,7 +71,8 @@ function TaskList({ tasks, onToggle, quiz }) {
 
 // ───── 로그인했을 때: 내 기록 ─────
 // first: 가장 먼저 준비할 자격증 { id, name }. 이 자격증으로 오늘 할 일을 고릅니다. 없으면 null
-function MyCards({ first }) {
+// picks: 추천 자격증 id를 순서대로. 이 중 오늘 풀 문제가 있는 첫 자격증으로 연습 문제를 풉니다
+function MyCards({ first, picks }) {
   const { months } = useUser();
   const [now, setNow] = useState(() => new Date());
   const [state, setState] = useState("loading"); // "loading" / "ready" / "error"(기록을 읽지 못함)
@@ -75,7 +80,8 @@ function MyCards({ first }) {
   const [message, setMessage] = useState("");
   const { month, day } = today(now);
   const certId = first?.id;
-  const { open, solved } = useQuizToday(certId, `${month}-${day}`);
+  const quizId = picks.find((id) => isQuizOpen(id));
+  const { open, solved } = useQuizToday(quizId, `${month}-${day}`);
   const { state: from } = useLocation();
   const taskCard = useRef(null);
 
@@ -157,7 +163,7 @@ function MyCards({ first }) {
       <article className="soon sample" ref={taskCard}>
         <div className="soon-head"><h2>오늘 할 일</h2></div>
         <div className="sample-body">
-          {tasks.length > 0 ? <TaskList tasks={tasks} onToggle={toggle} quiz={{ solved, certId: open ? certId : undefined }} /> : (
+          {tasks.length > 0 ? <TaskList tasks={tasks} onToggle={toggle} quiz={{ solved, certId: quizId, name: quizId && quizId !== certId ? shortName(findCert(quizId)) : "" }} /> : (
             <div className="sample-empty">
               <p>자격증을 담으면 할 일을 제안해 드려요</p>
               <Link className="btn" to="/certs" state={{ openFilter: true }}>추천 자격증 보기</Link>
@@ -214,7 +220,7 @@ function SampleCards({ status, opened, setOpened }) {
 
 // 홈 카드 3장. 이번 달 공부 기록·오늘 할 일은 로그인하면 내 기록, 로그인하지 않으면 흐린 예시입니다.
 // 다가오는 일정은 가장 먼저 준비할 자격증(first: { id, name })의 실제 시험 일정이고, 추천 자격증이 없으면 안내만 나옵니다.
-export default function HomeSamples({ first }) {
+export default function HomeSamples({ first, picks }) {
   const { status } = useUser();
   const [opened, setOpened] = useState(""); // "예시 보기"를 누른 카드 제목. 비어 있으면 닫힘
   if (status === "in" && opened) setOpened(""); // 로그아웃했을 때 다시 흐린 화면부터 시작
@@ -223,7 +229,7 @@ export default function HomeSamples({ first }) {
     <section className="home-samples" aria-label="공부 기록과 일정">
       {status === "out" && <p className="sample-note">로그인하면 {LOGIN_NOTE}</p>}
       <div className="home-cards">
-        {status === "in" ? <MyCards first={first} /> : <SampleCards status={status} opened={opened} setOpened={setOpened} />}
+        {status === "in" ? <MyCards first={first} picks={picks} /> : <SampleCards status={status} opened={opened} setOpened={setOpened} />}
         <UpcomingSchedule events={first ? examEvents(first.id, first.name) : undefined} name={first?.name} guide={first ? checkGuide(first.id) : null} />
       </div>
     </section>
