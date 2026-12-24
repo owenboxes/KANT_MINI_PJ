@@ -6,7 +6,7 @@ import { keepPageWidth, quietFocus, showBarOnScroll } from "../../lib/softScroll
 import useSwipeClose from "../../lib/useSwipeClose.js";
 import useSheetPage from "../../lib/useSheetPage.js";
 import { certImage } from "../../lib/certImages.js";
-import { eligibilityStatus } from "../../lib/filter.js";
+import { eligibilityStatus, hiddenIds } from "../../lib/filter.js";
 
 // 추가/담았어요 버튼. 누를 때마다 담기와 빼기가 바뀝니다.
 function PickButton({ cert, picked, onToggle }) {
@@ -18,14 +18,16 @@ function PickButton({ cert, picked, onToggle }) {
 }
 
 // 전체 자격증 팝업. 목록 ↔ 상세보기를 같은 팝업 안에서 바꿔 보여 줍니다.
+// 취득한 자격증(owned)과 아래 급수는 목록에 보여 주지 않아요.
 // 닫기 버튼·완료·Esc·바깥 클릭으로 닫힙니다. 휴대폰에서는 맨 위에서 아래로 내려도 닫혀요.
-export default function AddCertDialog({ open, pickedIds, filters, onToggle, onClose }) {
+export default function AddCertDialog({ open, pickedIds, filters, owned = [], onToggle, onClose }) {
   const ref = useRef(null);
   const bodyRef = useRef(null);
   useSwipeClose(ref);
   const openSheet = useSheetPage(ref); // 휴대폰: 페이지 내용으로 열기
   const lastSeen = useRef(null);
   const [detailId, setDetailId] = useState(null);
+  const hidden = hiddenIds(owned);
   const cert = detailId ? findCert(detailId) : null;
 
   useEffect(() => {
@@ -77,7 +79,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
             {closeButton}
           </div>
           <ul className="add-list soft-scroll" onScroll={showBarOnScroll}>
-            {CERTS.map((c) => (
+            {CERTS.filter((c) => !hidden.includes(c.id)).map((c) => (
               <li key={c.id}>
                 {certImage(c) && <img src={certImage(c)} width="256" height="256" alt="" />}
                 <div className="add-info">
@@ -102,7 +104,7 @@ export default function AddCertDialog({ open, pickedIds, filters, onToggle, onCl
             {closeButton}
           </div>
           <div ref={bodyRef} className="add-detail-scroll soft-scroll" onScroll={showBarOnScroll} tabIndex={0} role="region" aria-label="자격증 상세 내용">
-            <DetailBody cert={cert} status={eligibilityStatus(cert, filters)} inModal />
+            <DetailBody cert={cert} status={eligibilityStatus(cert, filters, owned)} inModal />
           </div>
         </>
       )}
