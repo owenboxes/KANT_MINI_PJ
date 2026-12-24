@@ -1,0 +1,796 @@
+/* 추천 C · 소프트 글래스 (12/22 민규)
+   레퍼런스: 밝은 파스텔 그라데이션 배경 + 반투명 흰 카드 + 얇고 단정한 글꼴 + 둥근 알약 메뉴·버튼 + 3D 펠트 캐릭터.
+   기능·UX·와이어프레임 배치는 그대로 두고, 색·글꼴·선·그림자·모서리만 바꿉니다. (디자인 B는 git 기록에 남아 있음)
+   이 파일은 페이지 CSS 뒤에 불러와서 덮어씁니다. */
+
+:root {
+  /* 색 */
+  --ink: #1f1d2b;            /* 본문 글자 (거의 검정) */
+  --ink-sub: #6e6b7e;        /* 보조 글자 */
+  --primary: #7c62e8;        /* 주색 (보라) */
+  --primary-strong: #5c44c9;
+  --primary-soft: #efeaff;   /* 연보라 칩 바탕 */
+  --brand: #f6c94c;          /* 자라봄 노랑 */
+  --brand-soft: #fff6d9;
+  --paper: #ffffff;
+  --bg: #f7f4f1;
+  --line: rgba(31, 29, 43, .08);
+  --line-strong: rgba(31, 29, 43, .12);
+  --line-control: rgba(31, 29, 43, .18);
+  --soft: rgba(255, 255, 255, .55);
+  --outline: rgba(31, 29, 43, .10);
+
+  /* 유리 카드 */
+  --glass: rgba(255, 255, 255, .62);
+  --glass-strong: rgba(255, 255, 255, .82);
+  --glass-edge: rgba(255, 255, 255, .85);
+  --blur: blur(18px) saturate(1.3);
+  --shadow-1: 0 1px 2px rgba(45, 35, 80, .04), 0 4px 14px rgba(45, 35, 80, .06);
+  --shadow-2: 0 2px 6px rgba(45, 35, 80, .05), 0 14px 36px rgba(45, 35, 80, .09);
+  --shadow-3: 0 24px 60px rgba(45, 35, 80, .18);
+
+  /* 모서리·크기 */
+  --radius-sm: 0.875rem;
+  --radius: 1.375rem;
+  --radius-lg: 1.75rem;
+  --max: 80rem;               /* 영성 님 요청: 화면 폭 최대 1280px */
+}
+
+/* ── 배경 ──
+   질문·홈(.scene)은 기존 dawn 새벽 풍경 그대로 (scene.css).
+   그림이 없는 추천 목록·상세 화면은 밝은 파스텔 그라데이션으로. */
+body {
+  /* 12/22 18:15 더 잘 보이게 진하게: 왼쪽 위 복숭아, 오른쪽 위 연보라, 오른쪽 아래 하늘, 왼쪽 아래 노랑 */
+  background:
+    radial-gradient(70rem 48rem at 8% 0%, #ffd8c2 0%, rgba(255, 216, 194, 0) 62%),
+    radial-gradient(64rem 46rem at 96% 2%, #d9d1ff 0%, rgba(217, 209, 255, 0) 64%),
+    radial-gradient(60rem 50rem at 88% 100%, #cfe5ff 0%, rgba(207, 229, 255, 0) 62%),
+    radial-gradient(56rem 44rem at 4% 100%, #ffeaa6 0%, rgba(255, 234, 166, 0) 60%),
+    linear-gradient(160deg, #fdf1ec 0%, #f4efff 50%, #eef5ff 100%);
+  background-color: #f3dfe6;   /* 휴대폰 상태 표시줄·주소창 뒤가 흰색으로 비지 않게 */
+  background-attachment: fixed;
+}
+body { letter-spacing: -0.01em; }
+
+/* ── 글꼴: 얇고 단정하게 ── */
+h1, h2, h3, .card-name, .empty-title, .greeting { letter-spacing: -0.035em; color: var(--ink); }
+h1, .certs-top h1, .scene .home-hero-sky h1 { font-weight: 700; }
+h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
+.logo { font-weight: 800; letter-spacing: -0.03em; }
+
+/* ── 캐릭터: 영성 님 자라봄 3D (정면) ── */
+.character, .logo::before { background-image: url("../assets/zarabom3d.webp"); }
+.logo::before { width: 1.5rem; height: 2rem; }
+
+/* ── 헤더 메뉴: 흰 유리 알약 + 고른 메뉴는 검정 알약 ── */
+.pill-nav {
+  background: var(--glass-strong); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.pill-nav a { min-height: 2.5rem; font-weight: 550; color: var(--ink-sub); }
+.pill-nav a:hover { background: rgba(31, 29, 43, .05); color: var(--ink); }
+.pill-nav a.on { background: var(--ink); color: #fff; font-weight: 600; box-shadow: none; }
+.login-btn {
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong);
+  box-shadow: var(--shadow-1); font-weight: 600;
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.login-btn:hover { background: #fff; }
+.toast { border-radius: 999px; background: var(--ink); box-shadow: var(--shadow-2); }
+
+/* ── 큰 버튼: 검정 알약 ── */
+.btn {
+  border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(31, 29, 43, .18);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.btn:hover { background: #34314a; color: #fff; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(31, 29, 43, .22); }
+.btn:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(31, 29, 43, .18); }
+.btn:disabled, .filter-foot .btn:disabled { opacity: .45; transform: none; box-shadow: none; }
+
+/* ── 보조 버튼: 흰 유리 알약 ── */
+.btn-sub, .home-one .browse-head .condition-reset, .dialog-close,
+.index-shell .back-step-btn, .index-shell .skip-btn, .index-shell .dots {
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong);
+  box-shadow: var(--shadow-1); color: var(--ink); font-weight: 600;
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.btn-sub:hover:not(:disabled), .home-one .browse-head .condition-reset:hover,
+.index-shell .back-step-btn:hover, .index-shell .skip-btn:hover { background: #fff; }
+.btn-sub:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.home-one .browse-head .condition-reset { padding: 0.25rem 0.875rem; text-decoration: none; font-size: 0.8125rem; }
+/* 추천 목록의 "조건 다시 고르기"도 알약 버튼으로 */
+.condition-bar .condition-reset {
+  min-height: 2.25rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: var(--shadow-1);
+}
+.link-btn { color: var(--ink-sub); }
+
+/* ── 칩·배지: 테두리 없는 연한 알약 ── */
+.tag, .condition-chip, .soon-badge {
+  border: 0; border-radius: 999px; background: var(--primary-soft); color: #4b3aa6; font-weight: 600;
+}
+.tag { background: rgba(31, 29, 43, .05); color: var(--ink-sub); }
+.pick-badge { border: 0; background: var(--brand); color: var(--ink); font-weight: 650; line-height: 1.5; }
+.status { border: 0; font-weight: 650; }
+.status.ok { background: #e5f6ee; color: #0b6b49; }
+.status.check { background: #ffdcdf; color: #a8182e; }   /* 12/23 영성: 상세 자격 확인 필요! → 연한 빨강 */
+
+/* ── 카드·상자: 반투명 흰 유리 ── */
+.card, .journey-card, .detail-card, .detail-hero-card, .condition-bar, .no-result {
+  background: var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.card { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.card:hover { transform: translateY(-3px); background: var(--glass-strong); box-shadow: 0 4px 10px rgba(45, 35, 80, .06), 0 22px 48px rgba(45, 35, 80, .12); border-color: #fff; }
+.card-review { border-top: 1px solid var(--line); }
+/* 후기: 윗줄은 "예시 후기" 표시와 작성자, 아랫줄은 후기 글 두 줄까지만 (넘치면 …) */
+.card-reviewer { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-bottom: .375rem; font-size: .8125rem; font-weight: 600; color: var(--ink); }
+.card-sample { padding: .0625rem .5rem; border-radius: 999px; background: rgba(31, 29, 43, .05); color: var(--ink-sub); font-size: .75rem; white-space: nowrap; }
+.card-review-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.detail-image { border: 1px solid var(--glass-edge); border-radius: var(--radius); }
+
+/* ── 목록 줄 (둘러보기) ── */
+.browse-list a {
+  background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 1rem; box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.browse-list a:hover { background: #fff; border-color: #fff; }
+.browse-thumb { border: 0; border-radius: 0.75rem; background: linear-gradient(135deg, #efeaff, #fff2cf); }
+
+/* ── 2차 후보 상자: 유리 + 아주 옅은 점선 ── */
+.soon {
+  background: rgba(255, 255, 255, .45); border: 1.5px dashed rgba(31, 29, 43, .16); border-radius: var(--radius);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.soon-badge { background: rgba(31, 29, 43, .06); color: var(--ink-sub); }
+.soon-box { background: rgba(255, 255, 255, .6); border-radius: 0.875rem; }
+
+/* ── 내 자격증 여정 막대 ── */
+.journey-bar { border: 0; background: rgba(31, 29, 43, .07); }
+.journey-bar::before { border-right: 0; background: linear-gradient(90deg, #b9a8ff, #f6c94c); }
+.home-one .home-foot { background: var(--glass-strong); box-shadow: var(--shadow-1); }
+
+/* dawn 그림 위 글자: 받침 대신 흰 빛 번짐으로 읽히게 */
+.home-hero-sky h1, .home-hero-sky p { background: transparent; padding: 0; text-shadow: 0 0 18px rgba(255, 255, 255, .9), 0 0 4px rgba(255, 255, 255, .8); }
+.home-hero-sky p, .sub { color: #4f4b60; }
+.home-one .journey-head h2, .home-one .browse-head h2, .home-one .journey-note {
+  padding: 0.125rem 0.75rem; border-radius: 999px; background: var(--glass-strong); box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+
+/* ── 질문 화면: 말풍선 상자는 빼고 글자만 하늘 위에 ── */
+.stage-bubble {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0.5rem 1rem;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.stage-bubble .greeting, .stage-bubble .sub { text-shadow: 0 0 18px rgba(255, 255, 255, .95), 0 0 4px rgba(255, 255, 255, .85); }
+/* "너는 누구야?" 같은 질문 문구: 굵은 900 글꼴을 빼고 단정한 중간 굵기로 */
+.greeting { font-weight: 600; font-size: clamp(1.5rem, 4.2vw, 2.25rem); line-height: 1.3; letter-spacing: -0.04em; }
+.stage-ground, .home-hero-ground { background: transparent; border-top: 0; }
+.seed, .home-seed { box-shadow: 0 8px 0 10px rgba(120, 100, 160, .10); }
+.seed-label { padding: 0.125rem 0.75rem; border-radius: 999px; background: var(--glass-strong); color: var(--ink); box-shadow: var(--shadow-1); }
+
+/* ── 질문 선택지: 유리 카드, 고른 것은 검정 ── */
+.option::before { display: none; }
+.option, .option:not(.on):hover, .option:not(.on):active, .option.on, .option.on:hover, .option.on:active {
+  border: 1px solid var(--glass-edge); border-radius: 1.25rem;
+}
+.option {
+  background: var(--glass); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+}
+.option:not(.on):hover { transform: translateY(-2px); background: #fff; color: var(--ink); box-shadow: var(--shadow-2); }
+.option:not(.on):active { transform: translateY(0) scale(.99); background: #fff; box-shadow: var(--shadow-1); }
+.option.on, .option.on:hover { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 10px 24px rgba(31, 29, 43, .22); transform: none; }
+.option.on:active { background: #34314a; transform: scale(.99); box-shadow: var(--shadow-1); }
+.opt-box { border: 1.5px solid rgba(31, 29, 43, .25); border-radius: 0.375rem; color: var(--primary); }
+.option:not(.on):hover .opt-box { border-color: var(--primary); }
+.option.on .opt-box { border-color: #fff; background: #fff; color: var(--ink); }
+
+/* ── 팝업 ── */
+.detail-dialog, .filter-dialog {
+  border: 1px solid var(--glass-edge); border-radius: 2rem; background: rgba(255, 255, 255, .92); box-shadow: var(--shadow-3);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.detail-dialog::backdrop, .filter-dialog::backdrop { background: rgba(40, 32, 70, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.filter-head, .filter-foot { background: transparent; }
+.filter-dialog .option, .filter-dialog .option.on, .filter-dialog .option.on:hover, .filter-dialog .option:not(.on):hover {
+  border-width: 1px; border-radius: 999px; box-shadow: none; transform: none;
+}
+.filter-dialog .option { background: rgba(31, 29, 43, .04); }
+.filter-dialog .option:not(.on):hover { background: rgba(31, 29, 43, .08); }
+.filter-dialog .option.on, .filter-dialog .option.on:hover { background: var(--ink); }
+.filter-dialog .option:not(.on):active, .filter-dialog .option.on:active { transform: scale(.98); box-shadow: none; }
+
+/* ── 초점 표시 ── */
+:focus-visible { outline: 3px solid rgba(124, 98, 232, .55); outline-offset: 2px; }
+
+/* ───────── 배치·간격 (B에서 그대로: 8px 단위) ───────── */
+.site-header { padding: 1rem 1.5rem; }
+.home-main, .certs-main, .detail-main { padding: 0 1.5rem 4rem; }
+.index-main { padding: 0 1.5rem 1.5rem; }
+.home-main > section + section { margin-top: 2rem; }
+.home-cards { margin: 2rem 0 0; gap: 1.5rem; }
+.journey { margin-bottom: 0; }
+.journey h2, .browse h2 { margin-bottom: 0.75rem; }
+.certs-top { margin: 0.5rem 0 1rem; }
+.condition-bar { margin-bottom: 2rem; }
+.card-grid { gap: 1.5rem; }
+.detail-body { gap: 0.875rem; }
+.back-link { margin-bottom: 1rem; }
+@media (max-width: 34rem) {
+  .site-header { padding: 0.5rem 0.75rem; }
+  .home-main, .certs-main, .detail-main, .index-main { padding-left: 1rem; padding-right: 1rem; }
+  .stage-bubble { padding: 1rem 1.25rem; }
+}
+
+/* 흐림 효과를 못 쓰는 브라우저: 카드를 거의 흰색으로 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .journey-card, .detail-card, .condition-bar, .browse-list a, .option, .stage-bubble, .pill-nav { background: rgba(255, 255, 255, .92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .option { transition: none; }
+}
+
+/* ───────── 추천 목록·상세: 자격증 3D 아이콘 (12/22 팀 이미지) ───────── */
+.card { position: relative; }
+.card-icon {
+  position: absolute; right: 1rem; top: 3.25rem; width: 3.5rem; height: 3.5rem; object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(45, 35, 80, .14)); pointer-events: none;
+}
+.card:has(.card-icon) .card-name, .card:has(.card-icon) .card-level { padding-right: 4rem; }
+.certs-top h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
+.browse-thumb { width: 2rem; height: 2rem; display: inline-grid; place-items: center; overflow: hidden; }
+.browse-thumb img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.detail-image { background: linear-gradient(135deg, #f3efff, #fff6dc); }
+.detail-image img { filter: drop-shadow(0 10px 18px rgba(45, 35, 80, .16)); }
+
+/* ───────── 자라봄 움직이는 캐릭터 (canvas) ─────────
+   영상 상자 763×640 안에서 캐릭터 몸 중심은 왼쪽에서 39.1%, 발바닥은 위에서 85.7% (영성 님 character.css 기준).
+   .character 상자를 캐릭터 몸 크기로 보고, canvas를 그 비율대로 키워 맞춰요. */
+.zarabom { overflow: visible; }
+.zarabom canvas {
+  position: absolute; height: 145.05%; width: auto; aspect-ratio: 763 / 640;
+  left: 50%; bottom: -20.68%; transform: translateX(-39.1%);
+  opacity: 0; transition: opacity .2s ease; pointer-events: none;
+}
+.zarabom.is-playing { background-image: none; animation: none !important; transform: none !important; }
+.zarabom.is-playing canvas { opacity: 1; }
+/* 영상이 없을 때(정지 그림): 기본으로 살짝 숨 쉬듯 움직여요 */
+.zarabom:not(.is-playing) { animation: zbBreathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes zbBreathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.015, .985); } }
+@media (prefers-reduced-motion: reduce) { .zarabom:not(.is-playing) { animation: none; } }
+
+/* ───────── 홈: 위쪽 풍경 띠만 화면 끝까지, 나머지는 파스텔 배경 (12/22 17:45) ─────────
+   - 콘텐츠는 전에 맞춘 틀(최대 80rem) 안에 그대로
+   - 인사말·캐릭터·씨앗이 있는 맨 위 띠만 dawn 그림을 화면 가로 끝까지 깔고, 언덕선이 캐릭터 발밑에 오게
+   - 그 아래 빈 곳은 다른 화면과 같은 파스텔 배경 (띠 아래 끝은 언덕 초록으로 반듯하게 끝나요) */
+.scene:has(.home-main)::before { display: none; }
+.scene:has(.home-main) { overflow-x: clip; }
+.scene:has(.home-main) .site-header { position: relative; z-index: 2; }
+.home-main .home-top {
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  margin-top: -5.125rem; padding: 5.125rem max(1.5rem, calc(50vw - 40rem)) 0;
+  background: #f6dccb url("../assets/dawn.webp") center 80% / cover no-repeat;
+}
+.home-main .home-top .home-hero-ground { height: 6.5rem; }
+.home-main .home-top .home-hero-sky { padding-top: 1.5rem; }
+@media (max-width: 34rem) {
+  .home-main .home-top { margin-top: -7.375rem; padding-top: 7.375rem; padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* ───────── 홈 맨 위 자라봄: 영성 님 home 시안 캐릭터 (12/22 17:55) ─────────
+   canvas 912×640에 이미지(763×640)를 오른쪽에 맞춰 그려요. 몸 중심은 canvas 왼쪽에서 약 49%, 발바닥은 위에서 85.7%.
+   .character 상자 = 캐릭터 몸 크기, canvas는 그 비율로 키워서 맞춤 */
+.home-main .home-top .home-hero-ground { height: 7.5rem; }
+.home-main .home-top .zarabom-home {
+  left: clamp(1rem, 14%, 12rem); bottom: 0.5rem; width: 8rem; height: 10rem;
+  background-image: url("../assets/zarabom3d.webp"); overflow: visible;
+}
+.zarabom-home canvas {
+  position: absolute; height: 145.05%; width: auto; aspect-ratio: 912 / 640;
+  left: 50%; bottom: -20.68%; transform: translateX(-49%);
+  opacity: 0; transition: opacity .2s ease, filter 1.2s; pointer-events: none;
+}
+.zarabom-home.is-playing { background-image: none; animation: none !important; transform: none !important; }
+.zarabom-home.is-playing canvas { opacity: 1; }
+.zarabom-home:not(.is-playing) { animation: zbBreathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+/* 새 캐릭터 그림에 새싹 흙더미가 같이 있어서, 따로 그리던 씨앗은 숨김 (진행 점은 그대로) */
+.home-main .home-top .home-seed { display: none; }
+/* 잘 때 Zzz */
+.zarabom-home .zzz { position: absolute; left: 78%; top: -18%; color: #fff; font: bold 20px Georgia, serif; opacity: 0; transition: opacity .6s; }
+.zarabom-home.is-asleep .zzz { opacity: 1; }
+.zarabom-home .zzz i { position: absolute; opacity: 0; animation: zbZzz 4s infinite; font-style: normal; }
+.zarabom-home .zzz i:nth-child(2) { animation-delay: .7s; font-size: 1.35em; }
+.zarabom-home .zzz i:nth-child(3) { animation-delay: 1.4s; font-size: 1.8em; }
+@keyframes zbZzz { 0% { opacity: 0; transform: translate(0, 14px) rotate(-8deg); } 25% { opacity: .95; } 80%, 100% { opacity: 0; transform: translate(46px, -52px) rotate(10deg); } }
+
+/* 밤(22~8시): 풍경을 어둡게 하고 달·별 하늘을 겹침 (영성 님 home 시안 그대로) */
+.home-main .home-top { position: relative; isolation: isolate; transition: color 1.2s; }
+.home-main .home-top::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1.2s; pointer-events: none;
+  background:
+    radial-gradient(circle at var(--moon, 80% 26%), #fff6d8 0 30px, #fff3c433 31px, transparent 120px),
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(2px 2px at 24% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 34% 30%, #ffffffb0, transparent), radial-gradient(2px 2px at 44% 9%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 58% 40%, #ffffffb0, transparent), radial-gradient(1.5px 1.5px at 66% 16%, #fff, transparent),
+    radial-gradient(2px 2px at 72% 44%, #ffffffc0, transparent), radial-gradient(1.5px 1.5px at 90% 48%, #fff, transparent),
+    radial-gradient(2px 2px at 95% 14%, #fff, transparent), radial-gradient(1.5px 1.5px at 6% 46%, #fff, transparent),
+    linear-gradient(#1b2057 0, #3b3576e8 45%, #7b5688a8 72%, #2f365c70 86%, #2f365c55);
+}
+.home-main .home-top[data-part="night"]::before { opacity: 1; }
+.home-main .home-top[data-part="night"] .home-hero-sky h1 { color: #fff; text-shadow: none; }
+.home-main .home-top[data-part="night"] .home-hero-sky p { color: #e6e0f6; text-shadow: none; }
+.home-main .home-top[data-part="night"] .zarabom-home canvas { filter: brightness(.86) saturate(.92); }
+.scene:has(.home-top[data-part="night"]) .logo { color: #fff; }
+@media (max-width: 34rem) {
+  .home-main .home-top .zarabom-home { left: 0.5rem; width: 6rem; height: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zarabom-home:not(.is-playing) { animation: none; }
+  .zarabom-home .zzz i { animation: none; opacity: .9; }
+}
+
+/* ───────── 12/22 18:45 캐릭터 겹침·위치·배경 크기 점검 ─────────
+   1) 겹침: 자라봄 영상 안에 흙·씨앗·새싹이 같이 그려져 있어서, 진홍 님 화면의 씨앗·새싹·"!"는 캐릭터가 있을 때 숨겨요 (요소는 그대로 둠).
+   2) 크기·위치: 영성 님 시안 수치 그대로. 몸 높이 = --ch, 몸 중심 = 상자 가운데, 발바닥 = 상자 아래 (canvas 안 39.1%·85.7% 기준).
+   3) 홈 풍경 띠 높이: 영성 님 home 시안 .hero 높이(430~520px), 그림 위치 center 78% / cover. */
+.stage-ground:has(.zarabom) .seed-area,
+.stage-ground:has(.zarabom) .exclaim { display: none; }
+.stage .stage-ground .zarabom {
+  --ch: clamp(170px, min(46vw, 29.4svh), 290px);   /* 영성 index character.css --char-h */
+  height: var(--ch); width: calc(var(--ch) * .6);
+  /* 몸 중심을 땅 왼쪽 8% 근처에 두되, 영상 왼쪽 끝(몸 중심에서 0.676×몸 높이)이 잘리지 않게 */
+  left: calc(max(8%, calc(var(--ch) * .676 + .5rem)) - var(--ch) * .3);
+  bottom: 1rem;
+}
+.home-main .home-top {
+  min-height: clamp(430px, 40vw, 520px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  background-position: center 78%;
+}
+.home-main .home-top .home-hero-ground { height: auto; flex: 1; min-height: 7.5rem; }
+.home-main .home-top .zarabom-home {
+  --ch: clamp(170px, 21vw, 268px);                  /* 영성 home.css --char */
+  height: var(--ch); width: calc(var(--ch) * .6);
+  left: calc(max(22%, calc(var(--ch) * 1.01 + .5rem)) - var(--ch) * .3);   /* 몸 중심 22% (영성 .char) */
+  bottom: 68px;                                     /* 발바닥이 띠 아래에서 68px (영성 .char) */
+}
+/* 저녁: 노을빛 (영성 home 시안) */
+.home-main .home-top[data-part="evening"] .zarabom-home canvas { filter: brightness(.97) sepia(.08); }
+@media (max-width: 760px) {
+  .stage .stage-ground .zarabom { --ch: clamp(130px, 34vw, 170px); }
+  .home-main .home-top { min-height: 544px; }
+  .home-main .home-top .zarabom-home { --ch: 150px; left: calc(max(42%, calc(150px * 1.01 + .5rem)) - 45px); bottom: 58px; }
+}
+
+/* 작은 휴대폰: 부제목이 두 줄이 되어 "조건 고르기" 버튼이 내려오므로, 새싹과 겹치지 않게 풍경을 조금 더 길게 */
+@media (max-width: 25.5rem) { .home-main .home-top { min-height: 584px; } }
+
+/* 12/22 19:00 홈 자라봄 겹침 수정: 위 규칙(.home-main .home-top .zarabom-home)이 더 강해서
+   영상이 나올 때도 정지 3D 그림이 뒤에 남아 두 마리로 보였어요. 재생 중에는 정지 그림을 확실히 지움 */
+.home-main .home-top .zarabom-home.is-playing { background-image: none; animation: none; transform: none; }
+.stage .stage-ground .zarabom.is-playing { background-image: none; }
+
+/* ───────── 12/22 20:00 팀 피드백 반영 ───────── */
+/* 1) 팝업을 열면 팝업 자체에 포커스(닫기 버튼 아님). 팝업 상자에는 테두리를 그리지 않음.
+      닫기 버튼은 스크롤해도 위에 붙어 있으니, 아래 카드와 섞이지 않게 흰 바탕으로 */
+.detail-dialog:focus, .filter-dialog:focus { outline: none; }
+.detail-dialog .dialog-close { background: #fff; }
+
+/* 2) 체크 표시를 상자 정가운데에: 글자 ✓ 대신 선으로 그림 (글꼴마다 ✓ 위치가 달라서 위로 쏠려 보였음) */
+.option.is-multi .opt-box { font-size: 0; line-height: 0; }
+.option.is-multi.on .opt-box::after {
+  content: ""; width: 0.3rem; height: 0.55rem;
+  border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: translateY(-12%) rotate(45deg);
+}
+
+/* 3) 홈 위 상자 3개: 점선 대신 다른 카드와 같은 얇은 흰 테두리, 안쪽 상자는 겹테두리 없이 글자만 흐리게 */
+.home-one .soon {
+  border: 1px solid var(--glass-edge); box-shadow: var(--shadow-1);
+  background: rgba(255, 255, 255, .5);
+}
+.home-one .soon-box { background: transparent; border: 1px dashed rgba(31, 29, 43, .12); color: rgba(31, 29, 43, .45); }
+
+/* 4) 홈 아래 배치: B "섹션 한 판"으로 확정 (12/23 민규). 여정·둘러보기를 각각 큰 유리판 하나로 묶고,
+      제목은 받침 없이 글자만, 안쪽 상자는 투명하게 */
+.home-one .journey-head h2,
+.home-one .browse-head h2,
+.home-one .journey-note {
+  padding: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.home-one .journey-head h2,
+.home-one .browse-head h2 { font-size: 1.25rem; text-shadow: 0 0 12px rgba(255, 255, 255, .9); }
+.home-one .journey-note { font-size: .8125rem; color: var(--ink-sub); }
+.home-one .journey-head { justify-content: flex-start; gap: .75rem; }
+.home-one .journey,
+.home-one .browse {
+  padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-edge);
+  background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.home-one .journey-card { background: transparent; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home-one .browse-list a { background: rgba(255, 255, 255, .55); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home-one .browse-head { padding-bottom: .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
+
+/* ───────── 12/23 영성 님 요청 ① certs 화면 전환: 조건 칩이 "내 조건" 자리로 ─────────
+   (요청서는 base.css·index.css·certs.css에 나눠 넣으라고 했지만, C2는 모든 화면이 theme.css를 불러오고
+    디자인 값이 여기 모여 있어서 한곳에 넣었어요. 칩 모양을 certs.css에서 옮긴 것도 같은 이유) */
+.condition-chip {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.875rem;
+  font-size: 0.875rem; white-space: nowrap;
+}
+.picked-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 40rem; }
+.picked-chips .condition-chip { background: var(--glass-strong); box-shadow: var(--shadow-1); color: var(--ink); }
+::view-transition-group(.chip-move) {
+  animation-duration: .7s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.card-grid.is-intro > * { animation: cardIn .45s ease-out backwards; }
+.card-grid.is-intro > :nth-child(1) { animation-delay: .35s; }
+.card-grid.is-intro > :nth-child(2) { animation-delay: .42s; }
+.card-grid.is-intro > :nth-child(3) { animation-delay: .49s; }
+.card-grid.is-intro > :nth-child(4) { animation-delay: .56s; }
+.card-grid.is-intro > :nth-child(5) { animation-delay: .63s; }
+.card-grid.is-intro > :nth-child(6) { animation-delay: .70s; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px); } }
+
+/* ───────── 12/23 영성 님 요청 ② 첫 화면 로고 오프닝 ───────── */
+.logo-intro {
+  position: fixed; inset: 0; z-index: 20; width: 100%; padding: 0; border: 0;
+  background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.logo-intro-text {
+  position: absolute; left: 1rem; right: 1rem; top: 32%;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  animation: logoIn 1.9s ease-out both;
+  text-shadow: 0 0 24px rgba(255, 255, 255, .9), 0 0 6px rgba(255, 255, 255, .8);   /* dawn 배경 위에서 읽히게 (C2) */
+}
+.logo-intro-text strong { font-size: clamp(3.5rem, 14vw, 6.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+.logo-intro-text > span { font-size: clamp(1.0625rem, 4.4vw, 1.5rem); font-weight: 600; }
+.logo-intro-hint {
+  position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  padding: 0.5rem 1rem; border-radius: 999px; background: var(--glass-strong); box-shadow: var(--shadow-1);
+  font-size: 0.875rem; white-space: nowrap;
+}
+.index-shell .site-header, .index-shell .stage, .index-shell .step-foot { transition: opacity .4s ease; }
+.index-shell[data-intro="logo"] .site-header,
+.index-shell[data-intro="logo"] .stage,
+.index-shell:not([data-intro="done"]) .step-foot { opacity: 0; visibility: hidden; }
+@keyframes logoIn {
+  0% { opacity: 0; transform: translateY(1rem) scale(.94); }
+  25%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-1rem); }
+}
+.index-shell .greeting:focus { outline: none; }
+
+/* 움직임 줄이기: 화면 전환·카드 떠오르기·로고 움직임 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .card-grid.is-intro > * { animation: none; }
+  .logo-intro-text { animation: none; }
+}
+
+/* ───────── 12/23 민규 수정 요청 6개 ───────── */
+/* 1) 질문 화면 아래 진행 점(노란 막대·회색 점) 없앰. 뒤로가기·건너뛰기는 그대로 */
+.index-shell .step-foot .dots { display: none; }
+
+/* 2) 홈 위 상자 3개: 로그인 안내 문구, 그림자·테두리는 아래 "내 자격증 여정" 카드와 같게 */
+.home-one .soon {
+  background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.home-one .soon-box {
+  border: 0; background: rgba(124, 98, 232, .06); color: var(--ink-sub);
+  font-size: .875rem; text-align: center; padding: 0 .75rem;
+}
+.home-one .soon-badge { background: var(--primary-soft); color: #4b3aa6; }
+
+/* 3) 내 자격증 여정: 안내 글을 제목 바로 옆, 받침 없이 → 아래 단계 카드 설명으로 읽히게 */
+.home-one .journey-head { justify-content: flex-start; align-items: center; gap: .625rem; }
+.home-one .journey-head .journey-note {
+  padding: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: var(--ink-sub); font-size: .8125rem; font-weight: 500;
+}
+.home-one .journey-head .journey-note::before { content: "· "; }
+
+/* 4) 질문 제목·부제: 더 크고 자간을 덜 좁게, 글자 영역도 양옆으로 넓게 */
+.index-shell .stage-bubble { max-width: 56rem; padding-left: 2rem; padding-right: 2rem; }
+.index-shell .greeting { font-size: clamp(1.875rem, 5vw, 3rem); letter-spacing: -0.02em; font-weight: 650; }
+.index-shell .sub { font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: 0; }
+
+/* 5) 선택지 체크 상자 없애고, 고르면 검정 대신 메인 보라로 은은하게 (질문 화면·조건 팝업 모두) */
+.option .opt-box, .option.is-multi .opt-box { display: none; }
+.option.on, .option.on:hover,
+.filter-dialog .option.on, .filter-dialog .option.on:hover {
+  /* 12/23 영성: 반투명 보라 테두리가 살구색 배경과 섞여 탁해 보여서, 불투명한 연보라 바탕 + 얇은 보라 선 + 보라기 없는 그림자로 */
+  background: var(--primary-soft); border-color: var(--primary); color: var(--primary-strong);
+  box-shadow: 0 6px 16px rgba(31, 29, 43, .08); transform: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.filter-dialog .option.on, .filter-dialog .option.on:hover { box-shadow: none; }
+.option.on:active, .filter-dialog .option.on:active { background: var(--primary-soft); }
+.option.is-multi { justify-content: center; text-align: center; }
+
+/* 6) 상세: 카드 그림자 없앰 (배치는 12/23 새 상세 시안대로 detail.css에 있음) */
+.detail-hero-card, .detail-card, .detail-dialog .detail-card, .detail-dialog .detail-hero-card {
+  box-shadow: none; border: 1px solid rgba(31, 29, 43, .08);
+}
+
+/* 12/23 추가 2개: 선택 표시는 앱 전체에서 같은 은은한 보라 하나로, ✓·체크 상자처럼 "골랐음"을 뜻하는 표시는 모두 없앰 */
+.pill-nav a span[aria-hidden="true"] { display: none; }   /* 헤더 메뉴의 ✓ (지금 페이지는 aria-current로 읽어 줌) */
+.pill-nav a.on, .pill-nav a.on:hover {
+  background: #f1ecff; color: var(--primary-strong); font-weight: 650;
+  box-shadow: inset 0 0 0 1px rgba(124, 98, 232, .55);
+}
+/* 12/23 1번 사진은 홈 풍경 아래의 진행 점(노란 막대·회색 점 2개)이었어요 → 홈에서도 없앰 */
+.home-one .home-dots { display: none; }
+
+/* 12/23 "조건 다시 고르기"는 "내 자격증 여정" 판 제목 줄 오른쪽 끝 (민규 결정). 조건이 없으면 "조건 고르기"로 보임 */
+.home-one .journey-head .condition-reset {
+  margin-left: auto; min-height: 2.25rem; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
+  font-weight: 650; box-shadow: var(--shadow-1); cursor: pointer; white-space: nowrap;
+}
+.home-one .journey-head .condition-reset:hover { background: #fff; }
+.home-one .journey-head { flex-wrap: wrap; row-gap: .5rem; }
+
+/* ───────── 12/23 추천 목록 아래 "요즘 많이 찾는 IT 자격증" 패널 (B안 확정, 민규 코멘트로 다듬음) ───────── */
+.trend-panel {
+  margin-top: 2.5rem; padding: 2rem; border-radius: var(--radius-lg);
+  background: var(--glass); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.trend-head { margin-bottom: 1.5rem; }
+.trend-eyebrow {
+  display: inline-block; margin-bottom: .5rem; padding: .125rem .625rem; border-radius: 999px;
+  background: #f1ecff; color: var(--primary-strong); font-size: .75rem; font-weight: 650;
+}
+.trend-head h2 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.trend-sub { margin: .25rem 0 0; font-size: .9375rem; color: var(--ink-sub); }
+
+.trend-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.trend-stats li { display: flex; flex-direction: column; gap: .25rem; padding: 0 1.5rem; }
+.trend-stats li:first-child { padding-left: 0; }
+.trend-stats li + li { border-left: 1px solid var(--line); }
+.trend-name { font-size: .875rem; font-weight: 650; color: var(--ink-sub); }
+.trend-stat { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.trend-stat strong { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-right: .125rem; }
+.trend-stat sup { margin-left: .125rem; font-size: .625rem; color: var(--ink-sub); font-weight: 500; }
+.trend-when { font-size: .8125rem; color: var(--ink-sub); }
+.trend-growth {
+  align-self: flex-start; margin-top: .375rem; padding: .125rem .5rem; border-radius: 999px;
+  background: #e8f6ee; color: #0b6b49; font-size: .75rem; font-weight: 650;
+}
+
+.trend-why { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.trend-why h3 { margin: 0 0 1rem; font-size: 1rem; font-weight: 650; }
+.trend-why ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.trend-why li { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; color: var(--ink-sub); line-height: 1.55; }
+.trend-why li b { color: var(--ink); font-size: .9375rem; font-weight: 650; }
+.trend-why li b::before { content: ""; display: inline-block; width: .375rem; height: .375rem; margin: 0 .5rem .1875rem 0; border-radius: 50%; background: var(--primary); }
+
+.trend-sources { margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: src; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .6875rem; color: var(--ink-sub); }
+.trend-sources li { counter-increment: src; }
+.trend-sources li::before { content: counter(src) ". "; }
+
+@media (max-width: 48rem) {
+  .trend-panel { padding: 1.5rem 1.25rem; }
+  .trend-stats, .trend-why ul { grid-template-columns: 1fr; gap: 1rem; }
+  .trend-stats li, .trend-stats li:first-child { padding: 0; }
+  .trend-stats li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+}
+
+/* 12/23 민규 요청: 홈 풍경 아래 끝이 딱 끊기지 않게, 마지막 80px를 아래 파스텔 배경으로 서서히 녹아들게 */
+.home-main .home-top {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .82) calc(100% - 52px), rgba(0, 0, 0, .45) calc(100% - 28px), rgba(0, 0, 0, .12) calc(100% - 8px), transparent);
+}
+
+/* ───────── 12/23 영성 feature(FE) 홈 예시 카드(공부 기록·오늘 할 일)를 C2 모양으로 ─────────
+   - 카드는 아래 여정 판과 같은 유리 상자·그림자 (homeSamples.css의 흰 종이 배경을 덮음)
+   - 안내 문구는 눌리지 않으니 알약 없이 글자만 (진홍 PDF ⑰과 같은 원칙)
+   - 다가오는 일정 칸은 나래 컴포넌트 자리, 문구는 민규 결정("로그인 후")대로 */
+.home-one .soon.sample {
+  background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.home-one .sample-note {
+  width: auto; margin: 0 0 .75rem; padding: 0; border-radius: 0; background: none;
+  color: var(--ink-sub); font-size: .8125rem; text-align: left;
+}
+.home-one .home-samples { margin-top: 2rem; }
+.home-one .sample-list li { border-bottom-color: rgba(31, 29, 43, .07); }
+.home-one .record .lv-0 { background: rgba(124, 98, 232, .06); }
+.home-one .record-day.is-future { box-shadow: inset 0 0 0 1px rgba(31, 29, 43, .07); }
+
+/* 12/23 홈 "자격증 둘러보기" 판을 빼서(민규), 추천 목록으로 가는 길은 여정 판 제목 줄 오른쪽 "추천 N개 보기" */
+/* "추천 N개 보기": 옆의 "조건 다시 고르기"와 같은 모양 (보라 테두리 없음, 호버 색은 맨 아래 공통 규칙) */
+.home-one .journey-head .journey-more {
+  min-height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; font-size: .8125rem; text-decoration: none;
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-strong); color: var(--ink);
+  font-weight: 650; box-shadow: var(--shadow-1); white-space: nowrap;
+}
+
+/* ───────── 12/23 대표 이름 ddajago (태호 로고) ─────────
+   - 헤더 왼쪽 위: 대표 캐릭터 + ddajago 글자 로고 (글자 로고는 2544×1077 비율이라 높이만 정하면 폭은 따라와요)
+   - 첫 화면 로고 오프닝: 글자 로고와 한 줄 소개만 (캐릭터는 영성 요청으로 뺌) */
+.logo::before { background-image: url("../assets/ddajago-char-transparent-v2.webp"); width: 1.75rem; height: 2rem; }
+.logo-word { display: block; height: 1.75rem; width: auto; }
+@media (max-width: 34rem) {
+  .logo::before { width: 1.5rem; height: 1.75rem; }
+  .logo-word { height: 1.5rem; }
+}
+.logo-intro-text { gap: 0.75rem; }
+.logo-intro-word { width: clamp(11rem, 48vw, 20rem); height: auto; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .9)); }
+
+/* ───────── 12/23 영성: 팝업 스크롤 바 ─────────
+   둥근 모서리 밖으로 튀어나오지 않게 위아래를 띄운 얇은 막대로, 스크롤하는 동안만 보임 (lib/softScroll.js) */
+@property --bar { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.soft-scroll { --bar: transparent; transition: --bar .25s ease; }
+.soft-scroll[data-scrolling] { --bar: rgba(92, 68, 201, .45); }
+.soft-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+.soft-scroll::-webkit-scrollbar-button { display: none; }
+.soft-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 2rem; }
+.soft-scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: var(--bar) content-box; }
+.add-list.soft-scroll::-webkit-scrollbar-track { margin-block: 0.5rem 1.25rem; }
+
+/* 상세보기: 막대를 안쪽 박스와 팝업 끝의 한가운데에 놓음.
+   --gap(박스~팝업 끝 간격)만큼 스크롤 자리를 넓히고, 막대(6px) 양옆을 투명하게 비움.
+   위아래는 첫 박스 시작(--bar-top)과 마지막 여백(--bar-bottom)까지만 움직임 */
+@media (hover: hover) and (pointer: fine) {   /* 휴대폰은 막대가 자리를 차지하지 않아서 제외 */
+@supports selector(::-webkit-scrollbar) {
+  .detail-dialog.soft-scroll, .add-detail-scroll.soft-scroll { --edge: calc((var(--gap) - 6px) / 2); overflow-y: scroll; padding-right: 0; }
+  .detail-dialog.soft-scroll { --gap: 2.5rem; --bar-top: 4.25rem; --bar-bottom: 1.5rem; }
+  .add-detail-scroll.soft-scroll { --gap: 2.25rem; --bar-top: 1.25rem; --bar-bottom: 1.5rem; }
+  .detail-dialog.soft-scroll::-webkit-scrollbar, .add-detail-scroll.soft-scroll::-webkit-scrollbar { width: var(--gap); }
+  .detail-dialog.soft-scroll::-webkit-scrollbar-thumb, .add-detail-scroll.soft-scroll::-webkit-scrollbar-thumb { border-width: var(--edge); }
+  .detail-dialog.soft-scroll::-webkit-scrollbar-track, .add-detail-scroll.soft-scroll::-webkit-scrollbar-track {
+    margin-block: calc(var(--bar-top) - var(--edge)) calc(var(--bar-bottom) - var(--edge));
+  }
+  @media (max-width: 37.5rem) {
+    .detail-dialog.soft-scroll { --gap: 1.25rem; --bar-top: 3.75rem; --bar-bottom: 1rem; }
+    .add-detail-scroll.soft-scroll { --gap: 1.25rem; --bar-top: 1rem; --bar-bottom: 1rem; }
+  }
+}
+}
+
+/* 팝업이 열려 있는 동안 뒤 화면은 스크롤되지 않게 잠금.
+   사라진 스크롤 바 폭(--page-bar, lib/softScroll.js의 keepPageWidth)만큼 비워서 뒤 화면이 옆으로 밀리지 않게 */
+html:has(dialog[open]) { overflow: hidden; }
+html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
+@supports not selector(::-webkit-scrollbar) {   /* 파이어폭스 */
+  .soft-scroll { scrollbar-width: thin; scrollbar-color: var(--bar) transparent; }
+}
+
+/* 12/23 민규: 홈 "다가오는 일정" 준비 중 안내(점 3개 + 문구)를 카드 빈 공간 가운데로 */
+.home-one .soon.schedule-card { display: flex; flex-direction: column; }
+.home-one .soon.schedule-card .soon-box.schedule-preparing,
+.home-one .soon.schedule-card .soon-box.schedule-empty {
+  flex: 1; min-height: 6rem; justify-content: center; text-align: center; flex-wrap: wrap;
+}
+
+/* ───────── 12/23 민규: 누를 수 있는 박스는 마우스를 올리면 모두 같은 연보라 ─────────
+   기준 색: --primary-soft(#efeaff, 선택된 선택지·추천 칩 바탕과 같은 연보라)
+   진한 검정 버튼(.btn, 시작하기·결과 보기 같은 주 버튼)과 이미 고른 것(.on)은 그대로 */
+:root { --hover-soft: var(--primary-soft); }
+/* 마우스가 있는 기기에서만: 터치 화면은 누른 뒤에도 호버가 남아서, 접거나 해제한 버튼이 계속 고른 것처럼 보임 */
+@media (hover: hover) {
+  .pill-nav a:not(.on):hover,
+  .login-btn:hover,
+  .btn-sub:hover:not(:disabled),
+  .dialog-close:hover,
+  .index-shell .back-step-btn:hover, .index-shell .skip-btn:hover,
+  .condition-bar .condition-reset:hover,
+  .home-one .journey-head .condition-reset:hover,
+  .home-one .journey-head .journey-more:hover,
+  .option:not(.on):hover,
+  .filter-dialog .option:not(.on):hover,
+  .add-card:hover,
+  .add-close:hover, .add-back:hover,
+  .pick:not(.is-go):not(.is-on):hover,
+  .pick.is-on:hover,
+  a.go-link:hover {
+    background: var(--hover-soft); color: var(--primary-strong);
+  }
+  .card:hover, .browse-list a:hover { background: var(--hover-soft); border-color: rgba(124, 98, 232, .35); }   /* 카드는 글자색은 그대로 */
+}
+
+/* ───────── 12/23 영성: 아이폰 상태 표시줄과 화면 위쪽 색 잇기 ─────────
+   상태 표시줄 뒤에는 body 배경색 하나만 보여서, 화면 맨 위를 그 색에서 시작해 서서히 풍경으로 바뀌게 함 */
+@media (max-width: 36rem) and (hover: none) {
+  body::before {
+    content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 9rem; pointer-events: none;
+    background: linear-gradient(#f3dfe6, rgba(243, 223, 230, 0));
+  }
+  body:has(.scene)::before { display: none; }
+  /* 아래쪽도 같은 방법: 끝까지 내리면 주소창 뒤에 body 배경색만 보여서, 페이지 맨 아래를 그 색으로 서서히 이어 줌 (질문 화면은 index.css에서 따로) */
+  body:not(:has(.index-shell)) { position: relative; min-height: 100vh; min-height: 100svh; }
+  body:not(:has(.index-shell))::after {
+    content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 14rem; pointer-events: none;
+    background: linear-gradient(to top, #f3dfe6 1rem, rgba(243, 223, 230, 0));
+  }
+  body:has(.home-main)::after { background: linear-gradient(to top, #bcd2fb 1rem, rgba(188, 210, 251, 0)); }
+  body:has(.home-main) { background-color: #bcd2fb; }
+  body:has(.home-top[data-part="night"]):not([data-scrolled]) { background-color: #1b2057; }   /* 밤 풍경을 지나 내려가면 아래쪽 색(#bcd2fb)으로 */
+  .home-main .home-top:not([data-part="night"]) {
+    background-image: linear-gradient(#bcd2fb, rgba(188, 210, 251, 0) 11rem), url("../assets/dawn.webp");
+  }
+}
+
+/* 12/23 영성: 좁은 화면에서는 밤하늘의 달이 제목 글자와 겹쳐서, 글자 아래 오른쪽 하늘로 옮김 */
+@media (max-width: 760px) { .home-main .home-top { --moon: 84% 58%; } }
+
+/* ───────── 12/23 영성: 휴대폰 팝업을 홈 화면처럼 페이지로 스크롤 (lib/useSheetPage.js) ─────────
+   처음에는 위에 뒤 화면이 조금 보이는 둥근 판으로 열리고, 내리면 판이 올라가 시계·주소창 뒤까지 화면 전체를 채움.
+   맨 위로 올리면 둥근 위쪽 끝이 다시 보임 */
+@media (max-width: 37.5rem) {
+  html.is-sheet:has(dialog[open]) { overflow: visible; overscroll-behavior-y: none; }
+  /* 화면에 고정(fixed)하는 것을 하나도 쓰지 않음: 사파리가 고정된 것을 시계·주소창 앞에서 자르기 때문 */
+  html.is-sheet body { position: relative; padding-top: 2.75rem; cursor: pointer; }   /* 위쪽 어두운 곳을 누르면 닫힘 (아이폰은 cursor가 있어야 눌림) */
+  html.is-sheet #root { position: absolute; inset: 0 0 auto; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; }   /* 뒤 화면은 보던 자리에 멈춤 */
+  html.is-sheet body::after, html.is-sheet .undo-area { display: none; }
+  html.is-sheet body::before {   /* 뒤 화면을 어둡게 */
+    content: ""; display: block; position: absolute; inset: 0; z-index: 1; height: auto; background: rgba(40, 32, 70, .28); animation: sheetDim .24s ease-out;
+  }
+
+  html.is-sheet dialog.detail-dialog[open], html.is-sheet dialog.add-dialog[open] {
+    --sheet: #fafafa;
+    position: relative; inset: auto; z-index: 2; display: block; width: 100%; cursor: auto; max-width: 100%; margin: 0; overflow: visible;
+    height: auto; max-height: none; min-height: 100vh; min-height: 100lvh;   /* 짧은 내용도 끝까지 내리면 화면을 다 채우게 */
+    border: 0; border-radius: 2rem 2rem 0 0; background: var(--sheet); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.is-sheet dialog.add-dialog[open] { --sheet: #fcfbff; }
+
+  /* 안쪽 상자는 따로 스크롤하지 않고 내용 길이만큼 늘어남 */
+  html.is-sheet .detail-scroll.soft-scroll, html.is-sheet .add-detail-scroll.soft-scroll, html.is-sheet .add-list.soft-scroll { overflow: visible; }
+  html.is-sheet .detail-scroll { border-radius: 0; padding-bottom: 2rem; }
+
+  /* 닫기 버튼 줄은 위에 붙어 다님. 상세는 버튼만 떠 있고 내용이 그 뒤로 지나감 */
+  html.is-sheet .detail-top { position: sticky; top: 0; z-index: 3; pointer-events: none; }
+  html.is-sheet .detail-top .dialog-close { pointer-events: auto; }
+  html.is-sheet .add-detail-bar { position: sticky; top: 0; z-index: 3; border-radius: 2rem 2rem 0 0; }
+  html.is-sheet[data-sheet-full] .add-detail-bar { border-radius: 0; }
+  html.is-sheet .add-done { position: sticky; bottom: 1rem; z-index: 3; }
+  html.is-sheet .add-list .pick { scroll-margin-block: 7rem; }   /* 목록으로 돌아올 때 완료 버튼 뒤에 가리지 않게 */
+}
+@media (max-width: 37.5rem) and (hover: none) {
+  /* 시계 뒤는 body 배경색만 보임: 맨 위에서는 어두워진 뒤 화면 색, 내리면 팝업 색 */
+  html.is-sheet.is-sheet body:has(dialog[open]) { background: #baaab9; }
+  html.is-sheet.is-sheet[data-sheet-full] body:has(dialog[open]) { background: #fafafa; }
+}
+
+/* ───────── 12/23 영성: 첫 화면 부드럽게 바꾸기 ───────── */
+/* 크로스 디졸브 (components/Crossfade.jsx). 움직임 없이 투명도만 바뀌어서 "동작 줄이기"에서도 그대로 씀 */
+.xfade { animation: xfadeIn .45s ease backwards; }
+.xfade:has(> .logo-intro) { position: relative; z-index: 20; }   /* 로고 화면은 맨 위에서 누를 수 있게 */
+.xfade.is-out, .xfade.is-out:has(> .logo-intro) { position: absolute; inset: 0; animation: xfadeOut .45s ease both; pointer-events: none; }
+@keyframes xfadeIn { from { opacity: 0; } }
+@keyframes xfadeOut { to { opacity: 0; } }
+.stage-sky-stack { flex: 1; display: flex; flex-direction: column; position: relative; z-index: 2; }
+.index-shell .stage-bubble { animation: bubbleFloat 4.6s ease-in-out infinite; }   /* 나타나는 효과는 크로스 디졸브가 대신함 */
+.index-shell .back-step-btn, .index-shell .skip-btn, .index-shell .skip-motion { animation: xfadeIn .45s ease backwards; }
+/* 로고: 제자리에서 나타났다가 제자리에서 흐려짐 */
+@keyframes logoIn {
+  0% { opacity: 0; }
+  25%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .index-shell .stage-bubble { animation: none; } }
+
+/* 캐릭터 첫 장면을 받는 동안에는 크기가 다른 정지 그림을 보여 주지 않음 (작았다가 갑자기 커져 보이던 문제) */
+.stage .stage-ground .zarabom.is-loading, .home-main .home-top .zarabom-home.is-loading { background-image: none; animation: none; }
+
+/* 질문 → 추천 목록: 화면 전환 기능이 없는 브라우저에서도 서서히 나타나게 */
+.certs-main.is-arriving { animation: xfadeIn .6s ease backwards; }
+
+/* 팝업을 열 때 자동으로 간 포커스는 테두리를 그리지 않음 (lib/softScroll.js의 quietFocus) */
+.detail-scroll[data-quiet]:focus-visible, .add-detail-scroll[data-quiet]:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {   /* base.css가 모든 애니메이션을 끄지만, 투명도만 바뀌는 크로스 디졸브는 남김 (없으면 전 글자가 겹쳐 보임) */
+  .index-shell .xfade { animation: xfadeIn .45s ease backwards !important; }
+  .index-shell .xfade.is-out { animation: xfadeOut .45s ease both !important; }
+  .certs-main.is-arriving { animation: xfadeIn .6s ease backwards !important; }
+}

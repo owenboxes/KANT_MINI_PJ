@@ -1,46 +1,242 @@
-/* certs: 조건 바 + 카드 목록 + 상세 팝업 (민규: 자라봄 색 입힘) */
-.certs-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) 48px; }
-.certs-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
-.certs-top h1 { font-size: 30px; font-weight: 900; margin: var(--space-2) 0; }
-.my-filter-btn {
-  min-height: 44px; padding: 0 var(--space-4); border: 2px solid var(--line-strong); border-radius: 999px;
-  background: var(--paper); font-weight: 700; cursor: pointer;
-}
-.my-filter-btn[aria-expanded="true"] { background: var(--primary-soft); border-color: var(--primary-soft); color: var(--primary); }
+/* v2 · certs (와이어프레임 p.2 기준: 제목+결과 수, 알약형 조건 칩 바 1줄, 카드 3열, 팝업) */
+.certs-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4) 3rem; }
 
-.filter-bar {
-  display: flex; flex-wrap: wrap; gap: var(--space-3) 20px; align-items: flex-end;
-  padding: var(--space-4) 20px; margin-bottom: var(--space-3);
-  background: var(--paper); border: 2px solid var(--line); border-radius: 20px;
+.certs-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-3);
 }
-.filter-bar label, .filter-bar fieldset { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; border: 0; font-size: 14px; font-weight: 700; }
-.filter-bar legend { padding: 0; }
-.filter-bar select {
-  min-height: 44px; padding: 0 10px; border: 2px solid var(--line-strong); border-radius: 12px;
-  background: var(--paper); font-weight: 400; font-size: 15px;
-}
-.field-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-/* 관심 분야 체크박스를 칩 모양으로 */
-.filter-bar .check {
-  flex-direction: row !important; align-items: center; min-height: 44px; gap: 6px !important;
-  padding: 0 14px; border: 2px solid var(--line-strong); border-radius: 999px; font-weight: 500; cursor: pointer;
-}
-.filter-bar .check:has(input:checked) { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-.filter-bar .check input { width: 20px; height: 20px; accent-color: var(--primary); }
-.filter-actions { display: flex; align-items: center; gap: var(--space-2); }
+.certs-top h1 { font-size: 1.75rem; font-weight: 900; margin: 0; }
+.result-count { margin: 0; font-size: 0.9375rem; font-weight: 700; color: var(--ink-sub); }
 
-.result-count { margin: var(--space-2) 0 var(--space-3); font-size: 15px; color: var(--ink-sub); }
+/* 알약형 조건 칩 바 */
+.condition-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+  padding: 0.75rem 1.125rem; margin-bottom: var(--space-6);
+  background: var(--paper); border: 2px solid var(--line-strong); border-radius: var(--radius);
+}
+.condition-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.condition-label { font-size: 0.875rem; font-weight: 700; color: var(--ink-sub); margin-right: var(--space-1); }
+.condition-chip {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.875rem;
+  border: 1.5px solid var(--line-control); border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary-strong); font-size: 0.875rem; font-weight: 700;
+}
+.condition-empty { font-size: 0.875rem; color: var(--ink-sub); }
+.condition-reset {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  font-size: 0.875rem; font-weight: 700; color: var(--ink); text-decoration: underline;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+
+/* "조건 다시 고르기"를 누르면 같은 상자 안에 펼쳐지는 선택 버튼 3줄: index의 선택 버튼(OptionGroup)을 작게 해서 다시 씀.
+   고른 색은 theme.css 그대로 두고 크기·모서리·그림자만 덮음 */
+.condition-panel:not([hidden]) {
+  flex-basis: 100%; min-width: 0; display: grid; gap: var(--space-2);
+  padding-top: var(--space-3); border-top: 1px solid var(--line-strong);
+}
+.condition-group { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+.condition-group-name { font-size: 0.875rem; font-weight: 700; }
+.condition-panel .options { justify-content: flex-start; gap: 0.5rem; width: auto; max-width: none; }
+.condition-panel .option, .condition-panel .option.on, .condition-panel .option.on:hover, .condition-panel .option:not(.on):hover {
+  width: auto; min-height: 2.5rem; padding: 0.25rem 0.875rem; font-size: 0.875rem;
+  border-width: 1px; border-radius: 999px; transform: none;
+}
+.condition-panel .option:not(.on), .condition-panel .option:not(.on):hover { box-shadow: none; }
+.condition-panel .option:not(.on):active, .condition-panel .option.on:active { border-radius: 999px; transform: scale(.98); }
+@media (max-width: 37.5rem) {
+  /* 윗줄: "내 조건" 문구와 오른쪽 끝의 버튼, 그 아래: 고른 조건 칩을 왼쪽부터 */
+  .condition-bar { position: relative; }
+  .condition-chips { width: 100%; }
+  .condition-label { flex: 0 0 100%; margin-right: 0; line-height: 2.25rem; }
+  .condition-bar .condition-reset { position: absolute; top: 0.75rem; right: 1.125rem; }
+  /* 펼친 동안 위쪽 칩은 숨김: 고를 때 칩 줄이 늘어나 버튼이 아래로 밀리지 않게 */
+  .condition-bar.is-open .condition-chip, .condition-bar.is-open .condition-empty { display: none; }
+  .condition-group { grid-template-columns: minmax(0, 1fr); }
+  /* 버튼은 한 줄로 두고 옆으로 밀어 봄. 안쪽 여백은 포커스 테두리가 잘리지 않게 하는 자리 */
+  .condition-panel .options {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin;
+    margin: -0.375rem; padding: 0.375rem; scroll-padding-inline: 0.375rem;
+  }
+  .condition-panel .option, .condition-panel .option.on, .condition-panel .option.on:hover, .condition-panel .option:not(.on):hover {
+    flex-shrink: 0; min-height: 2.75rem; white-space: nowrap; box-shadow: none;
+  }
+}
+/* 손가락으로 미는 기기에서는 줄마다 생기는 스크롤 막대를 숨김 (마우스를 쓰는 좁은 창에서는 남겨 둠) */
+@media (max-width: 37.5rem) and (hover: none) {
+  .condition-panel .options { scrollbar-width: none; }
+}
+
+/* 필터 없음 / 결과 없음 상태 화면 */
+.filter-none { padding: var(--space-6) var(--space-4); }
+.filter-none .character { margin-bottom: var(--space-4); }
+.no-result {
+  max-width: 36rem; padding: var(--space-6);
+  background: var(--paper); border: 2px dashed var(--line-strong); border-radius: var(--radius-lg);
+  text-align: left;
+}
+.no-result .empty-actions { justify-content: flex-start; }
+.other-title { margin: 0 0 var(--space-2); font-size: 0.9375rem; color: var(--ink-sub); }
 
 /* 상세 팝업 */
 .detail-dialog {
-  width: min(720px, calc(100% - 24px)); max-height: calc(100% - 32px); padding: 28px 32px;
-  border: 0; border-radius: 28px; background: var(--paper); color: var(--ink);
+  width: min(60rem, calc(100% - 1.5rem)); max-height: calc(100% - 2rem); padding: 0; overflow: hidden;
+  border: 2px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg); color: var(--ink);
 }
+.detail-dialog[open] { display: flex; flex-direction: column; }
 .detail-dialog::backdrop { background: rgba(43, 34, 51, .55); }
-.dialog-close {
-  position: sticky; top: 0; float: right; width: 44px; height: 44px;
-  border: 2px solid var(--line-strong); border-radius: 12px; background: var(--paper); cursor: pointer;
+/* 닫기(✕) 줄은 고정, 아래 상자만 스크롤. 둥근 모서리는 포커스 테두리가 팝업 모서리에서 잘리지 않게 */
+.detail-top { flex-shrink: 0; display: flex; justify-content: flex-end; padding: 1.25rem 1.75rem 0.25rem; }
+.detail-top .dialog-close { position: static; float: none; }
+.detail-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 1.75rem 1.5rem;
+  border-radius: 0 0 calc(2rem - 1px) calc(2rem - 1px); isolation: isolate;
 }
-@media (max-width: 600px) {
-  .detail-dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; margin: 0; padding: 20px; }
+/* 카드가 포커스 테두리를 덮지 않게, 이 상자 안에서만 내용을 테두리 아래에 둠 */
+.detail-scroll > .detail-body { position: relative; z-index: -1; }
+.detail-scroll:focus-visible { outline-offset: -3px; }
+/* 휴대폰: 팝업을 열 때 내용 상자에 자동으로 가는 포커스가 "선택된 것"처럼 보이지 않게. 키보드를 쓰는 컴퓨터에서는 그대로 보임 */
+@media (hover: none) { .detail-scroll:focus-visible, .add-detail-scroll:focus-visible { outline: none; } }
+/* 스크롤 막대: theme.css의 .detail-dialog.soft-scroll과 같은 모양을 안쪽 상자에 맞춤 (막대 6px, 카드와 팝업 끝의 한가운데) */
+/* 마우스가 있는 기기만: 휴대폰은 막대가 자리를 차지하지 않아서, 오른쪽 여백을 없애면 카드가 화면 끝에 붙음 */
+@media (hover: hover) and (pointer: fine) {
+@supports selector(::-webkit-scrollbar) {
+  .detail-dialog { --gap: 2.5rem; --bar-bottom: 1.5rem; --edge: calc((var(--gap) - 6px) / 2); }
+  .detail-top { padding-right: var(--gap); }
+  .detail-scroll.soft-scroll { overflow-y: scroll; padding-right: 0; }
+  .detail-scroll.soft-scroll::-webkit-scrollbar { width: var(--gap); }
+  .detail-scroll.soft-scroll::-webkit-scrollbar-thumb { border-width: var(--edge); }
+  .detail-scroll.soft-scroll::-webkit-scrollbar-track { margin-block: calc(0px - var(--edge)) calc(var(--bar-bottom) - var(--edge)); }
+}
+}
+.dialog-close {
+  position: sticky; top: 0; float: right; z-index: 5; width: 2.75rem; height: 2.75rem;
+  border: 2px solid var(--line-control); border-radius: 0.75rem; background: var(--paper); cursor: pointer;
+}
+@media (max-width: 37.5rem) {
+  .detail-dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; margin: 0; padding: 0; border: 0; }
+  .detail-top { padding: 0.75rem 1rem 0.25rem; }
+  .detail-scroll { padding: 0 1rem 1rem; }
+}
+@media (max-width: 37.5rem) and (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    .detail-dialog { --gap: 1.25rem; --bar-bottom: 1rem; }
+    .detail-top { padding-right: var(--gap); }
+  }
+}
+
+/* 필터 팝업: index의 선택 버튼(OptionGroup)을 작게 해서 다시 씀 */
+.filter-dialog {
+  width: min(44rem, calc(100% - 1.5rem)); max-height: calc(100% - 2rem); padding: 0 1.5rem;
+  border: 3px solid var(--ink); border-radius: var(--radius-lg); background: var(--bg); color: var(--ink);
+  box-shadow: 0 8px 0 var(--ink);
+}
+.filter-dialog::backdrop { background: rgba(43, 34, 51, .55); }
+.filter-head, .filter-foot { position: sticky; z-index: 2; background: var(--bg); }
+.filter-head { top: 0; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 0.5rem; }
+.filter-head h2 { margin: 0; font-size: 1.375rem; font-weight: 900; }
+.filter-head .dialog-close { position: static; float: none; }
+.filter-group { margin-bottom: 1.25rem; }
+.filter-group h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 800; }
+.filter-group small { margin-left: 0.25rem; color: var(--ink-sub); font-weight: 500; }
+.filter-dialog .options { justify-content: flex-start; gap: 0.625rem; max-width: none; }
+.filter-dialog .option {
+  width: auto; min-height: 2.75rem; padding: 0.25rem 1rem; gap: 0.5rem;
+  border-width: 2.5px; border-radius: 0.75rem; font-size: 0.9375rem;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.filter-dialog .opt-box { width: 1.125rem; height: 1.125rem; border-width: 2px; font-size: 0.75rem; }
+.filter-foot { bottom: 0; padding: 0.75rem 0 1.25rem; }
+.filter-foot .btn { width: 100%; }
+.filter-foot .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+@media (max-width: 37.5rem) {
+  .filter-dialog { padding: 0 1rem; }
+  .filter-group { margin-bottom: 1rem; }
+  .filter-dialog .options { gap: 0.5rem; }
+  .filter-dialog .option { padding: 0.25rem 0.75rem; font-size: 0.875rem; }
+}
+
+/* 추천 목록 페이지 표시: 휴대폰에서만 */
+.card-pager { display: none; }
+
+/* 휴대폰 추천 목록: 한 줄 목록형 카드를 4개씩 한 페이지로 묶어 옆으로 넘김 */
+@media (max-width: 36rem) {
+  .certs-main .card-grid {
+    grid-template-columns: none; grid-template-rows: repeat(var(--rows, 4), auto);
+    grid-auto-flow: column; grid-auto-columns: 100%; gap: 0.625rem 2rem;
+    /* 화면 끝까지 넓혀서 다음 페이지가 겹쳐 보이지 않게. 위아래 여백은 물방울 버튼과 그림자가 잘리지 않게 하는 자리 */
+    margin: -1.5rem -1rem -2.75rem; padding: 1.5rem 1rem 3.5rem; scroll-padding-inline: 1rem;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .certs-main .card-grid::-webkit-scrollbar { display: none; }
+  .certs-main .card-grid > * { min-width: 0; scroll-snap-align: start; }
+
+  .certs-main .card-grid .card {
+    display: grid; grid-template-columns: 2.75rem auto minmax(0, 1fr); align-items: center; align-content: center;
+    gap: 0.25rem 0.75rem; min-height: 5.125rem; padding: 0.75rem 3.25rem 0.75rem 1rem;   /* 오른쪽은 빼기 버튼 자리 */
+  }
+  .certs-main .card-grid .card-icon { position: static; grid-area: 1 / 1 / 3 / 2; width: 2.75rem; height: 2.75rem; }
+  .certs-main .card-grid .card .card-name {
+    grid-area: 1 / 2 / 2 / 4; margin: 0; padding-right: 0; font-size: 1.0625rem; line-height: 1.35; word-break: keep-all;
+  }
+  .certs-main .card-grid .card .card-level { grid-area: 2 / 2 / 3 / 3; align-self: start; padding: 0; line-height: 1.625rem; white-space: nowrap; }   /* 표시가 두 줄이면 첫 줄에 맞춤 */
+  .certs-main .card-grid .card-head { grid-area: 2 / 3 / 3 / 4; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; white-space: nowrap; }
+  .certs-main .card-grid .tag:not(.tag-mine), .certs-main .card-grid .card-review { display: none; }   /* 후기는 상세에서 */
+
+  /* 빼기 버튼: 카드 안 오른쪽 끝, 물방울은 작게(34px → 26px). 손가락으로 누르는 자리는 44px 그대로 */
+  .certs-main .card-grid .minus { top: 50%; right: 0.25rem; margin-top: -1.375rem; }
+  .certs-main .card-grid .minus::before { inset: 0; }
+  .certs-main .card-grid .minus .goo, .certs-main .card-grid .minus .bar { transform: scale(0.765); }
+  .certs-main .card-grid .minus:active .goo { transform: scale(0.69); }
+
+  .certs-main .card-grid .add-card {
+    display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-content: center; justify-items: start;
+    gap: 0 0.75rem; min-height: 5.125rem; padding: 0.75rem 1rem; text-align: left;
+  }
+  .certs-main .card-grid .add-card .plus { grid-row: 1 / 3; width: 2.75rem; height: 2.75rem; margin: 0; }
+
+  .card-pager { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .card-pager button {
+    flex: none; width: 2.75rem; height: 2.75rem; padding: 0 0 0.1875rem; border: 1px solid var(--line); border-radius: 50%;
+    background: #fff; color: var(--ink); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+  }
+  .card-pager button[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+  .card-pager-info { display: grid; justify-items: center; gap: 0.375rem; }
+  .card-pager-info p { margin: 0; font-size: 0.875rem; color: var(--ink-sub); }
+  .card-pager-info strong { color: var(--ink); }
+  .card-pager-dots { display: flex; gap: 0.375rem; }
+  .card-pager-dots i { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--line-control); transition: width .2s ease, background-color .2s ease; }
+  .card-pager-dots i.on { width: 1.25rem; background: var(--primary); }
+}
+
+/* 아주 좁은 휴대폰(320px 안팎): 응시 가능 표시가 한 줄에 들어가게 그림과 간격을 조금 줄임 */
+@media (max-width: 21.5rem) {
+  .certs-main .card-grid .card { grid-template-columns: 2.25rem auto minmax(0, 1fr); column-gap: 0.5rem; padding-right: 3rem; }
+  .certs-main .card-grid .card-icon { width: 2.25rem; height: 2.25rem; }
+}
+
+/* 카드를 뺀 뒤 화면 아래에 나오는 "되돌리기" */
+.undo-area { position: fixed; left: 0; right: 0; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 10; display: grid; justify-items: center; padding: 0 1rem; pointer-events: none; }
+.undo-bar {
+  display: flex; align-items: center; gap: 0.75rem; max-width: 100%; padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+  border-radius: 1.5rem; background: var(--ink); color: #fff; font-size: 0.875rem; box-shadow: var(--shadow-3); pointer-events: auto;
+  animation: undoIn .2s ease-out;
+}
+.undo-bar button {
+  flex: none; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+.undo-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@keyframes undoIn { from { transform: translateY(12px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .undo-bar { animation: none; } .card-pager-dots i { transition: none; } }
+
+/* 휴대폰: 팝업을 맨 위에서 아래로 내려 닫기 (lib/useSwipeClose.js). 위쪽 가운데 손잡이로 내릴 수 있다는 걸 알려 줌 */
+@media (max-width: 37.5rem) {
+  .detail-dialog .soft-scroll, .add-dialog .soft-scroll { overscroll-behavior-y: contain; }
+  .detail-dialog.is-pulling { border-radius: 1.625rem 1.625rem 0 0; box-shadow: var(--shadow-3); }
+}
+@media (max-width: 37.5rem) and (hover: none) {
+  .detail-dialog::before, .add-dialog::before {
+    content: ""; position: absolute; top: 0.5rem; left: 50%; z-index: 1; width: 2.25rem; height: 0.25rem; margin-left: -1.125rem;
+    border-radius: 999px; background: rgba(31, 29, 43, .22); pointer-events: none;
+  }
 }
