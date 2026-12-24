@@ -55,23 +55,6 @@ export function partOfDay(date = new Date()) {
   return "night";
 }
 
-// 홈: 상황 → 동작. play는 한 번씩 차례로, loop는 그 뒤에 계속 반복
-export function homeMotion({ hasPicks, part }) {
-  if (!hasPicks) return { play: ["wave"], loop: null };            // 조건 고르기 전: 인사하고 대기
-  if (part === "day") return { play: [], loop: "study" };         // 낮: 공부하는 모습
-  if (part === "evening") return { play: ["tidy"], loop: "rest" }; // 저녁: 책상 정리 → 쉬기
-  return { play: ["pajama"], loop: "sleep" };                      // 밤: 잠옷 → 자기
-}
-
-// 과제 달성도(0~100) → 씨앗 단계와 그때 한 번 재생할 동작
-export function progressMotion(percent) {
-  if (percent >= 100) return { stage: "꽃", play: ["water", "bloom"] };
-  if (percent >= 67) return { stage: "자라는 새싹", play: ["water", "grow"] };
-  if (percent >= 34) return { stage: "새싹", play: ["water", "sprout"] };
-  if (percent > 0) return { stage: "씨앗에 물", play: ["water"] };
-  return { stage: "씨앗", play: [] };
-}
-
 // ───── 홈 맨 위 캐릭터 (영성 님 home 시안 home.js 값 그대로, 12/22) ─────
 // 동작 이름: 이미지 수 (이미지는 912×640 canvas 오른쪽에 맞춰 그림)
 export const HOME_CLIPS = { hello: 111, pour: 62, desk: 80, studyin: 24, study: 78, tidy: 96, wear: 96, sleep: 98 };

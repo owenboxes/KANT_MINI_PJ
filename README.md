@@ -59,4 +59,5 @@ git switch -c fe/이름-작업
 | `.codex/config.toml` | Codex 설정 |
 | `PRD.md` | 무엇을 만드는지 |
 | `package.json`, `vite.config.js` | React·Vite 설정 |
-| `src/` | 화면 코드 (`pages` 화면, `components` 부품, `data` 자격증 데이터, `lib` 필터 계산, `styles` 스타일) |
+| `src/` | 화면 코드 (`pages` 화면, `components` 부품(`common` 공통, `index` 첫 화면, `home` 홈, `certs` 추천 목록, `character` 캐릭터), `data` 자격증 데이터, `lib` 필터 계산, `styles` 스타일) |
+| `docs/` | 팀 지침, QA 체크리스트 |

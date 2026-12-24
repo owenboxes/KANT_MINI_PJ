@@ -1,4 +1,4 @@
-import Header from "../components/Header.jsx";
+import Header from "../components/common/Header.jsx";
 import "../styles/practice.css";
 
 // 연습 문제 (2차, 담당: 4번 연습 문제)

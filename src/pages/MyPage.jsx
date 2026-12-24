@@ -1,5 +1,5 @@
-import Header from "../components/Header.jsx";
-import LoginPrompt from "../components/LoginPrompt.jsx";
+import Header from "../components/common/Header.jsx";
+import LoginPrompt from "../components/common/LoginPrompt.jsx";
 import useUser from "../lib/useUser.js";
 import "../styles/mypage.css";
 
