@@ -1,7 +1,33 @@
-/* 로그인 관련 모양 (담당: 1번 로그인). 클래스 이름은 login- 으로 시작하세요. theme.css는 고치지 않아요. */
+/* 로그인 관련 모양 (담당: 영성). 클래스 이름은 login- 으로 시작하세요. theme.css는 고치지 않아요. */
 .login-prompt {
-  display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 2.5rem 1.5rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 0.875rem; padding: 2.25rem 1.5rem; text-align: center;
   border: 1px solid var(--glass-edge); border-radius: var(--radius-lg);
   background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
-.login-prompt p { margin: 0; font-weight: 600; }
+.login-prompt p { margin: 0; word-break: keep-all; }
+.login-title { font-weight: 600; }
+.login-error { color: #a8182e; font-size: 0.875rem; }
+.login-error:empty { display: none; }
+.login-note { max-width: 24rem; color: var(--ink-sub); font-size: 0.8125rem; line-height: 1.5; }
+
+/* 헤더 버튼 */
+.login-btn.login-wait { visibility: hidden; }  /* 확인하는 동안 "로그인"이 잠깐 보였다 바뀌지 않게 */
+.login-account { position: relative; }
+.login-btn.login-avatar { width: 2.75rem; padding: 0; justify-content: center; text-align: center; font-size: 1rem; font-weight: 700; color: var(--primary-strong); }
+.login-menu {
+  position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 30; min-width: 10rem; padding: 0.5rem;
+  border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-3);
+}
+.login-menu p { margin: 0; padding: 0.5rem 0.75rem; color: var(--ink-sub); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.login-menu a, .login-menu button {
+  display: flex; align-items: center; width: 100%; min-height: 2.75rem; padding: 0 0.75rem; border: 0; border-radius: 0.625rem;
+  background: none; color: var(--ink); font: inherit; font-size: 0.9375rem; text-align: left; text-decoration: none; cursor: pointer;
+}
+.login-menu a:hover, .login-menu button:hover { background: var(--primary-soft); }
+
+/* 로그인 안내 창. right: 창이 열리면 스크롤 바가 사라지므로, 그 폭만큼 빼고 가운데를 잡아 뒤 화면과 줄을 맞춤 (softScroll.js의 keepPageWidth) */
+.login-dialog { right: var(--page-bar, 0px); width: min(26rem, calc(100% - 2rem)); margin: auto; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-3); }
+.login-dialog::backdrop { background: rgba(31, 29, 43, .4); }
+.login-dialog-body { position: relative; }
+.login-dialog .login-prompt { border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 3rem; }
+.login-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--ink-sub); font-size: 1.5rem; line-height: 1; cursor: pointer; }

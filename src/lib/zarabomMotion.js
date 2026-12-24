@@ -19,14 +19,14 @@ export const CLIPS = {
 // 재생 속도: [몇 번째 장면부터, 몇 배속]
 // 12/23 민규 요청: 모든 동작을 평균 배속 하나로 통일 (그전 동작별 실제 배속 1.3~4의 평균 ≈ 2.7)
 // 12/23 영성 요청: 전체적으로 아주 살짝 느리게 (2.7 → 2.2). 아래 홈·화분 속도는 약 10% 낮춤
-const AVG = 2.2;
+const AVG = 2.0;
 export const SPEED = {
   wave: [[0, AVG]],
   hop: [[0, AVG]],
-  takeout: [[0, AVG]],
+  takeout: [[0, 1.5]],
   dig: [[0, AVG]],
-  seed: [[0, AVG]],
-  tuck: [[0, AVG]],
+  seed: [[0, 1.8]],
+  tuck: [[0, 2.2]],
   water: [[0, AVG]],
   sprout: [[0, AVG]]
 };

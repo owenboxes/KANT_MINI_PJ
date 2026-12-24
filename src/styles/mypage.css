@@ -1,11 +1,184 @@
-/* 마이페이지 (담당: 2번 자격증)
-   theme.css가 가장 나중에 적용돼요. 다른 화면과 섞이지 않게 클래스 이름은 mypage- 로 시작하세요. theme.css는 고치지 않아요. */
+/* 마이페이지 (담당: 영성)
+   theme.css가 가장 나중에 적용돼요. 다른 화면과 섞이지 않게 클래스 이름은 mypage- 로 시작하세요. theme.css는 고치지 않아요.
+   색은 theme.css의 이름(var)을 써요. 스티커 색 규칙:
+   - 땄어요: 다른 화면의 "고른 것"과 같은 연보라 바탕 + 보라 선
+   - 다음 단계: 자라봄 노랑 / 포함: 흰 카드 + 연보라 표시 / 추천·아직: "직접 추가" 칸처럼 점선 빈칸(추천은 연보라 표시) */
 .mypage-main { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem 4rem; }
-.mypage-main h1 { margin: 0.5rem 0 1rem; font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
-.mypage-card {
-  padding: 1.5rem; border: 1px solid var(--glass-edge); border-radius: var(--radius-lg);
+.mypage-main > h1 { margin: 0.5rem 0 1rem; font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
+.mypage-main p, .mypage-main h2 { margin: 0; }
+.mypage-error { color: #a8182e; font-size: 0.875rem; }
+.mypage-main .is-danger { color: #a8182e; }
+
+/* ── 프로필 카드 ── */
+.mypage-profile {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 30rem); align-items: center; column-gap: 2.25rem;
+  margin-top: 0.5rem; padding: 1.75rem 2.25rem; border: 1px solid var(--glass-edge); border-radius: var(--radius-lg);
   background: var(--glass); box-shadow: var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
-.mypage-card h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
-.mypage-card p { margin: 0; }
-@media (max-width: 34rem) { .mypage-main { padding-left: 1rem; padding-right: 1rem; } }
+.mypage-face { grid-row: 1 / 3; width: 8.5rem; height: 8.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--primary-soft); }
+.mypage-face img { width: 76%; height: auto; }
+.mypage-who { align-self: end; }
+.mypage-who h1 { margin: 0; font-size: 1.875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.mypage-intro { margin-top: 0.25rem !important; font-size: 1.0625rem; font-weight: 500; }
+.mypage-days { color: var(--ink-sub); font-size: 0.9375rem; }
+.mypage-pick { grid-column: 2; align-self: start; justify-self: start; min-height: 2.75rem; margin-top: 0.75rem; font-size: 0.9375rem; }
+.mypage-stats { grid-column: 3; grid-row: 1 / 3; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mypage-stats > div { padding: 0.5rem 1rem; border-left: 1px solid var(--line-strong); }
+.mypage-stats dt { color: var(--ink-sub); font-size: 0.9375rem; }
+.mypage-stats dd { margin: 0; font-size: 2.125rem; line-height: 1.3; font-weight: 700; }
+.mypage-stats dd.is-main { color: var(--primary-strong); }
+.mypage-stats small { font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.mypage-stats.is-new { display: block; padding: 0.5rem 0 0.5rem 1.75rem; border-left: 1px solid var(--line-strong); }
+.mypage-stats.is-new strong { font-size: 1.25rem; letter-spacing: -0.03em; }
+.mypage-stats.is-new p { color: var(--ink-sub); font-size: 0.9375rem; }
+
+/* ── 자격증 스티커 ── */
+.mypage-book { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.625rem; margin-top: 1.75rem; }
+.mypage-book-head { grid-column: 1 / 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.75rem; }
+.mypage-book-head h2 { font-size: 1.3125rem; }
+.mypage-book-head p { color: #4f4b60; font-size: 0.9375rem; }
+.mypage-book-head .mypage-rule { flex-basis: 100%; }
+.mypage-where { grid-column: 3; align-self: end; justify-self: end; display: flex; align-items: center; gap: 0.375rem; margin-left: -6rem; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
+.mypage-where i { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--line-control); transition: width .2s ease, background-color .2s ease; }
+.mypage-where i.on { width: 1.25rem; background: var(--primary); }
+.mypage-where span { margin-left: 0.375rem; }
+.mypage-arrow {
+  width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%;
+  background: #fff; color: var(--ink); cursor: pointer;
+}
+.mypage-arrow[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+
+/* 모든 쪽을 옆으로 이어 붙인 띠. 위아래 여백은 그림자가 잘리지 않게 */
+.mypage-track {
+  display: flex; min-width: 0; padding: 0.875rem 0; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.mypage-track::-webkit-scrollbar { display: none; }
+/* 줄 수를 정해 두어서, 스티커가 적은 마지막 쪽도 높이가 같음 */
+.mypage-page {
+  flex: 0 0 100%; min-width: 0; padding: 0 0.25rem; scroll-snap-align: start; scroll-snap-stop: always;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.875rem;
+}
+.mypage-sticker {
+  min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.125rem 0.5rem 1rem;
+  border: 1px solid var(--glass-edge); border-radius: var(--radius); background: var(--glass-strong); box-shadow: var(--shadow-1);
+  color: var(--ink); cursor: pointer; transition: background-color .18s ease, border-color .18s ease;
+}
+.mypage-sticker img { width: 5rem; height: 5rem; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(45, 35, 80, .14)); transition: filter .25s ease, opacity .25s ease; }
+.mypage-sticker strong { flex: 1; min-height: 2.7em; display: flex; align-items: center; text-align: center; line-height: 1.35; font-weight: 700; letter-spacing: -0.03em; overflow-wrap: anywhere; }   /* 이름이 한 줄이어도 두 줄 자리를 비움 */
+.mypage-sticker span { padding: 0.125rem 0.625rem; border-radius: 999px; background: var(--primary-soft); color: #4b3aa6; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.mypage-sticker.is-own { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 6px 16px rgba(31, 29, 43, .08); }
+.mypage-sticker.is-own span { background: #fff; }
+.mypage-sticker.is-next { border-color: var(--brand); }
+.mypage-sticker.is-next span { background: var(--brand); color: var(--ink); }
+.mypage-sticker.is-part img { opacity: .6; }
+.mypage-sticker.is-none, .mypage-sticker.is-pick { border-style: dashed; border-color: var(--line-control); background: rgba(255, 255, 255, .38); box-shadow: none; }
+.mypage-sticker.is-none img, .mypage-sticker.is-pick img { filter: grayscale(1); opacity: .45; }
+.mypage-sticker.is-none span { background: rgba(31, 29, 43, .05); color: var(--ink-sub); }
+.mypage-undo { grid-column: 1 / -1; min-height: 3.5rem; display: grid; justify-items: center; align-content: start; }   /* 안내가 나와도 아래가 밀리지 않게 자리를 비움 */
+
+/* ── 내 계정 ── */
+.mypage-account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.875rem 1.5rem; margin-top: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+.mypage-account h2 { font-size: 1.0625rem; }
+.mypage-account p { color: #4f4b60; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.mypage-account-buttons, .mypage-dialog-buttons { display: flex; gap: 0.625rem; }
+.mypage-account .btn-sub { font-size: 0.9375rem; }
+/* 창: 상세 팝업과 같은 유리 상자 */
+.mypage-dialog {
+  right: var(--page-bar, 0px); /* 스크롤 바가 사라진 폭만큼 빼고 가운데를 잡아 뒤 화면과 줄을 맞춤 */
+  position: fixed; width: min(26rem, calc(100% - 2rem)); max-height: calc(100% - 1.5rem); margin: auto; overflow-y: auto; padding: 1.5rem; border: 1px solid var(--glass-edge); border-radius: 2rem;
+  background: rgba(255, 255, 255, .92); color: var(--ink); box-shadow: var(--shadow-3); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.mypage-dialog::backdrop { background: rgba(40, 32, 70, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.mypage-dialog .dialog-close { position: absolute; top: 1rem; right: 1rem; float: none; background: #fff; }
+.mypage-dialog h2 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+.mypage-dialog p + p { margin-top: 0.5rem; }
+.mypage-dialog-buttons { margin-top: 1rem; }
+.mypage-dialog-cert { display: flex; align-items: center; gap: 0.875rem; padding-right: 2.75rem; }
+.mypage-dialog-cert img { flex: none; width: 4rem; height: 4rem; object-fit: contain; }
+.mypage-dialog-cert h2 { margin-bottom: 0.125rem; overflow-wrap: anywhere; }
+.mypage-dialog-cert p { color: var(--ink-sub); font-size: 0.9375rem; }
+.mypage-dialog .mypage-date { margin: 1rem 0 0.375rem; font-size: 0.9375rem; font-weight: 600; }
+.mypage-unknown { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 0.9375rem; cursor: pointer; }
+.mypage-unknown input { width: 1.25rem; height: 1.25rem; accent-color: var(--primary-strong); }
+.mypage-dialog form .mypage-dialog-buttons { margin-top: 0.25rem; }
+.mypage-dialog-buttons button { flex: 1; min-height: 3rem; }
+
+/* ── 날짜 고르기 (DatePicker.jsx) ── */
+.mypage-picker-field {
+  width: 100%; min-height: 3rem; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--line-control); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer;
+}
+.mypage-picker-field[aria-expanded="true"] { border-color: var(--primary); }
+.mypage-picker-field:disabled { opacity: .45; cursor: default; }
+.mypage-picker-field .is-empty { color: var(--ink-sub); font-weight: 500; }
+.mypage-picker-field svg { flex: none; color: var(--primary-strong); }
+.mypage-cal { margin-top: 0.5rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-1); }
+.mypage-cal button { padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.mypage-cal button:disabled { color: #b7b4c2; cursor: default; }
+.mypage-cal-head { display: flex; align-items: center; justify-content: space-between; }
+.mypage-cal-head > button { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; border-radius: 999px; }
+.mypage-cal-head > button:not(.mypage-cal-title) { color: var(--primary-strong); }
+.mypage-cal-head > button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.mypage-cal-head strong, .mypage-cal .mypage-cal-title { font-size: 1.0625rem; font-weight: 700; }
+.mypage-cal .mypage-cal-title { display: flex; align-items: center; gap: 0.375rem; padding: 0 0.875rem; }
+/* 날짜(최대 6줄)와 연도·월 화면의 높이를 같게 해서, 넘겨도 아래 버튼이 움직이지 않음 */
+.mypage-cal-days, .mypage-cal-grid { height: 16.5rem; display: grid; }
+.mypage-cal-days { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 1.5rem repeat(6, 2.5rem); justify-items: stretch; text-align: center; }
+.mypage-cal-days > span { color: var(--ink-sub); font-size: 0.8125rem; font-weight: 600; }
+.mypage-cal-days button { display: grid; place-items: center; outline: none; }
+.mypage-cal-days i { width: 2.375rem; height: 2.375rem; display: grid; place-items: center; border: 1px solid transparent; border-radius: 50%; font-style: normal; font-size: 0.9375rem; font-weight: 500; }
+.mypage-cal-days .is-today i { border-color: var(--primary); color: var(--primary-strong); font-weight: 700; }
+.mypage-cal-days button[aria-pressed="true"] i { border-color: transparent; background: var(--primary-strong); color: #fff; font-weight: 700; }
+.mypage-cal-days button:focus-visible i { outline: 3px solid rgba(124, 98, 232, .55); outline-offset: 1px; }
+.mypage-cal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 0.5rem; padding: 0.375rem; }
+.mypage-cal .mypage-cal-grid button { border: 1px solid transparent; border-radius: 1rem; background: rgba(124, 98, 232, .06); font-size: 0.9375rem; font-weight: 500; }
+.mypage-cal .mypage-cal-grid button:disabled { background: none; }
+.mypage-cal .mypage-cal-grid button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-strong); font-weight: 700; }
+
+@media (hover: hover) {   /* 다른 화면처럼 마우스를 올리면 연보라 */
+  .mypage-sticker:hover, .mypage-arrow:not([aria-disabled="true"]):hover, .mypage-cal-head > button:not([aria-disabled="true"]):hover, .mypage-cal .mypage-cal-grid button:not(:disabled):hover { background: var(--hover-soft); }
+  .mypage-cal-days button:not(:disabled):not([aria-pressed="true"]):hover i { background: var(--hover-soft); color: var(--primary-strong); }
+  .mypage-arrow:not([aria-disabled="true"]):hover { color: var(--primary-strong); }
+  .mypage-sticker:not(.is-own):not(.is-next):hover { border-color: rgba(124, 98, 232, .35); }
+}
+
+/* 좁은 PC·태블릿: 숫자 3개를 아래 줄로 */
+@media (max-width: 64rem) {
+  .mypage-profile { grid-template-columns: auto minmax(0, 1fr); row-gap: 0; }
+  .mypage-stats { grid-column: 1 / -1; grid-row: 3; align-content: center; min-height: 6.25rem; margin-top: 1.25rem; padding: 0.5rem 0; border-radius: 1.125rem; background: rgba(124, 98, 232, .06); text-align: center; }
+  .mypage-stats > div { padding: 0 0.25rem; border: 0; }
+  .mypage-stats.is-new { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0.5rem 1rem; border: 0; }   /* 첫 스티커를 눌러 숫자로 바뀌어도 높이가 같게 */
+}
+/* 휴대폰: 3개 × 4줄, 화살표는 스티커 아래 (StickerBook.jsx의 PHONE과 같게) */
+@media (max-width: 48rem) {
+  .mypage-main { padding-left: 1rem; padding-right: 1rem; }
+  .mypage-profile { column-gap: 1rem; padding: 1.25rem; }
+  .mypage-face { grid-row: 1; width: 5.5rem; height: 5.5rem; }
+  .mypage-who { align-self: center; }
+  .mypage-who h1 { font-size: 1.375rem; }
+  .mypage-intro { font-size: 0.9375rem; }
+  .mypage-days, .mypage-stats dt, .mypage-stats.is-new p { font-size: 0.8125rem; }
+  .mypage-stats { grid-row: 2; margin-top: 1rem; }
+  .mypage-stats.is-new strong { font-size: 1.0625rem; }
+  .mypage-stats dd { font-size: 1.625rem; }
+  .mypage-stats small { font-size: 0.875rem; }
+  .mypage-pick { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; margin-top: 1rem; }
+
+  .mypage-book { grid-template-columns: auto 1fr auto; }
+  .mypage-book-head { grid-column: 1 / -1; }
+  .mypage-book-head p { flex-basis: 100%; font-size: 0.875rem; }
+  .mypage-track { grid-column: 1 / -1; grid-row: 2; }
+  .mypage-arrow { grid-row: 3; }
+  .mypage-where { grid-column: 2; grid-row: 3; align-self: center; justify-self: center; margin-left: 0; }
+  .mypage-arrow.is-next { grid-column: 3; }
+  .mypage-undo { grid-row: 4; margin-top: 0.5rem; }
+  .mypage-page { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 0.625rem; padding: 0; }
+  .mypage-sticker { gap: 0.3125rem; padding: 0.75rem 0.25rem 0.6875rem; border-radius: 1.125rem; }
+  .mypage-sticker img { width: 3.375rem; height: 3.375rem; }
+  .mypage-sticker strong { font-size: 0.8125rem; }
+  .mypage-sticker span { padding: 0.125rem 0.375rem; font-size: 0.75rem; letter-spacing: -0.03em; }
+  .mypage-account-buttons { width: 100%; }
+  .mypage-account-buttons button { flex: 1; }
+}
+

@@ -6,9 +6,11 @@ import HomeSamples from "../components/home/HomeSamples.jsx"; // 영성 12/23 fe
 import { findCert } from "../data/certs.js";
 import { buildQuery, countFilters, eligibilityStatus } from "../lib/filter.js";
 import { readLastFilters } from "../lib/lastFilters.js";
+import useUser from "../lib/useUser.js";
 import PotWalker from "../components/character/PotWalker.jsx";
 import { journeySteps } from "../lib/journey.js";
-import { pickedIds, readMyCerts, recommend } from "../lib/myCerts.js";
+import { pickedIds, recommend } from "../lib/myCerts.js";
+import useMyCerts from "../lib/useMyCerts.js";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
@@ -26,6 +28,7 @@ export default function HomePage() {
   const triggerRef = useRef(null);
   // 이 탭에서 마지막으로 추천받은 조건
   const [filters] = useState(readLastFilters);
+  const { ownedCerts } = useUser(); // 취득한 자격증 id (로그인하지 않았으면 빈 목록)
   const navigate = useNavigate();
 
   // 아이폰 주소창 뒤 배경: 맨 위에서는 하늘색(밤은 남색), 내려가면 페이지 아래쪽 색으로 바꿔요. (색은 theme.css)
@@ -52,13 +55,14 @@ export default function HomePage() {
   const openCert = openId ? findCert(openId) : null;
 
   // 추천 목록(/certs)에 보이는 것과 같은 개수: 응시 가능한 추천 - 뺀 것 + 직접 추가한 것
-  const my = readMyCerts();
+  // ownedCerts를 넘기면 취득한 자격증이 빠져요. 규칙은 filter.js·myCerts.js에 있어요 (PRD_2차.md "기능 2", B2)
+  const { my } = useMyCerts();
   const picks = countFilters(filters) > 0
-    ? pickedIds(recommend(filters).ready.map((item) => item.cert.id), my, buildQuery(filters))
+    ? pickedIds(recommend(filters, ownedCerts).ready.map((item) => item.cert.id), my, buildQuery(filters), ownedCerts)
     : [];
   const hasPicks = picks.length > 0;
   const noFilters = countFilters(filters) === 0; // 질문을 건너뛰어 고른 조건이 없음
-  const steps = journeySteps(picks, my.added, filters); // 추천 자격증 화면과 같은 자격증·같은 순서
+  const steps = journeySteps(picks, my.added, filters, ownedCerts); // 추천 자격증 화면과 같은 자격증·같은 순서
 
   // "조건 고르기"·"조건 다시 고르기": 조건을 골랐든 안 골랐든 추천 목록으로 가서 조건 칸을 펼친 채로 보여 줘요.
   function goPickFilters() {
@@ -85,7 +89,7 @@ export default function HomePage() {
         </section>
 
         {/* 여정의 첫 칸("먼저 준비해요")과 같은 자격증의 시험 일정을 보여 줌 */}
-        <HomeSamples first={hasPicks ? steps[0] : null} />
+        <HomeSamples first={hasPicks ? steps[0] : null} picks={picks} />
 
         <section className="journey" aria-label="내 자격증 여정">
           <div className="journey-head">
@@ -118,7 +122,7 @@ export default function HomePage() {
 
       <DetailDialog
         cert={openCert}
-        status={openCert ? eligibilityStatus(openCert, filters) : ""}
+        status={openCert ? eligibilityStatus(openCert, filters, ownedCerts) : ""}
         onClose={closeCard}
       />
     </div>

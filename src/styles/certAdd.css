@@ -97,6 +97,23 @@
 .pick-short { display: none; }
 .add-done { flex: none; width: 100%; min-height: 3.125rem; margin-top: 1.125rem; font-size: 1rem; }
 
+/* 이름 검색 */
+@media (min-width: 37.5625rem) { .add-list-view { height: calc(100vh - 2rem); } }   /* 검색해서 줄이 줄어도 팝업 크기는 그대로 */
+.cert-search { position: relative; flex: none; margin: 0.25rem 0 0; }
+.cert-search input {
+  width: 100%; height: 2.75rem; padding: 0 3rem 0 1.125rem; border: 1px solid var(--line-control); border-radius: 999px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 1rem;   /* 16px보다 작으면 아이폰이 화면을 확대함 */
+}
+.cert-search input::placeholder { color: var(--ink-sub); opacity: 1; }
+.search-button {
+  position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.search-button.is-go { color: var(--primary-strong); }
+.add-found { margin: 0.625rem 0.25rem 0.25rem; font-size: 0.875rem; font-weight: 700; color: var(--ink-sub); }
+.add-none { padding: 2rem 1rem; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.add-none p { margin: 0.25rem 0 0; font-size: 0.875rem; color: #5f5c6e; }
+
 /* 팝업 안 상세보기 */
 .add-detail-bar { flex: none; display: flex; align-items: center; gap: 0.5rem; padding: 1.125rem 1.5rem; border-bottom: 1px solid var(--line); background: #fcfbff; }
 .add-back {

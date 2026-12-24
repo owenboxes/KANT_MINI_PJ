@@ -240,3 +240,92 @@
     border-radius: 999px; background: rgba(31, 29, 43, .22); pointer-events: none;
   }
 }
+
+/* ───────── 2차: 정렬, 접수 안내, 취득 안내 (추천 자격증 와이어프레임) ───────── */
+.is-narrow { display: none; }
+
+/* 제목 줄 오른쪽: 필터(정렬) 버튼 */
+.certs-top { align-items: center; }
+.cert-tools { flex: 1; min-width: 0; display: flex; justify-content: flex-end; align-items: center; gap: 0.75rem; }
+.sort-box { position: relative; flex: none; }
+.sort-button, .sort-select {
+  height: 2.75rem; border: 1px solid var(--line-control); border-radius: 999px;
+  background: #fff; color: var(--ink); font: inherit; box-shadow: var(--shadow-1);
+}
+.sort-button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0 1rem; font-size: 0.9375rem; white-space: nowrap; cursor: pointer; }
+.sort-button svg { color: var(--primary-strong); }
+.sort-button[aria-expanded="true"] { border-color: var(--primary); background: var(--primary-soft); }
+.sort-menu {
+  position: absolute; top: calc(100% + 0.375rem); right: 0; z-index: 10; min-width: 100%; width: 12rem; padding: 0.375rem;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; box-shadow: var(--shadow-3);
+}
+.sort-menu:not([hidden]) { display: grid; gap: 0.125rem; }
+.sort-menu button {
+  display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; padding: 0 0.875rem;
+  border: 0; border-radius: 0.625rem; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.sort-menu button:hover { background: #f1eefb; }
+.sort-menu button[aria-pressed="true"] { background: var(--primary-soft); color: #4b3aa6; font-weight: 700; }
+.sort-select { display: none; }
+
+/* 순서 안내 + 결과 수 */
+.condition-bar:has(~ .list-guide) { margin-bottom: 1rem; }
+.list-guide { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 1rem; }
+.list-guide p { margin: 0; font-size: 0.875rem; color: #5f5c6e; word-break: keep-all; }
+.list-guide .result-count { margin-left: auto; font-size: 0.9375rem; color: var(--ink-sub); }
+.owned-note { margin: 0 0 1rem; padding: 0.75rem 1.125rem; border-radius: var(--radius-sm); background: var(--primary-soft); color: #4b3aa6; font-size: 0.9375rem; word-break: keep-all; }
+.owned-note a { color: inherit; font-weight: 700; }
+.certs-wait { margin: 0; padding: 4rem 1rem; text-align: center; color: var(--ink-sub); }
+
+/* 목록 자리 안내 (모두 취득) */
+.no-result.list-notice { max-width: none; margin: 0 0 1.5rem; text-align: center; }
+.list-notice .character { margin-bottom: var(--space-4); }
+.list-notice .empty-title { margin-bottom: var(--space-2); word-break: keep-all; overflow-wrap: anywhere; }
+.list-notice p { margin: 0 0 var(--space-4); word-break: keep-all; }
+.no-result.list-notice .empty-actions { justify-content: center; margin-bottom: 0; }
+
+/* 카드: 새로 열린 이유, 원서 접수 안내 */
+.card-why { padding: 0.125rem 0.625rem; border-radius: 999px; background: var(--primary-soft); color: #4b3aa6; font-size: 0.8125rem; font-weight: 700; }
+.card-apply {
+  align-self: stretch; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;
+  margin-top: auto; padding: 0.625rem 0.75rem; border-radius: 0.75rem; background: rgba(124, 98, 232, .08); font-size: 0.875rem; line-height: 1.5;
+}
+.card-apply-text { min-width: 0; word-break: keep-all; }
+.card-apply-text > * { display: block; }
+.card-apply-text strong { font-weight: 700; }
+.card-apply-text span { color: #5f5c6e; }
+.card-dday { flex: none; padding: 0 0.625rem; border-radius: 999px; background: #fff; color: #4b3aa6; font-size: 0.8125rem; font-weight: 700; line-height: 1.5rem; }
+.card-apply.is-open .card-dday { background: var(--primary-strong); color: #fff; }
+.card-apply.is-none { background: rgba(31, 29, 43, .05); }
+.card-apply + .card-review { margin-top: 0; }
+
+/* 추천에서 제외된 자격증 */
+.excluded-panel summary { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; cursor: pointer; list-style: none; }
+.excluded-panel summary::-webkit-details-marker { display: none; }
+.excluded-panel summary::after { content: "▾"; color: var(--ink-sub); }
+.excluded-panel[open] summary::after { content: "▴"; }
+.excluded-panel h2 { margin: 0; font-size: 1.25rem; font-weight: 650; }
+.excluded-panel { padding-block: 1rem; }
+.excluded-panel .check-list { margin-top: 0.5rem; }
+
+@media (max-width: 48rem) {
+  .certs-top { flex-wrap: wrap; }
+  .certs-top .is-narrow { display: block; }
+  .list-guide .is-narrow { display: inline; }
+  .list-guide .is-wide { display: none; }
+  .sort-box { display: none; }
+  .sort-select {
+    display: block; flex: 0 0 8.25rem; min-width: 0; padding: 0 2rem 0 1rem; font-size: 1rem; appearance: none; -webkit-appearance: none;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235c44c9' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 2l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.875rem center / 0.75rem;
+  }
+  .condition-bar:has(~ .list-guide) { margin-bottom: 0.75rem; }
+  .list-guide { margin-bottom: 0.75rem; }
+}
+/* 휴대폰 한 줄 목록형 카드: 접수 안내를 맨 아랫줄에 */
+@media (max-width: 36rem) {
+  .certs-main .card-grid .card-why { grid-area: 3 / 2 / 4 / 4; justify-self: start; }
+  .certs-main .card-grid .card-apply { grid-area: 4 / 1 / 5 / 4; margin: 0.25rem 0 0; padding: 0.375rem 0.75rem; font-size: 0.8125rem; }
+}
+
+/* 처음 들어올 때 차례로 올라오는 카드: theme.css에는 6번째까지만 시간 차가 있어서, 7번째부터 먼저 나오지 않게 맞춤 */
+.card-grid.is-intro > :nth-child(n + 7) { animation-delay: .77s; }

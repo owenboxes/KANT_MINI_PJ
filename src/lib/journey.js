@@ -8,7 +8,8 @@ const NOW = 40; // 첫 자격증의 진행 정도(%): 진행 기록 기능이 �
 // 추천 목록이 비었을 때: 자라봄이 빈 길 앞에 서 있는 한 칸
 const EMPTY = [{ id: "empty", name: "아직 담은 자격증이 없어요", state: "조건을 고르면 추천 자격증이 순서대로 나와요", fill: 10, empty: true, here: true }];
 
-export function journeySteps(ids, added, filters) {
+// owned: 취득한 자격증 id. 취득해서 새로 볼 수 있게 된 자격증에 "자격 확인 필요"가 붙지 않게 함
+export function journeySteps(ids, added, filters, owned = []) {
   if (ids.length === 0) return EMPTY;
   // 칸이 모자라면 직접 추가한 자격증을 먼저 남기고, 순서는 추천 목록 그대로 둡니다.
   let shown = ids;
@@ -19,7 +20,7 @@ export function journeySteps(ids, added, filters) {
   }
   const steps = shown.map((id, i) => {
     const cert = findCert(id);
-    const check = eligibilityStatus(cert, filters) !== "응시 가능";
+    const check = eligibilityStatus(cert, filters, owned) !== "응시 가능";
     const order = i === 0 ? "먼저 준비해요" : `${ids.indexOf(id) + 1}번째`;
     return {
       id,

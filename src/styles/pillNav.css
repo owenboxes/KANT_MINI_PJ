@@ -1,0 +1,22 @@
+/* 헤더 알약 메뉴의 미끄러지는 표시 (담당: 영성). theme.css보다 우선하도록 .site-header를 붙였어요. 움직임은 PillNav.jsx에 있어요. */
+.site-header .pill-nav { position: relative; }
+.pill-thumb {
+  position: absolute; top: var(--space-1); bottom: var(--space-1); left: 0; border-radius: 999px; pointer-events: none;
+  background: #f1ecff; box-shadow: inset 0 0 0 1px rgba(124, 98, 232, .55); will-change: transform, width;
+}
+.pill-thumb[hidden] { display: none; }
+.site-header .pill-nav a { position: relative; transition: color .2s; }
+.site-header .pill-nav a.on, .site-header .pill-nav a.on:hover { background: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .site-header .pill-nav a { transition: none; } }
+
+/* 메뉴를 늘 화면 한가운데에 둠. 오른쪽 "로그인" 버튼이 이름 동그라미로 바뀌어 폭이 달라져도 메뉴가 밀리지 않아요.
+   (휴대폰에서는 메뉴가 아랫줄 전체를 써서 필요 없음) */
+@media (min-width: 34.01rem) {
+  .site-header:not(.is-minimal) { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .site-header:not(.is-minimal) > .logo { justify-self: start; }
+  .site-header:not(.is-minimal) > :nth-child(3) { justify-self: end; }
+}
+
+/* 내용이 짧아 스크롤이 없는 화면(연습 문제 등)에서도 스크롤바 자리를 남겨 둠.
+   스크롤바가 생겼다 없어지면 화면 폭이 바뀌어, 화면을 옮길 때 메뉴가 옆으로 밀려요. 팝업이 열린 동안은 theme.css 규칙을 따름 */
+html:has(.pill-nav) { overflow-y: scroll; }
