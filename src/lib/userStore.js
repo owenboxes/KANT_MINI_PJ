@@ -5,6 +5,8 @@
 // - 바꾸는 함수는 화면을 먼저 바꾸고 저장합니다. 저장에 실패하면 원래대로 되돌리고 false를 돌려줘요. (성공하면 true)
 // - 로그인하지 않았을 때 부르면 아무 일도 하지 않아요.
 
+import { forgetOnDevice, keepOnDevice } from "./lastFilters.js";
+
 // 로그인하지 않았을 때의 모양
 const SIGNED_OUT = {
   status: "out",   // "loading"(확인 중) / "out"(로그인 안 함) / "in"(로그인함)
@@ -46,7 +48,11 @@ function start() {
   loading ??= import("./firebase.js").then((module) => {
     fb = module;
     fb.watchAuth(
-      (user) => (user ? enter(user).catch(() => leave()) : leave()),
+      (user) => {
+        if (user) return enter(user).catch(() => leave());
+        forgetOnDevice(false); // 로그인이 풀려 있음. 이미 로그아웃한 뒤라면 지울 것이 없음
+        return leave();
+      },
       () => leave()
     );
     return fb;
@@ -79,6 +85,7 @@ function enter(user) {
     }
     if (entering !== job) return; // 읽는 동안 로그아웃했거나 다른 계정으로 바뀜
     uid = user.uid;
+    keepOnDevice(); // 고른 조건을 브라우저를 닫아도 남게
     update({
       ...SIGNED_OUT, status: "in", user: { name, email },
       ownedCerts: saved.ownedCerts || [], addedCerts: saved.addedCerts || []
@@ -134,6 +141,7 @@ export async function login() {
 }
 export async function logout() {
   entering = null;
+  forgetOnDevice(true);
   leave();
   await fb?.signOutUser();
 }
@@ -142,6 +150,7 @@ export async function deleteAccount() {
   if (!uid) return "먼저 로그인해 주세요.";
   try {
     await fb.removeUser();
+    forgetOnDevice(true);
     leave();
     return "";
   } catch (error) {
