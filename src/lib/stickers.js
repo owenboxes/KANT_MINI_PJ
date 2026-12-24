@@ -48,11 +48,6 @@ export function todayText(now = new Date()) {
   const two = (n) => String(n).padStart(2, "0");
   return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 }
-export function dateError(date) {
-  if (!date) return "";
-  if (date > todayText()) return "오늘까지의 날짜만 고를 수 있어요";
-  return date < FIRST_DAY ? "연도를 다시 확인해 주세요" : "";
-}
 // "2026-11-20" → "2026년 11월 20일"
 export function dateText(date) {
   const [y, m, d] = date.split("-").map(Number);
