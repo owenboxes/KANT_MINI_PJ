@@ -1,0 +1,10 @@
+/* 헤더 알약 메뉴의 미끄러지는 표시 (담당: 영성). theme.css보다 우선하도록 .site-header를 붙였어요. 움직임은 PillNav.jsx에 있어요. */
+.site-header .pill-nav { position: relative; }
+.pill-thumb {
+  position: absolute; top: var(--space-1); bottom: var(--space-1); left: 0; border-radius: 999px; pointer-events: none;
+  background: #f1ecff; box-shadow: inset 0 0 0 1px rgba(124, 98, 232, .55); will-change: transform, width;
+}
+.pill-thumb[hidden] { display: none; }
+.site-header .pill-nav a { position: relative; transition: color .2s; }
+.site-header .pill-nav a.on, .site-header .pill-nav a.on:hover { background: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .site-header .pill-nav a { transition: none; } }
