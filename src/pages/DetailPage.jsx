@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate, useSearchParams, Link } from "react-router-dom";
-import Header from "../components/Header.jsx";
-import DetailBody from "../components/DetailBody.jsx";
-import { NotFound } from "../components/EmptyStates.jsx";
+import Header from "../components/common/Header.jsx";
+import DetailBody from "../components/common/DetailBody.jsx";
+import { NotFound } from "../components/common/EmptyStates.jsx";
 import { findCert } from "../data/certs.js";
-import { countFilters, currentFilters, eligibilityStatus, readFilters, saveLastFilters } from "../lib/filter.js";
+import { countFilters, eligibilityStatus, readFilters } from "../lib/filter.js";
+import { currentFilters, saveLastFilters } from "../lib/lastFilters.js";
+import useUser from "../lib/useUser.js";
 import "../styles/detail.css";
 
 // 상세 화면 (와이어프레임 v2 p.3 기준):
@@ -15,6 +17,7 @@ export default function DetailPage() {
   const [params] = useSearchParams();
   const id = params.get("id");
   const filters = currentFilters(search);
+  const { ownedCerts } = useUser(); // 취득한 자격증 id (로그인하지 않았으면 빈 목록)
   const backTo = "/certs";
   const cert = findCert(id);
   const navigate = useNavigate();
@@ -39,7 +42,7 @@ export default function DetailPage() {
         <Link className="back-link" to={backTo}>
           <span aria-hidden="true">←</span> 추천 목록으로
         </Link>
-        {cert ? <DetailBody cert={cert} status={eligibilityStatus(cert, filters)} /> : <NotFound backTo={backTo} />}
+        {cert ? <DetailBody cert={cert} status={eligibilityStatus(cert, filters, ownedCerts)} /> : <NotFound backTo={backTo} />}
       </main>
     </>
   );

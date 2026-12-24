@@ -19,14 +19,14 @@ export const CLIPS = {
 // 재생 속도: [몇 번째 장면부터, 몇 배속]
 // 12/23 민규 요청: 모든 동작을 평균 배속 하나로 통일 (그전 동작별 실제 배속 1.3~4의 평균 ≈ 2.7)
 // 12/23 영성 요청: 전체적으로 아주 살짝 느리게 (2.7 → 2.2). 아래 홈·화분 속도는 약 10% 낮춤
-const AVG = 2.2;
+const AVG = 2.0;
 export const SPEED = {
   wave: [[0, AVG]],
   hop: [[0, AVG]],
-  takeout: [[0, AVG]],
+  takeout: [[0, 1.5]],
   dig: [[0, AVG]],
-  seed: [[0, AVG]],
-  tuck: [[0, AVG]],
+  seed: [[0, 1.8]],
+  tuck: [[0, 2.2]],
   water: [[0, AVG]],
   sprout: [[0, AVG]]
 };
@@ -53,23 +53,6 @@ export function partOfDay(date = new Date()) {
   if (h >= 8 && h < 18) return "day";
   if (h >= 18 && h < 22) return "evening";
   return "night";
-}
-
-// 홈: 상황 → 동작. play는 한 번씩 차례로, loop는 그 뒤에 계속 반복
-export function homeMotion({ hasPicks, part }) {
-  if (!hasPicks) return { play: ["wave"], loop: null };            // 조건 고르기 전: 인사하고 대기
-  if (part === "day") return { play: [], loop: "study" };         // 낮: 공부하는 모습
-  if (part === "evening") return { play: ["tidy"], loop: "rest" }; // 저녁: 책상 정리 → 쉬기
-  return { play: ["pajama"], loop: "sleep" };                      // 밤: 잠옷 → 자기
-}
-
-// 과제 달성도(0~100) → 씨앗 단계와 그때 한 번 재생할 동작
-export function progressMotion(percent) {
-  if (percent >= 100) return { stage: "꽃", play: ["water", "bloom"] };
-  if (percent >= 67) return { stage: "자라는 새싹", play: ["water", "grow"] };
-  if (percent >= 34) return { stage: "새싹", play: ["water", "sprout"] };
-  if (percent > 0) return { stage: "씨앗에 물", play: ["water"] };
-  return { stage: "씨앗", play: [] };
 }
 
 // ───── 홈 맨 위 캐릭터 (영성 님 home 시안 home.js 값 그대로, 12/22) ─────

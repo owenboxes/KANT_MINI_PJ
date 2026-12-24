@@ -1,0 +1,205 @@
+/* 연습 문제 (담당: 나래)
+   theme.css가 가장 나중에 적용돼요. 다른 화면과 섞이지 않게 클래스 이름은 practice- 로 시작하세요. theme.css는 고치지 않아요. */
+.practice-main { --practice-band: #eee8fc; } /* 추천 카드의 접수 기간 띠와 같은 색 */
+.practice-main { max-width: var(--max); margin: 0 auto; padding: 0.5rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; word-break: keep-all; }
+.practice-main p, .practice-main h2, .practice-main h3 { margin: 0; }
+.practice-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 문제 판과 문제 글: 흰 바탕. 연보라는 코드 칸에 씀 */
+.practice-panel {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 2.25rem 3rem 2.5rem;
+  border-radius: 2rem; background: var(--paper); color: var(--ink); box-shadow: var(--shadow-2);
+}
+.practice-panel > .btn { align-self: flex-start; }
+.practice-panel h1 { margin: 0; color: var(--ink); font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 800; line-height: 1.25; }
+.practice-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.practice-title, .practice-info { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 0.875rem; }
+.practice-info p { display: flex; flex-wrap: wrap; gap: 0 0.875rem; }
+.practice-info strong { font-weight: 600; }
+.practice-day-badge { padding: 0.25rem 1rem; border-radius: 999px; background: var(--practice-band); color: var(--primary-strong); font-size: 1.0625rem; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+
+/* 지난 문제 · 자격증 바꾸기 */
+.practice-toggle {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.125rem; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.practice-toggle::after { content: ""; width: 0.4375rem; height: 0.4375rem; margin-top: -0.25rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.practice-toggle[aria-expanded="true"] { background: var(--primary-soft); color: var(--primary-strong); border-color: var(--primary); }
+.practice-toggle[aria-expanded="true"]::after { margin-top: 0.25rem; transform: rotate(225deg); }
+
+/* 고르는 상자 */
+.practice-picker { padding: 0.875rem 1rem; border-radius: 1.25rem; background: #f7f2fd; color: var(--ink); }
+.practice-picker .practice-picker-title { margin-bottom: 0.625rem; }
+.practice-picker-title span { margin-left: 0.5rem; color: var(--ink-sub); font-size: 0.8125rem; }
+.practice-picker-row { display: flex; align-items: center; gap: 0.5rem; }
+.practice-picker-items { flex: 1; min-width: 0; display: grid; gap: 0.5rem; }
+.is-days .practice-picker-items { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.is-certs .practice-picker-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.practice-arrow { flex: none; display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.75rem; padding: 0; border: 0; border-radius: 0.75rem; background: var(--primary-soft); color: var(--primary-strong); cursor: pointer; }
+.practice-arrow[aria-disabled="true"] { background: #f4f2f8; color: #b5b0c4; cursor: default; }
+.practice-day { min-height: 2.75rem; padding: 0; border: 2px solid transparent; border-radius: 0.875rem; background: var(--primary-strong); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.practice-day.is-today { background: var(--brand); color: var(--ink); }
+.practice-day[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--ink); }
+.practice-day:disabled { background: #efedf3; color: var(--ink-sub); cursor: default; }
+.practice-cert {
+  display: flex; align-items: center; gap: 0.625rem; min-width: 0; min-height: 3.75rem; padding: 0.5rem 0.875rem; border: 2px solid var(--line-strong); border-radius: 1.25rem;
+  background: #fff; color: var(--ink); font: inherit; font-size: 0.8125rem; text-align: left; cursor: pointer; transition: background-color .18s ease;
+}
+.practice-cert img { flex: none; object-fit: contain; }
+.practice-cert strong { display: block; font-size: 0.9375rem; font-weight: 650; }
+.practice-cert[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); }
+.practice-cert[aria-pressed="true"] strong { color: var(--primary-strong); }
+
+/* 자라봄 + 말풍선 */
+.practice-zarabom { position: absolute; display: none; } /* 휴대폰에서만 보임. PC는 말풍선 옆 그림을 씀 */
+.practice-talk { display: flex; align-items: center; gap: 2.25rem; }
+.practice-talk::before { content: ""; flex: none; width: 11.5rem; height: 13.75rem; background: url("../assets/zarabom-wave.webp") center / contain no-repeat; }
+.practice-bubble { position: relative; flex: 1; min-width: 0; padding: 0.5rem 0; color: var(--ink); }
+.practice-bubble-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 1.75rem; margin-bottom: 0.375rem; color: var(--primary-strong); font-weight: 600; }
+.practice-bubble h2 { font-size: clamp(1.375rem, 2.6vw, 1.875rem); font-weight: 750; line-height: 1.4; }
+.practice-bubble h2:focus { outline: none; }
+.practice-tag { display: inline-block; padding: 0.125rem 0.75rem; border-radius: 999px; background: #efedf3; color: #5a566a; font-size: 0.8125rem; font-weight: 600; }
+p .practice-tag { margin-left: 0.5rem; }
+.practice-tag.is-right { background: #e5f6ee; color: #0b6b49; }
+.practice-tag.is-wrong { background: #ffdcdf; color: #a8182e; }
+/* 코드 글꼴: D2Coding(네이버, 무료). 한글이 영문의 두 배 폭이라 코드 속 표가 줄이 맞아요. 코드가 있는 문제에서만 내려받음 */
+@font-face {
+  font-family: "D2Coding"; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/d2coding-code.woff2") format("woff2");
+}
+.practice-code code { font-family: "D2Coding", Consolas, Menlo, monospace; font-variant-ligatures: none; }
+.practice-code { margin: 0.875rem 0 0; padding: 1rem 1.25rem; border-radius: 1rem; background: #f3effc; color: var(--ink); font-size: 1rem; line-height: 1.6; overflow-x: auto; tab-size: 4; }
+.practice-steps { display: flex; gap: 0.5rem; margin: 0.25rem 0 -0.75rem; } /* 막대는 얇아도 누르는 칸은 넓게 */
+.practice-steps button { flex: 1; padding: 0.625rem 0; border: 0; background: none; cursor: pointer; }
+.practice-steps i { display: block; height: 0.4375rem; border-radius: 999px; background: #d5caf7; }
+.practice-steps .is-on i { background: #b9aaf5; }
+.practice-steps [aria-current] i { background: var(--primary); }
+
+/* 보기 */
+.practice-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.practice-choice {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 3.75rem; padding: 0.625rem 1.125rem; border: 2px solid #e4dcf8; border-radius: 1.25rem;
+  background: #fff; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 550; text-align: left; cursor: pointer; transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.practice-choice:disabled { cursor: default; }
+.practice-choice i { flex: none; display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--primary-soft); color: var(--primary-strong); font-size: 0.9375rem; font-style: normal; font-weight: 700; }
+.practice-choice span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.practice-choice em { flex: none; font-size: 0.8125rem; font-style: normal; font-weight: 650; }
+.practice-choice.is-right { background: #e5f6ee; border-color: #2a9d74; }
+.practice-choice.is-right em { color: #0b6b49; }
+.practice-choice.is-wrong { background: #ffe9eb; border-color: #d6455a; }
+.practice-choice.is-wrong em { color: #a8182e; }
+
+/* 정답·해설 */
+.practice-result:empty { margin-top: -1.5rem; }
+.practice-explain { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding: 1.25rem 1.5rem; border-radius: 1.25rem; background: #fff8de; color: var(--ink); }
+.practice-explain > div:first-child { flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.25rem; line-height: 1.6; }
+.practice-explain h3 { font-size: 1.125rem; }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+
+/* 오늘 문제를 다 풀었을 때 */
+.practice-main .practice-done-text { margin: 0.375rem 0 1.125rem; color: var(--ink-sub); line-height: 1.6; }
+.practice-done-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.practice-done-list .practice-choice .practice-tag.is-right { color: #0b6b49; }
+.practice-done-list .practice-choice .practice-tag.is-wrong { color: #a8182e; }
+.practice-message:empty { display: none; }
+.practice-message { padding: 0.75rem 1rem; border-radius: 0.875rem; background: #ffdcdf; color: #a8182e; font-weight: 600; }
+.practice-notice { font-size: 0.875rem; line-height: 1.6; }
+.practice-notice a { color: var(--primary-strong); text-decoration: underline; }
+
+/* 로그인 안내: 글은 왼쪽, 버튼은 오른쪽 (상자 자체는 LoginPrompt.jsx) */
+.practice-main .login-prompt { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem 1.5rem; padding: 1.5rem 1.75rem; text-align: left; }
+.practice-main .login-prompt .btn { grid-column: 2; grid-row: 1 / span 3; } /* 글 전체 높이의 가운데에 */
+.practice-main .login-title { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 400; }
+.practice-main .login-title strong { font-size: 1.25rem; font-weight: 700; }
+.practice-main .login-title span { color: var(--ink-sub); }
+.practice-main .login-error, .practice-main .login-note { grid-column: 1; max-width: none; }
+
+@media (hover: hover) {
+  .practice-toggle:hover, .practice-choice:hover:not(:disabled), .practice-cert:hover { background: var(--primary-soft); color: var(--primary-strong); }
+  .practice-day:hover:not(:disabled, .is-today) { background: #4b3aa6; }
+}
+@media (max-width: 60rem) {
+  .practice-talk::before { width: 8.5rem; height: 10.25rem; }
+}
+/* 휴대폰: 자라봄은 오른쪽 위 빈 곳으로 */
+@media (max-width: 47.5rem) {
+  .practice-main { padding-left: 1rem; padding-right: 1rem; }
+  .practice-panel { padding: 1.75rem 1.125rem; gap: 1.125rem; border-radius: 1.75rem; }
+  .practice-title { flex-direction: column; align-items: flex-start; justify-content: center; min-height: 6.5rem; padding-right: 6.5rem; }
+  .practice-day-badge { font-size: 1rem; padding: 0.25rem 0.875rem; }
+  .practice-info p { width: 100%; }
+  .practice-zarabom { display: block; left: auto; right: 0.875rem; top: 1.25rem; height: 7rem; width: auto; }
+  .practice-talk::before { display: none; }
+  .practice-bubble { padding: 0; }
+  .practice-choices, .is-certs .practice-picker-items { grid-template-columns: minmax(0, 1fr); }
+  .practice-picker { padding: 0.875rem 0.625rem; }
+  .practice-picker-title span { display: block; margin-left: 0; }
+  .practice-picker-row { gap: 0.25rem; }
+  .practice-picker-items { gap: 0.25rem; }
+  .practice-arrow { width: 1.75rem; }
+  .practice-day { border-radius: 0.75rem; }
+  .practice-actions { width: 100%; }
+  .practice-result:empty { margin-top: -1.125rem; }
+  .practice-main .login-prompt { grid-template-columns: 1fr; }
+  .practice-main .login-prompt .btn { grid-column: auto; grid-row: auto; justify-self: start; margin-block: 0.25rem; }
+  .practice-done-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ───── 넓은 화면: 왼쪽 문제, 오른쪽 시험 정보·30일 지도·다른 자격증 ───── */
+.practice-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.practice-side { display: none; }
+@media (min-width: 64rem) {
+  .practice-main { gap: 1.25rem; padding-bottom: 1.75rem; }
+  /* 화면 아래가 비지 않게 높이를 채움. 큰 모니터에서 너무 길어지지 않게 50rem까지 */
+  .practice-layout { grid-template-columns: minmax(0, 1fr) 21.25rem; gap: 1.25rem; min-height: min(50rem, calc(100svh - 11rem)); }
+  .practice-panel { gap: 1.25rem; padding: 1.75rem 2.125rem; }
+  .practice-layout .practice-talk { flex: 1; }
+  .practice-layout .practice-bubble { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .practice-layout .practice-steps { margin-top: 0.75rem; }
+  .practice-layout .practice-bubble h2 { font-size: clamp(1.25rem, 2vw, 1.625rem); }
+  .practice-result:empty { margin-top: -1.25rem; }
+  .practice-layout:has(.practice-side) :is(.practice-info, .practice-picker) { display: none; } /* 오른쪽 칸이 대신함 */
+  .practice-layout .login-prompt { border-radius: 2rem; background: var(--paper); display: flex; justify-content: center; gap: 1rem; padding: 2rem 1.75rem; text-align: center; }
+  .practice-layout .login-prompt .login-title { gap: 0.5rem; }
+
+  .practice-side {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.625rem 1.5rem;
+    border-radius: 2rem; background: var(--paper); box-shadow: var(--shadow-2);
+  }
+  .practice-side section { display: flex; flex-direction: column; gap: 0.5rem; }
+  .practice-side h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -.03em; }
+  .practice-side p { color: var(--ink-sub); font-size: 0.875rem; }
+}
+.practice-side-cert { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.practice-dday { flex: none; padding: 0.1875rem 0.75rem; border-radius: 999px; background: var(--practice-band); color: var(--primary-strong); font-size: 0.875rem; font-weight: 700; }
+.practice-progress { height: 0.4375rem; border-radius: 999px; background: var(--practice-band); overflow: hidden; }
+.practice-progress i { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width .3s ease; }
+.practice-map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.375rem; margin-top: 0.25rem; }
+.practice-map button {
+  min-height: 2.75rem; padding: 0; border: 2px solid transparent; border-radius: 0.625rem; background: #f3f0fa; color: var(--ink-sub);
+  font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: background-color .18s ease;
+}
+.practice-map .is-left { border-color: var(--primary); background: #fff; color: var(--primary-strong); }
+.practice-map .is-left.is-today { border-color: var(--brand); background: var(--brand); color: var(--ink); }
+.practice-map .is-done { background: var(--primary-strong); color: #fff; }
+.practice-map .is-locked { font-weight: 500; cursor: default; }
+.practice-map [aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); } /* 지금 보고 있는 날 */
+.practice-side .practice-legend { display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; font-size: 0.8125rem; }
+.practice-legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
+.practice-legend span::before { content: ""; box-sizing: border-box; width: 0.75rem; height: 0.75rem; border-radius: 0.25rem; background: #dcd6ec; }
+.practice-legend .is-done::before { background: var(--primary-strong); }
+.practice-legend .is-left::before { border: 2px solid var(--primary); background: #fff; }
+.practice-legend .is-today::before { background: var(--brand); }
+.practice-other {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2.875rem; padding: 0.25rem 1rem; border: 0; border-radius: 1rem;
+  background: var(--practice-band); color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; text-align: left; cursor: pointer; transition: background-color .18s ease;
+}
+.practice-other strong { flex: none; display: flex; align-items: center; gap: 0.5rem; color: var(--primary-strong); font-size: 0.875rem; font-weight: 700; }
+.practice-other strong::after { content: ""; width: 0.4375rem; height: 0.4375rem; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.practice-more { align-self: center; min-height: 2.25rem; padding: 0 0.75rem; border: 0; background: none; color: var(--primary-strong); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+@media (hover: hover) {
+  .practice-other:hover { background: #e2d9fa; }
+  .practice-more:hover { text-decoration: underline; }
+}

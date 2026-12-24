@@ -78,14 +78,14 @@ h2, .soon h2, .journey h2, .browse h2 { font-weight: 650; }
 .login-btn:hover { background: #fff; }
 .toast { border-radius: 999px; background: var(--ink); box-shadow: var(--shadow-2); }
 
-/* ── 큰 버튼: 검정 알약 ── */
+/* ── 큰 버튼: 보라 알약 (12/24 영성: 검정 → 보라. "추천에 추가"와 같은 색) ── */
 .btn {
-  border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600;
-  box-shadow: 0 6px 18px rgba(31, 29, 43, .18);
+  border: 0; border-radius: 999px; background: var(--primary-strong); color: #fff; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(92, 68, 201, .22);
   transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
-.btn:hover { background: #34314a; color: #fff; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(31, 29, 43, .22); }
-.btn:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(31, 29, 43, .18); }
+.btn:hover { background: #4b3aa6; color: #fff; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(92, 68, 201, .26); }
+.btn:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(92, 68, 201, .22); }
 .btn:disabled, .filter-foot .btn:disabled { opacity: .45; transform: none; box-shadow: none; }
 
 /* ── 보조 버튼: 흰 유리 알약 ── */
@@ -675,7 +675,7 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
 
 /* ───────── 12/23 민규: 누를 수 있는 박스는 마우스를 올리면 모두 같은 연보라 ─────────
    기준 색: --primary-soft(#efeaff, 선택된 선택지·추천 칩 바탕과 같은 연보라)
-   진한 검정 버튼(.btn, 시작하기·결과 보기 같은 주 버튼)과 이미 고른 것(.on)은 그대로 */
+   진한 보라 버튼(.btn, 시작하기·결과 보기 같은 주 버튼)과 이미 고른 것(.on)은 그대로 */
 :root { --hover-soft: var(--primary-soft); }
 /* 마우스가 있는 기기에서만: 터치 화면은 누른 뒤에도 호버가 남아서, 접거나 해제한 버튼이 계속 고른 것처럼 보임 */
 @media (hover: hover) {
@@ -764,7 +764,7 @@ html:has(dialog[open]) body { padding-right: var(--page-bar, 0px); }
 }
 
 /* ───────── 12/23 영성: 첫 화면 부드럽게 바꾸기 ───────── */
-/* 크로스 디졸브 (components/Crossfade.jsx). 움직임 없이 투명도만 바뀌어서 "동작 줄이기"에서도 그대로 씀 */
+/* 크로스 디졸브 (components/index/Crossfade.jsx). 움직임 없이 투명도만 바뀌어서 "동작 줄이기"에서도 그대로 씀 */
 .xfade { animation: xfadeIn .45s ease backwards; }
 .xfade:has(> .logo-intro) { position: relative; z-index: 20; }   /* 로고 화면은 맨 위에서 누를 수 있게 */
 .xfade.is-out, .xfade.is-out:has(> .logo-intro) { position: absolute; inset: 0; animation: xfadeOut .45s ease both; pointer-events: none; }

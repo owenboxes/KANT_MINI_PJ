@@ -1,19 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Header from "../components/Header.jsx";
-import OptionGroup from "../components/OptionGroup.jsx";
-import StepFooter from "../components/StepFooter.jsx";
-import { IDENTITIES, FIELDS, EDUCATIONS, saveLastFilters } from "../lib/filter.js";
+import Header from "../components/common/Header.jsx";
+import OptionGroup from "../components/common/OptionGroup.jsx";
+import StepFooter from "../components/index/StepFooter.jsx";
+import { IDENTITIES, FIELDS, EDUCATIONS, countFilters } from "../lib/filter.js";
+import { saveLastFilters } from "../lib/lastFilters.js";
+import useUser from "../lib/useUser.js";
 import "../styles/scene.css";
 import "../styles/index.css";
-import Zarabom from "../components/Zarabom.jsx";
+import Zarabom from "../components/character/Zarabom.jsx";
 import { INDEX_MOTION } from "../lib/zarabomMotion.js";
-import LogoIntro from "../components/LogoIntro.jsx";
-import Crossfade from "../components/Crossfade.jsx";
-import ConditionChips from "../components/ConditionChips.jsx";
+import LogoIntro from "../components/index/LogoIntro.jsx";
+import Crossfade from "../components/index/Crossfade.jsx";
+import ConditionChips from "../components/common/ConditionChips.jsx";
 
 // v2 · index (와이어프레임 p.1 기준):
-// - 헤더: 로고 + "로그인 · 준비 중"만 배치 (알약 메뉴 없음)
+// - 헤더: 로고 + 로그인 버튼만 배치 (알약 메뉴 없음)
+// - 로그인한 사람은 로고가 끝나면 질문 없이 홈으로 가요 (PRD_2차 "첫 화면에서의 이동")
 // - 상단(하늘): 2×2 선택 카드(홀수는 아래줄 가운데) + 다중 선택 시 "다음" 버튼
 // - 하단(땅): 캐릭터 + 말풍선(단계별 질문) + 씨앗("씨앗 = 나")
 // - 하단 바: 진행 점 가운데(질문 3단계 고정), 건너뛰기 오른쪽
@@ -41,6 +44,8 @@ export default function IndexPage() {
   const [values, setValues] = useState({ identity: "", field: [], edu: "" });
   const { state } = useLocation();
   const [intro, setIntro] = useState(state?.skipIntro ? "done" : "logo");
+  const { status } = useUser();
+  const statusRef = useRef(status);
   const introShownRef = useRef(intro !== "done");
   const skyRef = useRef(null);
   // 바뀌는 동안에는 전 질문과 새 질문의 제목이 같이 있어서, 새 제목만 골라 포커스를 줍니다.
@@ -55,9 +60,31 @@ export default function IndexPage() {
       if (introShownRef.current) focusHeading();
       return undefined;
     }
-    const timer = setTimeout(() => setIntro(intro === "logo" ? "hello" : "done"), INTRO_MS[intro]);
+    const timer = setTimeout(() => {
+      if (intro === "logo" && statusRef.current === "in") goHome();
+      else setIntro(intro === "logo" ? "hello" : "done"); // 로그인 확인이 늦으면(loading) 로그인하지 않은 것으로 봄
+    }, INTRO_MS[intro]);
     return () => clearTimeout(timer);
-  }, [intro]);
+  }, [intro]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 첫 화면에서 로그인 버튼으로 로그인하면(out → in) 바로 홈으로. 확인이 늦게 끝난 경우(loading → in)에는 하던 질문을 끊지 않음
+  useEffect(() => {
+    const before = statusRef.current;
+    statusRef.current = status;
+    if (before === "out" && status === "in") goHome();
+  }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function goHome() {
+    if (countFilters(values) > 0) saveLastFilters(values); // 질문 도중에 로그인하면 고른 데까지 이어 씀
+    navigate("/home", { replace: true }); // 뒤로 가기로 첫 화면과 홈을 오가며 튕기지 않게
+  }
+
+  // 로고·인사를 누르면 건너뜀. 로고 중에 로그인 확인이 안 끝났으면 로고 시간이 다 될 때까지 기다림
+  function skipIntro() {
+    if (intro === "logo" && status === "loading") return;
+    if (intro === "logo" && status === "in") goHome();
+    else setIntro("done");
+  }
 
   function next() {
     if (step >= STEPS.length - 1) {
@@ -119,7 +146,7 @@ export default function IndexPage() {
   return (
     <div className="index-shell scene" data-intro={intro}>
       <Crossfade id={intro === "done" ? "intro-done" : "intro"}>
-        {intro !== "done" && <LogoIntro stage={intro} onSkip={() => setIntro("done")} />}
+        {intro !== "done" && <LogoIntro stage={intro} onSkip={skipIntro} />}
       </Crossfade>
       <Header minimal />
       <main className="index-main">
