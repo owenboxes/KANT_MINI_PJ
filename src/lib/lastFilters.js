@@ -4,7 +4,7 @@ import { buildQuery, countFilters, readFilters } from "./filter.js";
 
 // 고른 조건은 이 탭에서만 기억합니다. (탭을 닫으면 사라짐)
 // 신분·학력 같은 개인 조건이 주소창·방문 기록에 남지 않게, 화면을 옮길 때 주소에 붙이지 않고 여기에 저장한 뒤 이동합니다.
-const LAST_KEY = "dwai-last-filters";
+const LAST_KEY = "ddajago-last-filters";
 let lastQuery = ""; // sessionStorage가 막힌 브라우저에서도 화면을 옮기는 동안은 기억하게
 
 export function saveLastFilters(filters) {

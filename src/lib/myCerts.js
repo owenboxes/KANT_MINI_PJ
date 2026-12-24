@@ -4,7 +4,7 @@
 import { CERTS, findCert } from "../data/certs.js";
 import { countFilters, filterCerts } from "./filter.js";
 
-const KEY = "dwai-my-certs";
+const KEY = "ddajago-my-certs";
 const EMPTY = { added: [], removed: [], query: "" };
 
 export function readMyCerts() {
