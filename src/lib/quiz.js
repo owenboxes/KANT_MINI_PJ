@@ -7,7 +7,7 @@
 //   isQuizOpen("programming")    오늘 풀 문제가 실제로 있는지. 홈의 dailyTasks(…, quizOpen)에 넘길 값
 import { CERTS } from "../data/certs.js";
 import { EXAM_SCHEDULE } from "../data/examSchedule.js";
-import { findQuiz } from "../data/quiz/index.js";
+import { readyDaysOf } from "../data/quiz/index.js";
 
 export const LAST_DAY = 30;
 export const PER_DAY = 3;
@@ -43,7 +43,7 @@ export function practiceCerts(myIds = [], today = new Date()) {
 
 export function isQuizOpen(certId, today = new Date()) {
   const open = openDay(certId, today);
-  return open > 0 && (findQuiz(certId)?.readyDays ?? 0) >= open;
+  return open > 0 && readyDaysOf(certId) >= open;
 }
 
 export const questionsOf = (questions, day) => questions.filter((q) => q.day === day).slice(0, PER_DAY);

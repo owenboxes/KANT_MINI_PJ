@@ -5,12 +5,19 @@ import UpcomingSchedule from "./UpcomingSchedule.jsx";
 import { LOGIN_NOTE } from "../common/LoginPrompt.jsx";
 import useUser from "../../lib/useUser.js";
 import useQuizToday from "../../lib/useQuizToday.js";
-import { completeTask, setTaskDone, startToday, today } from "../../lib/userStore.js";
+import { completeTask, getState, saveTodayTasks, setTaskDone, startToday, today } from "../../lib/userStore.js";
 import { dailyTasks } from "../../lib/dailyTasks.js";
 import { STUDY_MONTH, TODAY_TASKS } from "../../data/homeSample.js";
 import { PER_DAY } from "../../lib/quiz.js";
 import { examEvents, checkGuide } from "../../lib/upcoming.js";
 import "../../styles/homeSamples.css";
+
+// 임시(개발할 때만): 오늘 할 일이 이미 "공식 공개문제"로 정해졌어도 연습 문제 버튼을 바로 확인할 수 있게 바꿈. 배포한 사이트에서는 다음 날부터 바뀌어요.
+function showQuizTask() {
+  const { month, day } = today();
+  const tasks = getState().months[month]?.[day] || [];
+  if (tasks.some((t) => t.id === "sample")) saveTodayTasks(tasks.map((t) => (t.id === "sample" ? { id: "quiz", text: "오늘의 연습 문제 3개 풀기", done: false } : t)));
+}
 
 const doneNames = (tasks) => tasks.filter((t) => t.done).map((t) => t.text);
 
@@ -86,7 +93,10 @@ function MyCards({ first }) {
   // 이번 달 기록을 읽고, 오늘 할 일이 아직 없으면 새로 만들어 저장
   useEffect(() => {
     let alive = true;
-    startToday(certId ? dailyTasks(certId, new Date(), open) : []).then((ok) => alive && setState(ok ? "ready" : "error"));
+    startToday(certId ? dailyTasks(certId, new Date(), open) : []).then((ok) => {
+      if (alive) setState(ok ? "ready" : "error");
+      if (ok && alive && import.meta.env.DEV && open) showQuizTask();
+    });
     return () => { alive = false; };
   }, [certId, open, month, day, retry]);
 

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 // onFinish: 오늘 문제를 다 풀었을 때 "결과 보기"를 누르면 부름. 아직이면 null
 // picked: 고른 보기 번호(1~4), 아직 안 골랐으면 undefined / results: 그날 문제들의 결과 [true, false, undefined]
 export default function QuizCard({ question, day, index, results, picked, onPick, onRetry, onMove, onFinish }) {
-  const { question: text, code, choices, answer, explain, sample } = question;
+  const { question: text, code, choices, answer, explain, status } = question;
   const done = picked !== undefined;
   const right = picked === answer;
   const left = results.findIndex((r) => r === undefined); // 아직 안 푼 첫 문제
@@ -27,7 +27,7 @@ export default function QuizCard({ question, day, index, results, picked, onPick
       <div className="practice-talk">
         <div className="practice-bubble">
           <div className="practice-bubble-top">
-            <p>{day}일차 {index + 1}번 문제{sample && <span className="practice-tag">개발용 예시</span>}</p>
+            <p>{day}일차 {index + 1}번 문제{status === "확인 중" && <span className="practice-tag">확인 중</span>}</p>
             {done && <span className={`practice-tag ${right ? "is-right" : "is-wrong"}`}>{right ? "맞았어요" : "틀렸어요"}</span>}
           </div>
           <h2 ref={title} tabIndex={-1}>{text}</h2>
