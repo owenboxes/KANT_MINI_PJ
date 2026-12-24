@@ -22,8 +22,8 @@
 //   answer    정답 번호 1~4
 //   explain   해설
 //   status    사용자에게 보여 줘도 되는 문제인지. certs.js의 source.status와 같은 값을 씀
-//             "확인 중"   아직 사람이 확인하지 않음. 배포한 화면에 안 나옴. 고친 문제도 여기로 되돌림
-//             "확인 완료" 사람이 문제·정답·해설을 읽고 맞다고 함. 화면에 나옴
+//             "확인 중"   아직 검증하지 않음. 배포한 화면에 안 나옴. 고친 문제도 여기로 되돌림
+//             "확인 완료" 검증(정답을 가리고 풀기, 해설 확인)을 통과함. 화면에 나옴
 //
 // 사용자가 고른 답은 여기에 적지 않습니다. userStore.js의 saveAnswer가 사용자 DB에 { 문제 id: 고른 보기 번호 }로 저장합니다.
 //
@@ -39,7 +39,7 @@ export const QUIZ = [
     id: "programming",
     subjects: ["프로그래밍 언어", "응용SW기초기술", "SQL 활용", "정보시스템 기초기술"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 10,
     parts: [() => import("./programming-1.js"), () => import("./programming-2.js"), () => import("./programming-3.js")]
   },
   // 웹디자인개발기능사
@@ -47,7 +47,7 @@ export const QUIZ = [
     id: "webdesign",
     subjects: ["웹페이지구현", "웹페이지제작"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 10,
     parts: [() => import("./webdesign-1.js"), () => import("./webdesign-2.js"), () => import("./webdesign-3.js")]
   },
   // SQLD (SQL 개발자)
@@ -95,7 +95,7 @@ export const QUIZ = [
     id: "computer-graphics",
     subjects: ["시각디자인일반", "컴퓨터그래픽"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 10,
     parts: [() => import("./computer-graphics-1.js"), () => import("./computer-graphics-2.js"), () => import("./computer-graphics-3.js")]
   },
   // 멀티미디어콘텐츠제작전문가
@@ -127,7 +127,7 @@ export const QUIZ = [
     id: "gtq1",
     subjects: ["포토샵 실무작업"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 6,
     parts: [() => import("./gtq1-1.js"), () => import("./gtq1-2.js"), () => import("./gtq1-3.js")]
   },
   // GTQ 그래픽기술자격 2급 (실기만 있는 시험. 4지선다로 만들지 팀 확인 필요)
@@ -135,7 +135,7 @@ export const QUIZ = [
     id: "gtq2",
     subjects: ["포토샵 실무작업"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 6,
     parts: [() => import("./gtq2-1.js"), () => import("./gtq2-2.js"), () => import("./gtq2-3.js")]
   },
   // DAsP (데이터아키텍처 준전문가)
@@ -167,7 +167,7 @@ export const QUIZ = [
     id: "info-device",
     subjects: ["네트워크 구성", "정보기기 유지보수", "정보기기 설치운영"],
     source: { url: null, checkedAt: null, status: "확인 중" },
-    readyDays: 0,
+    readyDays: 10,
     parts: [() => import("./info-device-1.js"), () => import("./info-device-2.js"), () => import("./info-device-3.js")]
   },
   // 정보통신기능사

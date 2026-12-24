@@ -1,8 +1,8 @@
 // 1~10일 차 (난이도 하). 직접 만든 문제예요. 칸 설명은 index.js에 있어요.
-// 사람이 문제·정답·해설을 읽고 맞으면 status를 "확인 완료"로 바꿔요.
+// 검증(정답을 가리고 풀기, 해설 확인)을 통과하면 status를 "확인 완료"로 바꿔요.
 export default [
   {
-    id: "gtq2-001", certId: "gtq2", day: 1, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-001", certId: "gtq2", day: 1, subject: "포토샵 실무작업", status: "확인 완료",
     question: "접시 위에 딸기가 3개 있는 사진의 빈자리에 딸기를 하나 더 그려 넣으려고 합니다. Alt 키를 누른 채 딸기를 눌러 기준점을 정한 뒤, 칠한 색과 밝기가 접시와 섞이지 않게 하려면 어떤 도구를 써야 하나요? (도구는 모두 처음 설정 그대로입니다.)",
     code: null,
     choices: [
@@ -15,7 +15,7 @@ export default [
     explain: "복제 도장은 기준점의 픽셀을 그대로 옮겨 칠해요. 복구 브러시도 Alt 키로 기준점을 정하지만 칠한 곳을 둘레의 색과 밝기에 섞어서 딸기가 접시 색에 물들어요. 스팟 복구 브러시는 기준점을 직접 정하지 않고, 색상 대체 브러시는 색만 바꿔요."
   },
   {
-    id: "gtq2-002", certId: "gtq2", day: 1, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-002", certId: "gtq2", day: 1, subject: "포토샵 실무작업", status: "확인 완료",
     question: "흰색으로 채워진 레이어 마스크를 선택하고, 꽃이 있는 부분을 불투명도 100%의 검정 브러시로 칠했습니다. 꽃 부분은 어떻게 되나요?",
     code: null,
     choices: [
@@ -28,7 +28,7 @@ export default [
     explain: "레이어 마스크에서 검정은 가림, 흰색은 보임이에요. 그림을 지우는 것이 아니라 덮어 숨기는 것이라, 같은 곳을 흰색으로 다시 칠하면 꽃이 돌아와요. 이 점이 지우개와 다른 장점이에요."
   },
   {
-    id: "gtq2-003", certId: "gtq2", day: 1, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-003", certId: "gtq2", day: 1, subject: "포토샵 실무작업", status: "확인 완료",
     question: "작업한 결과를 JPG로만 저장하고 파일을 닫았습니다. 다시 열어 제목 글자만 고치려고 하면 어떻게 되나요?",
     code: null,
     choices: [
@@ -41,7 +41,7 @@ export default [
     explain: "JPG는 레이어를 담지 못해 저장할 때 모두 한 장으로 합쳐져요. 나중에 고칠 작업은 레이어, 마스크, 문자가 남는 PSD로 먼저 저장하고, 제출이나 게시용 JPG는 따로 만들어야 해요."
   },
   {
-    id: "gtq2-004", certId: "gtq2", day: 2, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-004", certId: "gtq2", day: 2, subject: "포토샵 실무작업", status: "확인 완료",
     question: "레이어 패널이 위에서부터 아래와 같은 순서입니다. 세 레이어 모두 혼합 모드는 표준, 불투명도는 100%입니다. 화면에서 글자가 보이지 않는 까닭은 무엇인가요?",
     code: "[위]    초록 사각형 (캔버스 전체를 덮음)\n        글자 \"SALE\" (흰색)\n[아래]  배경 (사진)",
     choices: [
@@ -54,7 +54,7 @@ export default [
     explain: "레이어는 위에 있는 것이 아래를 가려요. 글자 레이어를 초록 사각형보다 위로 끌어 올리면 보여요. 만든 순서는 중요하지 않고 패널에서의 위아래 순서가 결과를 정해요."
   },
   {
-    id: "gtq2-005", certId: "gtq2", day: 2, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-005", certId: "gtq2", day: 2, subject: "포토샵 실무작업", status: "확인 완료",
     question: "색조/채도(Hue/Saturation) 창에서 다른 값은 그대로 두고 채도만 -100으로 내렸습니다. 노란 꽃 사진은 어떻게 되나요?",
     code: null,
     choices: [
@@ -67,7 +67,7 @@ export default [
     explain: "채도는 색의 선명함이라 최소로 내리면 색기가 사라지고 밝고 어두운 차이만 회색으로 남아요. 흰색이나 검은색으로 만드는 것은 밝기 값이고, 다른 색으로 바꾸는 것은 색조 값이에요."
   },
   {
-    id: "gtq2-006", certId: "gtq2", day: 2, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-006", certId: "gtq2", day: 2, subject: "포토샵 실무작업", status: "확인 완료",
     question: "자동 선택 도구로 파란 하늘을 눌렀더니 밝기가 조금 다른 부분이 빠져 일부만 선택되었습니다. 한 번 눌러 더 넓은 하늘을 고르려면 옵션을 어떻게 바꿔야 하나요?",
     code: null,
     choices: [
@@ -80,7 +80,7 @@ export default [
     explain: "허용치는 누른 곳의 색과 얼마나 다른 색까지 함께 고를지를 정해요. 값을 높이면 비슷한 파랑까지 넓게 들어와요. 인접 옵션을 켜면 서로 붙어 있는 영역만 고르게 되어 범위가 더 좁아질 수 있어요."
   },
   {
-    id: "gtq2-007", certId: "gtq2", day: 3, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-007", certId: "gtq2", day: 3, subject: "포토샵 실무작업", status: "확인 완료",
     question: "잠긴 \"배경\" 레이어를 지우개 도구(브러시 모드, 불투명도 100%)로 문질렀더니 투명해지지 않고 노란색이 칠해졌습니다. 까닭은 무엇인가요?",
     code: null,
     choices: [
@@ -93,7 +93,7 @@ export default [
     explain: "배경 레이어는 투명을 가질 수 없어 지운 자리에 도구 상자의 배경색이 들어가요. 투명하게 지우려면 먼저 배경을 일반 레이어로 바꿔야 해요. 전경색은 브러시로 칠할 때 쓰이는 색이에요."
   },
   {
-    id: "gtq2-008", certId: "gtq2", day: 3, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-008", certId: "gtq2", day: 3, subject: "포토샵 실무작업", status: "확인 완료",
     question: "\"봄맞이 축제\" 글자에 흰 테두리를 두르되, 나중에 글자 내용을 \"가을 축제\"로 바꾸면 테두리도 새 글자에 맞게 따라오게 하려고 합니다. 가장 알맞은 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -106,7 +106,7 @@ export default [
     explain: "레이어 스타일은 레이어의 현재 모양에 맞춰 다시 계산되고 문자 속성도 그대로 남아요. 나머지 방법은 테두리가 픽셀로 굳어서, 글자를 바꾸어도 예전 모양의 테두리가 남거나 글자 자체를 고칠 수 없어요."
   },
   {
-    id: "gtq2-009", certId: "gtq2", day: 3, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-009", certId: "gtq2", day: 3, subject: "포토샵 실무작업", status: "확인 완료",
     question: "색종이처럼 보이는 도형을, 종이가 오려져 한 단계 아래로 파인 자리처럼 보이게 하려고 합니다. 밝은 선은 넣지 않고 어두운 그늘만 주려면 어떤 레이어 스타일이 가장 알맞나요?",
     code: null,
     choices: [
@@ -119,7 +119,7 @@ export default [
     explain: "내부 그림자는 도형의 가장자리 바로 안쪽에 그늘을 만들어 움푹 들어간 느낌을 줘요. 드롭 섀도는 도형 바깥에 그림자가 생겨 오히려 떠 보여요. 경사와 엠보스는 어두운 쪽과 함께 밝은 쪽도 넣어 입체를 만들어요."
   },
   {
-    id: "gtq2-010", certId: "gtq2", day: 4, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-010", certId: "gtq2", day: 4, subject: "포토샵 실무작업", status: "확인 완료",
     question: "가로 600픽셀, 세로 400픽셀 사진의 크기는 그대로 두고 네 변에 20픽셀씩 흰 여백을 붙여 액자처럼 만들려고 합니다. 어떤 메뉴에서 얼마로 바꿔야 하나요?",
     code: null,
     choices: [
@@ -132,7 +132,7 @@ export default [
     explain: "캔버스 크기는 사진은 그대로 두고 작업판만 넓혀요. 왼쪽과 오른쪽, 위와 아래에 20씩 붙으므로 가로와 세로에 40을 더해요. 이미지 크기를 바꾸면 여백이 생기지 않고 사진이 커져요."
   },
   {
-    id: "gtq2-011", certId: "gtq2", day: 4, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-011", certId: "gtq2", day: 4, subject: "포토샵 실무작업", status: "확인 완료",
     question: "한 레이어로 된 사진에서 강아지를 선택해 두었습니다. 강아지는 또렷하게 두고 나머지만 흐리게 하려면 다음에 할 일은 무엇인가요?",
     code: null,
     choices: [
@@ -145,7 +145,7 @@ export default [
     explain: "선택 영역이 있으면 필터는 그 안에만 적용돼요. 지금은 강아지가 선택되어 있으니 반전해서 배경이 선택되게 해야 해요. 그대로 적용하면 강아지만 흐려지고, 해제하면 사진 전체가 흐려져요."
   },
   {
-    id: "gtq2-012", certId: "gtq2", day: 4, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-012", certId: "gtq2", day: 4, subject: "포토샵 실무작업", status: "확인 완료",
     question: "실내에서 찍은 사진이 전체적으로 푸르게 나왔습니다. 색상 균형(Color Balance)에서 푸른 기운을 줄이려면 어떻게 해야 하나요?",
     code: null,
     choices: [
@@ -158,7 +158,7 @@ export default [
     explain: "색상 균형은 서로 반대되는 색을 양 끝에 놓은 슬라이더예요. 파랑을 줄이려면 반대쪽인 노랑으로 옮기면 돼요. 자주와 초록 슬라이더는 초록빛이나 자줏빛이 돌 때 써요."
   },
   {
-    id: "gtq2-013", certId: "gtq2", day: 5, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-013", certId: "gtq2", day: 5, subject: "포토샵 실무작업", status: "확인 완료",
     question: "문자 레이어를 선택하고 일부 필터를 실행하자 \"래스터화하거나 스마트 오브젝트로 변환해야 한다\"는 안내가 나왔습니다. 나중에 글자 내용을 고칠 가능성을 남기려면 무엇을 골라야 하나요?",
     code: null,
     choices: [
@@ -171,7 +171,7 @@ export default [
     explain: "스마트 오브젝트는 원래 문자 레이어를 안에 그대로 담아 두므로 열어서 내용을 고칠 수 있어요. 래스터화나 병합을 하면 글자가 픽셀 그림이 되어 문자 도구로 고칠 수 없어요."
   },
   {
-    id: "gtq2-014", certId: "gtq2", day: 5, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-014", certId: "gtq2", day: 5, subject: "포토샵 실무작업", status: "확인 완료",
     question: "문자 레이어인 한 줄 제목을 물결 모양으로 만들려고 합니다. 글자가 놓인 줄만이 아니라 글자의 획까지 함께 구부러지게 하는 방법은 무엇인가요?",
     code: null,
     choices: [
@@ -184,7 +184,7 @@ export default [
     explain: "텍스트 뒤틀기는 글자의 모양 자체를 휘게 하고, 그 뒤에도 내용을 고칠 수 있어요. 패스 위에 쓴 글자는 곡선을 따라 놓이고 돌아갈 뿐 획은 곧아요. 기준선 이동은 글자의 높이만 바꾸고, 기울이기는 획을 비스듬하게 할 뿐 휘게 하지 않아요."
   },
   {
-    id: "gtq2-015", certId: "gtq2", day: 5, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-015", certId: "gtq2", day: 5, subject: "포토샵 실무작업", status: "확인 완료",
     question: "노란 글자에 빨간 획(Stroke) 스타일을 준 뒤, 레이어 패널에서 \"칠(Fill)\"만 0%로 내렸습니다. \"불투명도(Opacity)\"는 100%입니다. 화면에는 무엇이 보이나요?",
     code: null,
     choices: [
@@ -197,7 +197,7 @@ export default [
     explain: "칠은 레이어의 내용만 투명하게 하고 획 같은 레이어 스타일은 그대로 둬요. 그래서 글자 속은 비치고 테두리만 남아요. 불투명도를 0%로 내리면 스타일까지 모두 사라져요."
   },
   {
-    id: "gtq2-016", certId: "gtq2", day: 6, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-016", certId: "gtq2", day: 6, subject: "포토샵 실무작업", status: "확인 완료",
     question: "레이어 마스크의 한 부분을 밝기가 50%인 회색으로 칠하면 그 부분의 그림은 어떻게 보이나요?",
     code: null,
     choices: [
@@ -210,7 +210,7 @@ export default [
     explain: "마스크의 밝기는 그림이 얼마나 보일지를 정해요. 흰색은 다 보이고 검정은 다 가려지며, 중간 회색은 반쯤 비쳐요. 마스크에 칠한 회색이 그림의 색을 바꾸는 것은 아니에요."
   },
   {
-    id: "gtq2-017", certId: "gtq2", day: 6, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-017", certId: "gtq2", day: 6, subject: "포토샵 실무작업", status: "확인 완료",
     question: "레이어 마스크로 사진의 가장자리를 가리려고 검정 브러시로 칠했는데, 가려지지 않고 사진 위에 검은 자국이 생겼습니다. 가장 가능성이 큰 원인은 무엇인가요?",
     code: null,
     choices: [
@@ -223,7 +223,7 @@ export default [
     explain: "레이어 패널에는 이미지와 마스크 축소판이 나란히 있고, 선택된 쪽에 칠해져요. 되돌린 다음 마스크 축소판을 누르고 다시 칠하면 돼요. 마스크가 흰색인 것은 그림이 다 보이는 정상 상태예요."
   },
   {
-    id: "gtq2-018", certId: "gtq2", day: 6, subject: "포토샵 실무작업", status: "확인 중",
+    id: "gtq2-018", certId: "gtq2", day: 6, subject: "포토샵 실무작업", status: "확인 완료",
     question: "모양 도구로 별을 그린 뒤 여러 번 크기를 키워도 가장자리가 선명하게 유지되게 하려고 합니다. 도구 옵션의 그리기 방식을 바르게 고른 것은 무엇인가요?",
     code: null,
     choices: [
