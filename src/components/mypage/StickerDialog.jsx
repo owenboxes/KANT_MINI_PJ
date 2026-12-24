@@ -59,7 +59,7 @@ export default function StickerDialog({ id, owned, date, onSave, onRemove, onClo
           <button type="submit" className="btn" disabled={!ready}>{owned ? "날짜 저장" : "스티커 받기"}</button>
         </div>
       </form>
-      <button type="button" className="login-close" aria-label="닫기" onClick={() => ref.current.close()}>×</button>
+      <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>
     </dialog>
   );
 }

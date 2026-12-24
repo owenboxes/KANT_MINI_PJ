@@ -4,7 +4,7 @@ import ProfileCard from "../components/mypage/ProfileCard.jsx";
 import StickerBook from "../components/mypage/StickerBook.jsx";
 import MyAccount from "../components/mypage/MyAccount.jsx";
 import useUser from "../lib/useUser.js";
-import "../styles/certs.css"; // "되돌리기" 알약(.undo-bar) 모양을 같이 씀
+import "../styles/certs.css"; // "되돌리기" 알약(.undo-bar)과 창 닫기 버튼(.dialog-close) 모양을 같이 씀
 import "../styles/mypage.css";
 
 // 마이페이지 (2차 B1, 담당: 영성)

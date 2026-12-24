@@ -1,20 +1,22 @@
 // 마이페이지 스티커 계산. 화면과 무관한 계산만 모아 둡니다. 담당: 영성
 import { CERTS, findCert } from "../data/certs.js";
-import { LOWER_CERTS, OPENED_CERTS } from "../data/ownedRules.js";
+import { hiddenIds, unlockedBy } from "./filter.js"; // 취득 규칙표는 filter.js에 있어요 (추천 화면과 같은 규칙)
 
 // 스티커에 쓰는 짧은 이름: "SQLD (SQL 개발자)" → "SQLD", "GTQ 그래픽기술자격 1급" → "GTQ 1급"
 export const shortName = (cert) => cert.name.replace(/\s*\(.*\)$/, "").replace("그래픽기술자격 ", "");
+
+const NO_FILTERS = { identity: "", field: [], edu: "" };
 
 // 이 스티커의 상태: { kind, label }
 //   own  땄어요 / next 다음 단계(취득한 덕분에 새로 볼 수 있음) / part ○○에 포함(위 급수를 취득함) / none 아직
 export function stickerState(id, owned) {
   if (owned.includes(id)) return { kind: "own", label: "땄어요" };
-  const upper = owned.find((own) => LOWER_CERTS[own]?.includes(id));
+  const upper = owned.find((own) => hiddenIds([own]).includes(id));
   if (upper) {
     const name = shortName(findCert(upper));
     return { kind: "part", label: name.length > 5 ? "위 급수에 포함" : `${name}에 포함` }; // 긴 이름은 두 줄이 되어 카드가 커지므로
   }
-  if (owned.some((own) => OPENED_CERTS[own]?.includes(id))) return { kind: "next", label: "다음 단계" };
+  if (unlockedBy(findCert(id), NO_FILTERS, owned)) return { kind: "next", label: "다음 단계" };
   return { kind: "none", label: "아직" };
 }
 
