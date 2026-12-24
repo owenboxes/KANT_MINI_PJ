@@ -44,7 +44,7 @@ export default function PracticePage() {
           // key: 자격증이나 로그인 상태가 바뀌면 처음부터 다시 시작
           <Quiz key={`${now.cert.id}-${status}`} item={now} list={list} signedIn={signedIn} saved={answers[now.cert.id]} onPickCert={setPickedCert} />
         )}
-        {status === "out" && <LoginPrompt text="로그인하면 매일 3문제씩 풀 수 있어요" />}
+        {status === "out" && <LoginPrompt text={<><strong>내일도 새 문제를 풀고 싶다면?</strong><span>로그인하면 매일 3문제씩, 30일 동안 90문제를 풀 수 있어요.</span></>} />}
         {now && <Notice cert={now.cert} />}
       </main>
     </>
@@ -110,15 +110,19 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
     <section className="practice-panel">
       <div className="practice-head">
         <div className="practice-title">
-          <h1>{!signedIn ? "맛보기 3문제" : day === open ? "오늘의 3문제" : "지난 3문제"}</h1>
-          <span className="practice-day-badge">{signedIn ? `${day}일차 / 30일차` : "1일차"}</span>
+          <h1>{!signedIn ? "맛보기 3문제" : day === open ? "오늘의 3문제" : `${day}일차 다시 보기`}</h1>
+          <span className="practice-day-badge">{signedIn ? `${open}일차 / 30일차` : "1일차"}</span>
         </div>
         <div className="practice-info">
-          <p><strong>{cert.name}</strong> <strong>{ddayText(exam)}</strong></p>
+          <p><strong>{cert.name}</strong>{signedIn && <> <strong>{ddayText(exam)}</strong></>}</p>
           {signedIn && (
             <>
-              <button type="button" className="practice-toggle" aria-expanded={panel === "days"} aria-controls="practice-days" onClick={() => toggle("days")}>지난 문제</button>
-              <button type="button" className="practice-toggle" aria-expanded={panel === "certs"} aria-controls="practice-certs" onClick={() => toggle("certs")}>자격증 바꾸기</button>
+              <button type="button" className="practice-toggle" aria-expanded={panel === "days"} aria-controls="practice-days" onClick={() => toggle("days")}>
+                <Icon><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></Icon>지난 문제
+              </button>
+              <button type="button" className="practice-toggle" aria-expanded={panel === "certs"} aria-controls="practice-certs" onClick={() => toggle("certs")}>
+                <Icon><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" /></Icon>자격증 바꾸기
+              </button>
             </>
           )}
         </div>
@@ -145,6 +149,12 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
   );
 }
 
+function Icon({ children }) {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
+  );
+}
+
 function NoExam() {
   return (
     <section className="practice-panel">
@@ -158,8 +168,8 @@ function NoExam() {
 function Notice({ cert }) {
   return (
     <p className="practice-notice">
-      직접 만든 연습 문제예요. 실제 시험과 다를 수 있어요.{" "}
-      {cert.links?.apply && <>시험 정보는 <a href={cert.links.apply} target="_blank" rel="noopener noreferrer">시행 기관 공식 사이트<span className="practice-sr"> (새 창)</span></a>에서 확인하세요.</>}
+      {cert.links?.apply && <>실제 시험 정보는 <a href={cert.links.apply} target="_blank" rel="noopener noreferrer">공식 사이트<span className="practice-sr"> (새 창)</span></a>에서 볼 수 있어요. </>}
+      여기 문제는 따자go에서 직접 만든 연습 문제예요. 실제 시험과 다를 수 있어요.
     </p>
   );
 }

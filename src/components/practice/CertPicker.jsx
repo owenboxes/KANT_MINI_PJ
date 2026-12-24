@@ -10,7 +10,7 @@ export default function CertPicker({ list, certId, onPick }) {
       {({ cert, exam }) => (
         <button key={cert.id} type="button" className="practice-cert" aria-pressed={cert.id === certId} onClick={() => onPick(cert.id)}>
           <img src={certImage(cert)} alt="" width="40" height="40" />
-          <span><strong>{cert.name}</strong>{ddayText(exam)} ({shortDate(exam.examStart)}{exam.unsure ? ", 날짜 확인 중" : ""})</span>
+          <span><strong>{cert.name}</strong>하루 3문제 · {ddayText({ dday: exam.dday })} ({shortDate(exam.examStart)}{exam.unsure ? ", 날짜 확인 중" : ""})</span>
         </button>
       )}
     </PickerBox>
