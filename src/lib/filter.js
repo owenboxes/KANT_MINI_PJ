@@ -42,6 +42,51 @@ export const ELIGIBILITY_RULES = {
   "network1": { other: true }                      // 네트워크관리사 2급 취득 등
 };
 
+// ───── 취득한 자격증 규칙 (PRD_2차.md "기능 2") ─────
+// 아래 함수들의 owned는 취득한 자격증 id 목록입니다. 예: ["adsp"]
+
+// 취득한 자격증 → 함께 숨길, 이름이 이어지는 아래 급수
+const LOWER_GRADES = {
+  "sqlp": ["sqld"],
+  "adp": ["adsp"],
+  "network1": ["network2"],
+  "linux1": ["linux2"],
+  "gtq1": ["gtq2"],
+  "info-processing-engineer": ["info-processing-industrial"],
+  "security-engineer": ["security-industrial"],
+  "telecom-engineer": ["telecom-industrial", "telecom-craftsman"],
+  "telecom-industrial": ["telecom-craftsman"]
+};
+
+// 추천에서 제외할 자격증: 이 중 하나를 취득했으면 제외 (이유에 쓸 이름은 앞에 적은 것부터 고름)
+const EXCLUDED_BY = {
+  "programming": ["info-processing-engineer", "info-processing-industrial"]
+};
+
+// "응시 가능"으로 바뀌는 자격증: 이 중 하나를 취득했으면 바로 응시 가능
+// 산업기사·기사 취득으로 열리는 규칙은 공식 확인(큐넷·KCA·ICQA) 후에 여기에 추가합니다.
+const UNLOCKED_BY = {
+  "sqlp": ["sqld", "dasp"],
+  "adp": ["adsp"],
+  "network1": ["network2"]
+};
+
+// 추천 화면에서 숨길 id: 취득한 자격증 + 그 아래 급수
+export function hiddenIds(owned = []) {
+  return [...new Set(owned.flatMap((id) => [id, ...(LOWER_GRADES[id] || [])]))];
+}
+
+// 추천에서 제외됐으면 이유가 된 취득 자격증 id, 아니면 null
+export function excludedBy(id, owned = []) {
+  return (EXCLUDED_BY[id] || []).find((x) => owned.includes(x)) || null;
+}
+
+// 취득한 덕분에 새로 열렸으면 그 취득 자격증 id, 원래 응시할 수 있었거나 아직 못 열렸으면 null
+export function unlockedBy(cert, filters, owned = []) {
+  if (eligibilityStatus(cert, filters) === "응시 가능") return null;
+  return (UNLOCKED_BY[cert.id] || []).find((id) => owned.includes(id)) || null;
+}
+
 // 주소(검색 문자열)에서 조건을 읽습니다.
 export function readFilters(search) {
   const p = new URLSearchParams(search);
@@ -67,7 +112,8 @@ export function countFilters(filters) {
 }
 
 // 응시 상태: "응시 가능" / "확인 중" / "제외"
-export function eligibilityStatus(cert, filters) {
+export function eligibilityStatus(cert, filters, owned = []) {
+  if ((UNLOCKED_BY[cert.id] || []).some((id) => owned.includes(id))) return "응시 가능";
   const rule = ELIGIBILITY_RULES[cert.id];
   if (rule) {
     const eduOk = (rule.edu || []).includes(filters.edu);
@@ -88,11 +134,11 @@ function levelOrder(cert) {
 }
 
 // 조건에 맞는 자격증 목록 (정렬까지). 조건이 1개도 없으면 빈 목록이 아니라 호출하는 쪽에서 안내 화면을 보여 줍니다.
-export function filterCerts(certs, filters) {
+export function filterCerts(certs, filters, owned = []) {
   const list = certs
     .map((cert) => ({
       cert,
-      status: eligibilityStatus(cert, filters),
+      status: eligibilityStatus(cert, filters, owned),
       score: cert.category.filter((c) => filters.field.includes(c)).length
     }))
     .filter((item) => item.status !== "제외")
