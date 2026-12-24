@@ -43,7 +43,7 @@
 - **develop, main에 반영하는 것은 영성(팀 리더)이 직접 판단해서 승인.** Claude는 영성의 승인 없이 develop, main 대상 PR을 만들거나 병합하지 않기.
 - **feature(FE), feature(BE)까지의 push와 PR은 팀원 누구나 LLM(Claude, Codex 등)에게 맡길 수 있음.** 내 개인 브랜치(fe/·be/·docs/ 등)와 내 파트의 feature 브랜치에만 하고, push 전에 브랜치 이름과 올릴 파일을 보여 주고 확인받기.
 - 작업은 fe/이름-작업, be/이름-작업 브랜치에서.
-- **2차 코드 작업은 전원(나래, 태호 포함) `feature(FE)`에서 fe/이름-작업 브랜치를 만들어 시작하고, PR도 `feature(FE)`로 올리기.** 2차 뼈대가 `feature(FE)`에만 있음. 이때는 `feature(FE)`를 "내 파트의 feature 브랜치"로 봄.
+- **2차 코드 작업은 전원(나래, 태호 포함) `feature(FE)`에서 fe/이름-작업 브랜치를 만들어 시작하고, PR도 `feature(FE)`로 올리기.** 2차 작업을 한곳에 모으기 위함. 이때는 `feature(FE)`를 "내 파트의 feature 브랜치"로 봄.
 - .env와 비밀 값은 읽거나 출력하지 않기.
 - 커밋 메시지: "종류: 한 일" (feat, fix, style, docs, chore).
 
