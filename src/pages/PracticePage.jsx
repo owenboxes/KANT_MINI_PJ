@@ -61,7 +61,7 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
   const [panel, setPanel] = useState(""); // 열려 있는 고르기 상자: "" / "days" / "certs"
   const [questions, setQuestions] = useState(null); // null = 불러오는 중
   const [failed, setFailed] = useState(false);
-  const [local, setLocal] = useState({}); // 저장하지 않는 답: 로그인 전, 개발용 예시 문제
+  const [local, setLocal] = useState({}); // 저장하지 않는 답: 로그인 전
   const [retry, setRetry] = useState({}); // "다시 풀기"를 누른 문제
   const [message, setMessage] = useState("");
   const [reviewing, setReviewing] = useState(false); // 다 푼 뒤 문제를 다시 보는 중
@@ -72,9 +72,7 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
     async function load() {
       // 저장한 답을 못 읽어도 문제는 풀 수 있게 함
       const [quiz] = await Promise.all([loadQuiz(cert.id), signedIn && loadAnswers(cert.id)]);
-      let found = quiz.questions;
-      if (import.meta.env.DEV && found.length === 0) found = (await import("../components/practice/sampleQuestions.js")).sampleQuestions(cert.id);
-      if (alive) setQuestions(found);
+      if (alive) setQuestions(quiz.questions);
     }
     load().catch((error) => {
       console.error("연습 문제를 불러오지 못했어요.", error);
@@ -95,7 +93,7 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
     setMessage("");
     setReviewing(true);
     setRetry((r) => ({ ...r, [question.id]: false }));
-    if (!signedIn || question.sample) {
+    if (!signedIn) {
       setLocal((l) => ({ ...l, [question.id]: choice }));
       return;
     }
