@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { findCert } from "../../data/certs.js";
 import { certImage } from "../../lib/certImages.js";
-import { keepPageWidth } from "../../lib/softScroll.js";
 import { dateText, shortName, stageNote } from "../../lib/stickers.js";
 import DatePicker from "./DatePicker.jsx";
 
@@ -17,9 +16,9 @@ export default function StickerDialog({ id, owned, date, onSave, onRemove, onClo
   const ready = unknown || value !== "";
   const note = stageNote(cert);
 
+  // 스크롤바 폭은 부르는 쪽(StickerBook)에서 창을 열기 전에 재 둠. 열린 뒤에 재면 0이라서 뒤 화면이 옆으로 밀림
   useEffect(() => {
-    keepPageWidth();
-    ref.current.showModal();
+    if (!ref.current.open) ref.current.showModal();
   }, []);
 
   function submit(e) {

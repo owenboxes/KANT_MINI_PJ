@@ -8,8 +8,8 @@ export const shortName = (cert) => cert.name.replace(/\s*\(.*\)$/, "").replace("
 const NO_FILTERS = { identity: "", field: [], edu: "" };
 
 // 이 스티커의 상태: { kind, label }
-//   own  땄어요 / next 다음 단계(취득한 덕분에 새로 볼 수 있음) / part ○○에 포함(위 급수를 취득함) / none 아직
-export function stickerState(id, owned) {
+//   own  땄어요 / next 다음 단계(취득한 덕분에 새로 볼 수 있음) / part ○○에 포함(위 급수를 취득함) / pick 추천(추천 자격증 화면에 있음) / none 아직
+export function stickerState(id, owned, picks = []) {
   if (owned.includes(id)) return { kind: "own", label: "땄어요" };
   const upper = owned.find((own) => hiddenIds([own]).includes(id));
   if (upper) {
@@ -17,14 +17,16 @@ export function stickerState(id, owned) {
     return { kind: "part", label: name.length > 5 ? "위 급수에 포함" : `${name}에 포함` }; // 긴 이름은 두 줄이 되어 카드가 커지므로
   }
   if (unlockedBy(findCert(id), NO_FILTERS, owned)) return { kind: "next", label: "다음 단계" };
+  if (picks.includes(id)) return { kind: "pick", label: "추천" };
   return { kind: "none", label: "아직" };
 }
 
-// 보여 줄 순서: 땄어요 → 다음 단계 → 포함 → 아직. 같은 상태끼리는 certs.js 순서 그대로
+// 보여 줄 순서: 추천 자격증(추천 화면과 같은 순서) → 땄어요 → 다음 단계 → 포함 → 아직. 같은 상태끼리는 certs.js 순서 그대로
 const ORDER = ["own", "next", "part", "none"];
-export function stickerOrder(owned) {
+export function stickerOrder(owned, picks) {
   const rank = (cert) => ORDER.indexOf(stickerState(cert.id, owned).kind);
-  return [...CERTS].sort((a, b) => rank(a) - rank(b)).map((cert) => cert.id);
+  const rest = CERTS.filter((cert) => !picks.includes(cert.id)).sort((a, b) => rank(a) - rank(b));
+  return [...picks, ...rest.map((cert) => cert.id)];
 }
 
 // 프로필 한 줄 소개. 신분도 분야도 고르지 않았으면 "" (학력은 보여 주지 않음)

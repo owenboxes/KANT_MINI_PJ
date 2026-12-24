@@ -2,7 +2,7 @@
    theme.css가 가장 나중에 적용돼요. 다른 화면과 섞이지 않게 클래스 이름은 mypage- 로 시작하세요. theme.css는 고치지 않아요.
    색은 theme.css의 이름(var)을 써요. 스티커 색 규칙:
    - 땄어요: 다른 화면의 "고른 것"과 같은 연보라 바탕 + 보라 선
-   - 다음 단계: 자라봄 노랑 / 포함: 흰 카드 + 연보라 표시 / 아직: "직접 추가" 칸처럼 점선 빈칸 */
+   - 다음 단계: 자라봄 노랑 / 포함: 흰 카드 + 연보라 표시 / 추천·아직: "직접 추가" 칸처럼 점선 빈칸(추천은 연보라 표시) */
 .mypage-main { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem 4rem; }
 .mypage-main > h1 { margin: 0.5rem 0 1rem; font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
 .mypage-main p, .mypage-main h2 { margin: 0; }
@@ -72,8 +72,8 @@
 .mypage-sticker.is-next { border-color: var(--brand); }
 .mypage-sticker.is-next span { background: var(--brand); color: var(--ink); }
 .mypage-sticker.is-part img { opacity: .6; }
-.mypage-sticker.is-none { border-style: dashed; border-color: var(--line-control); background: rgba(255, 255, 255, .38); box-shadow: none; }
-.mypage-sticker.is-none img { filter: grayscale(1); opacity: .45; }
+.mypage-sticker.is-none, .mypage-sticker.is-pick { border-style: dashed; border-color: var(--line-control); background: rgba(255, 255, 255, .38); box-shadow: none; }
+.mypage-sticker.is-none img, .mypage-sticker.is-pick img { filter: grayscale(1); opacity: .45; }
 .mypage-sticker.is-none span { background: rgba(31, 29, 43, .05); color: var(--ink-sub); }
 .mypage-undo { grid-column: 1 / -1; min-height: 3.5rem; display: grid; justify-items: center; align-content: start; }   /* 안내가 나와도 아래가 밀리지 않게 자리를 비움 */
 

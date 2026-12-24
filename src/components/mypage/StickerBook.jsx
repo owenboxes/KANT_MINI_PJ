@@ -3,6 +3,11 @@ import useUser from "../../lib/useUser.js";
 import { addOwnedCert, removeOwnedCert } from "../../lib/userStore.js";
 import { findCert } from "../../data/certs.js";
 import { certImage } from "../../lib/certImages.js";
+import { buildQuery, countFilters } from "../../lib/filter.js";
+import { readLastFilters } from "../../lib/lastFilters.js";
+import { pickedIds, recommend } from "../../lib/myCerts.js";
+import { keepPageWidth } from "../../lib/softScroll.js";
+import useMyCerts from "../../lib/useMyCerts.js";
 import { shortName, stickerOrder, stickerState } from "../../lib/stickers.js";
 import StickerDialog from "./StickerDialog.jsx";
 
@@ -12,6 +17,13 @@ const PER_PAGE = { pc: 10, phone: 12 }; // PC 5개 × 2줄, 휴대폰 3개 × 4�
 
 // 이름이 길어 두 줄이 될 때 "기능/사"가 아니라 "웹디자인개발/기능사"로 나뉘게, 끊어도 되는 자리(보이지 않는 글자)를 넣음
 const foldName = (name) => name.replace(/(산업기사|기능사|전문가|기사)$/, "\u200b$1");
+
+// 추천 자격증 화면에 보이는 자격증 id를 같은 순서로 (홈의 여정과 같은 계산)
+function picksOf(my, owned) {
+  const filters = readLastFilters();
+  if (countFilters(filters) === 0) return [];
+  return pickedIds(recommend(filters, owned).ready.map((item) => item.cert.id), my, buildQuery(filters), owned);
+}
 
 function usePhone() {
   const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
@@ -28,7 +40,9 @@ function usePhone() {
 // 모든 쪽을 옆으로 이어 붙인 띠를 밀어서 넘겨요. 휴대폰에서는 손가락으로도 넘길 수 있어요.
 export default function StickerBook() {
   const { ownedCerts, ownedDates } = useUser();
-  const [order] = useState(() => stickerOrder(ownedCerts)); // 누를 때마다 자리가 바뀌면 헷갈려서, 순서는 들어올 때 한 번만 정함
+  const { my } = useMyCerts();
+  const [picks] = useState(() => picksOf(my, ownedCerts)); // 추천 자격증
+  const [order] = useState(() => stickerOrder(ownedCerts, picks)); // 추천 자격증을 맨 앞에 모음. 누를 때마다 자리가 바뀌면 헷갈려서, 순서는 들어올 때 한 번만 정함
   const [page, setPage] = useState(0);
   const [last, setLast] = useState(null); // 방금 바꾼 스티커 { text, before: { id, owned, date } }
   const [openId, setOpenId] = useState(null); // 창을 연 스티커
@@ -127,9 +141,9 @@ export default function StickerBook() {
           <div key={ids[0]} className="mypage-page" role="group" aria-label={`스티커 ${i + 1}쪽`} inert={i !== page}>
             {ids.map((id) => {
               const cert = findCert(id);
-              const { kind, label } = stickerState(id, ownedCerts);
+              const { kind, label } = stickerState(id, ownedCerts, picks);
               return (
-                <button key={id} type="button" className={`mypage-sticker is-${kind}`} aria-haspopup="dialog" onClick={() => setOpenId(id)}>
+                <button key={id} type="button" className={`mypage-sticker is-${kind}`} aria-haspopup="dialog" onClick={() => { keepPageWidth(); setOpenId(id); }}>
                   <img src={certImage(cert)} width="256" height="256" alt="" />
                   <strong>{foldName(shortName(cert))}</strong>
                   <span>{kind === "own" && dateOf(id) ? `${dateOf(id).slice(2).replaceAll("-", ".")} 취득` : label}</span>
