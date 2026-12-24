@@ -44,7 +44,7 @@ git pull
 git switch -c fe/이름-작업
 ```
 
-2차 코드 작업은 나래, 태호를 포함해 모두 `feature(FE)`에서 시작하고 PR도 `feature(FE)`로 올려요. `feature(BE)`에는 2차 뼈대가 없어요.
+2차 코드 작업은 나래, 태호를 포함해 모두 `feature(FE)`에서 시작하고 PR도 `feature(FE)`로 올려요.
 
 ## 커밋 규칙
 
