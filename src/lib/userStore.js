@@ -12,6 +12,7 @@ import { readMyCerts, saveMyCerts } from "./myCerts.js";
 const SIGNED_OUT = {
   status: "out",   // "loading"(확인 중) / "out"(로그인 안 함) / "in"(로그인함)
   user: null,      // { name, email }
+  joinedAt: null,  // 가입한 날(Date). 마이페이지의 "함께한 지 N일째"에 씀
   ownedCerts: [],  // 취득한 자격증 id
   addedCerts: [],  // 추천 목록에 직접 추가한 자격증 id
   months: {},      // { "2026-12": { "24": [{ id, text, done }] } } 날짜별 할 일. loadMonth()를 부르기 전에는 비어 있음
@@ -80,6 +81,7 @@ function enter(user) {
     const name = user.displayName || "사용자";
     const email = user.email || "";
     let saved = await fb.readDoc(["users", user.uid]);
+    const joinedAt = saved ? saved.createdAt?.toDate?.() ?? null : new Date(); // 처음이면 오늘
     if (!saved) {
       saved = { name, email, ownedCerts: [], addedCerts: [] };
       await fb.createProfile(user.uid, saved);
@@ -88,7 +90,7 @@ function enter(user) {
     uid = user.uid;
     keepOnDevice(); // 고른 조건을 브라우저를 닫아도 남게
     update({
-      ...SIGNED_OUT, status: "in", user: { name, email },
+      ...SIGNED_OUT, status: "in", user: { name, email }, joinedAt,
       ownedCerts: saved.ownedCerts || [], addedCerts: saved.addedCerts || []
     });
     moveAddedCerts();

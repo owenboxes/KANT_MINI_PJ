@@ -1,0 +1,123 @@
+import { useEffect, useRef, useState } from "react";
+import useUser from "../../lib/useUser.js";
+import { addOwnedCert, removeOwnedCert } from "../../lib/userStore.js";
+import { findCert } from "../../data/certs.js";
+import { certImage } from "../../lib/certImages.js";
+import { shortName, stickerOrder, stickerState } from "../../lib/stickers.js";
+
+const PHONE = "(max-width: 48rem)"; // mypage.css와 같게
+const PER_PAGE = { pc: 10, phone: 12 }; // PC 5개 × 2줄, 휴대폰 3개 × 4줄
+
+// 이름이 길어 두 줄이 될 때 "기능/사"가 아니라 "웹디자인개발/기능사"로 나뉘게, 끊어도 되는 자리(보이지 않는 글자)를 넣음
+const foldName = (name) => name.replace(/(산업기사|기능사|전문가|기사)$/, "\u200b$1");
+
+function usePhone() {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const media = window.matchMedia(PHONE);
+    const check = () => setPhone(media.matches);
+    media.addEventListener("change", check);
+    return () => media.removeEventListener("change", check);
+  }, []);
+  return phone;
+}
+
+// 자격증 스티커 30종. 누르면 취득한 자격증으로 등록하거나 뺍니다.
+// 모든 쪽을 옆으로 이어 붙인 띠를 밀어서 넘겨요. 휴대폰에서는 손가락으로도 넘길 수 있어요.
+export default function StickerBook() {
+  const { ownedCerts } = useUser();
+  const [order] = useState(() => stickerOrder(ownedCerts)); // 누를 때마다 자리가 바뀌면 헷갈려서, 순서는 들어올 때 한 번만 정함
+  const [page, setPage] = useState(0);
+  const [last, setLast] = useState(null); // 방금 바꾼 스티커 { id, text, added }
+  const [message, setMessage] = useState("");
+  const track = useRef(null);
+  const target = useRef(null); // 화살표로 넘기는 중인 쪽. 지나가는 동안 쪽 번호가 흔들리지 않게
+  const pageRef = useRef(page); // 창 크기가 바뀔 때 보던 쪽을 알기 위해
+  pageRef.current = page;
+  const phone = usePhone();
+
+  const per = phone ? PER_PAGE.phone : PER_PAGE.pc;
+  const pages = Array.from({ length: Math.ceil(order.length / per) }, (_, i) => order.slice(i * per, i * per + per));
+
+  // 창 크기가 바뀌면 보던 쪽에 다시 맞춤
+  useEffect(() => {
+    const el = track.current;
+    const fit = new ResizeObserver(() => { el.scrollLeft = pageRef.current * el.clientWidth; });
+    fit.observe(el);
+    return () => fit.disconnect();
+  }, []);
+
+  function go(next) {
+    if (next < 0 || next >= pages.length) return;
+    target.current = next;
+    setPage(next);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.current.scrollTo({ left: next * track.current.clientWidth, behavior: calm ? "auto" : "smooth" });
+  }
+  function onScroll() {
+    const el = track.current;
+    const now = Math.round(el.scrollLeft / el.clientWidth);
+    if (target.current !== null) {
+      if (Math.abs(el.scrollLeft - target.current * el.clientWidth) < 2) target.current = null;
+      return;
+    }
+    setPage(now);
+  }
+  const letGo = () => { target.current = null; }; // 손이나 휠로 직접 넘기기 시작함
+
+  async function change(id, add) {
+    setMessage("");
+    setLast({ id, added: add, text: `${shortName(findCert(id))} 스티커를 ${add ? "모았어요" : "뺐어요"}` });
+    if (await (add ? addOwnedCert(id) : removeOwnedCert(id))) return;
+    setLast(null);
+    setMessage("저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
+  }
+  async function undo() {
+    const { id, added } = last;
+    await change(id, !added);
+    setLast((now) => (now?.id === id ? null : now));
+  }
+
+  const arrow = (step, name, path) => (
+    <button type="button" className={`mypage-arrow is-${step < 0 ? "prev" : "next"}`} aria-label={name} aria-disabled={!pages[page + step]} onClick={() => go(page + step)}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>
+    </button>
+  );
+
+  return (
+    <section className="mypage-book" aria-labelledby="mypage-stickers">
+      <div className="mypage-book-head">
+        <h2 id="mypage-stickers">자격증 스티커</h2>
+        <p>스티커를 누르면 등록하거나 뺄 수 있어요</p>
+        <p className="mypage-rule">여기에 추가한 자격증은 추천 조건에 자동으로 적용돼요. 조건 칸에는 따로 표시되지 않아요.</p>
+      </div>
+      <div className="mypage-where">
+        {pages.map((ids, i) => <i key={ids[0]} className={i === page ? "on" : ""} />)}
+        <span aria-live="polite">{page + 1} / {pages.length}</span>
+      </div>
+      {arrow(-1, "이전 스티커", "M15 5l-7 7 7 7")}
+      <div ref={track} className="mypage-track" onScroll={onScroll} onPointerDown={letGo} onWheel={letGo}>
+        {pages.map((ids, i) => (
+          <div key={ids[0]} className="mypage-page" role="group" aria-label={`스티커 ${i + 1}쪽`} inert={i !== page}>
+            {ids.map((id) => {
+              const cert = findCert(id);
+              const { kind, label } = stickerState(id, ownedCerts);
+              return (
+                <button key={id} type="button" className={`mypage-sticker is-${kind}`} aria-pressed={kind === "own"} onClick={() => change(id, kind !== "own")}>
+                  <img src={certImage(cert)} width="256" height="256" alt="" />
+                  <strong>{foldName(shortName(cert))}</strong>
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      {arrow(1, "다음 스티커", "M9 5l7 7-7 7")}
+      <div className="mypage-undo" role="status">
+        {last && <div className="undo-bar"><span>{last.text}</span><button type="button" onClick={undo}>되돌리기</button></div>}
+        {message && <p className="mypage-error">{message}</p>}
+      </div>
+    </section>
+  );
+}
