@@ -506,7 +506,7 @@ service cloud.firestore {
 | 열리는 문제 계산(나래) → 할 일 규칙(영성) | 영성은 `quiz.js`의 함수를 불러 쓰기만 한다 |
 | 연습 문제를 다 풀면(나래) → 할 일 체크(진홍) | 연습 문제 화면이 `userStore.js`의 `completeTask("quiz")`를 부른다. 홈 반영과 확인은 진홍이 한다 |
 | 공부 기록 저장(영성) → 홈 동기화(진홍) | 영성의 PR이 병합되면 `HomeSamples.jsx`는 **진홍 것**이 된다. 영성은 더 고치지 않는다 |
-| 취득한 자격증(태호) → 홈 여정에서 빼기(영성) | 홈은 지금 고른 조건만 넘기므로 자동으로 반영되지 않는다. 태호가 `filter.js`와 `myCerts.js`에 규칙을 만들면, 영성이 `HomePage.jsx`와 `journey.js`에서 취득 목록을 함께 넘긴다 |
+| 취득한 자격증(태호) → 홈 여정에서 빼기(영성) | 홈은 지금 고른 조건만 넘기므로 자동으로 반영되지 않는다. 태호가 `filter.js`와 `myCerts.js`에 규칙을 만들면, 영성이 `HomePage.jsx`와 `journey.js`에서 취득 목록을 함께 넘긴다. 함수 모양은 `eligibilityStatus(cert, filters, owned = [])`, `recommend(filters, owned = [])`, `pickedIds(recommended, my, query, owned = [])`로 맞춘다 (`owned`는 취득한 자격증 id 목록) |
 
 ### PR 충돌을 줄이는 순서
 
