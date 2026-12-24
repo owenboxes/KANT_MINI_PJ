@@ -6,6 +6,7 @@ import { certImage } from "../../lib/certImages.js";
 import { shortName, stickerOrder, stickerState } from "../../lib/stickers.js";
 
 const PHONE = "(max-width: 48rem)"; // mypage.css와 같게
+const TOAST_MS = 5000; // "되돌리기" 안내가 보이는 시간
 const PER_PAGE = { pc: 10, phone: 12 }; // PC 5개 × 2줄, 휴대폰 3개 × 4줄
 
 // 이름이 길어 두 줄이 될 때 "기능/사"가 아니라 "웹디자인개발/기능사"로 나뉘게, 끊어도 되는 자리(보이지 않는 글자)를 넣음
@@ -30,6 +31,19 @@ export default function StickerBook() {
   const [page, setPage] = useState(0);
   const [last, setLast] = useState(null); // 방금 바꾼 스티커 { id, text, added }
   const [message, setMessage] = useState("");
+  const timer = useRef(0);
+
+  // "되돌리기" 안내는 잠깐 보였다가 사라짐. 마우스나 키보드로 머무는 동안에는 사라지지 않음
+  const stopTimer = () => clearTimeout(timer.current);
+  function startTimer() {
+    stopTimer();
+    timer.current = setTimeout(() => setLast(null), TOAST_MS);
+  }
+  useEffect(() => {
+    if (last) startTimer();
+    return stopTimer;
+  }, [last]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const track = useRef(null);
   const target = useRef(null); // 화살표로 넘기는 중인 쪽. 지나가는 동안 쪽 번호가 흔들리지 않게
   const pageRef = useRef(page); // 창 크기가 바뀔 때 보던 쪽을 알기 위해
@@ -67,7 +81,7 @@ export default function StickerBook() {
 
   async function change(id, add) {
     setMessage("");
-    setLast({ id, added: add, text: `${shortName(findCert(id))} 스티커를 ${add ? "모았어요" : "뺐어요"}` });
+    setLast({ id, added: add, text: add ? "자격증 취득을 축하드립니다!" : `${shortName(findCert(id))} 스티커를 뺐어요` });
     if (await (add ? addOwnedCert(id) : removeOwnedCert(id))) return;
     setLast(null);
     setMessage("저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
@@ -115,7 +129,7 @@ export default function StickerBook() {
       </div>
       {arrow(1, "다음 스티커", "M9 5l7 7-7 7")}
       <div className="mypage-undo" role="status">
-        {last && <div className="undo-bar"><span>{last.text}</span><button type="button" onClick={undo}>되돌리기</button></div>}
+        {last && <div className="undo-bar" onPointerEnter={stopTimer} onPointerLeave={startTimer} onFocus={stopTimer} onBlur={startTimer}><span>{last.text}</span><button type="button" onClick={undo}>되돌리기</button></div>}
         {message && <p className="mypage-error">{message}</p>}
       </div>
     </section>
