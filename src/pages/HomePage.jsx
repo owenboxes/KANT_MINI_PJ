@@ -1,32 +1,27 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/common/Header.jsx";
-import DetailDialog from "../components/common/DetailDialog.jsx";
-import HomeSamples from "../components/home/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
-import { findCert } from "../data/certs.js";
-import { buildQuery, countFilters, eligibilityStatus } from "../lib/filter.js";
+import HomeSamples from "../components/home/HomeSamples.jsx";
+import { countFilters } from "../lib/filter.js";
 import { readLastFilters } from "../lib/lastFilters.js";
 import useUser from "../lib/useUser.js";
 import PotWalker from "../components/character/PotWalker.jsx";
 import { journeySteps } from "../lib/journey.js";
-import { pickedIds, recommend } from "../lib/myCerts.js";
+import { currentPicks } from "../lib/myCerts.js";
 import useMyCerts from "../lib/useMyCerts.js";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
-import "../styles/detail.css";
 import ZarabomHome from "../components/character/ZarabomHome.jsx";
 
 // v2 · 홈 (와이어프레임 p.4 기준):
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나
-// - 인사말 → 로그인 후 예시 카드 3장 → 내 자격증 여정 → 확인 안내 (12/23 자격증 둘러보기 판은 뺌)
+// - 인사말 → 카드 3장 (공부 기록·오늘 할 일·다가오는 일정) → 내 자격증 여정 → 확인 안내 (12/23 자격증 둘러보기 판은 뺌)
 // - 추천 자격증이 없으면: 인사말 아래에 "조건 고르기"가 보임 (→ 추천 목록에서 조건 칸이 펼쳐짐)
 // - 조건을 하나도 안 골랐으면(건너뛰기): 제목·부제목이 첫 시작용 문구로 바뀜
 // - 여정 판 제목 줄 오른쪽: "조건 다시 고르기"(→ 추천 목록에서 조건 칸이 펼쳐짐)와, 추천이 있으면 "추천 N개 보기"
 export default function HomePage() {
-  const [openId, setOpenId] = useState(null);
-  const triggerRef = useRef(null);
-  // 이 탭에서 마지막으로 추천받은 조건
+  // 마지막으로 추천받은 조건
   const [filters] = useState(readLastFilters);
   const { ownedCerts } = useUser(); // 취득한 자격증 id (로그인하지 않았으면 빈 목록)
   const navigate = useNavigate();
@@ -42,24 +37,10 @@ export default function HomePage() {
     };
   }, []);
 
-  function openCard(id, el) {
-    triggerRef.current = el || null;
-    setOpenId(id);
-  }
-  function closeCard() {
-    setOpenId(null);
-    const el = triggerRef.current;
-    if (el && el.isConnected) el.focus({ preventScroll: true });
-  }
-
-  const openCert = openId ? findCert(openId) : null;
-
   // 추천 목록(/certs)에 보이는 것과 같은 개수: 응시 가능한 추천 - 뺀 것 + 직접 추가한 것
   // ownedCerts를 넘기면 취득한 자격증이 빠져요. 규칙은 filter.js·myCerts.js에 있어요 (PRD_2차.md "기능 2", B2)
   const { my } = useMyCerts();
-  const picks = countFilters(filters) > 0
-    ? pickedIds(recommend(filters, ownedCerts).ready.map((item) => item.cert.id), my, buildQuery(filters), ownedCerts)
-    : [];
+  const picks = currentPicks(filters, my, ownedCerts);
   const hasPicks = picks.length > 0;
   const noFilters = countFilters(filters) === 0; // 질문을 건너뛰어 고른 조건이 없음
   const steps = journeySteps(picks, my.added, filters, ownedCerts); // 추천 자격증 화면과 같은 자격증·같은 순서
@@ -113,18 +94,11 @@ export default function HomePage() {
           </div>
         </section>
 
-
         <footer className="home-foot">
           시작 전에 시험 주관처에서 응시 자격을 확인하세요.
         </footer>
       </main>
 
-
-      <DetailDialog
-        cert={openCert}
-        status={openCert ? eligibilityStatus(openCert, filters, ownedCerts) : ""}
-        onClose={closeCard}
-      />
     </div>
   );
 }

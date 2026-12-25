@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { FIRST_DAY, dateText, todayText } from "../../lib/stickers.js";
+import { WEEKDAYS, monthShape, toDateText, two } from "../../lib/date.js";
+import { FIRST_DAY, dateText } from "../../lib/stickers.js";
 
-const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const PER_YEARS = 12; // 한 번에 보이는 연도 수
 const FIRST_YEAR = Number(FIRST_DAY.slice(0, 4));
 
-const two = (n) => String(n).padStart(2, "0");
 const toText = (y, m, d) => `${y}-${two(m)}-${two(d)}`;
 const split = (text) => text.split("-").map(Number);
 
@@ -18,7 +17,7 @@ function Chevron({ path, size = 18 }) {
 // - 오늘보다 뒤의 날짜는 고를 수 없어요. 키보드는 방향키로 날짜를 옮겨요.
 // value: "2026-11-20", 고르지 않았으면 ""
 export default function DatePicker({ labelId, value, onChange, disabled }) {
-  const today = todayText();
+  const today = toDateText(new Date());
   const [ty, tm] = split(today);
   const [open, setOpen] = useState(false);
   const [view, setView] = useState("day"); // "day" 날짜 / "year" 연도 / "month" 월
@@ -56,14 +55,13 @@ export default function DatePicker({ labelId, value, onChange, disabled }) {
     e.preventDefault();
     const [y, m, d] = split(from);
     const next = new Date(y, m - 1, d + step);
-    const text = toText(next.getFullYear(), next.getMonth() + 1, next.getDate());
+    const text = toDateText(next);
     if (text > today || text < FIRST_DAY) return;
     setMonth([next.getFullYear(), next.getMonth() + 1]);
     setFocusDay(text);
   }
 
-  const blanks = new Date(year, month - 1, 1).getDay();
-  const lastDay = new Date(year, month, 0).getDate();
+  const { blanks, lastDay } = monthShape(year, month);
   const inMonth = (text) => text.startsWith(`${year}-${two(month)}-`);
   // Tab 키로는 날짜 하나에만 멈추고, 나머지는 방향키로 옮김
   const tabDay = [focusDay, value, today].find((text) => text && inMonth(text)) || toText(year, month, 1);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CLIPS, SPEED, TRIM } from "../../lib/zarabomMotion.js";
+import { prefersCalm } from "../../lib/motion.js";
 
 // 자라봄 캐릭터: 투명 이미지 장면을 canvas에 1초 24장씩 그려 움직여요 (영성 님 player.js 방식)
 // - play: 한 번씩 차례로 재생할 동작들, loop: 그 뒤 계속 반복할 동작
@@ -44,10 +45,6 @@ function timeline(name, n) {
     at.push(at[i - 1] + 1000 / FPS / (hit ? hit[1] : seg[0][1]));
   }
   return at;
-}
-
-function reduced() {
-  return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export default function Zarabom({ play = [], loop = null, poster = null, className = "", onDone, skip = 0 }) {
@@ -106,7 +103,7 @@ export default function Zarabom({ play = [], loop = null, poster = null, classNa
         if (!live() || !list || (stopOnNewer && gen !== genRef.current)) return done(false);
         drawnRef.current = true;
         setShowing(true);
-        if (reduced() || skipped()) { draw(list[list.length - 1]); return done(true); }
+        if (prefersCalm() || skipped()) { draw(list[list.length - 1]); return done(true); }
         const at = timeline(name, list.length);
         const t0 = performance.now();
         let i = 0;
@@ -130,7 +127,7 @@ export default function Zarabom({ play = [], loop = null, poster = null, classNa
       }
       // 이 차례의 동작이 다 끝났고 그사이 새 차례가 없으면 알려 줌
       if (live() && gen === genRef.current && onDoneRef.current) onDoneRef.current();
-      if (!loop || reduced()) return;
+      if (!loop || prefersCalm()) return;
       while (live() && gen === genRef.current) { const ok = await run(loop, true); if (!ok) return; }
     });
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps

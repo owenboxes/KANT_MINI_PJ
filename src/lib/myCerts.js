@@ -2,7 +2,7 @@
 // - 직접 추가한 자격증은 조건을 바꿔도 남아 있어요.
 // - 뺀 카드는 그때의 조건(query)에서만 빠지고, 조건을 바꾸면 다시 추천돼요.
 import { CERTS, findCert } from "../data/certs.js";
-import { countFilters, excludedBy, filterCerts, hiddenIds } from "./filter.js";
+import { buildQuery, countFilters, excludedBy, filterCerts, hiddenIds } from "./filter.js";
 
 const KEY = "ddajago-my-certs";
 const EMPTY = { added: [], removed: [], query: "" };
@@ -47,15 +47,18 @@ export function pickedIds(recommended, my, query, owned = []) {
   return [...shown, ...my.added.filter((id) => !recommended.includes(id))].filter((id) => !hidden.includes(id));
 }
 
+// 추천 자격증 화면에 보이는 자격증 id를 같은 순서로. 홈의 여정, 연습 문제, 마이페이지 스티커가 같이 씁니다.
+export function currentPicks(filters, my, owned = []) {
+  if (countFilters(filters) === 0) return [];
+  return pickedIds(recommend(filters, owned).ready.map((item) => item.cert.id), my, buildQuery(filters), owned);
+}
+
 // 지금 조건에서 실제로 빠진 취득 자격증 개수. 함께 숨긴 아래 급수와 제외된 자격증은 세지 않아요.
 export function removedOwnedCount(filters, my, owned = []) {
   const { ready, check } = recommend(filters);
   const would = [...ready, ...check].map((item) => item.cert.id).concat(my.added);
   return owned.filter((id) => would.includes(id)).length;
 }
-
-// "ADsP (데이터분석 준전문가)" → "ADsP"
-export const shortName = (cert) => cert.name.replace(/\s*\(.*\)$/, "");
 
 // 담겨 있으면 빼고, 없으면 담습니다.
 export function toggleCert(id, recommended, my, query) {

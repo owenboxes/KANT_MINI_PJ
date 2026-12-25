@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { prefersCalm } from "../../lib/motion.js";
 import "../../styles/pillNav.css";
 
 // 헤더의 알약 메뉴. 담당: 영성
@@ -48,7 +49,7 @@ export default function PillNav() {
     };
 
     const to = put();
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = prefersCalm();
     if (to && last && !calm && Math.abs(last.nav - to.nav) < 8 && Math.abs(last.left - to.left) > 1) slide(pill, last, to);
 
     // 화면 폭이나 글꼴이 바뀌면 자리를 다시 맞춤 (움직임 없이)

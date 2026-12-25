@@ -5,6 +5,7 @@
 // - 바꾸는 함수는 화면을 먼저 바꾸고 저장합니다. 저장에 실패하면 원래대로 되돌리고 false를 돌려줘요. (성공하면 true)
 // - 로그인하지 않았을 때 부르면 아무 일도 하지 않아요.
 
+import { toDateText } from "./date.js";
 import { forgetOnDevice, keepOnDevice } from "./lastFilters.js";
 import { readMyCerts, saveMyCerts } from "./myCerts.js";
 
@@ -39,8 +40,8 @@ export function subscribe(fn) {
 
 // 오늘 날짜(사용자 기기 기준): { month: "2026-12", day: "24" }
 export function today(date = new Date()) {
-  const two = (n) => String(n).padStart(2, "0");
-  return { month: `${date.getFullYear()}-${two(date.getMonth() + 1)}`, day: two(date.getDate()) };
+  const text = toDateText(date);
+  return { month: text.slice(0, 7), day: text.slice(8) };
 }
 
 // ───── Firebase 불러오기 ─────

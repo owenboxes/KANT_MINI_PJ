@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { HOME_CLIPS, HOME_SPEED, HOME_SCENES, homeScene, partOfDay } from "../../lib/zarabomMotion.js";
+import { prefersCalm } from "../../lib/motion.js";
 
 // 홈 맨 위 자라봄 (영성 님 home 시안 방식): 투명 이미지를 canvas에 1초 24장씩, 오른쪽에 맞춰 그려요.
 // 장면: 시작 동작(intro) → 할 일(acts)을 차례로 반복 → 낮밤이 바뀌면 하던 일을 정리(leave·outro)하고 다음 장면
@@ -25,7 +26,6 @@ function load(name) {
   })))).then((list) => list.filter(Boolean));
   return store[name];
 }
-const calm = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function ZarabomHome({ part: forced }) {
@@ -106,7 +106,7 @@ export default function ZarabomHome({ part: forced }) {
     };
 
     (async () => {
-      if (calm()) {
+      if (prefersCalm()) {
         const still = s.acts[0].loop;
         const list = (await load(still)).length ? await load(still) : await load(s.intro[0]);
         if (alive && list.length) { setShowing(true); draw(list[list.length - 1]); }

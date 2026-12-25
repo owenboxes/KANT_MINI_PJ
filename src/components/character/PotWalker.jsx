@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { POT } from "../../lib/zarabomMotion.js";
+import { prefersCalm } from "../../lib/motion.js";
 
 // "내 자격증 여정" 막대 위 화분 든 자라봄 (영성 home 시안의 화분걷기·화분도착 영상).
 // 첫 막대 왼쪽 끝에서 지금 단계까지 걸어와, 화분을 보여 준 뒤 그 자리에 서 있습니다.
@@ -46,7 +47,7 @@ export default function PotWalker() {
     };
 
     // 출발 전에는 막대를 비워 둡니다. (움직임을 줄인 사용자는 처음부터 도착한 모습)
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = prefersCalm();
     if (!calm) bars.slice(0, bars.indexOf(mine) + 1).forEach((bar) => bar.style.setProperty("--walk", "0%"));
 
     async function start() {

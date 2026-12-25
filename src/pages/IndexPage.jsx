@@ -13,6 +13,7 @@ import { INDEX_MOTION } from "../lib/zarabomMotion.js";
 import LogoIntro from "../components/index/LogoIntro.jsx";
 import Crossfade from "../components/index/Crossfade.jsx";
 import ConditionChips from "../components/common/ConditionChips.jsx";
+import { prefersCalm } from "../lib/motion.js";
 
 // v2 · index (와이어프레임 p.1 기준):
 // - 헤더: 로고 + 로그인 버튼만 배치 (알약 메뉴 없음)
@@ -32,12 +33,6 @@ const INTRO_MS = { logo: 1900, hello: 2400 }; // 로고 → 인사 → 질문 (�
 const HELLO = { greeting: "안녕! 나는 자라봄이야", sub: "너한테 맞는 IT 자격증, 같이 찾아 줄게" };
 const MAX_FX_MS = 20000; // 연출 단계 최대 대기 (캐릭터 동작이 끝나면 그 전에 넘어감)
 
-function prefersReducedMotion() {
-  return typeof window !== "undefined"
-    && typeof window.matchMedia === "function"
-    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 export default function IndexPage() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
@@ -53,7 +48,7 @@ export default function IndexPage() {
   const didMountRef = useRef(false);
   const s = STEPS[step];
 
-  const reduceMotion = useMemo(prefersReducedMotion, []);
+  const reduceMotion = useMemo(prefersCalm, []);
 
   useEffect(() => {
     if (intro === "done") {
