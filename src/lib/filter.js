@@ -34,9 +34,11 @@ export const ELIGIBILITY_RULES = {
   "info-processing-engineer": ENGINEER,            // 정보처리기사
   "computer-system-engineer": ENGINEER,            // 컴퓨터시스템기사
   "security-engineer": ENGINEER,                   // 정보보안기사
-  "bigdata-engineer": { edu: ["4년제 졸업(예정)"], identity: WORK4, other: true }, // 빅데이터분석기사: 대학 졸업(예정) 또는 경력 4년, 전문대+경력 등은 확인 필요
-  "telecom-industrial": { identity: WORK4, other: true },  // 정보통신산업기사: 학력은 관련학과만
-  "telecom-engineer": { identity: WORK4, other: true },    // 정보통신기사: 학력은 관련학과만
+  "bigdata-engineer": ENGINEER,                    // 빅데이터분석기사: 106학점 이상도 대학 졸업예정자로 봄 (데이터자격검정 안내)
+  // 정보통신 2종: 학력은 관련학과만, 경력은 통신·방송·무선과 그 유사 분야(전기·전자 등)만 인정 (KCA 안내)
+  // 전공과 경력 분야는 지금 필터로 알 수 없어서 늘 확인 필요
+  "telecom-industrial": { other: true },           // 정보통신산업기사
+  "telecom-engineer": { other: true },             // 정보통신기사
   "sqlp": { identity: WORK4, other: true },        // 고졸+실무 4년. 학사 이상은 졸업 "예정"과 구분할 수 없어 확인 필요
   "adp": { other: true },                          // ADsP 취득 또는 학력+경력
   "network1": { other: true }                      // 네트워크관리사 2급 취득 등
