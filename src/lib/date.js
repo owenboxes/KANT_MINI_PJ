@@ -14,5 +14,9 @@ export const dayNumber = (text) => Date.parse(`${text}T00:00:00Z`) / 86400000;
 // "2026-12-24" → "12월 24일"
 export const shortDate = (text) => `${Number(text.slice(5, 7))}월 ${Number(text.slice(8))}일`;
 
+// 달력을 그릴 때: 요일 이름과, 그 달의 1일 앞 빈칸 수·마지막 날짜 (month는 1~12)
+export const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+export const monthShape = (year, month) => ({ blanks: new Date(year, month - 1, 1).getDay(), lastDay: new Date(year, month, 0).getDate() });
+
 // "12월 24일 ~ 12월 28일". 하루면 "12월 24일"
 export const dateRange = (from, to) => (from === to ? shortDate(from) : `${shortDate(from)} ~ ${shortDate(to)}`);

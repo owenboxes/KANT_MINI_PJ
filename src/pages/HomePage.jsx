@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/common/Header.jsx";
-import HomeSamples from "../components/home/HomeSamples.jsx"; // 영성 12/23 feature(FE): 로그인 후 예시 카드
+import HomeSamples from "../components/home/HomeSamples.jsx";
 import { countFilters } from "../lib/filter.js";
 import { readLastFilters } from "../lib/lastFilters.js";
 import useUser from "../lib/useUser.js";
@@ -12,17 +12,16 @@ import useMyCerts from "../lib/useMyCerts.js";
 import "../styles/scene.css";
 import "../styles/home.css";
 import "../styles/certs.css";
-import "../styles/detail.css";
 import ZarabomHome from "../components/character/ZarabomHome.jsx";
 
 // v2 · 홈 (와이어프레임 p.4 기준):
 // - 배경은 화면 전체 (scene.css), 화면 모양은 추천이 있든 없든 하나
-// - 인사말 → 로그인 후 예시 카드 3장 → 내 자격증 여정 → 확인 안내 (12/23 자격증 둘러보기 판은 뺌)
+// - 인사말 → 카드 3장 (공부 기록·오늘 할 일·다가오는 일정) → 내 자격증 여정 → 확인 안내 (12/23 자격증 둘러보기 판은 뺌)
 // - 추천 자격증이 없으면: 인사말 아래에 "조건 고르기"가 보임 (→ 추천 목록에서 조건 칸이 펼쳐짐)
 // - 조건을 하나도 안 골랐으면(건너뛰기): 제목·부제목이 첫 시작용 문구로 바뀜
 // - 여정 판 제목 줄 오른쪽: "조건 다시 고르기"(→ 추천 목록에서 조건 칸이 펼쳐짐)와, 추천이 있으면 "추천 N개 보기"
 export default function HomePage() {
-  // 이 탭에서 마지막으로 추천받은 조건
+  // 마지막으로 추천받은 조건
   const [filters] = useState(readLastFilters);
   const { ownedCerts } = useUser(); // 취득한 자격증 id (로그인하지 않았으면 빈 목록)
   const navigate = useNavigate();

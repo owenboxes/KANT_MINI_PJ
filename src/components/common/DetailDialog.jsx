@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import DetailBody from "./DetailBody.jsx";
-import { keepPageWidth, quietFocus, showBarOnScroll } from "../../lib/softScroll.js";
+import { closeOnBackdrop, keepPageWidth, quietFocus, showBarOnScroll } from "../../lib/softScroll.js";
 import useSwipeClose from "../../lib/useSwipeClose.js";
 import useSheetPage from "../../lib/useSheetPage.js";
 
@@ -24,15 +24,6 @@ export default function DetailDialog({ cert, status, onClose }) {
     if (!cert && dialog.open) dialog.close();
   }, [cert]);
 
-  // 바깥(배경)을 눌렀을 때만 닫습니다. 팝업 안쪽 여백을 누른 경우는 좌표가 팝업 상자 안이라 닫지 않습니다.
-  function onBackdropClick(e) {
-    const dialog = ref.current;
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    if (outside) dialog.close();
-  }
-
   // 뒤 화면(#root)과 따로 스크롤되게 body 바로 아래에 그려요.
   return createPortal(
     <dialog
@@ -41,7 +32,7 @@ export default function DetailDialog({ cert, status, onClose }) {
       aria-labelledby="detail-title"
       tabIndex={-1}
       onClose={onClose}
-      onClick={onBackdropClick}
+      onClick={closeOnBackdrop}
     >
       <div className="detail-top">
         <button type="button" className="dialog-close" aria-label="닫기" title="닫기" onClick={() => ref.current.close()}>✕</button>

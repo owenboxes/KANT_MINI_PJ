@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { toDateText, two } from "../../lib/date.js";
+import { WEEKDAYS, monthShape, toDateText, two } from "../../lib/date.js";
 import { FIRST_DAY, dateText } from "../../lib/stickers.js";
 
-const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const PER_YEARS = 12; // 한 번에 보이는 연도 수
 const FIRST_YEAR = Number(FIRST_DAY.slice(0, 4));
 
@@ -62,8 +61,7 @@ export default function DatePicker({ labelId, value, onChange, disabled }) {
     setFocusDay(text);
   }
 
-  const blanks = new Date(year, month - 1, 1).getDay();
-  const lastDay = new Date(year, month, 0).getDate();
+  const { blanks, lastDay } = monthShape(year, month);
   const inMonth = (text) => text.startsWith(`${year}-${two(month)}-`);
   // Tab 키로는 날짜 하나에만 멈추고, 나머지는 방향키로 옮김
   const tabDay = [focusDay, value, today].find((text) => text && inMonth(text)) || toText(year, month, 1);

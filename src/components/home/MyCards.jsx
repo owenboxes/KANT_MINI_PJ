@@ -11,6 +11,15 @@ import useQuizToday from "../../lib/useQuizToday.js";
 import useUser from "../../lib/useUser.js";
 import { completeTask, setTaskDone, startToday, today } from "../../lib/userStore.js";
 
+function Card({ title, cardRef, children }) {
+  return (
+    <article className="soon sample" ref={cardRef}>
+      <div className="soon-head"><h2>{title}</h2></div>
+      <div className="sample-body">{children}</div>
+    </article>
+  );
+}
+
 // 로그인했을 때의 공부 기록·오늘 할 일 카드 (내 기록). 담당: 영성
 // first: 가장 먼저 준비할 자격증 { id, name }. 이 자격증으로 오늘 할 일을 고릅니다. 없으면 null
 // picks: 추천 자격증 id를 순서대로. 이 중 오늘 풀 문제가 있는 첫 자격증으로 연습 문제를 풉니다
@@ -69,20 +78,18 @@ export default function MyCards({ first, picks }) {
 
   const days = months[month];
   const tasks = days?.[day] || [];
+  const quizName = quizId && quizId !== certId ? shortName(findCert(quizId)) : ""; // 첫 번째 추천의 문제가 아닐 때만 이름을 보여 줌
   const title = `${now.getMonth() + 1}월 공부 기록`;
 
   if (!days || (state === "error" && tasks.length === 0)) {
     const wait = state !== "error";
     return [title, "오늘 할 일"].map((name) => (
-      <article className="soon sample" key={name}>
-        <div className="soon-head"><h2>{name}</h2></div>
-        <div className="sample-body">
-          <div className="sample-empty">
-            <p role="status">{wait ? "기록을 불러오는 중이에요" : "기록을 불러오지 못했어요"}</p>
-            {!wait && <button type="button" className="sample-more" onClick={() => { setState("loading"); setRetry(retry + 1); }}>다시 시도</button>}
-          </div>
+      <Card key={name} title={name}>
+        <div className="sample-empty">
+          <p role="status">{wait ? "기록을 불러오는 중이에요" : "기록을 불러오지 못했어요"}</p>
+          {!wait && <button type="button" className="sample-more" onClick={() => { setState("loading"); setRetry(retry + 1); }}>다시 시도</button>}
         </div>
-      </article>
+      </Card>
     ));
   }
 
@@ -95,24 +102,18 @@ export default function MyCards({ first, picks }) {
 
   return (
     <>
-      <article className="soon sample">
-        <div className="soon-head"><h2>{title}</h2></div>
-        <div className="sample-body">
-          <StudyRecord record={{ year: now.getFullYear(), month: now.getMonth() + 1, today: now.getDate(), done, names }} />
-        </div>
-      </article>
-      <article className="soon sample" ref={taskCard}>
-        <div className="soon-head"><h2>오늘 할 일</h2></div>
-        <div className="sample-body">
-          {tasks.length > 0 ? <TaskList tasks={tasks} onToggle={toggle} quiz={{ solved, certId: quizId, name: quizId && quizId !== certId ? shortName(findCert(quizId)) : "" }} /> : (
-            <div className="sample-empty">
-              <p>자격증을 담으면 할 일을 제안해 드려요</p>
-              <Link className="btn" to="/certs" state={{ openFilter: true }}>추천 자격증 보기</Link>
-            </div>
-          )}
-          <p className="sample-error" role="status">{message}</p>
-        </div>
-      </article>
+      <Card title={title}>
+        <StudyRecord record={{ year: now.getFullYear(), month: now.getMonth() + 1, today: now.getDate(), done, names }} />
+      </Card>
+      <Card title="오늘 할 일" cardRef={taskCard}>
+        {tasks.length > 0 ? <TaskList tasks={tasks} onToggle={toggle} quiz={{ solved, certId: quizId, name: quizName }} /> : (
+          <div className="sample-empty">
+            <p>자격증을 담으면 할 일을 제안해 드려요</p>
+            <Link className="btn" to="/certs" state={{ openFilter: true }}>추천 자격증 보기</Link>
+          </div>
+        )}
+        <p className="sample-error" role="status">{message}</p>
+      </Card>
     </>
   );
 }
