@@ -27,6 +27,9 @@ export function splitNote(value) {
   return m ? { main: m[1], note: m[2] } : { main: text, note: "" };
 }
 
+// 끝의 괄호 설명을 뗌: "ADsP (데이터분석 준전문가)" → "ADsP"
+export const withoutNote = (text) => text.replace(/\s*\(.*\)$/, "");
+
 // 합격률: 숫자면 %를 붙이고, 시험이 없는 단계(null)는 빼고 보여 줍니다.
 export function passRateText(passRate) {
   const { written, practical, year } = passRate || {};

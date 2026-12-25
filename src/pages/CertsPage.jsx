@@ -24,8 +24,10 @@ import { glideCards, shrinkAway } from "../lib/cardMotion.js";
 import useUser from "../lib/useUser.js";
 import usePopupHistory from "../lib/usePopupHistory.js";
 import { SORTS, sortItems } from "../lib/certTools.js";
-import { pickedIds, removedOwnedCount, shortName, toggleCert, recommend } from "../lib/myCerts.js";
+import { pickedIds, removedOwnedCount, toggleCert, recommend } from "../lib/myCerts.js";
+import { withoutNote } from "../lib/text.js";
 import useMyCerts from "../lib/useMyCerts.js";
+import { prefersCalm } from "../lib/motion.js";
 import "../styles/certs.css";
 import "../styles/detail.css";
 import "../styles/certAdd.css";
@@ -93,7 +95,7 @@ export default function CertsPage() {
   // 안내 화면의 "조건 고르기"·"조건 바꾸기": 조건 칸을 펼치고 첫 선택 버튼으로 포커스와 화면을 옮깁니다.
   function showPanel() {
     flushSync(() => setPanelOpen(true));
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = prefersCalm();
     panelRef.current.querySelector("button").focus({ preventScroll: true });
     panelRef.current.parentElement.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
   }
@@ -122,7 +124,7 @@ export default function CertsPage() {
     || { cert: findCert(id), status: eligibilityStatus(findCert(id), filters, ownedCerts), mine: true })
     .map((item) => {
       const by = unlockedBy(item.cert, filters, ownedCerts); // 취득해서 새로 열린 카드에는 이유를 적음
-      return by ? { ...item, by: shortName(findCert(by)) } : item;
+      return by ? { ...item, by: withoutNote(findCert(by).name) } : item;
     });
   const left = CERTS.length - hiddenIds(ownedCerts).length - shown.length; // 숨긴 자격증은 담을 수 없으니 빼고 셈
   const toCheck = check.map((item) => item.cert).filter((c) => !shownIds.includes(c.id));
@@ -139,7 +141,7 @@ export default function CertsPage() {
   useLayoutEffect(() => {
     if (listKeyRef.current === listKey) return; // 처음 들어왔을 때는 제외
     listKeyRef.current = listKey;
-    if (!gridRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!gridRef.current || prefersCalm()) return;
     [...gridRef.current.children].forEach((el, i) => el.animate(
       [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
       { duration: 450, delay: Math.min(i, 6) * 70, easing: "ease-out", fill: "backwards" }
@@ -175,7 +177,7 @@ export default function CertsPage() {
     const before = readMy();
     glideCards(gridRef.current, () => {
       changeMy(toggleCert(id, recommended, before, query));
-      setUndo({ id, name: findCert(id).name.replace(/\s*\(.*\)$/, ""), before });
+      setUndo({ id, name: withoutNote(findCert(id).name), before });
     });
     addRef.current?.focus({ preventScroll: true });
   }

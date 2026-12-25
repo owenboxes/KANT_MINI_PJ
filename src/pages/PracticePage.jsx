@@ -8,9 +8,9 @@ import QuizCard from "../components/practice/QuizCard.jsx";
 import PracticeSide from "../components/practice/PracticeSide.jsx";
 import QuizDone from "../components/practice/QuizDone.jsx";
 import { loadQuiz } from "../data/quiz/index.js";
-import { buildQuery, countFilters } from "../lib/filter.js";
+import { countFilters } from "../lib/filter.js";
 import { readLastFilters } from "../lib/lastFilters.js";
-import { pickedIds, recommend } from "../lib/myCerts.js";
+import { currentPicks } from "../lib/myCerts.js";
 import { ddayText, isQuizOpen, practiceCerts, questionsOf } from "../lib/quiz.js";
 import useMyCerts from "../lib/useMyCerts.js";
 import useUser from "../lib/useUser.js";
@@ -30,9 +30,7 @@ export default function PracticePage() {
   const [pickedCert, setPickedCert] = useState(from?.certId ?? null);
   const signedIn = status === "in";
 
-  const mine = countFilters(filters) > 0
-    ? pickedIds(recommend(filters, ownedCerts).ready.map((item) => item.cert.id), my, buildQuery(filters), ownedCerts)
-    : my.added;
+  const mine = countFilters(filters) > 0 ? currentPicks(filters, my, ownedCerts) : my.added;
   const list = practiceCerts(mine);
   // 처음에는 풀 문제가 있는 자격증을 먼저 보여 줌
   const now = list.find((item) => item.cert.id === pickedCert) || list.find((item) => isQuizOpen(item.cert.id)) || list[0];

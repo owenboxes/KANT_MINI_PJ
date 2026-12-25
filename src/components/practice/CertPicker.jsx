@@ -1,6 +1,7 @@
 import PickerBox from "./PickerBox.jsx";
 import { certImage } from "../../lib/certImages.js";
-import { ddayText, shortDate } from "../../lib/quiz.js";
+import { shortDate } from "../../lib/date.js";
+import { ddayText } from "../../lib/quiz.js";
 
 // "자격증 바꾸기": 시험이 30일 안으로 남은 자격증 중에서 고릅니다. 한 번에 3개씩 보여요.
 export default function CertPicker({ list, certId, onPick }) {

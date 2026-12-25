@@ -143,10 +143,6 @@
 .home-one .journey-bar.is-empty::before { display: none; }
 .home-one .journey-actor { left: var(--fill); }
 
-.home-one .browse-head { display: flex; align-items: baseline; gap: var(--space-4); }
-.home-one .browse-head h2 { margin-right: auto; }
-.home-one .browse-head a { font-size: 0.875rem; font-weight: 700; color: var(--ink); }
-.home-one .browse-head .condition-reset { min-height: 0; }
 .pick-badge {
   display: inline-block; margin-left: 0.375rem; padding: 0 0.5rem; border-radius: 999px;
   background: var(--brand); font-size: 0.75rem; font-weight: 700;
