@@ -1,0 +1,43 @@
+/* 추천 목록 아래 "요즘 많이 찾는 IT 자격증"의 자동으로 넘어가는 카드 (12/28 영성). 패널 바탕·제목·이유·출처 모양은 theme.css */
+.trend-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.trend-track::-webkit-scrollbar { display: none; }
+.trend-track.is-moving { scroll-snap-type: none; }
+.trend-page {
+  flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0.25rem; list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; scroll-snap-align: start;
+}
+.trend-page li { display: flex; }
+
+.trend-card {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass-strong);
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: background-color .2s;
+}
+.trend-card:focus-visible { outline-offset: -3px; }
+.trend-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.75rem; }
+.trend-card .trend-name { font-size: 1rem; color: var(--ink); }
+.trend-card .trend-growth { align-self: center; margin-top: 0; }
+.trend-card .trend-stat strong { font-variant-numeric: tabular-nums; }
+
+.trend-bars { display: grid; gap: 0.5rem; margin-top: 0.875rem; }
+.trend-bar { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--ink-sub); }
+.trend-bar-line { height: 0.625rem; border-radius: 999px; background: rgba(31, 29, 43, .06); overflow: hidden; }
+.trend-bar-line i { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.trend-bar.is-before .trend-bar-line i { background: #bdb8cc; }
+.trend-bar.is-now { color: var(--ink); font-weight: 600; }
+
+.trend-control { display: flex; justify-content: center; align-items: center; margin-top: 0.75rem; }
+.trend-dot { width: 2.5rem; height: 2.75rem; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.trend-dot::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #8f8a9e; transition: width .3s, background-color .3s; }
+.trend-dot[aria-current]::before { width: 1.5rem; background: var(--primary); }
+.trend-auto {
+  min-height: 2.75rem; margin-left: 0.5rem; padding: 0 0.75rem; border: 0; border-radius: 999px; background: none;
+  color: var(--ink-sub); font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
+}
+@media (hover: hover) {
+  .trend-card:hover, .trend-auto:hover { background: var(--primary-soft); }
+}
+@media (max-width: 48rem) {
+  .trend-page { grid-template-columns: 1fr; gap: 0.75rem; padding: 0.125rem; }
+  .trend-card { padding: 1rem 1.125rem; }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { prefersCalm } from "../../lib/motion.js";
 
 const PER_PAGE = 4; // 한 페이지에 보이는 줄 수 (certs.css의 --rows 최댓값과 같게)
 
@@ -31,7 +32,7 @@ export default function CardPager({ gridRef, total, resetKey }) {
 
   function go(to) {
     const grid = gridRef.current;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = prefersCalm();
     grid.scrollTo({ left: to * grid.clientWidth, behavior: calm ? "auto" : "smooth" });
   }
 

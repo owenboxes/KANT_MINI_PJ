@@ -1,9 +1,11 @@
 // 마이페이지 스티커 계산. 화면과 무관한 계산만 모아 둡니다. 담당: 영성
 import { CERTS, findCert } from "../data/certs.js";
+import { dayNumber, toDateText } from "./date.js";
 import { hiddenIds, unlockedBy } from "./filter.js"; // 취득 규칙표는 filter.js에 있어요 (추천 화면과 같은 규칙)
+import { withoutNote } from "./text.js";
 
 // 스티커에 쓰는 짧은 이름: "SQLD (SQL 개발자)" → "SQLD", "GTQ 그래픽기술자격 1급" → "GTQ 1급"
-export const shortName = (cert) => cert.name.replace(/\s*\(.*\)$/, "").replace("그래픽기술자격 ", "");
+export const shortName = (cert) => withoutNote(cert.name).replace("그래픽기술자격 ", "");
 
 const NO_FILTERS = { identity: "", field: [], edu: "" };
 
@@ -31,7 +33,7 @@ export function stickerOrder(owned, picks) {
 
 // 프로필 한 줄 소개. 신분도 분야도 고르지 않았으면 "" (학력은 보여 주지 않음)
 export function introText({ identity, field }) {
-  const who = identity.replace(/\s*\(.*\)$/, ""); // "비전공자 (실무 4년 이상)" → "비전공자"
+  const who = withoutNote(identity); // "비전공자 (실무 4년 이상)" → "비전공자"
   if (!who && field.length === 0) return "";
   const what = field.length > 2 ? `${field[0]} 외 ${field.length - 1}개 분야` : `${field.join(" · ")} 분야`;
   if (field.length === 0) return `자격증을 준비하는 ${who}예요`;
@@ -40,16 +42,11 @@ export function introText({ identity, field }) {
 
 // 가입한 날을 1일째로 센 날 수
 export function daysTogether(joinedAt, now = new Date()) {
-  const day = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
-  return Math.max(1, day(now) - day(joinedAt) + 1);
+  return Math.max(1, dayNumber(toDateText(now)) - dayNumber(toDateText(joinedAt)) + 1);
 }
 
 // ───── 취득한 날짜 ───── "2026-11-20"처럼 적어요. 글자끼리 비교해도 날짜 순서와 같음
 export const FIRST_DAY = "1980-01-01";
-export function todayText(now = new Date()) {
-  const two = (n) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-}
 // "2026-11-20" → "2026년 11월 20일"
 export function dateText(date) {
   const [y, m, d] = date.split("-").map(Number);

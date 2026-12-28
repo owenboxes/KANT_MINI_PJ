@@ -16,6 +16,16 @@ export function keepPageWidth() {
   root.style.setProperty("--page-bar", `${window.innerWidth - root.clientWidth}px`);
 }
 
+// 팝업 바깥(배경)을 눌렀을 때만 닫습니다. 팝업 안쪽 여백을 누른 경우는 좌표가 팝업 상자 안이라 닫지 않습니다.
+// 쓰는 법: <dialog onClick={closeOnBackdrop}>
+export function closeOnBackdrop(e) {
+  const dialog = e.currentTarget;
+  if (e.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  if (outside) dialog.close();
+}
+
 // 팝업을 열면서 내용 상자에 자동으로 포커스를 줄 때, "선택된 것"처럼 보이는 테두리는 그리지 않습니다.
 // 다른 곳에 갔다가 Tab 키로 다시 오면 평소처럼 테두리가 보여요.
 export function quietFocus(el) {

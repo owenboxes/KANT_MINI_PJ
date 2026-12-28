@@ -12,40 +12,17 @@
 //   { id: "adsp-apply-end", date: "2027-01-05", title: "ADsP 원서 접수 마감", sub: "데이터자격검정 · 온라인 접수" }
 //   date 는 "YYYY-MM-DD" 문자열. 날짜와 출처는 data/examSchedule.js에 있다.
 
+import { dayNumber, shortDate, toDateText } from "../../lib/date.js";
 import { isExternalUrl } from "../../lib/text.js";
 import "../../styles/upcomingSchedule.css";
 
 const MAX_ITEMS = 3; // 한 일정이 세 줄이라 3개를 넘으면 카드가 너무 길어진다
 
-// "YYYY-MM-DD" 를 그 지역 날짜의 0시로 읽는다 (new Date("YYYY-MM-DD") 는 UTC로 읽혀서 하루가 어긋날 수 있음)
-function parseDay(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d);
-}
-
-function startOfToday(today) {
-  return new Date(today.getFullYear(), today.getMonth(), today.getDate());
-}
-
-// 오늘부터 그 날까지 남은 날 수 (오늘 = 0, 내일 = 1, 지난 날 = 음수)
-export function daysLeft(dateStr, today = new Date()) {
-  const ms = parseDay(dateStr) - startOfToday(today);
-  return Math.round(ms / 86400000);
-}
-
-export function ddayLabel(n) {
-  return n === 0 ? "D-day" : `D-${n}`;
-}
-
-function formatDate(dateStr) {
-  const d = parseDay(dateStr);
-  return `${d.getMonth() + 1}월 ${d.getDate()}일`;
-}
-
 // 지난 일정은 빼고, 가까운 날짜 순으로 최대 3개
-export function pickUpcoming(events, today = new Date()) {
+function pickUpcoming(events, today) {
+  const now = dayNumber(toDateText(today));
   return events
-    .map((e) => ({ ...e, left: daysLeft(e.date, today) }))
+    .map((e) => ({ ...e, left: dayNumber(e.date) - now }))
     .filter((e) => e.left >= 0)
     .sort((a, b) => a.left - b.left)
     .slice(0, MAX_ITEMS);
@@ -102,7 +79,7 @@ function Timeline({ items }) {
           </span>
           <span className="schedule-body">
             <span className="schedule-when">
-              {formatDate(e.date)} · {ddayLabel(e.left)}
+              {shortDate(e.date)} · {e.left === 0 ? "D-day" : `D-${e.left}`}
             </span>
             <span className="schedule-title">{e.title}</span>
             {e.sub && <span className="schedule-sub">{e.sub}</span>}

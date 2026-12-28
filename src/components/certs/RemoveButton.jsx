@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { prefersCalm } from "../../lib/motion.js";
 
 // 물방울의 빛이 나오는 순간부터 마우스 쪽을 바라보게 합니다. (터치·움직임 줄이기에서는 10시 방향 그대로)
 function useLightFollow(buttonRef) {
@@ -8,7 +9,7 @@ function useLightFollow(buttonRef) {
     const drop = button.querySelector(".drop");
 
     function aim(e) {
-      if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (e.pointerType !== "mouse" || prefersCalm()) return;
       const r = button.getBoundingClientRect();
       const x = e.clientX - (r.left + r.width / 2);
       const y = e.clientY - (r.top + r.height / 2);

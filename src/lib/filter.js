@@ -13,11 +13,15 @@ export const EDUCATIONS = [
   "학점은행제 등 106학점 이상"
 ];
 
+// 신분·학력만으로는 응시할 수 있는지 알 수 없을 때의 응시 상태. 화면에도 이 글자가 나옵니다. (끝에 !를 붙임)
+// 우리가 아직 조사하지 못했다는 뜻의 "확인 중"과 헷갈리지 않게 이름을 나눴어요.
+export const NEED_CHECK = "상세 자격 확인 필요";
+
 // 응시 제한이 있는 자격증만 여기에 적습니다. (여기에 없는 자격증은 제한 없음 = 항상 "응시 가능")
 //   edu      : 이 학력이면 응시 가능
 //   identity : 이 신분이면 응시 가능
-//   maybeEdu : 학년·졸업 시기 등에 따라 달라서 "확인 중"으로 보여 줄 학력
-//   other    : 자격증 보유·전공처럼 지금 필터로 알 수 없는 조건이 있으면 true ("제외" 대신 "확인 중")
+//   maybeEdu : 학년·졸업 시기 등에 따라 달라서 NEED_CHECK로 보여 줄 학력
+//   other    : 자격증 보유·전공처럼 지금 필터로 알 수 없는 조건이 있으면 true ("제외" 대신 NEED_CHECK)
 // 학력이나 신분 중 하나라도 맞으면 응시 가능합니다.
 const WORK4 = ["비전공자 (실무 4년 이상)"];
 const BACHELOR = ["4년제 졸업(예정)", "학점은행제 등 106학점 이상"];
@@ -34,9 +38,11 @@ export const ELIGIBILITY_RULES = {
   "info-processing-engineer": ENGINEER,            // 정보처리기사
   "computer-system-engineer": ENGINEER,            // 컴퓨터시스템기사
   "security-engineer": ENGINEER,                   // 정보보안기사
-  "bigdata-engineer": { edu: ["4년제 졸업(예정)"], identity: WORK4, other: true }, // 빅데이터분석기사: 대학 졸업(예정) 또는 경력 4년, 전문대+경력 등은 확인 필요
-  "telecom-industrial": { identity: WORK4, other: true },  // 정보통신산업기사: 학력은 관련학과만
-  "telecom-engineer": { identity: WORK4, other: true },    // 정보통신기사: 학력은 관련학과만
+  "bigdata-engineer": ENGINEER,                    // 빅데이터분석기사: 106학점 이상도 대학 졸업예정자로 봄 (데이터자격검정 안내)
+  // 정보통신 2종: 학력은 관련학과만, 경력은 통신·방송·무선과 그 유사 분야(전기·전자 등)만 인정 (KCA 안내)
+  // 전공과 경력 분야는 지금 필터로 알 수 없어서 늘 확인 필요
+  "telecom-industrial": { other: true },           // 정보통신산업기사
+  "telecom-engineer": { other: true },             // 정보통신기사
   "sqlp": { identity: WORK4, other: true },        // 고졸+실무 4년. 학사 이상은 졸업 "예정"과 구분할 수 없어 확인 필요
   "adp": { other: true },                          // ADsP 취득 또는 학력+경력
   "network1": { other: true }                      // 네트워크관리사 2급 취득 등
@@ -111,7 +117,7 @@ export function countFilters(filters) {
   return (filters.identity ? 1 : 0) + (filters.field.length ? 1 : 0) + (filters.edu ? 1 : 0);
 }
 
-// 응시 상태: "응시 가능" / "확인 중" / "제외"
+// 응시 상태: "응시 가능" / NEED_CHECK("상세 자격 확인 필요") / "제외"
 export function eligibilityStatus(cert, filters, owned = []) {
   if ((UNLOCKED_BY[cert.id] || []).some((id) => owned.includes(id))) return "응시 가능";
   const rule = ELIGIBILITY_RULES[cert.id];
@@ -122,9 +128,9 @@ export function eligibilityStatus(cert, filters, owned = []) {
     // 학력과 신분을 모두 골랐는데 맞는 조건이 없을 때만 제외합니다.
     const answered = Boolean(filters.edu && filters.identity);
     const unsure = rule.other || (rule.maybeEdu || []).includes(filters.edu);
-    return answered && !unsure ? "제외" : "확인 중";
+    return answered && !unsure ? "제외" : NEED_CHECK;
   }
-  if (cert.eligibility === "확인 중") return "확인 중";
+  if (cert.eligibility === "확인 중") return NEED_CHECK; // 응시 조건을 아직 조사하지 못한 자격증
   return "응시 가능";
 }
 

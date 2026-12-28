@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { prefersCalm } from "./motion.js";
 
 const CLOSE_AT = 120; // 이만큼(px) 넘게 내리면 닫힘
 const FLICK = 0.5; // 짧아도 이 속도(px/ms)보다 빠르게 내리면 닫힘
@@ -52,7 +53,7 @@ export default function useSwipeClose(dialogRef) {
       const speed = e ? (moved - recent[0].y) / Math.max(1, e.timeStamp - recent[0].time) : 0;
       const close = e?.type === "touchend" && (moved > CLOSE_AT || (moved > 40 && speed > FLICK));
       closing = close;
-      if (!matches("(prefers-reduced-motion: reduce)")) {
+      if (!prefersCalm()) {
         await dialog.animate(
           [{ transform: `translateY(${moved}px)` }, { transform: close ? "translateY(100vh)" : "none" }],
           { duration: 200, easing: "ease-out", fill: "forwards" }

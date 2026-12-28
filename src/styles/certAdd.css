@@ -174,8 +174,8 @@
 
 /* 휴대폰: 상세·직접 추가·조건 팝업이 아래에서 올라오며 열림 */
 @media (max-width: 37.5rem) and (prefers-reduced-motion: no-preference) {
-  dialog.detail-dialog[open], dialog.add-dialog[open], dialog.filter-dialog[open] { animation: sheetUp .34s cubic-bezier(.22, 1, .36, 1); }
-  dialog.detail-dialog[open]::backdrop, dialog.add-dialog[open]::backdrop, dialog.filter-dialog[open]::backdrop { animation: sheetDim .24s ease-out; }
+  dialog.detail-dialog[open], dialog.add-dialog[open] { animation: sheetUp .34s cubic-bezier(.22, 1, .36, 1); }
+  dialog.detail-dialog[open]::backdrop, dialog.add-dialog[open]::backdrop { animation: sheetDim .24s ease-out; }
 }
 @keyframes sheetUp { from { transform: translateY(100vh); } }
 @keyframes sheetDim { from { opacity: 0; } }
