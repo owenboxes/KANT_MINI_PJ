@@ -93,7 +93,8 @@ export default function DetailBody({ cert, status, inModal = false }) {
 
       <div className="detail-links">
         <GoLink url={links.apply}>원서 접수처</GoLink>
-        <GoLink url={links.practice}>기출·연습 문제</GoLink>
+        {/* 공식 사이트 링크가 있을 때만 보여 주기 */}
+        {isExternalUrl(links.practice) && <GoLink url={links.practice}>기출·연습 문제</GoLink>}
       </div>
 
       <section className="detail-card">
