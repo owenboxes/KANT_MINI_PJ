@@ -1,6 +1,7 @@
 /* 추천 목록 아래 "요즘 많이 찾는 IT 자격증"의 자동으로 넘어가는 카드 (12/28 영성). 패널 바탕·제목·이유·출처 모양은 theme.css */
 .trend-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .trend-track::-webkit-scrollbar { display: none; }
+.trend-track.is-moving { scroll-snap-type: none; }
 .trend-page {
   flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0.25rem; list-style: none;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; scroll-snap-align: start;
