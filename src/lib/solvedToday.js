@@ -24,3 +24,6 @@ export const unmarkSolved = (id) => writeIds(readIds().filter((x) => x !== id));
 
 // 저장한 답이 오늘 푼 것인지. 오늘 차례인 문제에만 쓰세요
 export const isTodaysAnswer = (certId, id) => !hasOldAnswers(certId) || readIds().includes(id);
+
+// 화면에 보여 줄 답. 오늘 차례(open일차)인 문제는 오늘 고른 답만, 지난 문제는 저장한 답을 그대로. 없으면 undefined
+export const shownAnswer = (certId, q, open, answers) => (q.day === open && !isTodaysAnswer(certId, q.id) ? undefined : answers?.[q.id]);
