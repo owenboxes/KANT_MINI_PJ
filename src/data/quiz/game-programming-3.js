@@ -276,7 +276,7 @@ export default [
   },
   {
     id: "game-programming-082", certId: "game-programming", day: 28, subject: "게임 프로그래밍 방법론", status: "확인 완료",
-    question: "C#에서 0.1을 열 번 더해 1이 되면 문이 열리게 했는데 열리지 않습니다. t를 출력하니 1.00000012였습니다. 가장 알맞은 수정은 무엇인가요?",
+    question: "C#에서 0.1을 열 번 더해 1이 되면 문이 열리게 했는데 열리지 않습니다. t를 아홉 자리까지(G9) 출력하니 1.00000012였습니다. 가장 알맞은 수정은 무엇인가요?",
     code: "float t = 0f;\nfor (int i = 0; i < 10; i++) t += 0.1f;\nif (t == 1.0f) OpenDoor();",
     choices: [
       "t와 1의 차이가 0.0001보다 작은지 견준다",

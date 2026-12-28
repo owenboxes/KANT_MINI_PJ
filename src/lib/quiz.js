@@ -29,6 +29,12 @@ export function openDay(certId, today = new Date()) {
   return Math.min(LAST_DAY, LAST_DAY + 1 - exam.dday);
 }
 
+// 오늘 차례인 문제에 예전에 고른 답이 남아 있을 수 있는지: 시험 기간(30일차가 날마다 다시 나옴)이거나 두 번째 회차부터
+export function hasOldAnswers(certId, today = new Date()) {
+  const exam = nextExam(certId, today);
+  return Boolean(exam) && (exam.dday <= 0 || EXAM_SCHEDULE[certId].rounds[0][3] < exam.examStart);
+}
+
 export function practiceCerts(myIds = [], today = new Date()) {
   const rank = (id) => (myIds.includes(id) ? 0 : 1);
   return CERTS

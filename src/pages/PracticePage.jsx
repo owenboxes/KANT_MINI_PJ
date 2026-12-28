@@ -12,6 +12,7 @@ import { countFilters } from "../lib/filter.js";
 import { readLastFilters } from "../lib/lastFilters.js";
 import { currentPicks } from "../lib/myCerts.js";
 import { ddayText, isQuizOpen, practiceCerts, questionsOf } from "../lib/quiz.js";
+import { isTodaysAnswer, markSolved, shownAnswer, unmarkSolved } from "../lib/solvedToday.js";
 import useMyCerts from "../lib/useMyCerts.js";
 import useUser from "../lib/useUser.js";
 import { completeTask, loadAnswers, saveAnswer } from "../lib/userStore.js";
@@ -87,7 +88,8 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
 
   const today = questions ? questionsOf(questions, day) : [];
   const question = today[Math.min(index, today.length - 1)];
-  const answerOf = (q) => (retry[q.id] ? undefined : local[q.id] ?? saved?.[q.id]);
+  // 오늘 차례인 문제는 오늘 고른 답만 보여 줌 (시험 기간·다음 회차에는 예전 답이 남아 있어서 새로 풀게 함)
+  const answerOf = (q) => (retry[q.id] ? undefined : local[q.id] ?? shownAnswer(cert.id, q, open, saved));
 
   const results = today.map((q) => (answerOf(q) === undefined ? undefined : answerOf(q) === q.answer));
   // 오늘 문제를 다 풀었으면 결과 화면. 마지막 문제를 막 풀었을 때는 해설을 먼저 보고 "결과 보기"를 누름
@@ -102,7 +104,10 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
       return;
     }
     const isLast = day === open && today.every((q) => q.id === question.id || answerOf(q) !== undefined);
+    const wasToday = isTodaysAnswer(cert.id, question.id);
+    markSolved(question.id);
     if (!(await saveAnswer(cert.id, question.id, choice))) {
+      if (!wasToday) unmarkSolved(question.id);
       setMessage("답을 저장하지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.");
       return;
     }
