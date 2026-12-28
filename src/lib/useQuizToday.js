@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { loadQuiz } from "../data/quiz/index.js";
 import { isQuizOpen, openDay, questionsOf } from "./quiz.js";
+import { isTodaysAnswer } from "./solvedToday.js";
 import { loadAnswers } from "./userStore.js";
 import useUser from "./useUser.js";
 
@@ -26,5 +27,5 @@ export default function useQuizToday(certId, date) {
 
   const mine = answers[certId];
   const ready = open && found?.key === key && found.ids.length > 0 && mine;
-  return { open, solved: ready ? found.ids.filter((id) => mine[id] !== undefined).length : null };
+  return { open, solved: ready ? found.ids.filter((id) => mine[id] !== undefined && isTodaysAnswer(certId, id)).length : null };
 }
