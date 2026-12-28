@@ -257,7 +257,7 @@ export default function CertsPage() {
         {showCards && <CardPager gridRef={gridRef} total={cards.length + (canAdd ? 1 : 0)} resetKey={`${query}|${sort}`} />}
         {!waiting && toCheck.length > 0 && <CheckList certs={toCheck} onOpen={openCard} onAdd={toggleMine} />}
         {!waiting && outList.length > 0 && <ExcludedList items={outList} onOpen={openCard} onAdd={toggleMine} />}
-        {hasResult && <CertTrends />}
+        {hasResult && <CertTrends onOpen={openCard} paused={Boolean(openCert) || addOpen} />}
       </main>
 
       <UndoBar item={undo} onUndo={undoRemove} onClose={() => setUndo(null)} />
