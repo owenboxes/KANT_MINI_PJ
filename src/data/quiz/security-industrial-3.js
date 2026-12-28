@@ -246,7 +246,7 @@ export default [
       "SPF가 실패했으므로 DMARC도 실패해 메일이 거부(reject)된다"
     ],
     answer: 3,
-    explain: "DMARC는 SPF와 DKIM 중 **어느 하나라도** 통과하면서 From 도메인과 일치(정렬)하면 통과(pass)로 판정해요(OR 조건). 메일 포워딩에서는 발신 IP가 바뀌어 SPF가 깨지기 쉬우므로, 메일 본문과 헤더에 붙는 DKIM 서명이 살아 있으면 정상 메일이 거부되지 않아요."
+    explain: "DMARC는 SPF와 DKIM 중 어느 하나라도 통과하면서 From 도메인과 일치(정렬)하면 통과(pass)로 판정해요(OR 조건). 메일 포워딩에서는 발신 IP가 바뀌어 SPF가 깨지기 쉬우므로, 메일 본문과 헤더에 붙는 DKIM 서명이 살아 있으면 정상 메일이 거부되지 않아요."
   },
   {
     id: "security-industrial-080", certId: "security-industrial", day: 27, subject: "정보보안일반", status: "확인 완료",
@@ -285,7 +285,7 @@ export default [
       "2³⁰ (약 10억 7천만)가지"
     ],
     answer: 4,
-    explain: "공격자는 트랜잭션 ID(2¹⁶)와 출발지 포트 번호(2¹⁴)를 **동시에** 맞혀야 하므로 전체 경우의 수는 더하기가 아니라 곱하기인 2¹⁶ × 2¹⁴ = 2³⁰가지로 16,384배 늘어나요. 이처럼 독립적인 무작위 요소를 곱으로 결합해 추측 난이도를 크게 높여요."
+    explain: "공격자는 트랜잭션 ID(2¹⁶)와 출발지 포트 번호(2¹⁴)를 동시에 맞혀야 하므로 전체 경우의 수는 더하기가 아니라 곱하기인 2¹⁶ × 2¹⁴ = 2³⁰가지로 16,384배 늘어나요. 이처럼 독립적인 무작위 요소를 곱으로 결합해 추측 난이도를 크게 높여요."
   },
   {
     id: "security-industrial-083", certId: "security-industrial", day: 28, subject: "어플리케이션보안", status: "확인 완료",
