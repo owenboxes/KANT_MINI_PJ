@@ -56,6 +56,7 @@
   border: 1px solid rgba(31, 29, 43, .14); border-radius: 999px; background: #fff; color: var(--ink);
   font-size: 0.875rem; font-weight: 700; text-align: center; text-decoration: none;
 }
+.go-link:only-child { grid-column: 1 / -1; } /* 버튼이 하나면 한 줄을 다 채우기 */
 a.go-link:hover { background: #f1eefb; color: var(--ink); }
 .go-link.is-pending { border-style: dashed; background: transparent; color: #5f5c6e; }
 
