@@ -31,7 +31,7 @@ export default function QuizCard({ question, day, index, results, picked, onPick
             {done && <span className={`practice-tag ${right ? "is-right" : "is-wrong"}`}>{right ? "맞았어요" : "틀렸어요"}</span>}
           </div>
           <h2 ref={title} tabIndex={-1}>{text}</h2>
-          {code && <pre className="practice-code" tabIndex={0}><code>{code}</code></pre>}
+          {code && <Code text={code} />}
           <div className="practice-steps">
             {results.map((r, i) => (
               <button key={i} type="button" className={r !== undefined || i === index ? "is-on" : ""} aria-current={i === index ? "step" : undefined}
@@ -74,3 +74,16 @@ export default function QuizCard({ question, day, index, results, picked, onPick
     </>
   );
 }
+
+// 문제 속 코드. 가로 스크롤 없이 다 보이게, 가장 긴 줄에 맞춰 글자를 줄이고(practice.css) 그래도 길면 줄을 바꿈
+function Code({ text }) {
+  const lines = text.split("\n");
+  const longest = Math.max(...lines.map(widthOf));
+  return (
+    <pre className="practice-code" style={{ "--cols": longest }}>
+      <code>{lines.map((line, i) => <span key={i} style={{ "--indent": Math.min(12, line.search(/\S|$/)) }}>{line || " "}</span>)}</code>
+    </pre>
+  );
+}
+// 글자 칸 수. 코드 글꼴은 한글이 영문의 두 배 폭
+const widthOf = (line) => [...line].reduce((sum, c) => sum + (c > "\u1100" ? 2 : 1), 0);

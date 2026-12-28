@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { shortDate } from "../../lib/date.js";
 import { ddayText, questionsOf } from "../../lib/quiz.js";
+import { shownAnswer } from "../../lib/solvedToday.js";
 
 const SHOWN = 3; // 처음에 보여 줄 다른 자격증 수
 const DAYS = Array.from({ length: 30 }, (_, i) => i + 1);
@@ -13,12 +14,13 @@ export default function PracticeSide({ item, list, day, questions, answers = {},
   const [more, setMore] = useState(false);
   const others = list.filter((x) => x.cert.id !== cert.id);
   const all = questions || [];
-  const solved = all.filter((q) => answers[q.id] !== undefined).length;
+  const isSolved = (q) => shownAnswer(cert.id, q, open, answers) !== undefined; // 문제 칸과 같은 기준으로 셈
+  const solved = all.filter(isSolved).length;
 
   function stateOf(d) {
     if (d > open) return ["is-locked", "아직 안 열림"];
     const today = questionsOf(all, d);
-    const done = today.length > 0 && today.every((q) => answers[q.id] !== undefined);
+    const done = today.length > 0 && today.every(isSolved);
     return done ? ["is-done", "다 풀었어요"] : ["is-left", "남았어요"];
   }
 
