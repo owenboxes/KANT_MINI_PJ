@@ -1,6 +1,5 @@
 import { useState } from "react";
-
-const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+import { WEEKDAYS, monthShape } from "../../lib/date.js";
 
 // 색 단계: 0개 = 0, 1개 = 1, 2개 = 2, 3개 이상 = 3
 const levelOf = (count) => Math.min(count, 3);
@@ -20,8 +19,7 @@ export default function StudyRecord({ record }) {
   const [picked, setPicked] = useState(null); // 누른 날짜
   const [tip, setTip] = useState(null); // 팝업을 띄운 날짜 { day, top }
   const about = (day) => `${month}월 ${day}일 · 할 일 ${done[day - 1] || 0}개 완료`;
-  const blanks = new Date(year, month - 1, 1).getDay();
-  const lastDay = new Date(year, month, 0).getDate();
+  const { blanks, lastDay } = monthShape(year, month);
   const studied = done.filter((n) => n > 0).length;
   const streak = streakOf(done);
   // 팝업의 가로 위치(%). 같은 비율만큼 왼쪽으로 당겨서, 맨 왼쪽·오른쪽 날짜에서도 달력 밖으로 나가지 않습니다.

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ddayText, questionsOf, shortDate } from "../../lib/quiz.js";
+import { shortDate } from "../../lib/date.js";
+import { ddayText, questionsOf } from "../../lib/quiz.js";
 
 const SHOWN = 3; // 처음에 보여 줄 다른 자격증 수
 const DAYS = Array.from({ length: 30 }, (_, i) => i + 1);

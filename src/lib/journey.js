@@ -1,6 +1,7 @@
 // 홈 "내 자격증 여정": 추천 자격증(/certs)에 담긴 자격증을 같은 순서로 막대 한 칸씩 보여 줍니다.
 import { findCert } from "../data/certs.js";
 import { eligibilityStatus } from "./filter.js";
+import { withoutNote } from "./text.js";
 
 const MAX = 8; // 두 줄(4칸 × 2). 넘으면 마지막 칸은 "외 N개"
 const NOW = 40; // 첫 자격증의 진행 정도(%): 진행 기록 기능이 없어서 예시 값
@@ -24,7 +25,7 @@ export function journeySteps(ids, added, filters, owned = []) {
     const order = i === 0 ? "먼저 준비해요" : `${ids.indexOf(id) + 1}번째`;
     return {
       id,
-      name: cert.name.replace(/\s*\(.*\)$/, ""), // "ADsP (데이터분석 준전문가)" → "ADsP"
+      name: withoutNote(cert.name),
       state: check ? `${order} · 자격 확인 필요` : order,
       fill: i === 0 ? NOW : 0,
       empty: i !== 0,

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import DetailBody from "../common/DetailBody.jsx";
 import CertSearch from "./CertSearch.jsx";
 import { CERTS, findCert } from "../../data/certs.js";
-import { keepPageWidth, quietFocus, showBarOnScroll } from "../../lib/softScroll.js";
+import { closeOnBackdrop, keepPageWidth, quietFocus, showBarOnScroll } from "../../lib/softScroll.js";
 import useSwipeClose from "../../lib/useSwipeClose.js";
 import useSheetPage from "../../lib/useSheetPage.js";
 import { certImage } from "../../lib/certImages.js";
@@ -60,20 +60,12 @@ export default function AddCertDialog({ open, pickedIds, filters, owned = [], on
     }
   }, [detailId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function onBackdropClick(e) {
-    const dialog = ref.current;
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    if (outside) dialog.close();
-  }
-
   const close = () => ref.current.close();
   const closeButton = <button type="button" className="add-close" aria-label="닫기" title="닫기" onClick={close}>✕</button>;
 
   // 뒤 화면(#root)과 따로 스크롤되게 body 바로 아래에 그려요.
   return createPortal(
-    <dialog ref={ref} className={`add-dialog${cert ? " is-detail" : ""}`} aria-labelledby={cert ? "detail-title" : "add-title"} tabIndex={-1} onClose={onClose} onClick={onBackdropClick}>
+    <dialog ref={ref} className={`add-dialog${cert ? " is-detail" : ""}`} aria-labelledby={cert ? "detail-title" : "add-title"} tabIndex={-1} onClose={onClose} onClick={closeOnBackdrop}>
       {open && !cert && (
         <div className="add-list-view">
           <div className="add-head">

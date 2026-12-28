@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { certImage } from "../../lib/certImages.js";
+import { NEED_CHECK } from "../../lib/filter.js";
 import { eligibilityConditions, show } from "../../lib/text.js";
 
 // "자격을 확인하면 볼 수 있어요": 신분·학력만으로 응시 가능한지 알 수 없는 자격증을 추천 목록 아래에 따로 모읍니다.
@@ -17,7 +18,7 @@ export default function CheckList({ certs, onOpen, onAdd }) {
     <section className="check-panel" aria-labelledby="check-title">
       <div className="check-head">
         <h2 id="check-title" ref={titleRef} tabIndex={-1}>자격을 확인하면 볼 수 있어요</h2>
-        <span className="status check">상세 자격 확인 필요!</span>
+        <span className="status check">{NEED_CHECK}!</span>
         <span className="check-count">{certs.length}개</span>
       </div>
       <p className="check-sub">조건 중 하나에 해당하면 추천 목록에 추가해 보세요</p>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { findCert } from "../../data/certs.js";
 import { certImage } from "../../lib/certImages.js";
+import { closeOnBackdrop } from "../../lib/softScroll.js";
 import { dateText, shortName, stageNote } from "../../lib/stickers.js";
 import DatePicker from "./DatePicker.jsx";
 
@@ -33,7 +34,7 @@ export default function StickerDialog({ id, owned, date, onSave, onRemove, onClo
   }
 
   return (
-    <dialog ref={ref} className="mypage-dialog" aria-labelledby="sticker-title" onClose={onClose} onClick={(e) => e.target === ref.current && ref.current.close()}>
+    <dialog ref={ref} className="mypage-dialog" aria-labelledby="sticker-title" onClose={onClose} onClick={closeOnBackdrop}>
       <form onSubmit={submit}>
         <div className="mypage-dialog-cert">
           <img src={certImage(cert)} width="256" height="256" alt="" />
