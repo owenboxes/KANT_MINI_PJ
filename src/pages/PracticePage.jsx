@@ -11,7 +11,7 @@ import { loadQuiz } from "../data/quiz/index.js";
 import { countFilters } from "../lib/filter.js";
 import { readLastFilters } from "../lib/lastFilters.js";
 import { currentPicks } from "../lib/myCerts.js";
-import { ddayText, isQuizOpen, practiceCerts, questionsOf } from "../lib/quiz.js";
+import { ddayText, isQuizOpen, practiceCerts, questionsOf, todayQuizzes } from "../lib/quiz.js";
 import { isTodaysAnswer, markSolved, shownAnswer, unmarkSolved } from "../lib/solvedToday.js";
 import useMyCerts from "../lib/useMyCerts.js";
 import useUser from "../lib/useUser.js";
@@ -31,7 +31,9 @@ export default function PracticePage() {
   const [pickedCert, setPickedCert] = useState(from?.certId ?? null);
   const signedIn = status === "in";
 
-  const mine = countFilters(filters) > 0 ? currentPicks(filters, my, ownedCerts) : my.added;
+  const picks = currentPicks(filters, my, ownedCerts);
+  const mine = countFilters(filters) > 0 ? picks : my.added;
+  const quizzes = todayQuizzes(picks); // 홈의 "오늘 할 일"이 세는 자격증
   const list = practiceCerts(mine);
   // 처음에는 풀 문제가 있는 자격증을 먼저 보여 줌
   const now = list.find((item) => item.cert.id === pickedCert) || list.find((item) => isQuizOpen(item.cert.id)) || list[0];
@@ -44,7 +46,8 @@ export default function PracticePage() {
         {status !== "loading" && !now && <NoExam />}
         {status !== "loading" && now && (
           // key: 자격증이나 로그인 상태가 바뀌면 처음부터 다시 시작
-          <Quiz key={`${now.cert.id}-${status}`} item={now} list={list} signedIn={signedIn} saved={answers[now.cert.id]} onPickCert={setPickedCert} />
+          <Quiz key={`${now.cert.id}-${status}`} item={now} list={list} signedIn={signedIn} saved={answers[now.cert.id]} onPickCert={setPickedCert}
+            countsToday={quizzes.length === 0 || quizzes.some((q) => q.id === now.cert.id)} />
         )}
         {status === "out" && !now && <PracticeLogin />}
         {now && <Notice cert={now.cert} />}
@@ -58,7 +61,8 @@ function PracticeLogin() {
 }
 
 // 넓은 화면: 왼쪽 문제, 오른쪽 PracticeSide(로그인 전에는 로그인 안내). 좁은 화면: 문제 아래에 로그인 안내
-function Quiz({ item, list, signedIn, saved, onPickCert }) {
+// countsToday: 다 풀면 홈의 "오늘 할 일"에 체크할지. 추천에 없는 자격증은 세지 않음
+function Quiz({ item, list, signedIn, saved, onPickCert, countsToday }) {
   const { cert, exam } = item;
   const open = signedIn ? item.open : 1;
   const [pickedDay, setPickedDay] = useState(null);
@@ -111,7 +115,7 @@ function Quiz({ item, list, signedIn, saved, onPickCert }) {
       setMessage("답을 저장하지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.");
       return;
     }
-    if (isLast) completeTask("quiz"); // 오늘 3문제를 다 풀면 홈의 "오늘 할 일"에 체크
+    if (isLast && countsToday) completeTask("quiz"); // 오늘 3문제를 다 풀면 홈의 "오늘 할 일"에 체크
   }
   function pickDay(d) {
     setPickedDay(d);
