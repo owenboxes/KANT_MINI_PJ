@@ -4,7 +4,8 @@
 //   nextExam("programming")      다음 시험 { examStart, examEnd, stage, unsure, dday }. 일정을 모르면 null
 //   openDay("programming")       오늘까지 열린 날. 0 = 아직 안 열림, 1 = D-30, 30 = D-1부터 시험 기간 끝까지
 //   practiceCerts(["adsp"])      지금 문제를 풀 수 있는 자격증 목록 (내 추천 자격증 먼저, 그다음 시험이 가까운 순서)
-//   isQuizOpen("programming")    오늘 풀 문제가 실제로 있는지. 홈의 dailyTasks(…, quizOpen)에 넘길 값
+//   isQuizOpen("programming")    오늘 풀 문제가 실제로 있는지
+//   todayQuizzes(["adsp"])       그중 오늘 풀 문제가 있는 자격증 [{ id, dday }]. 시험이 가까운 순서
 import { CERTS } from "../data/certs.js";
 import { EXAM_SCHEDULE } from "../data/examSchedule.js";
 import { readyDaysOf } from "../data/quiz/index.js";
@@ -47,6 +48,12 @@ export function isQuizOpen(certId, today = new Date()) {
   const open = openDay(certId, today);
   return open > 0 && readyDaysOf(certId) >= open;
 }
+
+// 추천 자격증(ids) 중 오늘 풀 문제가 있는 것. 시험이 가까운 순서이고, 날짜가 같으면 받은 순서(추천 순서) 그대로
+export const todayQuizzes = (ids, today = new Date()) => ids
+  .filter((id) => isQuizOpen(id, today))
+  .map((id) => ({ id, dday: nextExam(id, today).dday }))
+  .sort((a, b) => a.dday - b.dday);
 
 export const questionsOf = (questions, day) => questions.filter((q) => q.day === day).slice(0, PER_DAY);
 
