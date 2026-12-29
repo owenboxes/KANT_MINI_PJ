@@ -6,6 +6,7 @@ import StepFooter from "../components/index/StepFooter.jsx";
 import { IDENTITIES, FIELDS, EDUCATIONS, countFilters } from "../lib/filter.js";
 import { hasAccountFilters, saveLastFilters } from "../lib/lastFilters.js";
 import useUser from "../lib/useUser.js";
+import useScrollbarRoom from "../lib/useScrollbarRoom.js";
 import "../styles/scene.css";
 import "../styles/index.css";
 import Zarabom from "../components/character/Zarabom.jsx";
@@ -40,6 +41,7 @@ export default function IndexPage() {
   const { state } = useLocation();
   const [intro, setIntro] = useState(state?.skipIntro ? "done" : "logo");
   const { status } = useUser();
+  useScrollbarRoom();
   const statusRef = useRef(status);
   const introShownRef = useRef(intro !== "done");
   const skyRef = useRef(null);
