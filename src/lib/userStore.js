@@ -6,7 +6,7 @@
 // - 로그인하지 않았을 때 부르면 아무 일도 하지 않아요.
 
 import { toDateText } from "./date.js";
-import { forgetOnDevice, keepOnDevice } from "./lastFilters.js";
+import { filtersSent, forgetOnDevice, loadAccountFilters } from "./lastFilters.js";
 import { readMyCerts, saveMyCerts } from "./myCerts.js";
 
 // 로그인하지 않았을 때의 모양
@@ -17,6 +17,7 @@ const SIGNED_OUT = {
   ownedCerts: [],  // 취득한 자격증 id
   ownedDates: {},  // { adsp: "2026-11-20" } 취득한 날짜. 날짜를 모르면 ""
   addedCerts: [],  // 추천 목록에 직접 추가한 자격증 id
+  filtersVersion: 0, // 로그인하면서 조건이 바뀐 횟수. 바뀌면 화면이 조건을 다시 읽음 (App.jsx)
   months: {},      // { "2026-12": { "24": [{ id, text, done }] } } 날짜별 할 일. loadMonth()를 부르기 전에는 비어 있음
   answers: {}      // { programming: { "p-001": 2 } } 문제마다 고른 보기(1~4). loadAnswers()를 부르기 전에는 비어 있음
 };
@@ -70,7 +71,7 @@ function start() {
 
 function leave() {
   uid = null;
-  update(SIGNED_OUT);
+  update({ ...SIGNED_OUT, filtersVersion: state.filtersVersion });
 }
 
 // 로그인한 사람의 정보를 읽어 옴. 처음이면 새로 만듦
@@ -90,9 +91,9 @@ function enter(user) {
     }
     if (entering !== job) return; // 읽는 동안 로그아웃했거나 다른 계정으로 바뀜
     uid = user.uid;
-    keepOnDevice(); // 고른 조건을 브라우저를 닫아도 남게
+    const changed = loadAccountFilters(saved.filters, (filters) => saveFilters(user.uid, filters)); // 계정에 저장한 조건으로 바꿈
     update({
-      ...SIGNED_OUT, status: "in", user: { name, email }, joinedAt,
+      ...SIGNED_OUT, filtersVersion: state.filtersVersion + (changed ? 1 : 0), status: "in", user: { name, email }, joinedAt,
       ownedCerts: saved.ownedCerts || [], ownedDates: saved.ownedDates || {}, addedCerts: saved.addedCerts || []
     });
     moveAddedCerts();
@@ -107,6 +108,17 @@ async function moveAddedCerts() {
   const { added } = readMyCerts();
   if (added.length === 0) return;
   if (await saveAddedCerts([...state.addedCerts, ...added])) saveMyCerts({ ...readMyCerts(), added: [] });
+}
+
+// 고른 조건을 계정에 저장. 화면과 기기에는 lastFilters.js가 이미 적어 두었으므로 실패해도 되돌리지 않음
+async function saveFilters(who, filters) {
+  try {
+    await fb.patchDoc(["users", who], { filters });
+    return true;
+  } catch (error) {
+    console.error("조건을 계정에 저장하지 못했어요.", error);
+    return false;
+  }
 }
 
 // 화면을 먼저 바꾸고 저장. 실패하면 되돌림
@@ -157,6 +169,7 @@ export async function logout() {
   entering = null;
   forgetOnDevice(true);
   leave();
+  await filtersSent(); // 마지막으로 바꾼 조건까지 계정에 저장한 뒤 로그아웃
   await fb?.signOutUser();
 }
 // 계정과 기록을 모두 지움. 구글 창으로 본인 확인을 한 번 더 함. 성공하면 "", 실패하면 안내 문구를 돌려줌
