@@ -4,7 +4,7 @@ import Header from "../components/common/Header.jsx";
 import OptionGroup from "../components/common/OptionGroup.jsx";
 import StepFooter from "../components/index/StepFooter.jsx";
 import { IDENTITIES, FIELDS, EDUCATIONS, countFilters } from "../lib/filter.js";
-import { saveLastFilters } from "../lib/lastFilters.js";
+import { hasAccountFilters, saveLastFilters } from "../lib/lastFilters.js";
 import useUser from "../lib/useUser.js";
 import "../styles/scene.css";
 import "../styles/index.css";
@@ -70,7 +70,8 @@ export default function IndexPage() {
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function goHome() {
-    if (countFilters(values) > 0) saveLastFilters(values); // 질문 도중에 로그인하면 고른 데까지 이어 씀
+    // 질문 도중에 로그인하면 고른 데까지 이어 씀. 계정에 저장한 조건이 있으면 그 조건을 그대로 둠
+    if (countFilters(values) > 0 && !hasAccountFilters()) saveLastFilters(values);
     navigate("/home", { replace: true }); // 뒤로 가기로 첫 화면과 홈을 오가며 튕기지 않게
   }
 
